@@ -405,6 +405,15 @@ product({
   description:'FTN Invest-in’s supporting recommendation capability with free-first guidance and explicit affiliate, support and editorial relationship labels.',route:'/top-picks/',status:'AVAILABLE',parentProduct:'invest',principal:false,absorbedInto:'invest',
   primaryUser:'Creators and small Caribbean teams',primaryJourney:'Compare a disclosed recommendation and continue to the provider independently.',callsToAction:[{label:'Browse FTN Picks',route:'/top-picks/'}],visualMnemonic:'Curated tool marker',
   dataSources:['FTN relationship registry','provider public pages'],accessRules:['guest'],featureFlags:['top-picks'],relatedProducts:['invest'],legalNotices:['Affiliate and relationship disclosure'],keywords:['tools','affiliate','software','creator','recommendation'],capabilities:['recommendations','relationship-disclosure']
+}),
+product({
+  id:'once-upon-a-door',name:'Once Upon a Door',shortName:'Doors',tagline:'Stories, mysteries & magic.',
+  description:'Illustrated, narrated advent mysteries with choose-your-path endings, a family read-aloud bookshelf and Amari Inniss music, opened one door at a time.',route:'/doors/',status:'AVAILABLE',principal:false,
+  primaryUser:'Families and adult mystery readers',primaryJourney:'Open today\'s door, listen, make a choice and come back tomorrow; unlock every Christmas door with one pass.',
+  callsToAction:[{label:'Open a door',route:'/doors/'}],visualMnemonic:'Glowing storybook door',accent:'#D9A441',atmosphere:{accent:'#D9A441',background:'midnight-storybook',motionProfile:'snowfall',heroStyle:'storybook'},
+  dataSources:['FTN-owned stories, artwork and narration','device-local progress'],accessRules:['guest','no account; purchases unlock this device with a restore code'],featureFlags:['once-upon-a-door'],relatedProducts:['amari-inniss'],legalNotices:['Purchases and refunds','Isolated application: separate Cloudflare project once-upon-a-door'],
+  keywords:['advent calendar','christmas','mystery','story','choose your own adventure','read aloud','audio story','kids books','amari inniss'],capabilities:['daily-doors','narration','branching-stories','offline-chapters','paypal-checkout'],
+  navPlacement:{primary:false,footer:true}
 })
 ];
 var ECOSYSTEM_GROUPS=[
