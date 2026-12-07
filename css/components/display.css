@@ -447,6 +447,7 @@ body.display-fullscreen {
 
 body.display-fullscreen .site-header,
 body.display-fullscreen .site-footer,
+body.display-fullscreen .ftn-page-actions,
 body.display-fullscreen .display-lede,
 body.display-fullscreen .display-methodology {
   display: none;

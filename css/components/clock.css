@@ -320,6 +320,7 @@
    never allowed to grow past a bounded share of the screen regardless of what's inside it. */
 body.clock-fullscreen .site-header,
 body.clock-fullscreen .site-footer,
+body.clock-fullscreen .ftn-page-actions,
 body.clock-fullscreen .clock-explore,
 body.clock-fullscreen .clock-topbar__mark,
 body.clock-fullscreen #clock-personalize-toggle,
