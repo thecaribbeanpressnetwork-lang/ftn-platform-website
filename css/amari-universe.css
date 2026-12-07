@@ -57,3 +57,24 @@ body.has-player .footer{padding-bottom:7rem}.u-play[aria-pressed=true]{backgroun
 .u-about{max-width:44rem;font-size:1.1rem;line-height:1.7}
 .u-tagline{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.6rem,4.5vw,2.6rem);color:var(--gold);margin:1rem 0 1.5rem}
 @media(prefers-reduced-motion:no-preference){.u-world{animation:u-fade .8s ease-out both}@keyframes u-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* ELEVATE marquee: featured latest single */
+.u-marquee{position:relative;padding:clamp(2rem,6vw,4rem) 0;background:radial-gradient(70% 90% at 15% 20%,rgba(206,17,38,.55) 0,transparent 65%),radial-gradient(60% 80% at 95% 90%,rgba(227,186,118,.28) 0,transparent 70%),#0a0807;border-block:1px solid rgba(227,186,118,.35);overflow:hidden}
+.u-marquee__in{display:grid;grid-template-columns:minmax(220px,420px) 1fr;gap:clamp(1.2rem,4vw,3rem);align-items:center}
+.u-marquee__art{width:100%;height:auto;aspect-ratio:1/1;border-radius:1rem;border:1px solid rgba(227,186,118,.6);box-shadow:0 0 0 6px rgba(206,17,38,.18),0 24px 60px rgba(0,0,0,.6),0 0 90px rgba(206,17,38,.3)}
+.u-marquee h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.8rem,9vw,6.5rem);line-height:.95;letter-spacing:.02em;margin:.2rem 0 .4rem;background:linear-gradient(180deg,#fff1c4,#e3ba76 55%,#a8761f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.u-marquee__genre{margin:0 0 .8rem;color:#fff;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+.u-marquee .lede{max-width:34rem}
+.u-marquee--inline{margin-bottom:1rem}
+@media(max-width:720px){.u-marquee__in{grid-template-columns:1fr}.u-marquee__art{max-width:380px;margin-inline:auto}}
+
+/* World colours that match the music */
+.u-world--soca-carnival{--w-a:#b3121f;--w-b:#0d0d0d;background:radial-gradient(80% 120% at 10% 0,#c8102e 0,transparent 60%),radial-gradient(60% 90% at 100% 100%,rgba(255,255,255,.16) 0,transparent 65%),linear-gradient(180deg,#140607,#0a0807)}
+.u-world--soca-carnival .kicker{color:#fff}
+.u-world--soca-carnival::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#c8102e 0 33%,#fff 33% 38%,#000 38% 62%,#fff 62% 67%,#c8102e 67%);border-radius:0 0 1.5rem 1.5rem}
+.u-realm[href$="/soca-carnival/"]{background:linear-gradient(160deg,rgba(200,16,46,.6),rgba(10,8,7,.9) 70%);border-color:rgba(255,255,255,.35)}
+.u-world--reggae-soul{--leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cg fill='%23ffffff'%3E%3Cellipse rx='9' ry='60' cy='-45'/%3E%3Cellipse rx='8' ry='50' cy='-38' transform='rotate(30)'/%3E%3Cellipse rx='8' ry='50' cy='-38' transform='rotate(-30)'/%3E%3Cellipse rx='7' ry='42' cy='-32' transform='rotate(60)'/%3E%3Cellipse rx='7' ry='42' cy='-32' transform='rotate(-60)'/%3E%3Cellipse rx='6' ry='32' cy='-26' transform='rotate(85)'/%3E%3Cellipse rx='6' ry='32' cy='-26' transform='rotate(-85)'/%3E%3Crect x='-2' y='0' width='4' height='60'/%3E%3C/g%3E%3C/svg%3E");background:radial-gradient(55% 90% at 8% 10%,rgba(0,155,58,.55) 0,transparent 70%),radial-gradient(50% 80% at 55% 0,rgba(252,209,22,.38) 0,transparent 70%),radial-gradient(55% 90% at 100% 20%,rgba(227,27,35,.5) 0,transparent 70%),linear-gradient(180deg,#0c120b,#0a0807)}
+.u-world--reggae-soul::before{content:"";position:absolute;right:4%;top:8%;width:clamp(120px,22vw,260px);aspect-ratio:1;background:#009b3a;opacity:.16;-webkit-mask:var(--leaf) center/contain no-repeat;mask:var(--leaf) center/contain no-repeat;pointer-events:none}
+.u-world--reggae-soul::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#e31b23 0 33.3%,#fcd116 33.3% 66.6%,#009b3a 66.6%);border-radius:0 0 1.5rem 1.5rem}
+.u-realm[href$="/reggae-soul/"]{background:radial-gradient(70% 90% at 0 0,rgba(0,155,58,.6),transparent 70%),radial-gradient(60% 80% at 100% 0,rgba(227,27,35,.5),transparent 70%),radial-gradient(60% 80% at 50% 100%,rgba(252,209,22,.35),transparent 70%),#0d0f0b;border-color:rgba(252,209,22,.5)}
+.u-track:has(.u-play[data-track]){transition:border-color .2s}

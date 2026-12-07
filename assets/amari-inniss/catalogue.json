@@ -41,17 +41,7 @@
       }
     }
   ],
-  "upcoming": [
-    {
-      "id": "elevate",
-      "title": "ELEVATE",
-      "status": "coming-soon",
-      "realms": [
-        "soca-carnival"
-      ],
-      "note": "ELEVATE is next, but I won't share a date, a sound or a link until its release has been verified."
-    }
-  ],
+  "upcoming": [],
   "realms": [
     {
       "id": "soca-carnival",
@@ -454,7 +444,7 @@
       "file": "/assets/amari-inniss/audio/03-no-behaviour.mp3",
       "durationSec": 225.02,
       "sha256": "544cd0625bc67b3ea92dea418e303a59bb24ab77f805df095da9de6906b393f2",
-      "spotifyDurationSec": 225.0,
+      "spotifyDurationSec": 225,
       "durationDeltaVsSpotifySec": 0.02,
       "matchesSpotifyRelease": true,
       "role": "public-current",
@@ -513,7 +503,7 @@
       "file": "/assets/amari-inniss/audio/06-pretty-gyal-smoke-too.mp3",
       "durationSec": 266.04,
       "sha256": "7c74333530b6fd7c0a2c3f711f2ef0b2449899e00f73a062b79c99253127c29b",
-      "spotifyDurationSec": 266.0,
+      "spotifyDurationSec": 266,
       "durationDeltaVsSpotifySec": 0.04,
       "matchesSpotifyRelease": true,
       "role": "public-current",
@@ -555,7 +545,7 @@
       "file": "/assets/amari-inniss/audio/09-doh-study-me.mp3",
       "durationSec": 240.02,
       "sha256": "b199d551fd47738c83f88fc0c090cee8f589acb1dcfdbbc4963f841112e1dfd1",
-      "spotifyDurationSec": 240.0,
+      "spotifyDurationSec": 240,
       "durationDeltaVsSpotifySec": 0.02,
       "matchesSpotifyRelease": true,
       "role": "public-current",
@@ -577,5 +567,531 @@
       "note": "Duration matches the Spotify release within 0.5s."
     }
   ],
-  "recordingPolicy": "Tracks are permanent identities (public URL /amari-inniss/music/<track id>/). Audio lives in recordings. Exactly one recording per track has role public-current; the player and pages read only that one. To replace a recording with an approved master, add it with role public-current and set the old one to archived. Unreleased audio is never listed. Role reference-unhosted records a source identity that is never served or listed publicly."
+  "recordingPolicy": "Tracks are permanent identities (public URL /amari-inniss/music/<track id>/). Audio lives in recordings. Exactly one recording per track has role public-current; the player and pages read only that one. To replace a recording with an approved master, add it with role public-current and set the old one to archived. Unreleased audio is never listed. Role reference-unhosted records a source identity that is never served or listed publicly.",
+  "featured": [
+    {
+      "id": "elevate",
+      "title": "ELEVATE",
+      "genre": "Power Soca",
+      "realms": [
+        "soca-carnival"
+      ],
+      "kicker": "My latest single",
+      "intro": "Power soca with a promise in it: ah still have more in me. Built for the road, made to lift the whole fete.",
+      "audio": {
+        "file": "/assets/amari-inniss/elevate/elevate-site.mp3",
+        "durationSec": 211.99,
+        "bitrateKbps": 192,
+        "sha256": "e4c7a2a96965839c5627db9757c7237d51116f7d50f3dd8dfc0c3a9604b3da25",
+        "derivedFrom": "Amari_Inniss_ELEVATE_320k.mp3 (ELEVATE_Release_Kit), encoded from the approved master",
+        "approvedMasterWavSha256": "5d13a53b3d72bd25d18d8c23f917027705f592828b4a8ce584015f85936ccd4b"
+      },
+      "art": {
+        "large": "/assets/amari-inniss/elevate/elevate-cover-1200.webp",
+        "small": "/assets/amari-inniss/elevate/elevate-cover-640.webp",
+        "largeSha256": "56cf05940b923fd92cb75c1ad64f3efa2c38b77e2a0b8dfe346bcd7788c8bf5c",
+        "smallSha256": "f45f2543b92a044832a9c480c7ea2dd28bd140d32349e1b2c5d812bbc26068c0",
+        "source": "Amari_Inniss_ELEVATE_DistroKid_Cover_3000x3000.jpg (founder-approved cap cover, signature mole on viewer-left cheek)"
+      },
+      "distribution": {
+        "distributor": "DistroKid",
+        "submitted": "2026-12-06",
+        "storeLinks": "none published until each store link is verified"
+      },
+      "status": "available"
+    },
+    {
+      "id": "fire-under-the-skin",
+      "title": "Fire Under the Skin",
+      "genre": "Roots Reggae / Dub",
+      "realms": [
+        "reggae-soul"
+      ],
+      "kicker": "Early listen",
+      "intro": "Roots reggae with dub in its bones. Turn it up and let it get under the skin.",
+      "audio": {
+        "file": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",
+        "durationSec": 303.4,
+        "sha256": "99a34a887b8c36c21e628dc6911eec0f584dd3d5e4efa846a44994118ce862a7"
+      },
+      "art": {
+        "large": "/assets/amari-inniss/studio/fire-under-the-skin-1200.webp",
+        "small": "/assets/amari-inniss/studio/fire-under-the-skin-640.webp"
+      },
+      "status": "preview",
+      "distribution": {
+        "storeLinks": "none - unreleased"
+      }
+    }
+  ],
+  "studio": [
+    {
+      "id": "fire-under-the-skin",
+      "title": "Fire Under the Skin",
+      "style": "Roots Reggae / Dub",
+      "realm": "reggae-soul",
+      "moods": [
+        "late-night",
+        "love"
+      ],
+      "palette": "reggae",
+      "art": "/assets/amari-inniss/studio/fire-under-the-skin.webp",
+      "audio": {
+        "file": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",
+        "durationSec": 303.4,
+        "sha256": "99a34a887b8c36c21e628dc6911eec0f584dd3d5e4efa846a44994118ce862a7",
+        "url": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3"
+      },
+      "status": "preview"
+    },
+    {
+      "id": "one-pocket-reggae",
+      "title": "One-Pocket Reggae",
+      "style": "Roots Reggae · Instrumental",
+      "realm": "reggae-soul",
+      "moods": [
+        "chill"
+      ],
+      "palette": "reggae",
+      "art": "/assets/amari-inniss/studio/one-pocket-reggae.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "market-woman",
+      "title": "Market Woman",
+      "style": "Afro-Soul",
+      "realm": "reggae-soul",
+      "moods": [
+        "story",
+        "chill"
+      ],
+      "palette": "reggae",
+      "art": "/assets/amari-inniss/studio/market-woman.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "my-heart-wears-your-name",
+      "title": "My Heart Wears Your Name",
+      "style": "Bolero / Latin Ballroom",
+      "realm": "reggae-soul",
+      "moods": [
+        "love",
+        "late-night"
+      ],
+      "palette": "rose",
+      "art": "/assets/amari-inniss/studio/my-heart-wears-your-name.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "black-cake-in-my-carry-on",
+      "title": "Black Cake in My Carry-On",
+      "style": "Afro-Caribbean Pop",
+      "realm": "christmas",
+      "moods": [
+        "celebrate",
+        "story"
+      ],
+      "palette": "christmas",
+      "art": "/assets/amari-inniss/studio/black-cake-in-my-carry-on.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "twenty-miles-past-the-turnoff",
+      "title": "Twenty Miles Past the Turnoff",
+      "style": "Red Dirt Country",
+      "realm": "country",
+      "moods": [
+        "story"
+      ],
+      "palette": "country",
+      "art": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "back-forty-waltz",
+      "title": "Back Forty Waltz",
+      "style": "Country Waltz",
+      "realm": "country",
+      "moods": [
+        "love",
+        "chill"
+      ],
+      "palette": "country",
+      "art": "/assets/amari-inniss/studio/back-forty-waltz.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "one-more-plate-on-sunday",
+      "title": "One More Plate on Sunday",
+      "style": "Country Ballad",
+      "realm": "country",
+      "moods": [
+        "story",
+        "love"
+      ],
+      "palette": "country",
+      "art": "/assets/amari-inniss/studio/one-more-plate-on-sunday.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "dont-wave-like-were-fine",
+      "title": "Don't Wave Like We're Fine",
+      "style": "Country-Soul",
+      "realm": "country",
+      "moods": [
+        "story",
+        "late-night"
+      ],
+      "palette": "country",
+      "art": "/assets/amari-inniss/studio/dont-wave-like-were-fine.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "trouble-dont-start-till-nine",
+      "title": "Trouble Don't Start Till Nine",
+      "style": "Country Swing / Two-Step",
+      "realm": "country",
+      "moods": [
+        "fete",
+        "celebrate"
+      ],
+      "palette": "country",
+      "art": "/assets/amari-inniss/studio/trouble-dont-start-till-nine.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "yellow-in-the-window",
+      "title": "Yellow in the Window",
+      "style": "Country Ballad",
+      "realm": "country",
+      "moods": [
+        "story",
+        "love"
+      ],
+      "palette": "country",
+      "art": "/assets/amari-inniss/studio/yellow-in-the-window.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "text-the-girls",
+      "title": "Text the Girls",
+      "style": "Country-Pop",
+      "realm": "country",
+      "moods": [
+        "fete",
+        "celebrate"
+      ],
+      "palette": "country",
+      "art": "/assets/amari-inniss/studio/text-the-girls.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "fair-warning",
+      "title": "Fair Warning",
+      "style": "Country-Rock Crossover",
+      "realm": "country",
+      "moods": [
+        "fete",
+        "story"
+      ],
+      "palette": "country",
+      "art": "/assets/amari-inniss/studio/fair-warning.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "paid-in-full-minus-you",
+      "title": "Paid in Full, Minus You",
+      "style": "Hard Trap Rap",
+      "realm": "urban",
+      "moods": [
+        "story",
+        "late-night"
+      ],
+      "palette": "urban",
+      "art": "/assets/amari-inniss/studio/paid-in-full-minus-you.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "cheap-perfume",
+      "title": "Cheap Perfume",
+      "style": "R&B / Drill",
+      "realm": "urban",
+      "moods": [
+        "late-night"
+      ],
+      "palette": "urban",
+      "art": "/assets/amari-inniss/studio/cheap-perfume.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "the-other-side-of-your-pillow",
+      "title": "The Other Side of Your Pillow",
+      "style": "Contemporary R&B",
+      "realm": "urban",
+      "moods": [
+        "love",
+        "late-night"
+      ],
+      "palette": "rose",
+      "art": "/assets/amari-inniss/studio/the-other-side-of-your-pillow.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "call-me-when-the-rain-stops",
+      "title": "Call Me When the Rain Stops",
+      "style": "Alt-R&B / Neo-Soul",
+      "realm": "urban",
+      "moods": [
+        "love",
+        "chill"
+      ],
+      "palette": "rose",
+      "art": "/assets/amari-inniss/studio/call-me-when-the-rain-stops.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "my-boo-rnb",
+      "title": "My Boo (R&B)",
+      "style": "Contemporary R&B",
+      "realm": "urban",
+      "moods": [
+        "love"
+      ],
+      "palette": "rose",
+      "art": "/assets/amari-inniss/studio/my-boo-rnb.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "my-boo-rap",
+      "title": "My Boo (Rap)",
+      "style": "Freestyle Rap",
+      "realm": "urban",
+      "moods": [
+        "fete",
+        "love"
+      ],
+      "palette": "urban",
+      "art": "/assets/amari-inniss/studio/my-boo-rap.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "this-trini-gyal",
+      "title": "This Trini Gyal",
+      "style": "R&B / Hip-Hop / Soca",
+      "realm": "urban",
+      "moods": [
+        "fete",
+        "celebrate"
+      ],
+      "palette": "soca",
+      "art": "/assets/amari-inniss/studio/this-trini-gyal.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "trini-gyal-ready-for-you",
+      "title": "Trini Gyal Ready For You",
+      "style": "R&B-Rap with Soca-Reggae Accents",
+      "realm": "urban",
+      "moods": [
+        "fete",
+        "celebrate"
+      ],
+      "palette": "soca",
+      "art": "/assets/amari-inniss/studio/trini-gyal-ready-for-you.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "catch-me-outside",
+      "title": "Catch Me Outside",
+      "style": "R&B / Hip-Hop",
+      "realm": "urban",
+      "moods": [
+        "fete",
+        "late-night"
+      ],
+      "palette": "urban",
+      "art": "/assets/amari-inniss/studio/catch-me-outside.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "what-a-girl-wants",
+      "title": "What a Girl Wants",
+      "style": "Hip-Hop / Rap",
+      "realm": "urban",
+      "moods": [
+        "celebrate",
+        "story"
+      ],
+      "palette": "urban",
+      "art": "/assets/amari-inniss/studio/what-a-girl-wants.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "what-we-want-instrumental",
+      "title": "What We Want (Instrumental)",
+      "style": "Hip-Hop Instrumental",
+      "realm": "urban",
+      "moods": [
+        "chill",
+        "late-night"
+      ],
+      "palette": "urban",
+      "art": "/assets/amari-inniss/studio/what-we-want-instrumental.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "main-character",
+      "title": "Main Character",
+      "style": "Cinematic Hip-Hop / Club Bounce",
+      "realm": "urban",
+      "moods": [
+        "celebrate",
+        "fete"
+      ],
+      "palette": "urban",
+      "art": "/assets/amari-inniss/studio/main-character.webp",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "1990-we-free",
+      "title": "1990 (We Free)",
+      "style": "Hard Power Soca",
+      "realm": "soca-carnival",
+      "moods": [
+        "fete",
+        "celebrate"
+      ],
+      "palette": "soca",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "bat-in-yuh-crease",
+      "title": "Bat in Yuh Crease",
+      "style": "Trini Soca",
+      "realm": "soca-carnival",
+      "moods": [
+        "fete",
+        "celebrate"
+      ],
+      "palette": "soca",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "christmas-by-granny",
+      "title": "Christmas by Granny",
+      "style": "Soca / Carnival Christmas",
+      "realm": "christmas",
+      "moods": [
+        "celebrate",
+        "story"
+      ],
+      "palette": "christmas",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "sunshine-this-christmas",
+      "title": "Sunshine This Christmas",
+      "style": "Caribbean Soul / Soca",
+      "realm": "christmas",
+      "moods": [
+        "celebrate",
+        "love"
+      ],
+      "palette": "christmas",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "christmas-come-home",
+      "title": "Christmas Come Home",
+      "style": "Soca Parang",
+      "realm": "christmas",
+      "moods": [
+        "story",
+        "celebrate"
+      ],
+      "palette": "christmas",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "1157-fresh-lyrics",
+      "title": "11:57 (Fresh Lyrics)",
+      "style": "Trinidadian R&B / Caribbean Soul",
+      "realm": "new-year",
+      "moods": [
+        "love",
+        "late-night"
+      ],
+      "palette": "newyear",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "1157-ballad",
+      "title": "11:57 (Ballad)",
+      "style": "R&B Ballad / Reggae",
+      "realm": "new-year",
+      "moods": [
+        "love",
+        "late-night"
+      ],
+      "palette": "newyear",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "midnight-auld-lang-syne",
+      "title": "00:00 (Auld Lang Syne)",
+      "style": "Groovy Soca",
+      "realm": "new-year",
+      "moods": [
+        "celebrate",
+        "fete"
+      ],
+      "palette": "newyear",
+      "audio": null,
+      "status": "coming-soon"
+    },
+    {
+      "id": "new-year-song",
+      "title": "New Year Song",
+      "style": "Soca / Folk / Party",
+      "realm": "new-year",
+      "moods": [
+        "celebrate",
+        "fete"
+      ],
+      "palette": "newyear",
+      "audio": null,
+      "status": "coming-soon"
+    }
+  ]
 }

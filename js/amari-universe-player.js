@@ -21,7 +21,7 @@
     var seen = {}, out = [];
     Array.prototype.forEach.call(document.querySelectorAll('#main .u-play[data-track]'), function (b) {
       if (seen[b.dataset.track]) return; seen[b.dataset.track] = 1;
-      out.push({ id: b.dataset.track, n: parseInt(b.dataset.n, 10) || 999, src: b.dataset.src, art: b.dataset.art, w: b.dataset.w, h: b.dataset.h, title: b.dataset.title, sub: b.dataset.sub, url: b.dataset.url, dur: parseFloat(b.dataset.duration) || 0 });
+      out.push({ id: b.dataset.track, n: parseInt(b.dataset.n, 10) || 999, single: b.dataset.single === 'true', src: b.dataset.src, art: b.dataset.art, w: b.dataset.w, h: b.dataset.h, title: b.dataset.title, sub: b.dataset.sub, url: b.dataset.url, dur: parseFloat(b.dataset.duration) || 0 });
     });
     return out.sort(function (x, y) { return x.n - y.n; });
   }
@@ -32,7 +32,7 @@
     document.body.classList.add('has-player');
     document.querySelectorAll('.u-play').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.track === c.id && !audio.paused ? 'true' : 'false'); });
     if ('mediaSession' in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: c.title, artist: 'Amari Inniss', album: 'Doh Study Me. Study De Music.', artwork: [{ src: c.art, sizes: (c.w || 355) + 'x' + (c.h || 444), type: 'image/webp' }] });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: c.title, artist: 'Amari Inniss', album: c.single ? c.title : 'Doh Study Me. Study De Music.', artwork: [{ src: c.art, sizes: (c.w || 355) + 'x' + (c.h || 444), type: 'image/webp' }] });
     }
   }
   function load(i, start, resume) {
@@ -53,10 +53,10 @@
 
   document.addEventListener('click', function (e) {
     var al = e.target.closest && e.target.closest('.u-play-album');
-    if (al) { var aq = collect(); if (aq.length) { queue = aq; load(0, true); } return; }
+    if (al) { var aq = collect().filter(function (t) { return !t.single; }); if (aq.length) { queue = aq; load(0, true); } return; }
     var b = e.target.closest && e.target.closest('.u-play');
     if (!b) return;
-    var q = collect(); if (!q.length) return;
+    var q = collect().filter(function (t) { return b.dataset.single === 'true' ? t.id === b.dataset.track : !t.single; }); if (!q.length) return;
     var i = q.map(function (x) { return x.id; }).indexOf(b.dataset.track);
     if (audio.getAttribute('data-id') === b.dataset.track) { toggle(); return; }
     queue = q; load(i, true);
