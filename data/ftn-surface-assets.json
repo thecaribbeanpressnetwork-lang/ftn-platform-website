@@ -79,7 +79,7 @@
       "productId": "boss-consulting-share",
       "productionAsset": "/assets/boss-consulting/boss-consulting-political-strategy-share.jpg",
       "source": "Share card derived from the founder-supplied Boss Consulting winged-lion artwork",
-      "license": "FTN site use under the founder\u2019s approval of the source artwork",
+      "license": "FTN site use under the founder’s approval of the source artwork",
       "dimensions": "1200x630 JPEG",
       "fileHashSha256": "a5d84ba3731e2afb69d100d0710306be16fc3410210ed57cddbbb18f80f63633",
       "approvedForProduction": true
@@ -646,6 +646,116 @@
       "desktopFocalPoint": "50% 50%",
       "mobileFocalPoint": "50% 50%",
       "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-one-for-the-road",
+      "productionAsset": "/assets/amari-inniss/locked/01-one-for-the-road-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "355x444 WebP",
+      "fileHashSha256": "defbd8cc25ff9f09ed3e5687dd758cc3ea99713e67fcfdeb89d031fbe7df831f",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-right-dey",
+      "productionAsset": "/assets/amari-inniss/locked/02-right-dey-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "355x444 WebP",
+      "fileHashSha256": "ce3626bc960c324f732f0c3fd513744a295c0197cda79bfec249abd9b1c09fe8",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-no-behaviour",
+      "productionAsset": "/assets/amari-inniss/locked/03-no-behaviour-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "354x444 WebP",
+      "fileHashSha256": "7a171d49aaf7c4ec03f310a6e1821ca6b47f6c3346c5808523849f0559162ec2",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-de-whole-road",
+      "productionAsset": "/assets/amari-inniss/locked/04-de-whole-road-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "355x444 WebP",
+      "fileHashSha256": "5f1f7d04f8527dfe95c1b26e42b82b4f051528f4f0da183f4ce58e5cd353b091",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-pretty-in-oil",
+      "productionAsset": "/assets/amari-inniss/locked/05-pretty-in-oil-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "355x444 WebP",
+      "fileHashSha256": "66ca2b198fa04df0167d83015aed7976f9c26742af3a02979204723aaece09a9",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-pretty-gyal-smoke-too",
+      "productionAsset": "/assets/amari-inniss/locked/06-pretty-gyal-smoke-too-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "355x443 WebP",
+      "fileHashSha256": "b11f256159cffad9bb844ddd85d853134797b7922ea207a6157047a8508bc2d5",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-dougla-gyal-sweet-from-both-sides",
+      "productionAsset": "/assets/amari-inniss/locked/07-dougla-gyal-sweet-from-both-sides-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "355x443 WebP",
+      "fileHashSha256": "c5df94a6c82731d99c19c26e37183e497dde94d329022c28b429fd35541df307",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-take-your-time-with-me",
+      "productionAsset": "/assets/amari-inniss/locked/08-take-your-time-with-me-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "354x443 WebP",
+      "fileHashSha256": "cbebac9cdf1b8ba10fef67e1df374223912bc3f1d55dc72eac93be1aa062f033",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-doh-study-me",
+      "productionAsset": "/assets/amari-inniss/locked/09-doh-study-me-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "355x443 WebP",
+      "fileHashSha256": "fd0b61c0b4f1d2fca1d41cb8c174375cc474709eac70303e8df1db7f832dc320",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-locked-tile-no-long-talk",
+      "productionAsset": "/assets/amari-inniss/locked/10-no-long-talk-tile.webp",
+      "source": "Founder-locked exact tile, SPOTIFY_LOCKED_APPROVED_COVERS_2026-11-19 (lossless WebP of the supplied PNG; native size, not an upscale)",
+      "license": "FTN site use under the founder's approval lock of 2026-11-19",
+      "dimensions": "355x443 WebP",
+      "fileHashSha256": "204370db3ef50aabd9f3e32af5e7d6550e5eb1b3f9ab48ae4b782b911f360227",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "amari-enter-gate-enter-amari-eyes",
+      "productionAsset": "/assets/amari-inniss/enter/enter-amari-eyes.webp",
+      "source": "Founder-approved ENTER AMARI close-up, AMARI_VISUAL_CANON_V2 (2026-12-06), AMARI_ENTER_APPROVED_SOURCE.png sha256 dfda838798a28fd6e6475dd282a279e13e5bbdd5df2a89eabdb32d22460e41e9; deterministic crop of rows 0-743 above the baked lettering, no retouching",
+      "license": "Boss Entertainment TT / ReggaeAI owned; FTN site use under the founder's approval of the source artwork",
+      "dimensions": "1670x744 WebP",
+      "fileHashSha256": "d850666602fc1813daf0d47c618cdb8fa5d9186c4455d5b91a5abff7b13e026a",
+      "approvedForProduction": true,
+      "provenanceNote": "assets/amari-inniss/enter/PROVENANCE.md"
+    },
+    {
+      "productId": "amari-enter-gate-enter-amari-eyes-mobile",
+      "productionAsset": "/assets/amari-inniss/enter/enter-amari-eyes-mobile.webp",
+      "source": "Founder-approved ENTER AMARI close-up, AMARI_VISUAL_CANON_V2 (2026-12-06), AMARI_ENTER_APPROVED_SOURCE.png sha256 dfda838798a28fd6e6475dd282a279e13e5bbdd5df2a89eabdb32d22460e41e9; deterministic crop of rows 0-743 above the baked lettering, no retouching then Lanczos downscale",
+      "license": "Boss Entertainment TT / ReggaeAI owned; FTN site use under the founder's approval of the source artwork",
+      "dimensions": "900x401 WebP",
+      "fileHashSha256": "1a5427781a8a34e7be3d74eddb46cc7a6be116a029912a2c458f31fcf56496cb",
+      "approvedForProduction": true,
+      "provenanceNote": "assets/amari-inniss/enter/PROVENANCE.md"
     }
   ]
 }

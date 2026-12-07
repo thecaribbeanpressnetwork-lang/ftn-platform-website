@@ -1,0 +1,101 @@
+/* ENTER AMARI landing gate. Hidden unless <html> has .amari-gate-on (set by amari-gate-boot.js). */
+.gate{display:none}
+.amari-gate-on .gate{display:block}
+.amari-gate-on body{overflow:hidden}
+.gate{
+  --gold-hi:#fff1c4;--gold-mid:#d9ac55;--gold-lo:#8d6422;
+  --art-ratio:1.5;          /* overwritten from the image's real size by amari-gate.js */
+  --eye-y:50%;              /* vertical focal point used only when the image is cropped top/bottom */
+  position:fixed;inset:0;z-index:1000;background:#070605;color:#fff;overflow:hidden;
+  opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s linear .9s;
+}
+/* Typographic gate: no image dependency. Layered warm light + fine grain keep it rich without any artwork. */
+.gate{background:#070605 radial-gradient(90% 70% at 50% 38%,#2a1d12 0,#120d09 55%,#070605 100%)}
+.gate__shade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 38% at 50% 78%,rgba(217,172,85,.14),transparent 70%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+.gate__ui{position:absolute;left:0;right:0;top:0;bottom:0;justify-content:center;overflow-y:auto;padding-block:max(1.5rem,env(safe-area-inset-top,0px));
+  display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding-inline:1rem;text-align:center}
+.gate__enter{
+  appearance:none;border:0;background:none;cursor:pointer;font-family:Georgia,'Times New Roman',serif;
+  font-weight:400;text-transform:uppercase;letter-spacing:.34em;padding:.9rem 1.4rem .9rem 1.7rem; /* extra left pad balances trailing letter-space */
+  min-height:56px;min-width:min(86vw,18rem);font-size:clamp(1.55rem,6.4vw,3.4rem);line-height:1.1;
+  color:var(--gold-mid); /* fallback if background-clip text is unsupported */
+  background-image:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold-mid) 46%,var(--gold-lo) 54%,var(--gold-mid) 78%,var(--gold-hi) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.65));
+  transition:filter .35s ease,transform .35s ease;position:relative;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.gate__enter::after{ /* hairline under the words */
+  content:"";position:absolute;left:1.7rem;right:1.4rem;bottom:.35rem;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-mid),transparent);opacity:.8}
+@media(hover:hover){
+  .gate__enter:hover{filter:drop-shadow(0 0 10px rgba(255,214,120,.75)) drop-shadow(0 0 28px rgba(217,172,85,.55));transform:translateY(-1px)}
+}
+.gate__enter:focus-visible{outline:2px solid var(--gold-hi);outline-offset:6px;border-radius:.5rem;
+  filter:drop-shadow(0 0 10px rgba(255,214,120,.75)) drop-shadow(0 0 28px rgba(217,172,85,.55))}
+.gate__enter:active{transform:scale(.985)}
+.gate__hint{margin:0;font:700 .72rem Arial,Helvetica,sans-serif;letter-spacing:.16em;line-height:1.6;text-transform:uppercase;color:#d8cdbd}
+.gate__eyebrow{margin:0;font:800 .72rem Arial,Helvetica,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d8cdbd}
+.gate__name{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;text-transform:uppercase;letter-spacing:.14em;line-height:1;
+  font-size:clamp(2.4rem,11vw,6.4rem);color:var(--gold-mid);
+  background-image:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold-mid) 46%,var(--gold-lo) 54%,var(--gold-mid) 78%,var(--gold-hi) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.gate__name span{display:block}
+.gate__tag{margin:0 0 .6rem;font:italic 1.05rem Georgia,'Times New Roman',serif;color:#e9dfd0}
+.gate__note{margin:.4rem 0 0;max-width:34rem;font:600 .78rem/1.5 Arial,Helvetica,sans-serif;color:#c9bfae}
+.gate__hint--touch{display:none}
+@media(hover:none){.gate__hint--mouse{display:none}.gate__hint--touch{display:block}}
+.gate__skip{appearance:none;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;
+  min-height:44px;padding:.6rem 1.1rem;font:800 .8rem Arial,Helvetica,sans-serif;letter-spacing:.06em;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center}
+.gate__skip:hover,.gate__skip:focus-visible{background:rgba(0,0,0,.6);border-color:var(--gold-mid)}
+.gate__skip:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+/* Leaving: short fade + slight push-in. Reduced motion skips all of it. */
+.gate.is-leaving{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .gate,.gate__enter{transition:none}
+  .gate.is-leaving{transform:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes gate-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .gate__ui{animation:gate-in 1s .25s both ease-out}
+}
+@media (forced-colors:active){
+  .gate__name{-webkit-text-fill-color:currentColor;color:CanvasText;background:none}
+  .gate__enter{-webkit-text-fill-color:currentColor;color:ButtonText;background:ButtonFace;border:1px solid ButtonText}
+}
+@media (max-height:520px){.gate__ui{gap:.5rem;justify-content:flex-start}.gate__name{font-size:clamp(1.8rem,8vh,3rem)}.gate__tag,.gate__note{display:none}.gate__enter{font-size:1.4rem;min-height:48px}}
+
+/* Music discovery block (#listen) */
+.listen{margin:2rem 0 1.5rem;padding:1.25rem;border:1px solid var(--line);border-radius:1rem;background:#171513}
+.listen h3{margin:0 0 .4rem;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(1.4rem,3vw,2rem)}
+.listen .copy{margin:0 0 1rem;color:#d8cdbd}
+.listen [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#listen{scroll-margin-top:2rem}
+
+/* Layout v2 (cinematic letterbox): the approved art is a full-width band across the top that is never covered by text,
+   so both eyes and the beauty mark (bottom-left of the art) stay visible; the live lettering sits on the dark field below. */
+.gate__backdrop{position:absolute;left:0;right:0;top:0;height:60vh;display:block;pointer-events:none;border-bottom:1px solid rgba(217,172,85,.55);
+  box-shadow:0 14px 40px rgba(0,0,0,.65);background:#120d09}
+.gate__backdrop img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.gate__ui{top:60vh;justify-content:center;gap:.7rem;padding-block:1rem}
+.gate__eyebrow{display:none}
+.gate__name{font-size:clamp(1.9rem,4.4vw,3.6rem);letter-spacing:.16em}
+.gate__name span{display:inline}
+.gate__enter{font-size:clamp(1.4rem,3vw,2.2rem);min-height:48px}
+.gate__tag{margin:0}
+@media (max-aspect-ratio:1/1){
+  .gate__backdrop{height:auto;aspect-ratio:1670/744;top:max(0px,env(safe-area-inset-top,0px))}
+  .gate__ui{top:calc(100vw*744/1670 + 1rem);justify-content:center;padding-top:.5rem;gap:1rem}
+  .gate__name{font-size:clamp(2rem,10vw,3.2rem)}
+  .gate__name span{display:block}
+  .gate__enter{font-size:clamp(1.5rem,7vw,2.2rem)}
+  .gate__eyebrow{display:block}
+}
+@media (max-height:780px) and (min-aspect-ratio:1/1){.gate__hint{display:none}.gate__backdrop{height:56vh}.gate__ui{top:56vh}.gate__note{font-size:.7rem;margin:0}}
+@media (max-height:640px) and (min-aspect-ratio:1/1){.gate__tag{display:none}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){.gate__backdrop{height:46vh}.gate__ui{top:46vh}.gate__note,.gate__skip{display:none}.gate__skip{display:inline-flex}}
+
+.gate__enter::after{bottom:.05rem}

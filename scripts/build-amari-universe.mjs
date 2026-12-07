@@ -1,0 +1,153 @@
+// Amari Music Universe generator. One catalogue (assets/amari-inniss/catalogue.json) -> realm, music, videos, about pages
+// plus the home-page universe block. Idempotent: re-run after editing the catalogue.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const cat = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/catalogue.json'), 'utf8'));
+const V = '20261207.1';
+const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const TAGLINE = 'Doh study Me. Study de music.';
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const STATUS = { available: 'Available', 'coming-soon': 'Coming soon', 'in-development': 'In development', archived: 'Archived', reserved: 'Reserved' };
+const album = cat.albums[0];
+const realm = (id) => cat.realms.find((r) => r.id === id);
+const tracksOf = (id) => cat.tracks.filter((t) => t.realms.includes(id));
+const rec = (t) => cat.recordings.find((r) => r.id === t.currentRecording && r.role === 'public-current');
+const badge = (s) => `<span class="u-badge u-badge--${s}">${STATUS[s]}</span>`;
+
+const nav = `<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Amari Inniss navigation"><div class="wrap nav__in">
+<a class="wordmark" href="/amari-inniss/">AMARI <span>INNISS</span></a>
+<details class="nav__menu"><summary>Menu</summary><div class="nav__links">
+<a href="/amari-inniss/about/">About Me</a><a href="/amari-inniss/music/">My Music</a><a href="/amari-inniss/worlds/">My Worlds</a><a href="/amari-inniss/videos/">My Videos</a><a href="/amari-inniss/about/#follow">Follow Me</a><a href="/amari-inniss/about/#contact">Contact My Team</a>
+<a class="btn" href="${album.spotify.url}" rel="noopener">Listen on Spotify</a></div></details></div></nav>`;
+const playerBar = `<aside id="uPlayer" class="u-player" aria-label="Amari player" hidden>
+<img id="upArt" alt="" width="40" height="50" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><div class="u-player__meta"><strong id="upTitle"></strong><span id="upSub"></span></div>
+<div class="u-player__btns"><button type="button" id="upPrev" aria-label="Previous track">Prev</button><button type="button" id="upPlay" aria-label="Play">Play</button><button type="button" id="upNext" aria-label="Next track">Next</button><button type="button" id="upRepeat" aria-pressed="false" aria-label="Repeat: off">Repeat</button><button type="button" id="upShare" aria-label="Share this track">Share</button></div>
+<div class="u-player__seek"><label class="sr-only" for="upSeek">Track position</label><input id="upSeek" type="range" min="0" max="1000" value="0" step="1"><span id="upTime">0:00 / 0:00</span></div>
+<p id="upStatus" class="sr-only" role="status" aria-live="polite"></p></aside><audio id="upAudio" preload="none"></audio>`;
+const scripts = `<script src="/js/analytics.js?v=${V}" defer></script><script src="/js/amari-universe.js?v=${V}" defer></script><script src="/js/amari-universe-player.js?v=${V}" defer></script>`;
+const footer = `<footer class="footer"><div class="wrap footer__in"><div>Amari Inniss · Trinidad &amp; Tobago · © 2026 Boss Entertainment TT / ReggaeAI</div>
+<div>${esc(cat.artist.disclosureFirstPerson)}</div></div></footer>`;
+
+function page({ path, title, desc, body, ld }) {
+  const url = `https://ftnplatform.org${path}`;
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}"><meta property="og:image" content="https://ftnplatform.org/assets/amari-inniss/album-cover.webp?v=20261004-front">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f">
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
+<link rel="stylesheet" href="/css/amari-inniss.css?v=20261004.7"><link rel="stylesheet" href="/css/amari-universe.css?v=${V}">
+</head><body class="u-page">
+${nav}
+<main id="main" tabindex="-1">${body}</main>
+${footer}
+${playerBar}
+${scripts}
+</body></html>
+`;
+  const f = resolve(root, '.' + path, 'index.html');
+  mkdirSync(dirname(f), { recursive: true });
+  writeFileSync(f, html);
+  return f;
+}
+
+const trackCard = (t) => { const r = rec(t); return `<article class="u-track" id="track-${t.id}" data-moods="${t.moods.join(' ')}">
+<img src="${t.art}" width="${t.artWidth}" height="${t.artHeight}" loading="lazy" decoding="async" alt="Cover art for ${esc(t.title)}">
+<div><h3><a href="/amari-inniss/music/${t.id}/">${esc(t.title)}</a></h3><p class="u-meta">${esc(t.genre)} · ${badge(t.status)}</p><p class="u-intro">${esc(t.intro)}</p>
+<button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-src="${r.file}" data-art="${t.art}" data-w="${t.artWidth}" data-h="${t.artHeight}" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">Play ${esc(t.title)}</button>
+<p class="u-links"><a href="${t.spotify.url}" rel="noopener" data-event="streaming_link_click" data-track="${t.id}" data-destination="spotify">Hear me on Spotify</a></p></div></article>`; };
+
+const realmCard = (r) => `<a class="u-realm u-realm--${r.status}" href="/amari-inniss/worlds/${r.id}/" data-event="realm_open">
+<span class="u-realm__name">${esc(r.name)}</span><span class="u-realm__tag">${esc(r.tag)}</span>${badge(r.status)}</a>`;
+const worldCls = (id) => `u-world u-world--${id}`;
+
+// Realm pages
+for (const r of cat.realms) {
+  const ts = tracksOf(r.id);
+  const body = `<header class="u-hero wrap ${worldCls(r.id)}"><p class="kicker">My world</p><h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>${badge(r.status)}</header>
+<section class="wrap u-section" aria-labelledby="rt">
+<h2 id="rt">${ts.length ? 'My music in this world' : 'Nothing released here yet'}</h2>
+${ts.length ? `<div class="u-grid">${ts.map(trackCard).join('')}</div>` : ''}
+${r.note ? `<p class="u-note">${esc(r.note)}</p>` : ''}
+${r.id === 'soca-carnival' ? `<div class="u-upcoming"><h3>ELEVATE ${badge('coming-soon')}</h3><p>${esc(cat.upcoming[0].note)}</p></div>` : ''}
+<p class="actions"><a class="btn" href="${album.spotify.url}" rel="noopener" data-event="album_view" data-destination="spotify">Hear my album on Spotify</a><a class="btn btn--ghost" href="/amari-inniss/worlds/">All my worlds</a></p>
+<h2 class="u-sub">My other worlds</h2><div class="u-realms">${cat.realms.filter((x) => x.id !== r.id).map(realmCard).join('')}</div>
+</section>`;
+  page({ path: `/amari-inniss/worlds/${r.id}/`, title: `${r.name} | Amari Inniss`, desc: `${r.name}, one of my six worlds. ${r.voice}`.trim(), body,
+    ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${r.name} | Amari Inniss`, url: `https://ftnplatform.org/amari-inniss/worlds/${r.id}/`, isPartOf: 'https://ftnplatform.org/amari-inniss/' } });
+}
+// Track pages: permanent URLs, independent of which recording is current
+for (const t of cat.tracks) {
+  const r = rec(t);
+  page({ path: `/amari-inniss/music/${t.id}/`, title: `${t.title} | Amari Inniss`, desc: `${t.title} by Amari Inniss: ${t.genre}. ${t.intro}`,
+    body: `<header class="u-hero wrap"><p class="kicker">${esc(t.genre)}</p><h1>${esc(t.title)}</h1><p class="lede">${esc(t.intro)}</p><p class="u-meta">Track ${t.number} of ${cat.tracks.length} on my debut album, ${esc(album.title)}</p>${badge(t.status)}</header>
+<section class="wrap u-section"><div class="u-grid u-grid--one">${trackCard(t)}</div>
+<p class="u-meta">My world: ${t.realms.map((id) => `<a href="/amari-inniss/worlds/${id}/">${esc(realm(id).name)}</a>`).join(', ')}</p>
+<p class="actions"><a class="btn btn--ghost" href="/amari-inniss/music/">All my music</a></p></section>`,
+    ld: { '@context': 'https://schema.org', '@type': 'MusicRecording', name: t.title, genre: t.genre, byArtist: { '@type': 'MusicGroup', name: 'Amari Inniss' }, inAlbum: { '@type': 'MusicAlbum', name: album.title }, duration: `PT${Math.floor(r.durationSec / 60)}M${Math.round(r.durationSec % 60)}S`, url: `https://ftnplatform.org/amari-inniss/music/${t.id}/` } });
+}
+// Worlds index
+page({ path: '/amari-inniss/worlds/', title: 'My Worlds | Amari Inniss', desc: 'My six worlds: Soca & Carnival, Country, Urban, Reggae & Soul, Christmas and New Year. Each one is a different side of me.',
+  body: `<header class="u-hero wrap"><p class="kicker">Come inside</p><h1>My Worlds</h1><p class="lede">I don't live in one box, so I made six. Each world is a different side of me, and each one tells you honestly whether there's music in it yet.</p></header>
+<section class="wrap u-section"><div class="u-realms">${cat.realms.map(realmCard).join('')}</div></section>` });
+// Music
+page({ path: '/amari-inniss/music/', title: 'My Music | Amari Inniss', desc: 'My debut album, ten tracks, with Spotify links. Doh study Me. Study de music.',
+  body: `<header class="u-hero wrap"><p class="kicker">My latest release</p><h1>My Music</h1><p class="lede">My debut album, <strong>${esc(album.title)}</strong>, came out ${fmtDate(album.released)}: ${cat.tracks.length} tracks, from the fete to the slow wine. ${TAGLINE}</p>
+<p class="u-meta">Label: ${esc(album.label)} · UPC ${album.upc}</p>
+<p class="actions"><a class="btn" href="${album.spotify.url}" rel="noopener" data-event="album_view">Listen to me on Spotify</a><a class="btn btn--ghost" href="${cat.streaming.allStores}" rel="noopener">All stores</a></p></header>
+<section class="wrap u-section"><h2 class="u-sub">My Latest Releases</h2><div class="u-grid">${cat.tracks.map(trackCard).join('')}</div>
+<div class="u-upcoming"><h3>ELEVATE ${badge('coming-soon')}</h3><p>${esc(cat.upcoming[0].note)}</p></div></section>`,
+  ld: { '@context': 'https://schema.org', '@type': 'MusicAlbum', name: album.title, byArtist: { '@type': 'MusicGroup', name: 'Amari Inniss' }, datePublished: album.released, numTracks: cat.tracks.length,
+    identifier: { '@type': 'PropertyValue', propertyID: 'UPC', value: album.upc }, track: cat.tracks.map((t) => ({ '@type': 'MusicRecording', name: t.title, genre: t.genre })) } });
+// Videos
+page({ path: '/amari-inniss/videos/', title: 'My Videos | Amari Inniss', desc: 'Watch me on YouTube and follow me on Instagram and TikTok.',
+  body: `<header class="u-hero wrap"><p class="kicker">Watch</p><h1>My Videos</h1><p class="lede">My videos and short clips live on my official channels. Come find me there.</p></header>
+<section class="wrap u-section"><p class="actions"><a class="btn" href="${cat.artist.social.youtube}" rel="noopener" data-event="video_open">YouTube</a>
+<a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a></p>
+<p class="u-note">I'll add individual videos here once each one has been checked.</p></section>` });
+// About
+page({ path: '/amari-inniss/about/', title: 'About Me | Amari Inniss, Digital Artist from Trinidad & Tobago', desc: "I'm Amari Inniss, a digital artist from Trinidad & Tobago, brought to life through the creativity and direction of my human team at Boss Entertainment TT.",
+  body: `<header class="u-hero wrap u-world u-world--about"><p class="kicker">About me</p><h1>About Me</h1><p class="lede">I'm Amari Inniss. Trinidad and Tobago is at the heart of everything I create, but my music has no borders.</p></header>
+<section class="wrap u-section u-about"><p>I move between worlds: Soca, Reggae, Country, Hip-Hop, R&amp;B and whatever else inspires me. I don't believe creativity should live inside a box.</p>
+<p>I'm a digital artist, brought to life through the imagination, creativity and direction of my human team at Boss Entertainment TT. I don't have live concerts, meet-and-greets or appearances. If anything is ever scheduled, you'll hear about it first on my official channels.</p>
+<p>My debut album, ${esc(album.title)}, came out ${fmtDate(album.released)}. Soca for the road, reggae for the slow wine, Trinibad when I have something to say.</p>
+<p>But enough about me.</p>
+<p class="u-tagline">${TAGLINE}</p>
+<p class="actions"><a class="btn" href="/amari-inniss/music/">Hear my music</a><a class="btn btn--ghost" href="/amari-inniss/worlds/">Visit my worlds</a></p>
+<h2 class="u-sub" id="follow">Follow Me</h2>
+<p class="actions"><a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a><a class="btn btn--ghost" href="${cat.artist.social.youtube}" rel="noopener">YouTube</a><a class="btn btn--ghost" href="${cat.artist.social.facebook}" rel="noopener">Facebook</a><a class="btn btn--ghost" href="${cat.artist.spotify}" rel="noopener">Spotify</a></p>
+<h2 class="u-sub" id="contact">Contact My Team</h2>
+<p>My human team at Boss Entertainment TT handles bookings, licensing, press and radio. <a href="/amari-inniss/#epk">Press &amp; DJ information</a> has the full details.</p>
+<p>Label and sync: <a href="mailto:reggaeitt@gmail.com">reggaeitt@gmail.com</a> · Me and my team: <a href="mailto:amariinniss2027@gmail.com">amariinniss2027@gmail.com</a></p></section>`,
+  ld: { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Amari Inniss', url: 'https://ftnplatform.org/amari-inniss/', description: cat.artist.disclosure, sameAs: Object.values(cat.artist.social).concat(cat.artist.spotify) } });
+
+// Home block (between markers in amari-inniss/index.html)
+const home = `<!-- universe:start -->
+<section class="section u-home" id="universe" aria-labelledby="uh">
+<div class="wrap"><p class="kicker">My worlds</p><h2 id="uh">Six worlds. One me.</h2>
+<div class="u-realms">${cat.realms.map(realmCard).join('')}</div>
+<div class="u-upcoming"><h3>Coming next: ELEVATE ${badge('coming-soon')}</h3><p>${esc(cat.upcoming[0].note)}</p></div>
+<h3 class="u-sub">Find My Latest Releases by mood</h3>
+<p class="u-note">Tell me how you feel and I'll find the song. Nothing is stored or sent.</p>
+<div class="u-moods" role="group" aria-label="Choose a mood">${cat.moods.map((m) => `<button type="button" class="u-mood" data-mood="${m.id}" aria-pressed="false">${m.label}</button>`).join('')}</div>
+<p id="moodStatus" class="u-note" role="status" aria-live="polite"></p>
+<div class="u-grid" id="moodResults" hidden>${cat.tracks.map((t) => trackCard(t)).join('')}</div>
+<p class="actions"><a class="btn" href="/amari-inniss/music/">My Music</a><a class="btn btn--ghost" href="/amari-inniss/worlds/">My Worlds</a><a class="btn btn--ghost" href="/amari-inniss/about/">About Me</a><a class="btn btn--ghost" href="/amari-inniss/videos/">My Videos</a></p>
+</div></section>
+<!-- universe:end -->`;
+const hp = resolve(root, 'amari-inniss/index.html');
+let h = readFileSync(hp, 'utf8');
+if (h.includes('<!-- universe:start -->')) h = h.replace(/<!-- universe:start -->[\s\S]*?<!-- universe:end -->/, home);
+else h = h.replace('<main id="main" tabindex="-1">\n', `<main id="main" tabindex="-1">\n${home}\n`);
+if (!h.includes('amari-universe.css')) h = h.replace('</head>', `  <link rel="stylesheet" href="/css/amari-universe.css?v=${V}">\n</head>`);
+const inj = (name, body) => { const re = new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`); if (!re.test(h)) throw new Error('missing marker ' + name); h = h.replace(re, `<!-- ${name}:start -->\n${body}\n<!-- ${name}:end -->`); };
+inj('unav', nav);
+inj('uplayer', playerBar);
+inj('uscripts', scripts);
+writeFileSync(hp, h);
+console.log('Amari universe built: 6 realm pages, worlds, music, videos, about, home block.');

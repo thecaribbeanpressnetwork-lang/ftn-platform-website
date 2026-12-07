@@ -1,0 +1,59 @@
+/* Amari Music Universe — layered on css/amari-inniss.css tokens. */
+.u-hero{padding:clamp(3rem,8vw,6rem) 0 1.5rem}.u-hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.4rem,7vw,5rem);line-height:1;margin:.3rem 0 .8rem;letter-spacing:-.03em}
+.u-section{padding:1.5rem 0 4rem}.u-home{background:var(--ink2)}
+.u-sub{margin:2.2rem 0 .3rem;font-family:Georgia,serif;font-weight:400;font-size:1.6rem}
+.u-note{color:var(--muted);font-size:.9rem;margin:.4rem 0 1rem}
+.u-badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.u-badge--available{color:#9fe0b8;border-color:#3d7a57}.u-badge--coming-soon,.u-badge--in-development{color:var(--gold);border-color:#7a6130}
+.u-realms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin:1.5rem 0}
+.u-realm{display:flex;flex-direction:column;gap:.6rem;align-items:flex-start;min-height:150px;padding:1.2rem;border:1px solid var(--line);border-radius:1rem;background:rgba(255,255,255,.04);color:#fff;text-decoration:none}
+.u-realm:hover,.u-realm:focus-visible{border-color:var(--gold);outline:none}.u-realm:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.u-realm__name{font-family:Georgia,serif;font-size:1.6rem}.u-realm__tag{color:var(--muted);flex:1}
+.u-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
+.u-track{display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:rgba(255,255,255,.04)}
+.u-track img{width:96px;height:auto;align-self:flex-start;border-radius:.5rem;flex:none}.u-track h3{margin:0 0 .2rem;font-size:1.1rem}
+.u-track audio{width:100%;margin:.5rem 0}.u-meta{margin:0;color:var(--muted);font-size:.85rem}.u-links{margin:.3rem 0 0}.u-links a{color:var(--gold);font-weight:700}
+.u-upcoming{margin:2rem 0;padding:1.2rem;border:1px dashed #7a6130;border-radius:1rem}.u-upcoming h3{margin:0 0 .4rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.u-moods{display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0}
+.u-mood{min-height:44px;padding:.6rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.u-mood[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}.u-mood:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.u-page .nav__links a{white-space:nowrap}
+@media(max-width:480px){.u-track{flex-direction:column}.u-track img{width:140px}}
+@media(prefers-reduced-motion:reduce){.u-realm{transition:none}}
+/* Locked tiles are 355x444: never crop them. */
+.player__art,.cover img{object-fit:contain!important;background:#090909}
+.player__art{width:72px;height:90px;aspect-ratio:auto}
+/* Shared player bar */
+.u-player{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:.8rem;padding:.6rem 1rem;background:rgba(15,15,15,.97);border-top:1px solid var(--line);flex-wrap:wrap}
+.u-player[hidden]{display:none}.u-player img{width:40px;height:50px;object-fit:contain;background:#090909;border-radius:.3rem}
+.u-player__meta{display:flex;flex-direction:column;min-width:0;flex:1 1 140px}.u-player__meta strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.u-player__meta span{color:var(--muted);font-size:.78rem}
+.u-player__btns{display:flex;gap:.4rem}.u-player button{min-height:44px;min-width:44px;padding:0 .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.u-player button#upPlay{background:var(--red);border-color:var(--red)}.u-player button:disabled{opacity:.4}.u-player button:focus-visible,.u-player input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.u-player__seek{display:flex;align-items:center;gap:.6rem;flex:2 1 260px;font-size:.78rem;color:var(--muted)}.u-player__seek input{flex:1;min-height:44px}
+body.has-player .footer{padding-bottom:7rem}.u-play[aria-pressed=true]{background:var(--gold);color:#111}
+.u-grid--one{grid-template-columns:minmax(0,520px)}.u-track h3 a{color:#fff;text-decoration:none}.u-track h3 a:hover{text-decoration:underline}
+
+/* Locked tiles are 355px masters: never display them larger than native size (no upscaling blur at 1x). */
+#tracklist .cover img{max-width:355px;margin-inline:auto}
+
+/* My Worlds: each world gets its own atmosphere on the shared Amari gold/ink brand. */
+.u-world{position:relative;border-radius:0 0 1.5rem 1.5rem;background:radial-gradient(90% 120% at 12% 0,var(--w-a,#3a2a14) 0,transparent 62%),radial-gradient(70% 100% at 100% 100%,var(--w-b,#1a1208) 0,transparent 70%)}
+.u-world--soca-carnival{--w-a:#7a1a12;--w-b:#6b4a12}
+.u-world--country{--w-a:#5a3a1c;--w-b:#2b2a1a}
+.u-world--urban{--w-a:#16424f;--w-b:#1b1b2b}
+.u-world--reggae-soul{--w-a:#17462a;--w-b:#5a4210}
+.u-world--christmas{--w-a:#6b0f18;--w-b:#14402a}
+.u-world--new-year{--w-a:#16224a;--w-b:#3a3f55}
+.u-world--about{--w-a:#4a3412;--w-b:#1a1208}
+.u-realm--available,.u-realm{position:relative;overflow:hidden}
+.u-realm[href$="/soca-carnival/"]{background:linear-gradient(160deg,rgba(122,26,18,.45),rgba(255,255,255,.03))}
+.u-realm[href$="/country/"]{background:linear-gradient(160deg,rgba(90,58,28,.5),rgba(255,255,255,.03))}
+.u-realm[href$="/urban/"]{background:linear-gradient(160deg,rgba(22,66,79,.55),rgba(255,255,255,.03))}
+.u-realm[href$="/reggae-soul/"]{background:linear-gradient(160deg,rgba(23,70,42,.55),rgba(255,255,255,.03))}
+.u-realm[href$="/christmas/"]{background:linear-gradient(160deg,rgba(107,15,24,.55),rgba(20,64,42,.25))}
+.u-realm[href$="/new-year/"]{background:linear-gradient(160deg,rgba(22,34,74,.6),rgba(255,255,255,.03))}
+.u-intro{margin:.35rem 0 .6rem;font-family:Georgia,serif;font-style:italic;color:#e9dfd0}
+.u-hero .lede{max-width:40rem}
+.u-about{max-width:44rem;font-size:1.1rem;line-height:1.7}
+.u-tagline{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.6rem,4.5vw,2.6rem);color:var(--gold);margin:1rem 0 1.5rem}
+@media(prefers-reduced-motion:no-preference){.u-world{animation:u-fade .8s ease-out both}@keyframes u-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
