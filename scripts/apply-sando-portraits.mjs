@@ -10,7 +10,7 @@ for (const f of fs.readdirSync('sando').filter(f => f.endsWith('.html'))) {
   for (const m of manifest) {
     if (!fs.existsSync(`sando/assets/people/${m.slug}-240.webp`)) continue;
     const img = `<img class="portrait" data-portrait="${m.slug}" src="assets/people/${m.slug}-240.webp" srcset="assets/people/${m.slug}-240.webp 240w${fs.existsSync(`sando/assets/people/${m.slug}-480.webp`) ? `, assets/people/${m.slug}-480.webp 480w` : ''}" sizes="96px" width="240" height="240" alt="${esc(m.name)}" loading="lazy">`;
-    const re = new RegExp(`<span class="initial" aria-hidden="true">[^<]*</span>(?=(?:(?!<span class="initial").){0,420}?${m.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 's');
+    const re = new RegExp(`<span class="initial" aria-hidden="true">[^<]*</span>(?=(?:(?!<span class="initial"|</article>).){0,420}?${m.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gs');
     s = s.replace(re, img);
   }
   if (s !== o) { fs.writeFileSync('sando/' + f, s); done.push(f); }
