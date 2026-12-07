@@ -66,7 +66,7 @@ const absorbedIds=products.filter(p=>p.absorbedInto).map(p=>p.id);
 for(const id of absorbedIds)assert(!groupedIds.includes(id),`Absorbed product must not reappear as an independent entry in Product Registry ecosystem groups: ${id}`);
 assert(directorySource.includes('Registry.ecosystemGroups()'),'FTN Directory must consume registry-defined ecosystem groups');
 assert(!directorySource.includes("'mission-control'"),'Mission Control must not be exposed in the FTN Directory');
-for(const name of ['FTN Community Connect','FTN Face The Nation','FTN ibis','FTN Invest-in','FTN Radio','FTN Screen','FTN Opportunities','FTN DJ Tube','FTN Picks','FTN Live','FTN Learn'])assert(products.some(p=>p.name===name),`Canonical product name missing: ${name}`);
+for(const name of ['Sando Connect','FTN Face The Nation','FTN ibis','FTN Invest-in','FTN Radio','FTN Screen','FTN Opportunities','FTN DJ Tube','FTN Picks','FTN Live','FTN Learn'])assert(products.some(p=>p.name===name),`Canonical product name missing: ${name}`);
 assert.deepEqual(Array.from(products.find(p=>p.id==='ibis-ai').sitemapRoutes),['/ibis/','/ibis/ecosystem-map/','/ibis/international-capital/','/ibis/pricing/'],'FTN ibis discovery routes must remain registry-owned');
 // FTN Live compatibility migration (2026-08-24 founder decision): 'FTN Display' is deliberately
 // no longer required as an independent canonical name -- it is consolidated into FTN Screen as
@@ -102,7 +102,7 @@ for(const p of products.filter(p=>firstClassDirectoryIds.includes(p.id)))assert(
 // ecosystem-group assertions, not by primary nav). Full content/order/registry-link assertions
 // live in tests/nav-registry-audit.mjs, not duplicated here.
 const navSource=fs.readFileSync('js/nav.js','utf8');
-for(const name of ['FTN Platform','FTN Community Connect','FTN Live','FTN Directory','FTN Ecosystem'])assert(navSource.includes(`'${name}'`)||navSource.includes(name),`Global primary navigation missing canonical FTN product name: ${name}`);
+for(const name of ['FTN Platform','Sando Connect','FTN Live','FTN Directory','FTN Ecosystem'])assert(navSource.includes(`'${name}'`)||navSource.includes(name),`Global primary navigation missing canonical FTN product name: ${name}`);
 assert(navSource.includes('FTN Invest-in'),'Global navigation must use the canonical FTN Invest-in name');
 assert(!/PRIMARY_NAV\s*=\s*\[[^\]]*'FTN Display'/s.test(navSource),'FTN Display must not silently re-enter the primary nav array (it is a capability of FTN Screen, not an independent nav entry)');
 // FTN Live compatibility migration (2026-08-24 founder decision): inverts the prior guard, which
@@ -122,7 +122,7 @@ assert(/^\/live\/?\s+\/observatory\/\s+301/m.test(redirectsSource)||redirectsSou
 assert(redirectsSource.includes('/now/ /observatory/ 301'),'/now/ must redirect into FTN Live so no external link breaks');
 assert(!/PRIMARY_NAV[^;]+Mission Control/s.test(navSource),'Mission Control must not enter public navigation');
 assert(navSource.includes('ecosystemGroups()'),'FTN Ecosystem menu must be built from the Product Registry, not a second hardcoded list');
-assert.match(fs.readFileSync('service-worker.js','utf8'),/VERSION='ftn-public-v2\.4\.5'/,'Service-worker cache namespace was not advanced for changed assets');
+assert.match(fs.readFileSync('service-worker.js','utf8'),/VERSION='ftn-public-v2\.4\.11-sando-20261207'/,'Service-worker cache namespace was not advanced for changed assets');
 const analyticsSource=fs.readFileSync('js/analytics.js','utf8');
 assert(analyticsSource.includes('6b49afbc-3929-4855-bda8-eff8755f685d'),'Umami website ID is missing');
 assert(analyticsSource.includes("data-exclude-search"),'Analytics must exclude URL search parameters');

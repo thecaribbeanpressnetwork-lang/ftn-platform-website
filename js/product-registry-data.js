@@ -76,14 +76,14 @@ product({
   navPlacement:{primary:true,ecosystemGroup:null,footer:true}
 }),
 product({
-  id:'community-connect',name:'FTN Community Connect',shortName:'Community Connect',tagline:'Connect. Report. Improve.',
-  description:'FTN’s protected citizen-reporting application for documenting local issues and following community action without implying government endorsement or automatic resolution.',route:'/community-connect/',status:'AVAILABLE',
+  id:'community-connect',name:'Sando Connect',shortName:'Sando Connect',tagline:'Your City. Your Voice. Your Connection.',
+  description:'Independent civic reporting for San Fernando, powered by the FTN Community Connect engine. Report local issues and follow their progress.',route:'/community-connect/',status:'AVAILABLE',
   primaryUser:'Residents and community participants',primaryJourney:'Review the evidence and privacy terms, then continue to the protected web app or verified Android release.',
-  callsToAction:[{label:'Open Community Connect',route:'/community-connect/#launch'},{label:'Android release',route:'/community-connect/#download'}],visualMnemonic:'Community pin and verified report',
+  callsToAction:[{label:'Open Sando Connect',route:'/community-connect/#app'},{label:'Open citizen app',route:'https://sando-mayor-review.ftn-platform.pages.dev/app/'}],visualMnemonic:'Community pin and verified report',
   panelAsset:'/assets/panels/01-community-connect.png',panelRow:1,accent:'var(--color-red)',atmosphere:{accent:'var(--color-red)',background:'photo',motionProfile:'none',heroStyle:'photo-real'},
   dataSources:['Community Connect protected application','approved public aggregate records'],accessRules:['guest landing','separate protected application account'],featureFlags:['community-connect-handoff'],
   relatedProducts:['parliament','facethenation'],legalNotices:['Evidence and consent notice','Community guidelines','Privacy policy'],analyticsClassification:'civic-sensitive-no-replay',
-  keywords:['report','issue','pothole','community','neighbourhood','infrastructure','complaint'],capabilities:['verified-release-handoff','reporting-handoff','public-boundary-notice'],
+  keywords:['Sando Connect','San Fernando','Community Connect','report','issue','pothole','community','neighbourhood','infrastructure','complaint'],capabilities:['verified-release-handoff','reporting-handoff','public-boundary-notice'],
   navPlacement:{primary:true,ecosystemGroup:'civic-public-life',footer:true}
 }),
 product({

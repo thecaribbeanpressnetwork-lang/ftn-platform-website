@@ -44,7 +44,7 @@ const { PRIMARY_NAV } = await import(pathToFileURL('data/nav-config.mjs'));
 // GOVERNANCE/FTN_Consolidation_2026-09-18.md), not deleted, just no longer presented as a peer
 // top-level product. FTN ibis, FTN Govern and FTN Screen replace them in the row.
 const APPROVED_LABELS = [
-  'FTN Platform', 'FTN Community Connect', 'FTN ibis', 'FTN Live', 'FTN Govern',
+  'FTN Platform', 'Sando Connect', 'FTN ibis', 'FTN Live', 'FTN Govern',
   'FTN Screen', 'FTN Opportunities', 'FTN Invest-in', 'FTN Directory', 'About FTN', 'Contact',
 ];
 const resolvedLabels = PRIMARY_NAV.map((entry) => entry.registry
@@ -72,6 +72,10 @@ const NON_PRODUCT_LABELS = new Set(['FTN Directory', 'About FTN', 'Contact']);
 for (const entry of PRIMARY_NAV) {
   if (!entry.registry) continue;
   const product = products.find((p) => p.id === entry.registry);
+  if (product.id === 'community-connect') {
+    assert.equal(product.name, 'Sando Connect', 'Keep the approved San Fernando public identity');
+    continue;
+  }
   assert.match(product.name, /^FTN /, `Registry-sourced primary nav entry '${product.name}' must keep its FTN prefix`);
 }
 const literalLabels = new Set(PRIMARY_NAV.filter((e) => !e.registry).map((e) => e.label));
