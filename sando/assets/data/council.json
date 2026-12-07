@@ -1,0 +1,180 @@
+{
+  "source": "https://rdlg.gov.tt/municipal-corporations/san-fernando-city-corporation/",
+  "retrieved": "2026-12-07",
+  "cityHall": {
+    "phone": "+1 868 652 2543",
+    "tel": "+18686522543",
+    "display": "868-652-2543",
+    "source": "https://rdlg.gov.tt/press-and-publications/municipal-corporation-contact-listing/",
+    "address": "San Fernando City Hall, Harris Promenade, San Fernando"
+  },
+  "ceo": {
+    "name": "Kathy-Ann Mills-Mark",
+    "title": "Chief Executive Officer",
+    "emails": [
+      "sfcc.ceo@gmail.com"
+    ]
+  },
+  "members": [
+    {
+      "slug": "parris-robert",
+      "name": "Robert Louis Parris",
+      "honorific": "His Worship",
+      "role": "Mayor and Councillor",
+      "district": "Pleasantville",
+      "districtSlug": "pleasantville",
+      "page": "representative-robert-parris.html",
+      "emails": [
+        "mayorsfcc@gmail.com",
+        "councillor_robertparris@yahoo.com"
+      ],
+      "emailLabels": [
+        "Mayor’s office",
+        "Pleasantville councillor"
+      ],
+      "group": "leadership"
+    },
+    {
+      "slug": "alexis-patricia",
+      "name": "Patricia Alexis",
+      "role": "Deputy Mayor and Alderman",
+      "district": "City-wide (Alderman)",
+      "page": "representative-patricia-alexis.html",
+      "emails": [
+        "deputymayorsfcc@gmail.com",
+        "pat7515@gmail.com"
+      ],
+      "group": "leadership"
+    },
+    {
+      "slug": "lynch-teresa",
+      "name": "Teresa Renee Desiree Lynch",
+      "role": "Councillor",
+      "district": "Cocoyea / Tarouba",
+      "districtSlug": "cocoyea-tarouba",
+      "page": "representative-cocoyea-tarouba.html",
+      "emails": [
+        "tlynch@live.com",
+        "cocoyea.tarouba@gmail.com"
+      ],
+      "group": "district"
+    },
+    {
+      "slug": "hosein-ryaad",
+      "name": "Ryaad Hosein",
+      "role": "Councillor",
+      "district": "Les Efforts East / Cipero",
+      "districtSlug": "les-efforts-east-cipero",
+      "page": "representative-les-efforts-east-cipero.html",
+      "emails": [
+        "ryaad.hosein@hotmail.com"
+      ],
+      "group": "district"
+    },
+    {
+      "slug": "balramsingh-rishi",
+      "name": "Rishi Balramsingh",
+      "role": "Councillor",
+      "district": "Les Efforts West / La Romaine",
+      "districtSlug": "les-efforts-west-la-romaine",
+      "page": "representative-les-efforts-west-la-romaine.html",
+      "emails": [
+        "mr.rishi1@gmail.com"
+      ],
+      "group": "district"
+    },
+    {
+      "slug": "ramdin-kern",
+      "name": "Kern Phillip H. Ramdin",
+      "role": "Councillor",
+      "district": "Marabella East",
+      "districtSlug": "marabella-east",
+      "page": "representative-marabella-east.html",
+      "emails": [
+        "texbarbershop@gmail.com"
+      ],
+      "group": "district"
+    },
+    {
+      "slug": "ali-sasha",
+      "name": "Sasha Tricia Ali",
+      "role": "Councillor",
+      "district": "Marabella South / Vistabella",
+      "districtSlug": "marabella-south-vistabella",
+      "page": "representative-marabella-south-vistabella.html",
+      "emails": [
+        "sashatali2018@gmail.com"
+      ],
+      "group": "district"
+    },
+    {
+      "slug": "alibocus-john",
+      "name": "John Michael Gabriel Alibocus",
+      "role": "Councillor",
+      "district": "Marabella West",
+      "districtSlug": "marabella-west",
+      "page": "representative-marabella-west.html",
+      "emails": [
+        "focusmarabellawest@gmail.com"
+      ],
+      "group": "district"
+    },
+    {
+      "slug": "couttier-nigel",
+      "name": "Nigel Wayne Couttier",
+      "role": "Councillor",
+      "district": "Mon Repos / Navet",
+      "districtSlug": "mon-repos-navet",
+      "page": "representative-mon-repos-navet.html",
+      "emails": [
+        "ncouttier@gmail.com"
+      ],
+      "group": "district"
+    },
+    {
+      "slug": "joseph-naigum",
+      "name": "Naigum Dumas Joseph",
+      "role": "Councillor",
+      "district": "Springvale / Paradise",
+      "districtSlug": "springvale-paradise",
+      "page": "representative-springvale-paradise.html",
+      "emails": [
+        "naigum@hotmail.com"
+      ],
+      "group": "district"
+    },
+    {
+      "slug": "dookie-daniel",
+      "name": "Daniel Dookie",
+      "role": "Alderman",
+      "district": "City-wide (Alderman)",
+      "page": "representative-daniel-dookie.html",
+      "emails": [
+        "danieldookiett@gmail.com"
+      ],
+      "group": "alderman"
+    },
+    {
+      "slug": "samaroo-rooplal",
+      "name": "Rooplal Samaroo",
+      "role": "Alderman",
+      "district": "City-wide (Alderman)",
+      "page": "representative-rooplal-samaroo.html",
+      "emails": [
+        "buddysamaroo59@gmail.com"
+      ],
+      "group": "alderman"
+    },
+    {
+      "slug": "ramoutarsingh-viliana",
+      "name": "Viliana M. Ramoutarsingh",
+      "role": "Alderman",
+      "district": "City-wide (Alderman)",
+      "page": "representative-viliana-ramoutarsingh.html",
+      "emails": [
+        "v_ramoutarsingh@yahoo.com"
+      ],
+      "group": "alderman"
+    }
+  ]
+}
