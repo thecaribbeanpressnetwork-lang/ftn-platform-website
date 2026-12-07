@@ -1,1097 +1,1226 @@
 {
-  "schema": 1,
-  "generated": "2026-12-06",
-  "artist": {
-    "name": "Amari Inniss",
-    "label": "Boss Entertainment TT",
-    "territory": "Trinidad & Tobago",
-    "spotifyArtistId": "0r7rIsN7L5i8afTxverExe",
-    "spotify": "https://open.spotify.com/artist/0r7rIsN7L5i8afTxverExe",
-    "social": {
-      "instagram": "https://www.instagram.com/amariinniss/",
-      "tiktok": "https://www.tiktok.com/@amariinniss2027",
-      "youtube": "https://www.youtube.com/@Amari-Inniss",
-      "facebook": "https://www.facebook.com/profile.php?id=61594664976872"
-    }
+ "schema": 1,
+ "generated": "2026-12-06",
+ "artist": {
+  "name": "Amari Inniss",
+  "label": "Boss Entertainment TT",
+  "territory": "Trinidad & Tobago",
+  "spotifyArtistId": "0r7rIsN7L5i8afTxverExe",
+  "spotify": "https://open.spotify.com/artist/0r7rIsN7L5i8afTxverExe",
+  "social": {
+   "instagram": "https://www.instagram.com/amariinniss/",
+   "tiktok": "https://www.tiktok.com/@amariinniss2027",
+   "youtube": "https://www.youtube.com/@Amari-Inniss",
+   "facebook": "https://www.facebook.com/profile.php?id=61594664976872"
+  }
+ },
+ "streaming": {
+  "appleMusic": {
+   "url": null,
+   "verified": false,
+   "note": "Hidden until a verified Apple Music URL is supplied."
   },
-  "streaming": {
-    "appleMusic": {
-      "url": null,
-      "verified": false,
-      "note": "Hidden until a verified Apple Music URL is supplied."
-    },
-    "allStores": "https://distrokid.com/hyperfollow/amariinniss/doh-study-me-study-de-music"
+  "allStores": "https://distrokid.com/hyperfollow/amariinniss/doh-study-me-study-de-music"
+ },
+ "albums": [
+  {
+   "id": "doh-study-me-study-de-music",
+   "title": "Doh Study Me. Study De Music.",
+   "released": "2026-10-09",
+   "upc": "700575397795",
+   "label": "Boss Entertainment TT",
+   "status": "available",
+   "spotify": {
+    "albumId": "7DIbhS2oVbF26JjpXGnHsN",
+    "url": "https://open.spotify.com/album/7DIbhS2oVbF26JjpXGnHsN",
+    "verified": true
+   },
+   "cover": {
+    "src": "/assets/amari-inniss/album-cover.webp?v=20261004-front",
+    "note": "Existing live album cover; the 10 per-track tiles are the founder-locked set of 2026-11-19."
+   }
+  }
+ ],
+ "upcoming": [],
+ "realms": [
+  {
+   "id": "soca-carnival",
+   "name": "Soca & Carnival",
+   "tag": "My road, my fete, my Carnival.",
+   "status": "available",
+   "voice": "This is where I come out to play. Soca is the heartbeat of Trinidad and Tobago, so this world is loud, bright and built to move. Put me on, wind your waist, and let the road do the rest."
   },
-  "albums": [
-    {
-      "id": "doh-study-me-study-de-music",
-      "title": "Doh Study Me. Study De Music.",
-      "released": "2026-10-09",
-      "upc": "700575397795",
-      "label": "Boss Entertainment TT",
-      "status": "available",
-      "spotify": {
-        "albumId": "7DIbhS2oVbF26JjpXGnHsN",
-        "url": "https://open.spotify.com/album/7DIbhS2oVbF26JjpXGnHsN",
-        "verified": true
-      },
-      "cover": {
-        "src": "/assets/amari-inniss/album-cover.webp?v=20261004-front",
-        "note": "Existing live album cover; the 10 per-track tiles are the founder-locked set of 2026-11-19."
-      }
-    }
-  ],
-  "upcoming": [],
-  "realms": [
-    {
-      "id": "soca-carnival",
-      "name": "Soca & Carnival",
-      "tag": "My road, my fete, my Carnival.",
-      "status": "available",
-      "voice": "This is where I come out to play. Soca is the heartbeat of Trinidad and Tobago, so this world is loud, bright and built to move. Put me on, wind your waist, and let the road do the rest."
-    },
-    {
-      "id": "country",
-      "name": "Country",
-      "tag": "Still being built.",
-      "status": "in-development",
-      "note": "Nothing is released in this world yet.",
-      "voice": "Country is a world I'm still building. There's no music here yet and I'm not going to pretend otherwise. When it's ready, it will show up right here."
-    },
-    {
-      "id": "urban",
-      "name": "Urban",
-      "tag": "Clean Trinibad, with hip-hop and dancehall in its blood.",
-      "status": "in-development",
-      "voice": "My words get sharper here. Trinibad, hip-hop and dancehall run into each other, and the first two records are already out. This world is still growing."
-    },
-    {
-      "id": "reggae-soul",
-      "name": "Reggae & Soul",
-      "tag": "Smoke, slow wine and lovers rock.",
-      "status": "available",
-      "voice": "This is my slower, softer side. Lower the lights, let the bass sit deep, and take your time. Nobody is rushing in here."
-    },
-    {
-      "id": "christmas",
-      "name": "Christmas",
-      "tag": "Saving this space for the season.",
-      "status": "reserved",
-      "note": "No Christmas music exists yet.",
-      "voice": "I'm keeping this world for Christmas music. Nothing is recorded yet, so it stays quiet for now."
-    },
-    {
-      "id": "new-year",
-      "name": "New Year",
-      "tag": "Saving this space for the turn of the year.",
-      "status": "reserved",
-      "note": "No New Year music exists yet.",
-      "voice": "I'm keeping this world for New Year music. Nothing is recorded yet, so it stays quiet for now."
-    }
-  ],
-  "moods": [
-    {
-      "id": "fete",
-      "label": "FETE"
-    },
-    {
-      "id": "chill",
-      "label": "CHILL"
-    },
-    {
-      "id": "love",
-      "label": "LOVE"
-    },
-    {
-      "id": "story",
-      "label": "STORY"
-    },
-    {
-      "id": "late-night",
-      "label": "LATE NIGHT"
-    },
-    {
-      "id": "celebrate",
-      "label": "CELEBRATE"
-    }
-  ],
-  "tracks": [
-    {
-      "id": "one-for-the-road",
-      "number": 1,
-      "title": "One for the Road",
-      "genre": "Groovy Soca",
-      "realms": [
-        "soca-carnival"
-      ],
-      "moods": [
-        "fete",
-        "celebrate"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/01-one-for-the-road-tile.webp",
-      "artWidth": 355,
-      "artHeight": 444,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "fd9eb764ccb260e965c23ea049581b8051df8cc37983348abe9c3c84f7e9330c",
-      "spotify": {
-        "trackId": "0fP9756JXfvIObyQyXWOYD",
-        "url": "https://open.spotify.com/track/0fP9756JXfvIObyQyXWOYD",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "one-for-the-road--site-mp3",
-      "intro": "Groovy soca for the moment before the night gets away from you. Easy on the hips, hard to leave."
-    },
-    {
-      "id": "right-dey",
-      "number": 2,
-      "title": "Right Dey",
-      "genre": "Groovy Soca",
-      "realms": [
-        "soca-carnival"
-      ],
-      "moods": [
-        "fete"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/02-right-dey-tile.webp",
-      "artWidth": 355,
-      "artHeight": 444,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "29bb7efbbffc288e87e7c3382daa516ab486ef2ee948096b980ec9aa9b4451b6",
-      "spotify": {
-        "trackId": "76DXLjJr2KbyjjyB6Y3Aii",
-        "url": "https://open.spotify.com/track/76DXLjJr2KbyjjyB6Y3Aii",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "right-dey--site-mp3",
-      "intro": "Groovy soca with a steady, happy bounce. Right here, right now."
-    },
-    {
-      "id": "no-behaviour",
-      "number": 3,
-      "title": "No Behaviour",
-      "genre": "Groovy Soca",
-      "realms": [
-        "soca-carnival"
-      ],
-      "moods": [
-        "fete",
-        "story"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/03-no-behaviour-tile.webp",
-      "artWidth": 354,
-      "artHeight": 444,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "fbef3fea1eb38a3a4442342f0371fd02a1353dd0edc2c60275d63fa5575aa776",
-      "spotify": {
-        "trackId": "4qG0muPhrVvi5dtH1BxWki",
-        "url": "https://open.spotify.com/track/4qG0muPhrVvi5dtH1BxWki",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "no-behaviour--site-mp3",
-      "intro": "Groovy soca with a little mischief in it. I did say no behaviour."
-    },
-    {
-      "id": "de-whole-road",
-      "number": 4,
-      "title": "De Whole Road",
-      "genre": "Power Soca",
-      "realms": [
-        "soca-carnival"
-      ],
-      "moods": [
-        "fete",
-        "celebrate"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/04-de-whole-road-tile.webp",
-      "artWidth": 355,
-      "artHeight": 444,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "4ab8fb6ee0ac2b25ac263d200e749a1307a34c33ddf771651ec428fa1be5f0a3",
-      "spotify": {
-        "trackId": "5nIm9VMxNaFK9GgZMyMgh7",
-        "url": "https://open.spotify.com/track/5nIm9VMxNaFK9GgZMyMgh7",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "de-whole-road--site-mp3",
-      "canonicalMasterVerified": false,
-      "masterNote": "Two source identities retained (site mp3 191.28 s, distributor WAV 194.48 s) until the founder verifies the canonical master.",
-      "intro": "Power soca, built so the whole road moves together."
-    },
-    {
-      "id": "pretty-in-oil",
-      "number": 5,
-      "title": "Pretty in Oil",
-      "genre": "Soca Jab",
-      "realms": [
-        "soca-carnival"
-      ],
-      "moods": [
-        "fete"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/05-pretty-in-oil-tile.webp",
-      "artWidth": 355,
-      "artHeight": 444,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "bb6a94a90521c8fa552c3065cc2d2c6fe865a2a56891d1ae677d924286599340",
-      "spotify": {
-        "trackId": "1MBT8eHpMg6eAgV5C8Ad21",
-        "url": "https://open.spotify.com/track/1MBT8eHpMg6eAgV5C8Ad21",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "pretty-in-oil--site-mp3",
-      "intro": "Soca jab energy: loud, glossy and fearless."
-    },
-    {
-      "id": "pretty-gyal-smoke-too",
-      "number": 6,
-      "title": "Pretty Gyal Smoke Too",
-      "genre": "Reggae",
-      "realms": [
-        "reggae-soul"
-      ],
-      "moods": [
-        "chill",
-        "love"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/06-pretty-gyal-smoke-too-tile.webp",
-      "artWidth": 355,
-      "artHeight": 443,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "b509922599dadff919471684a3d92cda95b5ee9f0719ec35acd1989473402615",
-      "spotify": {
-        "trackId": "7FOPsPnKV7RfFNKnl3co9f",
-        "url": "https://open.spotify.com/track/7FOPsPnKV7RfFNKnl3co9f",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "pretty-gyal-smoke-too--site-mp3",
-      "intro": "Reggae with a slow curl of smoke. Lights low, volume up."
-    },
-    {
-      "id": "dougla-gyal-sweet-from-both-sides",
-      "number": 7,
-      "title": "Dougla Gyal (Sweet From Both Sides)",
-      "genre": "Chutney Soca",
-      "realms": [
-        "soca-carnival"
-      ],
-      "moods": [
-        "celebrate",
-        "love"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/07-dougla-gyal-sweet-from-both-sides-tile.webp",
-      "artWidth": 355,
-      "artHeight": 443,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "c71576415d88708a3122e9de7a5428fb22ad38795b643c7e5c0c6d92855df533",
-      "spotify": {
-        "trackId": "5ZEyhlnR6eWKJoRCLuEljt",
-        "url": "https://open.spotify.com/track/5ZEyhlnR6eWKJoRCLuEljt",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "dougla-gyal-sweet-from-both-sides--site-mp3",
-      "intro": "Chutney soca for being sweet from both sides."
-    },
-    {
-      "id": "take-your-time-with-me",
-      "number": 8,
-      "title": "Take Your Time With Me",
-      "genre": "Reggae / Lovers Rock",
-      "realms": [
-        "reggae-soul"
-      ],
-      "moods": [
-        "love",
-        "chill",
-        "late-night"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/08-take-your-time-with-me-tile.webp",
-      "artWidth": 354,
-      "artHeight": 443,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "109d6b3df4a89bd33a43d0dd282e6010245099b211f8d97b09023129b55d57d6",
-      "spotify": {
-        "trackId": "0UzLy3p8tZk2pL6V6XwM6L",
-        "url": "https://open.spotify.com/track/0UzLy3p8tZk2pL6V6XwM6L",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "take-your-time-with-me--site-mp3",
-      "intro": "Reggae and lovers rock for when I want you to slow down and stay a while."
-    },
-    {
-      "id": "doh-study-me",
-      "number": 9,
-      "title": "Doh Study Me",
-      "genre": "Hip-Hop / Dancehall Fusion",
-      "realms": [
-        "urban"
-      ],
-      "moods": [
-        "story",
-        "late-night"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/09-doh-study-me-tile.webp",
-      "artWidth": 355,
-      "artHeight": 443,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "706ea56118d6457766a19e94a5f1513ff5216779a447629900160d84f05b586a",
-      "spotify": {
-        "trackId": "3jSuxuOt4ACqt68sEf35bE",
-        "url": "https://open.spotify.com/track/3jSuxuOt4ACqt68sEf35bE",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "doh-study-me--site-mp3",
-      "intro": "Hip-hop and dancehall fusion with a message I put right in the title."
-    },
-    {
-      "id": "no-long-talk",
-      "number": 10,
-      "title": "NO LONG TALK",
-      "genre": "Clean Trinibad",
-      "realms": [
-        "urban"
-      ],
-      "moods": [
-        "story",
-        "late-night"
-      ],
-      "status": "available",
-      "album": "doh-study-me-study-de-music",
-      "art": "/assets/amari-inniss/locked/10-no-long-talk-tile.webp",
-      "artWidth": 355,
-      "artHeight": 443,
-      "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
-      "artTileSha256": "4dd7db2255ed26eb69dab3c28082b9cd84d6dfd57758b0b80198a3ecfc212710",
-      "spotify": {
-        "trackId": "4PxNzWebAbQ37KtjefbG63",
-        "url": "https://open.spotify.com/track/4PxNzWebAbQ37KtjefbG63",
-        "verified": true,
-        "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
-      },
-      "currentRecording": "no-long-talk--site-mp3",
-      "intro": "Clean Trinibad. Short, direct and no long talk."
-    }
-  ],
-  "analyticsPlan": [
-    "amari_enter",
-    "realm_open",
-    "track_view",
-    "album_view",
-    "streaming_link_click",
-    "playlist_cta_click",
-    "mood_select",
-    "video_open"
-  ],
-  "recordings": [
-    {
-      "id": "one-for-the-road--site-mp3",
-      "trackId": "one-for-the-road",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/01-one-for-the-road.mp3",
-      "durationSec": 205.9,
-      "sha256": "85f3fb8e013fc1906e88b5b1bb59d2ba43e384ed4db6e03d28b97228d472dfbd",
-      "spotifyDurationSec": 205.866,
-      "durationDeltaVsSpotifySec": 0.03,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    },
-    {
-      "id": "right-dey--site-mp3",
-      "trackId": "right-dey",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/02-right-dey.mp3",
-      "durationSec": 200.33,
-      "sha256": "204cc80fbaee405ab63d89e4c82f130725ac457a0647e55f3f8f05416c4be3db",
-      "spotifyDurationSec": 200.298,
-      "durationDeltaVsSpotifySec": 0.03,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    },
-    {
-      "id": "no-behaviour--site-mp3",
-      "trackId": "no-behaviour",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/03-no-behaviour.mp3",
-      "durationSec": 225.02,
-      "sha256": "544cd0625bc67b3ea92dea418e303a59bb24ab77f805df095da9de6906b393f2",
-      "spotifyDurationSec": 225,
-      "durationDeltaVsSpotifySec": 0.02,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    },
-    {
-      "id": "de-whole-road--site-mp3",
-      "trackId": "de-whole-road",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/04-de-whole-road.mp3",
-      "durationSec": 191.28,
-      "sha256": "4b7987c93b42f912c6826b580d05bbc34251126d7a265a7246ad60664e2d4750",
-      "spotifyDurationSec": 194.48,
-      "durationDeltaVsSpotifySec": -3.2,
-      "matchesSpotifyRelease": false,
-      "role": "public-current",
-      "approval": "VERSION.md (2026-10-04, 'De Whole Road final master') records this file as the owner-approved stem remix/master with an ending fade from 03:01 to 25% gain at 03:11.250, supplied in the DJ/Drive pack; the owner approved the timing after a source doubling report near 03:05.",
-      "note": "Classification: ALTERNATE EDIT of the same song and ISRC, not a metadata difference and not an unrelated recording. This 191.28 s site file (embedded ISRC TT-AJ2-26-00050) ends 3.2 s before the released 194.48 s distributor master (Spotify duration 194.48 s). Whether the streaming release should carry the same edit is a founder decision. The hosted file is not replaced, trimmed or remastered by this rebuild.",
-      "isrc": "TT-AJ2-26-00050"
-    },
-    {
-      "id": "de-whole-road--distributor-wav",
-      "trackId": "de-whole-road",
-      "version": "distributor original WAV (released master identity, not hosted)",
-      "file": null,
-      "durationSec": 194.48,
-      "format": "WAV 24-bit / 48 kHz",
-      "sha256": "6745c983797cd544059e81b3869222a7812182910539982047edd5de5af27f63",
-      "isrc": "TT-AJ2-26-00050",
-      "spotifyDurationSec": 194.48,
-      "durationDeltaVsSpotifySec": 0,
-      "matchesSpotifyRelease": true,
-      "role": "reference-unhosted",
-      "approval": "Listed in the founder's CANON 3 release manifest and matches the Spotify release duration. Not hosted on the site; kept as a source identity until the founder confirms the canonical master.",
-      "note": "Reference only. Never served by the player. Matches the Spotify release duration (194.48 s) and ISRC TT-AJ2-26-00050; it is the released master identity, not the website edit."
-    },
-    {
-      "id": "pretty-in-oil--site-mp3",
-      "trackId": "pretty-in-oil",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/05-pretty-in-oil.mp3",
-      "durationSec": 218.5,
-      "sha256": "5145ef1faf5709a479ceb2ea388537c4b27f05065a9828edf26f6080f07f5c66",
-      "spotifyDurationSec": 218.461,
-      "durationDeltaVsSpotifySec": 0.03,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    },
-    {
-      "id": "pretty-gyal-smoke-too--site-mp3",
-      "trackId": "pretty-gyal-smoke-too",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/06-pretty-gyal-smoke-too.mp3",
-      "durationSec": 266.04,
-      "sha256": "7c74333530b6fd7c0a2c3f711f2ef0b2449899e00f73a062b79c99253127c29b",
-      "spotifyDurationSec": 266,
-      "durationDeltaVsSpotifySec": 0.04,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    },
-    {
-      "id": "dougla-gyal-sweet-from-both-sides--site-mp3",
-      "trackId": "dougla-gyal-sweet-from-both-sides",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/07-dougla-gyal.mp3",
-      "durationSec": 269.88,
-      "sha256": "0ef43acdb62c0c64fd6e0ca7a9da8cd9ecb47c04b643dfab82e176640fb044e9",
-      "spotifyDurationSec": 269.84,
-      "durationDeltaVsSpotifySec": 0.04,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    },
-    {
-      "id": "take-your-time-with-me--site-mp3",
-      "trackId": "take-your-time-with-me",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/08-take-your-time-with-me.mp3",
-      "durationSec": 194.78,
-      "sha256": "108e2a985e1881362f021e71957319f085aac6c36106b98f7c51f51e5c6c85fd",
-      "spotifyDurationSec": 194.76,
-      "durationDeltaVsSpotifySec": 0.02,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    },
-    {
-      "id": "doh-study-me--site-mp3",
-      "trackId": "doh-study-me",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/09-doh-study-me.mp3",
-      "durationSec": 240.02,
-      "sha256": "b199d551fd47738c83f88fc0c090cee8f589acb1dcfdbbc4963f841112e1dfd1",
-      "spotifyDurationSec": 240,
-      "durationDeltaVsSpotifySec": 0.02,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    },
-    {
-      "id": "no-long-talk--site-mp3",
-      "trackId": "no-long-talk",
-      "version": "site mp3 (FTN-hosted)",
-      "file": "/assets/amari-inniss/audio/10-no-long-talk.mp3",
-      "durationSec": 202.85,
-      "sha256": "ec9ce8025c42f46e61b2bf593340592a620396d050e24a6f52776120669edcba",
-      "spotifyDurationSec": 202.816,
-      "durationDeltaVsSpotifySec": 0.03,
-      "matchesSpotifyRelease": true,
-      "role": "public-current",
-      "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
-      "note": "Duration matches the Spotify release within 0.5s."
-    }
-  ],
-  "recordingPolicy": "Tracks are permanent identities (public URL /amari-inniss/music/<track id>/). Audio lives in recordings. Exactly one recording per track has role public-current; the player and pages read only that one. To replace a recording with an approved master, add it with role public-current and set the old one to archived. Unreleased audio is never listed. Role reference-unhosted records a source identity that is never served or listed publicly.",
-  "featured": [
-    {
-      "id": "elevate",
-      "title": "ELEVATE",
-      "genre": "Power Soca",
-      "realms": [
-        "soca-carnival"
-      ],
-      "kicker": "My latest single",
-      "intro": "Power soca with a promise in it: ah still have more in me. Built for the road, made to lift the whole fete.",
-      "audio": {
-        "file": "/assets/amari-inniss/elevate/elevate-site.mp3",
-        "durationSec": 211.99,
-        "bitrateKbps": 192,
-        "sha256": "e4c7a2a96965839c5627db9757c7237d51116f7d50f3dd8dfc0c3a9604b3da25",
-        "derivedFrom": "Amari_Inniss_ELEVATE_320k.mp3 (ELEVATE_Release_Kit), encoded from the approved master",
-        "approvedMasterWavSha256": "5d13a53b3d72bd25d18d8c23f917027705f592828b4a8ce584015f85936ccd4b"
-      },
-      "art": {
-        "large": "/assets/amari-inniss/elevate/elevate-cover-1200.webp",
-        "small": "/assets/amari-inniss/elevate/elevate-cover-640.webp",
-        "largeSha256": "56cf05940b923fd92cb75c1ad64f3efa2c38b77e2a0b8dfe346bcd7788c8bf5c",
-        "smallSha256": "f45f2543b92a044832a9c480c7ea2dd28bd140d32349e1b2c5d812bbc26068c0",
-        "source": "Amari_Inniss_ELEVATE_DistroKid_Cover_3000x3000.jpg (founder-approved cap cover, signature mole on viewer-left cheek)"
-      },
-      "distribution": {
-        "distributor": "DistroKid",
-        "submitted": "2026-12-06",
-        "storeLinks": "none published until each store link is verified"
-      },
-      "status": "available"
-    },
-    {
-      "id": "fire-under-the-skin",
-      "title": "Fire Under the Skin",
-      "genre": "Roots Reggae / Dub",
-      "realms": [
-        "reggae-soul"
-      ],
-      "kicker": "Early listen",
-      "intro": "Roots reggae with dub in its bones. Turn it up and let it get under the skin.",
-      "audio": {
-        "file": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",
-        "durationSec": 303.4,
-        "sha256": "99a34a887b8c36c21e628dc6911eec0f584dd3d5e4efa846a44994118ce862a7"
-      },
-      "art": {
-        "large": "/assets/amari-inniss/studio/fire-under-the-skin-1200.webp",
-        "small": "/assets/amari-inniss/studio/fire-under-the-skin-640.webp"
-      },
-      "status": "preview",
-      "distribution": {
-        "storeLinks": "none - unreleased"
-      }
-    }
-  ],
-  "studio": [
-    {
-      "id": "fire-under-the-skin",
-      "title": "Fire Under the Skin",
-      "style": "Roots Reggae / Dub",
-      "realm": "reggae-soul",
-      "moods": [
-        "late-night",
-        "love"
-      ],
-      "palette": "reggae",
-      "art": "/assets/amari-inniss/studio/fire-under-the-skin.webp",
-      "audio": {
-        "file": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",
-        "durationSec": 303.4,
-        "sha256": "99a34a887b8c36c21e628dc6911eec0f584dd3d5e4efa846a44994118ce862a7",
-        "url": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3"
-      },
-      "status": "preview"
-    },
-    {
-      "id": "one-pocket-reggae",
-      "title": "One-Pocket Reggae",
-      "style": "Roots Reggae · Instrumental",
-      "realm": "reggae-soul",
-      "moods": [
-        "chill"
-      ],
-      "palette": "reggae",
-      "art": "/assets/amari-inniss/studio/one-pocket-reggae.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "market-woman",
-      "title": "Market Woman",
-      "style": "Afro-Soul",
-      "realm": "reggae-soul",
-      "moods": [
-        "story",
-        "chill"
-      ],
-      "palette": "reggae",
-      "art": "/assets/amari-inniss/studio/market-woman.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "my-heart-wears-your-name",
-      "title": "My Heart Wears Your Name",
-      "style": "Bolero / Latin Ballroom",
-      "realm": "reggae-soul",
-      "moods": [
-        "love",
-        "late-night"
-      ],
-      "palette": "rose",
-      "art": "/assets/amari-inniss/studio/my-heart-wears-your-name.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "black-cake-in-my-carry-on",
-      "title": "Black Cake in My Carry-On",
-      "style": "Afro-Caribbean Pop",
-      "realm": "christmas",
-      "moods": [
-        "celebrate",
-        "story"
-      ],
-      "palette": "christmas",
-      "art": "/assets/amari-inniss/studio/black-cake-in-my-carry-on.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "twenty-miles-past-the-turnoff",
-      "title": "Twenty Miles Past the Turnoff",
-      "style": "Red Dirt Country",
-      "realm": "country",
-      "moods": [
-        "story"
-      ],
-      "palette": "country",
-      "art": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "back-forty-waltz",
-      "title": "Back Forty Waltz",
-      "style": "Country Waltz",
-      "realm": "country",
-      "moods": [
-        "love",
-        "chill"
-      ],
-      "palette": "country",
-      "art": "/assets/amari-inniss/studio/back-forty-waltz.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "one-more-plate-on-sunday",
-      "title": "One More Plate on Sunday",
-      "style": "Country Ballad",
-      "realm": "country",
-      "moods": [
-        "story",
-        "love"
-      ],
-      "palette": "country",
-      "art": "/assets/amari-inniss/studio/one-more-plate-on-sunday.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "dont-wave-like-were-fine",
-      "title": "Don't Wave Like We're Fine",
-      "style": "Country-Soul",
-      "realm": "country",
-      "moods": [
-        "story",
-        "late-night"
-      ],
-      "palette": "country",
-      "art": "/assets/amari-inniss/studio/dont-wave-like-were-fine.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "trouble-dont-start-till-nine",
-      "title": "Trouble Don't Start Till Nine",
-      "style": "Country Swing / Two-Step",
-      "realm": "country",
-      "moods": [
-        "fete",
-        "celebrate"
-      ],
-      "palette": "country",
-      "art": "/assets/amari-inniss/studio/trouble-dont-start-till-nine.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "yellow-in-the-window",
-      "title": "Yellow in the Window",
-      "style": "Country Ballad",
-      "realm": "country",
-      "moods": [
-        "story",
-        "love"
-      ],
-      "palette": "country",
-      "art": "/assets/amari-inniss/studio/yellow-in-the-window.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "text-the-girls",
-      "title": "Text the Girls",
-      "style": "Country-Pop",
-      "realm": "country",
-      "moods": [
-        "fete",
-        "celebrate"
-      ],
-      "palette": "country",
-      "art": "/assets/amari-inniss/studio/text-the-girls.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "fair-warning",
-      "title": "Fair Warning",
-      "style": "Country-Rock Crossover",
-      "realm": "country",
-      "moods": [
-        "fete",
-        "story"
-      ],
-      "palette": "country",
-      "art": "/assets/amari-inniss/studio/fair-warning.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "paid-in-full-minus-you",
-      "title": "Paid in Full, Minus You",
-      "style": "Hard Trap Rap",
-      "realm": "urban",
-      "moods": [
-        "story",
-        "late-night"
-      ],
-      "palette": "urban",
-      "art": "/assets/amari-inniss/studio/paid-in-full-minus-you.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "cheap-perfume",
-      "title": "Cheap Perfume",
-      "style": "R&B / Drill",
-      "realm": "urban",
-      "moods": [
-        "late-night"
-      ],
-      "palette": "urban",
-      "art": "/assets/amari-inniss/studio/cheap-perfume.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "the-other-side-of-your-pillow",
-      "title": "The Other Side of Your Pillow",
-      "style": "Contemporary R&B",
-      "realm": "urban",
-      "moods": [
-        "love",
-        "late-night"
-      ],
-      "palette": "rose",
-      "art": "/assets/amari-inniss/studio/the-other-side-of-your-pillow.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "call-me-when-the-rain-stops",
-      "title": "Call Me When the Rain Stops",
-      "style": "Alt-R&B / Neo-Soul",
-      "realm": "urban",
-      "moods": [
-        "love",
-        "chill"
-      ],
-      "palette": "rose",
-      "art": "/assets/amari-inniss/studio/call-me-when-the-rain-stops.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "my-boo-rnb",
-      "title": "My Boo (R&B)",
-      "style": "Contemporary R&B",
-      "realm": "urban",
-      "moods": [
-        "love"
-      ],
-      "palette": "rose",
-      "art": "/assets/amari-inniss/studio/my-boo-rnb.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "my-boo-rap",
-      "title": "My Boo (Rap)",
-      "style": "Freestyle Rap",
-      "realm": "urban",
-      "moods": [
-        "fete",
-        "love"
-      ],
-      "palette": "urban",
-      "art": "/assets/amari-inniss/studio/my-boo-rap.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "this-trini-gyal",
-      "title": "This Trini Gyal",
-      "style": "R&B / Hip-Hop / Soca",
-      "realm": "urban",
-      "moods": [
-        "fete",
-        "celebrate"
-      ],
-      "palette": "soca",
-      "art": "/assets/amari-inniss/studio/this-trini-gyal.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "trini-gyal-ready-for-you",
-      "title": "Trini Gyal Ready For You",
-      "style": "R&B-Rap with Soca-Reggae Accents",
-      "realm": "urban",
-      "moods": [
-        "fete",
-        "celebrate"
-      ],
-      "palette": "soca",
-      "art": "/assets/amari-inniss/studio/trini-gyal-ready-for-you.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "catch-me-outside",
-      "title": "Catch Me Outside",
-      "style": "R&B / Hip-Hop",
-      "realm": "urban",
-      "moods": [
-        "fete",
-        "late-night"
-      ],
-      "palette": "urban",
-      "art": "/assets/amari-inniss/studio/catch-me-outside.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "what-a-girl-wants",
-      "title": "What a Girl Wants",
-      "style": "Hip-Hop / Rap",
-      "realm": "urban",
-      "moods": [
-        "celebrate",
-        "story"
-      ],
-      "palette": "urban",
-      "art": "/assets/amari-inniss/studio/what-a-girl-wants.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "what-we-want-instrumental",
-      "title": "What We Want (Instrumental)",
-      "style": "Hip-Hop Instrumental",
-      "realm": "urban",
-      "moods": [
-        "chill",
-        "late-night"
-      ],
-      "palette": "urban",
-      "art": "/assets/amari-inniss/studio/what-we-want-instrumental.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "main-character",
-      "title": "Main Character",
-      "style": "Cinematic Hip-Hop / Club Bounce",
-      "realm": "urban",
-      "moods": [
-        "celebrate",
-        "fete"
-      ],
-      "palette": "urban",
-      "art": "/assets/amari-inniss/studio/main-character.webp",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "1990-we-free",
-      "title": "1990 (We Free)",
-      "style": "Hard Power Soca",
-      "realm": "soca-carnival",
-      "moods": [
-        "fete",
-        "celebrate"
-      ],
-      "palette": "soca",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "bat-in-yuh-crease",
-      "title": "Bat in Yuh Crease",
-      "style": "Trini Soca",
-      "realm": "soca-carnival",
-      "moods": [
-        "fete",
-        "celebrate"
-      ],
-      "palette": "soca",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "christmas-by-granny",
-      "title": "Christmas by Granny",
-      "style": "Soca / Carnival Christmas",
-      "realm": "christmas",
-      "moods": [
-        "celebrate",
-        "story"
-      ],
-      "palette": "christmas",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "sunshine-this-christmas",
-      "title": "Sunshine This Christmas",
-      "style": "Caribbean Soul / Soca",
-      "realm": "christmas",
-      "moods": [
-        "celebrate",
-        "love"
-      ],
-      "palette": "christmas",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "christmas-come-home",
-      "title": "Christmas Come Home",
-      "style": "Soca Parang",
-      "realm": "christmas",
-      "moods": [
-        "story",
-        "celebrate"
-      ],
-      "palette": "christmas",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "1157-fresh-lyrics",
-      "title": "11:57 (Fresh Lyrics)",
-      "style": "Trinidadian R&B / Caribbean Soul",
-      "realm": "new-year",
-      "moods": [
-        "love",
-        "late-night"
-      ],
-      "palette": "newyear",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "1157-ballad",
-      "title": "11:57 (Ballad)",
-      "style": "R&B Ballad / Reggae",
-      "realm": "new-year",
-      "moods": [
-        "love",
-        "late-night"
-      ],
-      "palette": "newyear",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "midnight-auld-lang-syne",
-      "title": "00:00 (Auld Lang Syne)",
-      "style": "Groovy Soca",
-      "realm": "new-year",
-      "moods": [
-        "celebrate",
-        "fete"
-      ],
-      "palette": "newyear",
-      "audio": null,
-      "status": "coming-soon"
-    },
-    {
-      "id": "new-year-song",
-      "title": "New Year Song",
-      "style": "Soca / Folk / Party",
-      "realm": "new-year",
-      "moods": [
-        "celebrate",
-        "fete"
-      ],
-      "palette": "newyear",
-      "audio": null,
-      "status": "coming-soon"
-    }
-  ]
+  {
+   "id": "country",
+   "name": "Country",
+   "tag": "Early listens from the studio",
+   "status": "preview",
+   "voice": "Country is a world I'm still building, and the first songs are ready to hear. Dusty roads, porch lights and Sunday tables, told my way. Press play."
+  },
+  {
+   "id": "urban",
+   "name": "Urban",
+   "tag": "Clean Trinibad, with hip-hop, R&B and dancehall in its blood.",
+   "status": "preview",
+   "voice": "My words get sharper here. Late-night R&B, hard rap and club bounce all live in this world. The album tracks are out and the studio songs are early listens."
+  },
+  {
+   "id": "reggae-soul",
+   "name": "Reggae & Soul",
+   "tag": "Smoke, slow wine and lovers rock.",
+   "status": "available",
+   "voice": "This is my slower, softer side. Lower the lights, let the bass sit deep, and take your time. Nobody is rushing in here."
+  },
+  {
+   "id": "christmas",
+   "name": "Christmas",
+   "tag": "Parang lights, black cake and a warm Trini Christmas.",
+   "status": "preview",
+   "voice": "This is my Christmas world: granny's kitchen, sunshine on the beach and the road home. These songs are early listens from the studio."
+  },
+  {
+   "id": "new-year",
+   "name": "New Year",
+   "tag": "Eleven fifty-seven, then midnight.",
+   "status": "preview",
+   "voice": "Count it down with me. Quiet balcony ballads before the turn and big fete energy when the clock hits zero. These songs are early listens."
+  }
+ ],
+ "moods": [
+  {
+   "id": "fete",
+   "label": "FETE"
+  },
+  {
+   "id": "chill",
+   "label": "CHILL"
+  },
+  {
+   "id": "love",
+   "label": "LOVE"
+  },
+  {
+   "id": "story",
+   "label": "STORY"
+  },
+  {
+   "id": "late-night",
+   "label": "LATE NIGHT"
+  },
+  {
+   "id": "celebrate",
+   "label": "CELEBRATE"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "one-for-the-road",
+   "number": 1,
+   "title": "One for the Road",
+   "genre": "Groovy Soca",
+   "realms": [
+    "soca-carnival"
+   ],
+   "moods": [
+    "fete",
+    "celebrate"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/01-one-for-the-road-tile.webp",
+   "artWidth": 355,
+   "artHeight": 444,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "fd9eb764ccb260e965c23ea049581b8051df8cc37983348abe9c3c84f7e9330c",
+   "spotify": {
+    "trackId": "0fP9756JXfvIObyQyXWOYD",
+    "url": "https://open.spotify.com/track/0fP9756JXfvIObyQyXWOYD",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "one-for-the-road--site-mp3",
+   "intro": "Groovy soca for the moment before the night gets away from you. Easy on the hips, hard to leave."
+  },
+  {
+   "id": "right-dey",
+   "number": 2,
+   "title": "Right Dey",
+   "genre": "Groovy Soca",
+   "realms": [
+    "soca-carnival"
+   ],
+   "moods": [
+    "fete"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/02-right-dey-tile.webp",
+   "artWidth": 355,
+   "artHeight": 444,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "29bb7efbbffc288e87e7c3382daa516ab486ef2ee948096b980ec9aa9b4451b6",
+   "spotify": {
+    "trackId": "76DXLjJr2KbyjjyB6Y3Aii",
+    "url": "https://open.spotify.com/track/76DXLjJr2KbyjjyB6Y3Aii",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "right-dey--site-mp3",
+   "intro": "Groovy soca with a steady, happy bounce. Right here, right now."
+  },
+  {
+   "id": "no-behaviour",
+   "number": 3,
+   "title": "No Behaviour",
+   "genre": "Groovy Soca",
+   "realms": [
+    "soca-carnival"
+   ],
+   "moods": [
+    "fete",
+    "story"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/03-no-behaviour-tile.webp",
+   "artWidth": 354,
+   "artHeight": 444,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "fbef3fea1eb38a3a4442342f0371fd02a1353dd0edc2c60275d63fa5575aa776",
+   "spotify": {
+    "trackId": "4qG0muPhrVvi5dtH1BxWki",
+    "url": "https://open.spotify.com/track/4qG0muPhrVvi5dtH1BxWki",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "no-behaviour--site-mp3",
+   "intro": "Groovy soca with a little mischief in it. I did say no behaviour."
+  },
+  {
+   "id": "de-whole-road",
+   "number": 4,
+   "title": "De Whole Road",
+   "genre": "Power Soca",
+   "realms": [
+    "soca-carnival"
+   ],
+   "moods": [
+    "fete",
+    "celebrate"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/04-de-whole-road-tile.webp",
+   "artWidth": 355,
+   "artHeight": 444,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "4ab8fb6ee0ac2b25ac263d200e749a1307a34c33ddf771651ec428fa1be5f0a3",
+   "spotify": {
+    "trackId": "5nIm9VMxNaFK9GgZMyMgh7",
+    "url": "https://open.spotify.com/track/5nIm9VMxNaFK9GgZMyMgh7",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "de-whole-road--site-mp3",
+   "canonicalMasterVerified": false,
+   "masterNote": "Two source identities retained (site mp3 191.28 s, distributor WAV 194.48 s) until the founder verifies the canonical master.",
+   "intro": "Power soca, built so the whole road moves together."
+  },
+  {
+   "id": "pretty-in-oil",
+   "number": 5,
+   "title": "Pretty in Oil",
+   "genre": "Soca Jab",
+   "realms": [
+    "soca-carnival"
+   ],
+   "moods": [
+    "fete"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/05-pretty-in-oil-tile.webp",
+   "artWidth": 355,
+   "artHeight": 444,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "bb6a94a90521c8fa552c3065cc2d2c6fe865a2a56891d1ae677d924286599340",
+   "spotify": {
+    "trackId": "1MBT8eHpMg6eAgV5C8Ad21",
+    "url": "https://open.spotify.com/track/1MBT8eHpMg6eAgV5C8Ad21",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "pretty-in-oil--site-mp3",
+   "intro": "Soca jab energy: loud, glossy and fearless."
+  },
+  {
+   "id": "pretty-gyal-smoke-too",
+   "number": 6,
+   "title": "Pretty Gyal Smoke Too",
+   "genre": "Reggae",
+   "realms": [
+    "reggae-soul"
+   ],
+   "moods": [
+    "chill",
+    "love"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/06-pretty-gyal-smoke-too-tile.webp",
+   "artWidth": 355,
+   "artHeight": 443,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "b509922599dadff919471684a3d92cda95b5ee9f0719ec35acd1989473402615",
+   "spotify": {
+    "trackId": "7FOPsPnKV7RfFNKnl3co9f",
+    "url": "https://open.spotify.com/track/7FOPsPnKV7RfFNKnl3co9f",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "pretty-gyal-smoke-too--site-mp3",
+   "intro": "Reggae with a slow curl of smoke. Lights low, volume up."
+  },
+  {
+   "id": "dougla-gyal-sweet-from-both-sides",
+   "number": 7,
+   "title": "Dougla Gyal (Sweet From Both Sides)",
+   "genre": "Chutney Soca",
+   "realms": [
+    "soca-carnival"
+   ],
+   "moods": [
+    "celebrate",
+    "love"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/07-dougla-gyal-sweet-from-both-sides-tile.webp",
+   "artWidth": 355,
+   "artHeight": 443,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "c71576415d88708a3122e9de7a5428fb22ad38795b643c7e5c0c6d92855df533",
+   "spotify": {
+    "trackId": "5ZEyhlnR6eWKJoRCLuEljt",
+    "url": "https://open.spotify.com/track/5ZEyhlnR6eWKJoRCLuEljt",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "dougla-gyal-sweet-from-both-sides--site-mp3",
+   "intro": "Chutney soca for being sweet from both sides."
+  },
+  {
+   "id": "take-your-time-with-me",
+   "number": 8,
+   "title": "Take Your Time With Me",
+   "genre": "Reggae / Lovers Rock",
+   "realms": [
+    "reggae-soul"
+   ],
+   "moods": [
+    "love",
+    "chill",
+    "late-night"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/08-take-your-time-with-me-tile.webp",
+   "artWidth": 354,
+   "artHeight": 443,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "109d6b3df4a89bd33a43d0dd282e6010245099b211f8d97b09023129b55d57d6",
+   "spotify": {
+    "trackId": "0UzLy3p8tZk2pL6V6XwM6L",
+    "url": "https://open.spotify.com/track/0UzLy3p8tZk2pL6V6XwM6L",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "take-your-time-with-me--site-mp3",
+   "intro": "Reggae and lovers rock for when I want you to slow down and stay a while."
+  },
+  {
+   "id": "doh-study-me",
+   "number": 9,
+   "title": "Doh Study Me",
+   "genre": "Hip-Hop / Dancehall Fusion",
+   "realms": [
+    "urban"
+   ],
+   "moods": [
+    "story",
+    "late-night"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/09-doh-study-me-tile.webp",
+   "artWidth": 355,
+   "artHeight": 443,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "706ea56118d6457766a19e94a5f1513ff5216779a447629900160d84f05b586a",
+   "spotify": {
+    "trackId": "3jSuxuOt4ACqt68sEf35bE",
+    "url": "https://open.spotify.com/track/3jSuxuOt4ACqt68sEf35bE",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "doh-study-me--site-mp3",
+   "intro": "Hip-hop and dancehall fusion with a message I put right in the title."
+  },
+  {
+   "id": "no-long-talk",
+   "number": 10,
+   "title": "NO LONG TALK",
+   "genre": "Clean Trinibad",
+   "realms": [
+    "urban"
+   ],
+   "moods": [
+    "story",
+    "late-night"
+   ],
+   "status": "available",
+   "album": "doh-study-me-study-de-music",
+   "art": "/assets/amari-inniss/locked/10-no-long-talk-tile.webp",
+   "artWidth": 355,
+   "artHeight": 443,
+   "artNote": "Founder-locked exact tile (2026-11-19), shown at native size; not an upscale.",
+   "artTileSha256": "4dd7db2255ed26eb69dab3c28082b9cd84d6dfd57758b0b80198a3ecfc212710",
+   "spotify": {
+    "trackId": "4PxNzWebAbQ37KtjefbG63",
+    "url": "https://open.spotify.com/track/4PxNzWebAbQ37KtjefbG63",
+    "verified": true,
+    "verifiedBy": "Spotify connector search 2026-12-06: title, artist and parent album matched"
+   },
+   "currentRecording": "no-long-talk--site-mp3",
+   "intro": "Clean Trinibad. Short, direct and no long talk."
+  }
+ ],
+ "analyticsPlan": [
+  "amari_enter",
+  "realm_open",
+  "track_view",
+  "album_view",
+  "streaming_link_click",
+  "playlist_cta_click",
+  "mood_select",
+  "video_open"
+ ],
+ "recordings": [
+  {
+   "id": "one-for-the-road--site-mp3",
+   "trackId": "one-for-the-road",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/01-one-for-the-road.mp3",
+   "durationSec": 205.9,
+   "sha256": "85f3fb8e013fc1906e88b5b1bb59d2ba43e384ed4db6e03d28b97228d472dfbd",
+   "spotifyDurationSec": 205.866,
+   "durationDeltaVsSpotifySec": 0.03,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  },
+  {
+   "id": "right-dey--site-mp3",
+   "trackId": "right-dey",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/02-right-dey.mp3",
+   "durationSec": 200.33,
+   "sha256": "204cc80fbaee405ab63d89e4c82f130725ac457a0647e55f3f8f05416c4be3db",
+   "spotifyDurationSec": 200.298,
+   "durationDeltaVsSpotifySec": 0.03,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  },
+  {
+   "id": "no-behaviour--site-mp3",
+   "trackId": "no-behaviour",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/03-no-behaviour.mp3",
+   "durationSec": 225.02,
+   "sha256": "544cd0625bc67b3ea92dea418e303a59bb24ab77f805df095da9de6906b393f2",
+   "spotifyDurationSec": 225,
+   "durationDeltaVsSpotifySec": 0.02,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  },
+  {
+   "id": "de-whole-road--site-mp3",
+   "trackId": "de-whole-road",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/04-de-whole-road.mp3",
+   "durationSec": 191.28,
+   "sha256": "4b7987c93b42f912c6826b580d05bbc34251126d7a265a7246ad60664e2d4750",
+   "spotifyDurationSec": 194.48,
+   "durationDeltaVsSpotifySec": -3.2,
+   "matchesSpotifyRelease": false,
+   "role": "public-current",
+   "approval": "VERSION.md (2026-10-04, 'De Whole Road final master') records this file as the owner-approved stem remix/master with an ending fade from 03:01 to 25% gain at 03:11.250, supplied in the DJ/Drive pack; the owner approved the timing after a source doubling report near 03:05.",
+   "note": "Classification: ALTERNATE EDIT of the same song and ISRC, not a metadata difference and not an unrelated recording. This 191.28 s site file (embedded ISRC TT-AJ2-26-00050) ends 3.2 s before the released 194.48 s distributor master (Spotify duration 194.48 s). Whether the streaming release should carry the same edit is a founder decision. The hosted file is not replaced, trimmed or remastered by this rebuild.",
+   "isrc": "TT-AJ2-26-00050"
+  },
+  {
+   "id": "de-whole-road--distributor-wav",
+   "trackId": "de-whole-road",
+   "version": "distributor original WAV (released master identity, not hosted)",
+   "file": null,
+   "durationSec": 194.48,
+   "format": "WAV 24-bit / 48 kHz",
+   "sha256": "6745c983797cd544059e81b3869222a7812182910539982047edd5de5af27f63",
+   "isrc": "TT-AJ2-26-00050",
+   "spotifyDurationSec": 194.48,
+   "durationDeltaVsSpotifySec": 0,
+   "matchesSpotifyRelease": true,
+   "role": "reference-unhosted",
+   "approval": "Listed in the founder's CANON 3 release manifest and matches the Spotify release duration. Not hosted on the site; kept as a source identity until the founder confirms the canonical master.",
+   "note": "Reference only. Never served by the player. Matches the Spotify release duration (194.48 s) and ISRC TT-AJ2-26-00050; it is the released master identity, not the website edit."
+  },
+  {
+   "id": "pretty-in-oil--site-mp3",
+   "trackId": "pretty-in-oil",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/05-pretty-in-oil.mp3",
+   "durationSec": 218.5,
+   "sha256": "5145ef1faf5709a479ceb2ea388537c4b27f05065a9828edf26f6080f07f5c66",
+   "spotifyDurationSec": 218.461,
+   "durationDeltaVsSpotifySec": 0.03,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  },
+  {
+   "id": "pretty-gyal-smoke-too--site-mp3",
+   "trackId": "pretty-gyal-smoke-too",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/06-pretty-gyal-smoke-too.mp3",
+   "durationSec": 266.04,
+   "sha256": "7c74333530b6fd7c0a2c3f711f2ef0b2449899e00f73a062b79c99253127c29b",
+   "spotifyDurationSec": 266,
+   "durationDeltaVsSpotifySec": 0.04,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  },
+  {
+   "id": "dougla-gyal-sweet-from-both-sides--site-mp3",
+   "trackId": "dougla-gyal-sweet-from-both-sides",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/07-dougla-gyal.mp3",
+   "durationSec": 269.88,
+   "sha256": "0ef43acdb62c0c64fd6e0ca7a9da8cd9ecb47c04b643dfab82e176640fb044e9",
+   "spotifyDurationSec": 269.84,
+   "durationDeltaVsSpotifySec": 0.04,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  },
+  {
+   "id": "take-your-time-with-me--site-mp3",
+   "trackId": "take-your-time-with-me",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/08-take-your-time-with-me.mp3",
+   "durationSec": 194.78,
+   "sha256": "108e2a985e1881362f021e71957319f085aac6c36106b98f7c51f51e5c6c85fd",
+   "spotifyDurationSec": 194.76,
+   "durationDeltaVsSpotifySec": 0.02,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  },
+  {
+   "id": "doh-study-me--site-mp3",
+   "trackId": "doh-study-me",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/09-doh-study-me.mp3",
+   "durationSec": 240.02,
+   "sha256": "b199d551fd47738c83f88fc0c090cee8f589acb1dcfdbbc4963f841112e1dfd1",
+   "spotifyDurationSec": 240,
+   "durationDeltaVsSpotifySec": 0.02,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  },
+  {
+   "id": "no-long-talk--site-mp3",
+   "trackId": "no-long-talk",
+   "version": "site mp3 (FTN-hosted)",
+   "file": "/assets/amari-inniss/audio/10-no-long-talk.mp3",
+   "durationSec": 202.85,
+   "sha256": "ec9ce8025c42f46e61b2bf593340592a620396d050e24a6f52776120669edcba",
+   "spotifyDurationSec": 202.816,
+   "durationDeltaVsSpotifySec": 0.03,
+   "matchesSpotifyRelease": true,
+   "role": "public-current",
+   "approval": "Hosted and live on the site since Oct 2026. A master-approval record was not found in the repo; replace by adding a new recording and demoting this one.",
+   "note": "Duration matches the Spotify release within 0.5s."
+  }
+ ],
+ "recordingPolicy": "Tracks are permanent identities (public URL /amari-inniss/music/<track id>/). Audio lives in recordings. Exactly one recording per track has role public-current; the player and pages read only that one. To replace a recording with an approved master, add it with role public-current and set the old one to archived. Unreleased audio is never listed. Role reference-unhosted records a source identity that is never served or listed publicly.",
+ "featured": [
+  {
+   "id": "elevate",
+   "title": "ELEVATE",
+   "genre": "Power Soca",
+   "realms": [
+    "soca-carnival"
+   ],
+   "kicker": "My latest single",
+   "intro": "Power soca with a promise in it: ah still have more in me. Built for the road, made to lift the whole fete.",
+   "audio": {
+    "file": "/assets/amari-inniss/elevate/elevate-site.mp3",
+    "durationSec": 211.99,
+    "bitrateKbps": 192,
+    "sha256": "e4c7a2a96965839c5627db9757c7237d51116f7d50f3dd8dfc0c3a9604b3da25",
+    "derivedFrom": "Amari_Inniss_ELEVATE_320k.mp3 (ELEVATE_Release_Kit), encoded from the approved master",
+    "approvedMasterWavSha256": "5d13a53b3d72bd25d18d8c23f917027705f592828b4a8ce584015f85936ccd4b"
+   },
+   "art": {
+    "large": "/assets/amari-inniss/elevate/elevate-cover-1200.webp",
+    "small": "/assets/amari-inniss/elevate/elevate-cover-640.webp",
+    "largeSha256": "56cf05940b923fd92cb75c1ad64f3efa2c38b77e2a0b8dfe346bcd7788c8bf5c",
+    "smallSha256": "f45f2543b92a044832a9c480c7ea2dd28bd140d32349e1b2c5d812bbc26068c0",
+    "source": "Amari_Inniss_ELEVATE_DistroKid_Cover_3000x3000.jpg (founder-approved cap cover, signature mole on viewer-left cheek)"
+   },
+   "distribution": {
+    "distributor": "DistroKid",
+    "submitted": "2026-12-06",
+    "storeLinks": "none published until each store link is verified"
+   },
+   "status": "available"
+  },
+  {
+   "id": "fire-under-the-skin",
+   "title": "Fire Under the Skin",
+   "genre": "Roots Reggae / Dub",
+   "realms": [
+    "reggae-soul"
+   ],
+   "kicker": "Early listen",
+   "intro": "Roots reggae with dub in its bones. Turn it up and let it get under the skin.",
+   "audio": {
+    "file": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",
+    "durationSec": 303.4,
+    "sha256": "99a34a887b8c36c21e628dc6911eec0f584dd3d5e4efa846a44994118ce862a7"
+   },
+   "art": {
+    "large": "/assets/amari-inniss/studio/fire-under-the-skin-1200.webp",
+    "small": "/assets/amari-inniss/studio/fire-under-the-skin-640.webp"
+   },
+   "status": "preview",
+   "distribution": {
+    "storeLinks": "none - unreleased"
+   }
+  }
+ ],
+ "studio": [
+  {
+   "id": "fire-under-the-skin",
+   "title": "Fire Under the Skin",
+   "style": "Roots Reggae / Dub",
+   "realm": "reggae-soul",
+   "moods": [
+    "late-night",
+    "love"
+   ],
+   "palette": "reggae",
+   "art": "/assets/amari-inniss/studio/fire-under-the-skin.webp",
+   "audio": {
+    "file": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",
+    "durationSec": 303.4,
+    "sha256": "99a34a887b8c36c21e628dc6911eec0f584dd3d5e4efa846a44994118ce862a7",
+    "url": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3"
+   },
+   "status": "preview"
+  },
+  {
+   "id": "one-pocket-reggae",
+   "title": "One-Pocket Reggae",
+   "style": "Roots Reggae · Instrumental",
+   "realm": "reggae-soul",
+   "moods": [
+    "chill"
+   ],
+   "palette": "reggae",
+   "art": "/assets/amari-inniss/studio/one-pocket-reggae.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/48abe04a-3903-4077-9737-f115496a2d30.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "market-woman",
+   "title": "Market Woman",
+   "style": "Afro-Soul",
+   "realm": "reggae-soul",
+   "moods": [
+    "story",
+    "chill"
+   ],
+   "palette": "reggae",
+   "art": "/assets/amari-inniss/studio/market-woman.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/a3b2fc93-8d32-41c0-919e-ebc529e82b0d.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "my-heart-wears-your-name",
+   "title": "My Heart Wears Your Name",
+   "style": "Bolero / Latin Ballroom",
+   "realm": "reggae-soul",
+   "moods": [
+    "love",
+    "late-night"
+   ],
+   "palette": "rose",
+   "art": "/assets/amari-inniss/studio/my-heart-wears-your-name.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/87dd22de-9fdd-4768-81d1-c92848cad62c.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "black-cake-in-my-carry-on",
+   "title": "Black Cake in My Carry-On",
+   "style": "Afro-Caribbean Pop",
+   "realm": "christmas",
+   "moods": [
+    "celebrate",
+    "story"
+   ],
+   "palette": "christmas",
+   "art": "/assets/amari-inniss/studio/black-cake-in-my-carry-on.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/3f9e76bf-90da-4c40-a880-43b159f9936c.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "twenty-miles-past-the-turnoff",
+   "title": "Twenty Miles Past the Turnoff",
+   "style": "Red Dirt Country",
+   "realm": "country",
+   "moods": [
+    "story"
+   ],
+   "palette": "country",
+   "art": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/0f0e1b2a-33c4-4e33-bfea-aeed22947915.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "back-forty-waltz",
+   "title": "Back Forty Waltz",
+   "style": "Country Waltz",
+   "realm": "country",
+   "moods": [
+    "love",
+    "chill"
+   ],
+   "palette": "country",
+   "art": "/assets/amari-inniss/studio/back-forty-waltz.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/1a63fb6a-ab57-4e2c-843a-3ac7c9f5b977.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "one-more-plate-on-sunday",
+   "title": "One More Plate on Sunday",
+   "style": "Country Ballad",
+   "realm": "country",
+   "moods": [
+    "story",
+    "love"
+   ],
+   "palette": "country",
+   "art": "/assets/amari-inniss/studio/one-more-plate-on-sunday.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/19dbde45-ddd2-4f0e-8edb-1054073cd7f0.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "dont-wave-like-were-fine",
+   "title": "Don't Wave Like We're Fine",
+   "style": "Country-Soul",
+   "realm": "country",
+   "moods": [
+    "story",
+    "late-night"
+   ],
+   "palette": "country",
+   "art": "/assets/amari-inniss/studio/dont-wave-like-were-fine.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/390863bf-96c4-4aed-b88d-9ce067728f9f.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "trouble-dont-start-till-nine",
+   "title": "Trouble Don't Start Till Nine",
+   "style": "Country Swing / Two-Step",
+   "realm": "country",
+   "moods": [
+    "fete",
+    "celebrate"
+   ],
+   "palette": "country",
+   "art": "/assets/amari-inniss/studio/trouble-dont-start-till-nine.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/293c441c-a403-419a-8bda-8b9a0b5ad530.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "yellow-in-the-window",
+   "title": "Yellow in the Window",
+   "style": "Country Ballad",
+   "realm": "country",
+   "moods": [
+    "story",
+    "love"
+   ],
+   "palette": "country",
+   "art": "/assets/amari-inniss/studio/yellow-in-the-window.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/416ff932-5616-4b26-9516-d681132f9ef5.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "text-the-girls",
+   "title": "Text the Girls",
+   "style": "Country-Pop",
+   "realm": "country",
+   "moods": [
+    "fete",
+    "celebrate"
+   ],
+   "palette": "country",
+   "art": "/assets/amari-inniss/studio/text-the-girls.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/9d9f2d62-4a1a-4201-a9a2-830c08ed9bc9.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "fair-warning",
+   "title": "Fair Warning",
+   "style": "Country-Rock Crossover",
+   "realm": "country",
+   "moods": [
+    "fete",
+    "story"
+   ],
+   "palette": "country",
+   "art": "/assets/amari-inniss/studio/fair-warning.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/11e0ff3a-7a28-4c1f-9313-c5f0851d0463.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "paid-in-full-minus-you",
+   "title": "Paid in Full, Minus You",
+   "style": "Hard Trap Rap",
+   "realm": "urban",
+   "moods": [
+    "story",
+    "late-night"
+   ],
+   "palette": "urban",
+   "art": "/assets/amari-inniss/studio/paid-in-full-minus-you.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/621235c1-4444-4b2a-b21d-016e8d3f2d1f.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "cheap-perfume",
+   "title": "Cheap Perfume",
+   "style": "R&B / Drill",
+   "realm": "urban",
+   "moods": [
+    "late-night"
+   ],
+   "palette": "urban",
+   "art": "/assets/amari-inniss/studio/cheap-perfume.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/a25ca50b-0340-471f-9b0f-cf6c9da8b0dc.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "the-other-side-of-your-pillow",
+   "title": "The Other Side of Your Pillow",
+   "style": "Contemporary R&B",
+   "realm": "urban",
+   "moods": [
+    "love",
+    "late-night"
+   ],
+   "palette": "rose",
+   "art": "/assets/amari-inniss/studio/the-other-side-of-your-pillow.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/37816c89-7907-4183-8432-735dca0d96ef.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "call-me-when-the-rain-stops",
+   "title": "Call Me When the Rain Stops",
+   "style": "Alt-R&B / Neo-Soul",
+   "realm": "urban",
+   "moods": [
+    "love",
+    "chill"
+   ],
+   "palette": "rose",
+   "art": "/assets/amari-inniss/studio/call-me-when-the-rain-stops.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/6244cd65-a816-4a27-95ca-19100f3a9425.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "my-boo-rnb",
+   "title": "My Boo (R&B)",
+   "style": "Contemporary R&B",
+   "realm": "urban",
+   "moods": [
+    "love"
+   ],
+   "palette": "rose",
+   "art": "/assets/amari-inniss/studio/my-boo-rnb.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/63099297-5d94-45d7-ac61-f7b3364d80ad.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "my-boo-rap",
+   "title": "My Boo (Rap)",
+   "style": "Freestyle Rap",
+   "realm": "urban",
+   "moods": [
+    "fete",
+    "love"
+   ],
+   "palette": "urban",
+   "art": "/assets/amari-inniss/studio/my-boo-rap.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/d3a51fc6-44b5-42fa-88f6-68f07d3bcf8f.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "this-trini-gyal",
+   "title": "This Trini Gyal",
+   "style": "R&B / Hip-Hop / Soca",
+   "realm": "urban",
+   "moods": [
+    "fete",
+    "celebrate"
+   ],
+   "palette": "soca",
+   "art": "/assets/amari-inniss/studio/this-trini-gyal.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/e0484bb0-5cc8-458f-84e2-053bfd696974.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "trini-gyal-ready-for-you",
+   "title": "Trini Gyal Ready For You",
+   "style": "R&B-Rap with Soca-Reggae Accents",
+   "realm": "urban",
+   "moods": [
+    "fete",
+    "celebrate"
+   ],
+   "palette": "soca",
+   "art": "/assets/amari-inniss/studio/trini-gyal-ready-for-you.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/36c411b3-510d-4711-8c2c-af27cb200eac.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "catch-me-outside",
+   "title": "Catch Me Outside",
+   "style": "R&B / Hip-Hop",
+   "realm": "urban",
+   "moods": [
+    "fete",
+    "late-night"
+   ],
+   "palette": "urban",
+   "art": "/assets/amari-inniss/studio/catch-me-outside.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/bd4a9cae-1fff-4be4-8fd7-dd54ff59c0f4.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "what-a-girl-wants",
+   "title": "What a Girl Wants",
+   "style": "Hip-Hop / Rap",
+   "realm": "urban",
+   "moods": [
+    "celebrate",
+    "story"
+   ],
+   "palette": "urban",
+   "art": "/assets/amari-inniss/studio/what-a-girl-wants.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/0277d693-dc2d-4800-91b2-e8631a6b016a.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "what-we-want-instrumental",
+   "title": "What We Want (Instrumental)",
+   "style": "Hip-Hop Instrumental",
+   "realm": "urban",
+   "moods": [
+    "chill",
+    "late-night"
+   ],
+   "palette": "urban",
+   "art": "/assets/amari-inniss/studio/what-we-want-instrumental.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/0b92b60c-b86d-4624-8d22-779f1dda66fd.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "main-character",
+   "title": "Main Character",
+   "style": "Cinematic Hip-Hop / Club Bounce",
+   "realm": "urban",
+   "moods": [
+    "celebrate",
+    "fete"
+   ],
+   "palette": "urban",
+   "art": "/assets/amari-inniss/studio/main-character.webp",
+   "audio": {
+    "url": "https://cdn1.suno.ai/72212013-1dbe-44e9-a913-908a45a42bad.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07. Replace with FTN-hosted masters after Suno downloads open (Dec 25)."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "1990-we-free",
+   "title": "1990 (We Free)",
+   "style": "Hard Power Soca",
+   "realm": "soca-carnival",
+   "moods": [
+    "fete",
+    "celebrate"
+   ],
+   "palette": "soca",
+   "audio": {
+    "url": "https://cdn1.suno.ai/0c203618-2e70-4d36-ac60-6c598705b7ad.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "bat-in-yuh-crease",
+   "title": "Bat in Yuh Crease",
+   "style": "Trini Soca",
+   "realm": "soca-carnival",
+   "moods": [
+    "fete",
+    "celebrate"
+   ],
+   "palette": "soca",
+   "audio": {
+    "url": "https://cdn1.suno.ai/6b068d7c-3312-46cd-a488-a7ef884abccb.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "christmas-by-granny",
+   "title": "Christmas by Granny",
+   "style": "Soca / Carnival Christmas",
+   "realm": "christmas",
+   "moods": [
+    "celebrate",
+    "story"
+   ],
+   "palette": "christmas",
+   "audio": {
+    "url": "https://cdn1.suno.ai/893f3a63-1430-4433-a326-f2f80953abb9.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "sunshine-this-christmas",
+   "title": "Sunshine This Christmas",
+   "style": "Caribbean Soul / Soca",
+   "realm": "christmas",
+   "moods": [
+    "celebrate",
+    "love"
+   ],
+   "palette": "christmas",
+   "audio": {
+    "url": "https://cdn1.suno.ai/d158a0f5-2cde-469b-a947-88bfafc17733.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "christmas-come-home",
+   "title": "Christmas Come Home",
+   "style": "Soca Parang",
+   "realm": "christmas",
+   "moods": [
+    "story",
+    "celebrate"
+   ],
+   "palette": "christmas",
+   "audio": {
+    "url": "https://cdn1.suno.ai/9acd5717-b6ef-4fd1-89e9-8be910509061.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "1157-fresh-lyrics",
+   "title": "11:57 (Fresh Lyrics)",
+   "style": "Trinidadian R&B / Caribbean Soul",
+   "realm": "new-year",
+   "moods": [
+    "love",
+    "late-night"
+   ],
+   "palette": "newyear",
+   "audio": {
+    "url": "https://cdn1.suno.ai/43c31e02-ece4-4d24-a8d9-10cb08491504.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "1157-ballad",
+   "title": "11:57 (Ballad)",
+   "style": "R&B Ballad / Reggae",
+   "realm": "new-year",
+   "moods": [
+    "love",
+    "late-night"
+   ],
+   "palette": "newyear",
+   "audio": {
+    "url": "https://cdn1.suno.ai/d13c9281-8966-4583-97c0-ef5730f085f7.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "midnight-auld-lang-syne",
+   "title": "00:00 (Auld Lang Syne)",
+   "style": "Groovy Soca",
+   "realm": "new-year",
+   "moods": [
+    "celebrate",
+    "fete"
+   ],
+   "palette": "newyear",
+   "audio": {
+    "url": "https://cdn1.suno.ai/6bb1c884-c1d2-45dc-bbe3-ffe50fbe33b4.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  },
+  {
+   "id": "new-year-song",
+   "title": "New Year Song",
+   "style": "Soca / Folk / Party",
+   "realm": "new-year",
+   "moods": [
+    "celebrate",
+    "fete"
+   ],
+   "palette": "newyear",
+   "audio": {
+    "url": "https://cdn1.suno.ai/418d641b-c8cb-409a-9837-b46d28eda16c.mp3",
+    "host": "suno-cdn",
+    "note": "Hot-linked Suno CDN audio behind the on-site player. Founder-approved 2026-12-07."
+   },
+   "status": "preview"
+  }
+ ]
 }
