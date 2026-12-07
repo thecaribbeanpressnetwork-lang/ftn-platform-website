@@ -50,4 +50,6 @@ for (const f of [path.join(connect, 'index.html'), path.join(mayor, 'index.html'
   const t = fs.readFileSync(f, 'utf8');
   if (!/name="robots"/.test(t)) fs.writeFileSync(f, t.replace('<head>', '<head>\n  <meta name="robots" content="noindex, nofollow" />'));
 }
+// The Mayor's executive dashboard is not a public citizen service: no public page links to it.
+fs.writeFileSync(path.join(connect, 'index.html'), fs.readFileSync(path.join(connect, 'index.html'), 'utf8').replace(/\s*<a class="mayor-entry" href="\/sando\/mayor\/">[\s\S]*?<\/a>\n/, '\n'));
 console.log(`embedded: ${n} patches; connect=${fs.readdirSync(connect).length} entries, mayor=${fs.readdirSync(mayor).length} entries`);

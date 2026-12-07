@@ -1,0 +1,145 @@
+{
+  "updated": "2026-12-07",
+  "entries": [
+    {
+      "id": "city-hall",
+      "name": "San Fernando City Hall",
+      "category": "Civic",
+      "area": "San Fernando",
+      "address": "Harris Promenade, San Fernando",
+      "phone": "868-652-2543",
+      "tel": "+18686522543",
+      "web": "https://rdlg.gov.tt/municipal-corporations/san-fernando-city-corporation/",
+      "source": "Ministry of Rural Development and Local Government",
+      "checked": "2026-12-07",
+      "note": "Main line from the Ministry contact listing."
+    },
+    {
+      "id": "naparima-bowl",
+      "name": "Naparima Bowl",
+      "category": "Culture",
+      "area": "Paradise Pasture",
+      "address": "19 Paradise Pastures, San Fernando",
+      "web": "https://visittrinidad.tt/attractions/naparima-bowl",
+      "source": "Visit Trinidad (tourism listing); Naparima Bowl Act, Ch. 40:51",
+      "checked": "2026-12-07",
+      "lat": 10.2765,
+      "lng": -61.4688,
+      "note": "Concert hall used for cultural shows, concerts and festivals. Pin position from a published map reference; confirm on site."
+    },
+    {
+      "id": "skinner-park",
+      "name": "Skinner Park",
+      "category": "Sport and recreation",
+      "area": "San Fernando",
+      "address": "Corner Kirton-Rienzi Highway and Cipero Street, San Fernando",
+      "web": "https://worldstadia.com/skinner-park.html",
+      "source": "World Stadia; Newsday and Office of the Prime Minister reports of the 2023 handover",
+      "checked": "2026-12-07",
+      "note": "Refurbished multi-purpose park; host of cultural and sporting events. Check event notices before travelling."
+    },
+    {
+      "id": "naparima-college",
+      "name": "Naparima College",
+      "category": "Education",
+      "area": "Paradise Pasture",
+      "address": "Lute Drive, Paradise Pasture, San Fernando",
+      "web": "http://naparimacollege.org",
+      "source": "Wikipedia (address and coordinates); school website",
+      "checked": "2026-12-07",
+      "lat": 10.275228,
+      "lng": -61.469117,
+      "note": "Public secondary school for boys, founded 1894."
+    },
+    {
+      "id": "naparima-girls",
+      "name": "Naparima Girls’ High School",
+      "category": "Education",
+      "area": "La Pique",
+      "address": "4 La Pique Road, San Fernando",
+      "web": "https://naparimagirls.edu.tt",
+      "source": "School website; Wikipedia; position from OpenStreetMap",
+      "checked": "2026-12-07",
+      "lat": 10.2806904,
+      "lng": -61.4612939,
+      "note": "Government-assisted Presbyterian secondary school for girls, founded 1912."
+    },
+    {
+      "id": "sf-general",
+      "name": "San Fernando General / Teaching Hospital",
+      "category": "Health",
+      "area": "Paradise Pasture",
+      "address": "Paradise Pasture, Independence Avenue, San Fernando",
+      "web": "https://health.gov.tt/health-facilities",
+      "source": "South-West Regional Health Authority listing",
+      "checked": "2026-12-07",
+      "note": "Public hospital. Medical emergency: call 811."
+    },
+    {
+      "id": "marabella-hc",
+      "name": "Marabella Health Centre",
+      "category": "Health",
+      "area": "Marabella",
+      "address": "Marabella",
+      "web": "https://health.gov.tt/health-facilities",
+      "source": "Ministry of Health facilities listing",
+      "checked": "2026-12-07",
+      "note": "Public health centre. Confirm clinic schedules before visiting."
+    },
+    {
+      "id": "pleasantville-hc",
+      "name": "Pleasantville Health Centre",
+      "category": "Health",
+      "area": "Pleasantville",
+      "address": "Pleasantville",
+      "web": "https://health.gov.tt/health-facilities",
+      "source": "Ministry of Health facilities listing",
+      "checked": "2026-12-07",
+      "note": "Public health centre. Confirm clinic schedules before visiting."
+    },
+    {
+      "id": "royal-hotel",
+      "name": "The Royal Hotel",
+      "category": "Accommodation",
+      "area": "San Fernando",
+      "address": "38 Royal Road, San Fernando",
+      "web": "https://www.expedia.com/Gulf-City-Mall.d553248621593167043.Vacation-Attraction",
+      "source": "Travel-site listing (address only); contact the hotel for rates and availability",
+      "checked": "2026-12-07",
+      "note": "Address from a travel listing. Phone and hours not verified."
+    },
+    {
+      "id": "tradewinds",
+      "name": "Tradewinds Hotel",
+      "category": "Accommodation",
+      "area": "San Fernando",
+      "address": "36-40 London Street, San Fernando",
+      "web": "https://www.expedia.com/Gulf-City-Mall.d553248621593167043.Vacation-Attraction",
+      "source": "Travel-site listing (address only); contact the hotel for rates and availability",
+      "checked": "2026-12-07",
+      "note": "Address from a travel listing. Phone and hours not verified."
+    },
+    {
+      "id": "massy-marabella",
+      "name": "Massy Stores Marabella",
+      "category": "Retail and groceries",
+      "area": "Marabella",
+      "address": "Union Park West, Marabella",
+      "web": "https://massystorestt.com/contact-us/",
+      "source": "Business website listing",
+      "checked": "2026-12-07",
+      "note": "Check the business site for current contact details and hours."
+    },
+    {
+      "id": "federal-tyre",
+      "name": "Federal Tyre Service",
+      "category": "Automotive",
+      "area": "San Fernando and Marabella",
+      "address": "Branches in San Fernando and Marabella",
+      "web": "https://federaltt.com/",
+      "source": "Business website listing",
+      "checked": "2026-12-07",
+      "note": "Check the business site for branch addresses and hours."
+    }
+  ]
+}

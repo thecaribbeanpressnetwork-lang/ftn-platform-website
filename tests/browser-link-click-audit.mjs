@@ -32,7 +32,7 @@ function normalizeHref(href, sourceUrl) {
   const raw = href.trim();
   if (!raw) return null;
   if (/^(javascript:|data:|blob:)/i.test(raw)) return { kind: 'unsafe', raw };
-  if (/^(mailto:|tel:)/i.test(raw)) return { kind: 'protocol', raw };
+  if (/^(mailto:|tel:|sms:)/i.test(raw)) return { kind: 'protocol', raw };
   try { return { kind: 'url', raw, url: new URL(raw, sourceUrl) }; }
   catch { return { kind: 'invalid', raw }; }
 }
@@ -43,6 +43,8 @@ function validProtocol(raw) {
     const payload = raw.slice(7).trim();
     return payload.length > 0 && (/^[^?\s]+/.test(payload) || /^\?[^\s]+/.test(payload));
   }
+  // sms: accepts only a plain phone number (digits, +, spaces, hyphens, parentheses) with an optional ?body= / &body= query; anything else is rejected.
+  if (/^sms:/i.test(raw)) return /^sms:\+?[0-9][0-9 ()\-.]{4,24}(?:[?&;]body=[^\s]*)?$/i.test(raw);
   return false;
 }
 

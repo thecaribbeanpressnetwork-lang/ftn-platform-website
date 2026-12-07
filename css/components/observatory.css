@@ -972,3 +972,6 @@ body.density-observatory .indicator-card__value {
     top: 130px;
   }
 }
+
+/* What-changed radar (moved from a JS-injected <style> in observatory-functional.js) */
+.obs-radar{margin-top:22px;padding:18px;border:1px solid #d7d9de;border-radius:16px;background:#fff}.obs-radar-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.obs-radar-list{display:grid;gap:6px}.obs-radar-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px;border-radius:8px;background:#f5f6f8}.obs-radar-row strong{font-size:12px}.obs-radar-row span{font-weight:900}.obs-radar-note{font-size:10px;color:#707782}@media(max-width:850px){.obs-radar-grid{grid-template-columns:1fr}}

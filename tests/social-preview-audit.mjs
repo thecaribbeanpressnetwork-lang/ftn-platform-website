@@ -27,12 +27,15 @@ for (const path of walk(root)) {
     return matches[0].content;
   };
   for (const key of ['og:title', 'og:description', 'twitter:title', 'twitter:description']) value(key);
-  assert.equal(value('og:image'), image);
-  assert.equal(value('og:image:secure_url'), image);
+  // A page may append a cache-busting `?v=YYYYMMDD[.n]` so crawlers (WhatsApp) refetch a changed
+  // card; the path must stay the approved asset and every image tag must carry the same URL.
+  const pageImage = value('og:image');
+  assert(pageImage === image || new RegExp(`^${image.replace(/[.]/g, '\\.')}\\?v=\\d{8}(\\.\\d+)?$`).test(pageImage), `${path}: og:image is not the approved card (optionally ?v=-versioned)`);
+  assert.equal(value('og:image:secure_url'), pageImage);
   assert.equal(value('og:image:type'), 'image/jpeg');
   assert.equal(value('og:image:width'), '1200');
   assert.equal(value('og:image:height'), '630');
-  assert.equal(value('twitter:image'), image);
+  assert.equal(value('twitter:image'), pageImage);
   assert.equal(value('twitter:card'), 'summary_large_image');
   assert.equal(value('og:image:alt'), 'FTN Platform — The Caribbean Ecosystem');
   assert.equal(value('twitter:image:alt'), 'FTN Platform — The Caribbean Ecosystem');
@@ -41,7 +44,8 @@ for (const path of walk(root)) {
   assert.equal(value('og:url'), canonical[1], `${path}: canonical/OG URL mismatch`);
   assert.equal(new URL(canonical[1]).origin, origin);
   if (path === resolve(root, 'index.html')) {
-    assert.equal(value('og:title'), 'The Caribbean Ecosystem | FTN Platform');
+    assert.equal(value('og:title'), 'FTN Platform | The Caribbean Ecosystem');
+    assert.equal(head.match(/<title>([^<]*)<\/title>/)[1], value('og:title'), 'homepage <title> must match og:title');
     assert.equal(value('og:description'), value('twitter:description'));
     assert.equal(canonical[1], `${origin}/`);
   }

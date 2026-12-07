@@ -1,0 +1,73 @@
+{
+  "note": "Names taken from official district titles; boundaries not asserted.",
+  "communities": [
+    [
+      "Cocoyea",
+      "cocoyea-tarouba"
+    ],
+    [
+      "Tarouba",
+      "cocoyea-tarouba"
+    ],
+    [
+      "Les Efforts East",
+      "les-efforts-east-cipero"
+    ],
+    [
+      "Cipero",
+      "les-efforts-east-cipero"
+    ],
+    [
+      "Les Efforts West",
+      "les-efforts-west-la-romaine"
+    ],
+    [
+      "La Romaine",
+      "les-efforts-west-la-romaine"
+    ],
+    [
+      "Marabella East",
+      "marabella-east"
+    ],
+    [
+      "Marabella South",
+      "marabella-south-vistabella"
+    ],
+    [
+      "Vistabella",
+      "marabella-south-vistabella"
+    ],
+    [
+      "Marabella West",
+      "marabella-west"
+    ],
+    [
+      "Mon Repos",
+      "mon-repos-navet"
+    ],
+    [
+      "Navet",
+      "mon-repos-navet"
+    ],
+    [
+      "Pleasantville",
+      "pleasantville"
+    ],
+    [
+      "Springvale",
+      "springvale-paradise"
+    ],
+    [
+      "Paradise",
+      "springvale-paradise"
+    ],
+    [
+      "Marabella",
+      "marabella-east|marabella-south-vistabella|marabella-west"
+    ],
+    [
+      "Les Efforts",
+      "les-efforts-east-cipero|les-efforts-west-la-romaine"
+    ]
+  ]
+}

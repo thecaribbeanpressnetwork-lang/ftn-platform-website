@@ -41,6 +41,7 @@ export const ADMIN_ROUTES = [
 // registry entry and belongs here instead.
 export const OTHER_APPLICATION_ROUTES = [
   { path: '/community-connect/app', match: 'prefix', reason: 'Mount path for the separate, protected Community Connect application (its own repo/deployment, not this one). This repo never modifies that application\'s source -- but this service worker still must never cache its authenticated responses.' },
+  { path: '/doors', match: 'prefix', reason: 'Mount path for Once Upon a Door, an isolated application in its own Cloudflare project (registry legalNotices: "separate Cloudflare project once-upon-a-door"). It has PayPal checkout and device restore codes, so its responses must never enter this site\'s public cache. Already excluded in the deployed service worker; recorded here so the generated policy matches.' },
 ];
 
 // Caching-only exclusions: not tied to any specific product, account state or admin capability --
