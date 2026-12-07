@@ -3,10 +3,8 @@
   "generated": "2026-12-06",
   "artist": {
     "name": "Amari Inniss",
-    "kind": "Digital artist, human-directed",
     "label": "Boss Entertainment TT",
     "territory": "Trinidad & Tobago",
-    "disclosure": "Amari Inniss is a digital artist created and directed by humans at Boss Entertainment TT. She does not perform at live events.",
     "spotifyArtistId": "0r7rIsN7L5i8afTxverExe",
     "spotify": "https://open.spotify.com/artist/0r7rIsN7L5i8afTxverExe",
     "social": {
@@ -14,8 +12,7 @@
       "tiktok": "https://www.tiktok.com/@amariinniss2027",
       "youtube": "https://www.youtube.com/@Amari-Inniss",
       "facebook": "https://www.facebook.com/profile.php?id=61594664976872"
-    },
-    "disclosureFirstPerson": "I'm a digital artist, brought to life through the imagination, creativity and direction of my human team at Boss Entertainment TT. I don't perform at live events."
+    }
   },
   "streaming": {
     "appleMusic": {

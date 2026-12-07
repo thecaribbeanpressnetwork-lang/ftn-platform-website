@@ -28,8 +28,7 @@ const playerBar = `<aside id="uPlayer" class="u-player" aria-label="Amari player
 <div class="u-player__seek"><label class="sr-only" for="upSeek">Track position</label><input id="upSeek" type="range" min="0" max="1000" value="0" step="1"><span id="upTime">0:00 / 0:00</span></div>
 <p id="upStatus" class="sr-only" role="status" aria-live="polite"></p></aside><audio id="upAudio" preload="none"></audio>`;
 const scripts = `<script src="/js/analytics.js?v=${V}" defer></script><script src="/js/amari-universe.js?v=${V}" defer></script><script src="/js/amari-universe-player.js?v=${V}" defer></script>`;
-const footer = `<footer class="footer"><div class="wrap footer__in"><div>Amari Inniss · Trinidad &amp; Tobago · © 2026 Boss Entertainment TT / ReggaeAI</div>
-<div>${esc(cat.artist.disclosureFirstPerson)}</div></div></footer>`;
+const footer = `<footer class="footer"><div class="wrap footer__in"><div>Amari Inniss · Trinidad &amp; Tobago · © 2026 Boss Entertainment TT / ReggaeAI</div></div></footer>`;
 
 function page({ path, title, desc, body, ld }) {
   const url = `https://ftnplatform.org${path}`;
@@ -111,7 +110,7 @@ page({ path: '/amari-inniss/videos/', title: 'My Videos | Amari Inniss', desc: '
 <a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a></p>
 <p class="u-note">I'll add individual videos here once each one has been checked.</p></section>` });
 // About
-page({ path: '/amari-inniss/about/', title: 'About Me | Amari Inniss, Digital Artist from Trinidad & Tobago', desc: "I'm Amari Inniss, a digital artist from Trinidad & Tobago, brought to life through the creativity and direction of my human team at Boss Entertainment TT.",
+page({ path: '/amari-inniss/about/', title: 'About Me | Amari Inniss', desc: "I'm Amari Inniss from Trinidad & Tobago. Get to know me, find my official channels and reach my team.",
   body: `<header class="u-hero wrap u-world u-world--about"><p class="kicker">About me</p><h1>About Me</h1><p class="lede">I'm Amari Inniss. Trinidad and Tobago is at the heart of everything I create, but my music has no borders.</p></header>
 <section class="wrap u-section u-about"><p>I move between worlds: Soca, Reggae, Country, Hip-Hop, R&amp;B and whatever else inspires me. I don't believe creativity should live inside a box.</p>
 <p>I'm a digital artist, brought to life through the imagination, creativity and direction of my human team at Boss Entertainment TT. I don't have live concerts, meet-and-greets or appearances. If anything is ever scheduled, you'll hear about it first on my official channels.</p>
@@ -122,9 +121,9 @@ page({ path: '/amari-inniss/about/', title: 'About Me | Amari Inniss, Digital Ar
 <h2 class="u-sub" id="follow">Follow Me</h2>
 <p class="actions"><a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a><a class="btn btn--ghost" href="${cat.artist.social.youtube}" rel="noopener">YouTube</a><a class="btn btn--ghost" href="${cat.artist.social.facebook}" rel="noopener">Facebook</a><a class="btn btn--ghost" href="${cat.artist.spotify}" rel="noopener">Spotify</a></p>
 <h2 class="u-sub" id="contact">Contact My Team</h2>
-<p>My human team at Boss Entertainment TT handles bookings, licensing, press and radio. <a href="/amari-inniss/#epk">Press &amp; DJ information</a> has the full details.</p>
+<p>My team at Boss Entertainment TT handles bookings, licensing, press and radio. <a href="/amari-inniss/#epk">Press &amp; DJ information</a> has the full details.</p>
 <p>Label and sync: <a href="mailto:reggaeitt@gmail.com">reggaeitt@gmail.com</a> · Me and my team: <a href="mailto:amariinniss2027@gmail.com">amariinniss2027@gmail.com</a></p></section>`,
-  ld: { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Amari Inniss', url: 'https://ftnplatform.org/amari-inniss/', description: cat.artist.disclosure, sameAs: Object.values(cat.artist.social).concat(cat.artist.spotify) } });
+  ld: { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Amari Inniss', url: 'https://ftnplatform.org/amari-inniss/', description: 'Amari Inniss is a Trinidad and Tobago artist on Boss Entertainment TT.', sameAs: Object.values(cat.artist.social).concat(cat.artist.spotify) } });
 
 // Home block (between markers in amari-inniss/index.html)
 const home = `<!-- universe:start -->
