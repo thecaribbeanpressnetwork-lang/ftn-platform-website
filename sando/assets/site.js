@@ -111,12 +111,18 @@
     [q, c, a].forEach(el => el.addEventListener('input', run)); run();
     const mapEl = $('#map');
     if (mapEl && window.L) {
-      const map = L.map(mapEl, { scrollWheelZoom: false }).setView([10.2796, -61.4687], 14);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(map);
+      const map = L.map(mapEl, { minZoom: 12, maxZoom: 18, scrollWheelZoom: false }).setView([10.2785, -61.4650], 15);
+      const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      // If the primary tile server fails or is blocked, fall back to a second open basemap built on the same OSM data.
+      let errs = 0, ok = 0, swapped = false;
+      osm.on('tileload', () => { ok++; });
+      osm.on('tileerror', () => { errs++; if (!swapped && errs >= 4 && ok === 0) { swapped = true; map.removeLayer(osm); L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map); } });
       const pts = data.filter(d => typeof d.lat === 'number' && typeof d.lng === 'number');
       pts.forEach(d => { const m = L.marker([d.lat, d.lng], { title: d.name, alt: d.name }).addTo(map); const p = document.createElement('div'); const b = document.createElement('strong'); b.textContent = d.name; p.append(b, document.createElement('br'), document.createTextNode(d.address)); m.bindPopup(p); });
-      if (pts.length > 1) map.fitBounds(pts.map(d => [d.lat, d.lng]), { padding: [30, 30], maxZoom: 16 });
-    } else if (mapEl) mapEl.textContent = 'The map could not load. Use the “Find on map” links on each listing.';
+      // Keyboard and touch: Leaflet supplies two-finger zoom, drag and +/- keys; a click activates wheel zoom.
+      map.on('focus', () => map.scrollWheelZoom.enable()); map.on('blur', () => map.scrollWheelZoom.disable());
+      setTimeout(() => map.invalidateSize(), 300);
+    } else if (mapEl) mapEl.textContent = 'The map could not load. Use the “Open full map” link below.';
   }
 
   // Community finder

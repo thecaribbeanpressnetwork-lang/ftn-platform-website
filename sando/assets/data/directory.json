@@ -58,8 +58,10 @@
       "area": "La Pique",
       "address": "4 La Pique Road, San Fernando",
       "web": "https://naparimagirls.edu.tt",
-      "source": "School website; Wikipedia",
+      "source": "School website; Wikipedia; position from OpenStreetMap",
       "checked": "2026-12-07",
+      "lat": 10.2806904,
+      "lng": -61.4612939,
       "note": "Government-assisted Presbyterian secondary school for girls, founded 1912."
     },
     {

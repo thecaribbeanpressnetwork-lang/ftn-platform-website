@@ -32,7 +32,7 @@ const manifest = {
   schema: 'ftn.provenance-manifest/v1',
   project: 'FTN ibis',
   shortName: 'ibis',
-  steward: 'Ricardo Gill',
+  steward: 'Ricardo Antoine',
   canonicalUrl: 'https://ftnplatform.org/ibis/',
   generatedAt: new Date().toISOString(),
   releaseCommit: process.env.GIT_COMMIT || null,
