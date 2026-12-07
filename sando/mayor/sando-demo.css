@@ -97,3 +97,17 @@ svg.map{width:100%;height:auto;display:block;max-height:70vh}
 .rep-card .btn{margin:4px 6px 0 0}
 @media (max-width:480px){.reps-areas li{grid-template-columns:36px minmax(0,1fr) auto}.reps-areas li svg{grid-column:2 / 4;order:5}.rep-card{flex-direction:column}}
 .foot-brand{display:flex;align-items:center;gap:10px;margin:0 0 6px;color:var(--text)}.foot-brand img{flex:0 0 auto}
+
+/* Action list and scenarios */
+.picklist .pick{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.picklist .pick input{margin-top:4px;width:20px;height:20px;flex:0 0 auto}
+.picklist .meta,.brief-group .meta{display:block;color:var(--muted);font-size:13px}
+.brief-group{border-top:1px solid var(--line);padding:12px 0}
+.brief-group header{display:flex;gap:12px;align-items:center}
+.brief-group h3{margin:0;font-size:16px}
+.brief-group .items{padding-left:20px;display:grid;gap:10px}
+.agency{display:block;font-size:13px}.agency small{display:block;color:var(--muted)}
+textarea{width:100%;min-height:64px;font:inherit;color:var(--text);background:#0b0b0b;border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box}
+.headline{font-size:17px;font-weight:600}
+.scn{width:100%;border-collapse:collapse;margin:12px 0}.scn th,.scn td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+@media print{.top,.tabs,.tour,.filters,.no-print,.foot .note,#demoNotice,.picklist,.btn{display:none!important}body{background:#fff;color:#000}.card,.brief-group{border-color:#999;background:#fff;color:#000}.grid.split{display:block}.agency a{color:#000}}

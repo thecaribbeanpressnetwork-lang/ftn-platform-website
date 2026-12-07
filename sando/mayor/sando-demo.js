@@ -4,13 +4,15 @@
   "use strict";
   const Core = window.SandoDemoCore;
   const Reps = window.SandoRepresentatives;
+  const Actions = window.SandoActions;
+  const Scn = window.SandoScenarios;
   let storage = null;
   try { storage = window.localStorage; storage.getItem("sando_demo_probe"); } catch (e) { storage = null; }
   const demo = Core.create({ storage: storage || undefined });
   const $ = (s, el) => (el || document).querySelector(s);
   const main = $("#main");
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const S = { tab: "overview", selected: null, filters: { days: "", severity: "", areaId: "", category: "", status: "" }, mapOpenOnly: true, msg: null };
+  const S = { tab: "overview", selected: null, filters: { days: "", severity: "", areaId: "", category: "", status: "" }, mapOpenOnly: true, msg: null, sel: new Set(), notes: {}, cover: "", aSev: "", aArea: "", scn: { id: "heavy-rain", capacity: 8, areaId: "pleasantville", threshold: 5 } };
   const SEV_COLOR = { low: "#7fd1a6", medium: "#e0894b", high: "#ff7a6b", critical: "#e10613" };
   const label = (s) => String(s).replace("-", " ");
   const when = (iso) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
@@ -180,6 +182,60 @@
       <p class="note mt">Photographs are used with the founder's recorded clearance; the original photographer is not established and any photo is removed on request. <a href="${esc(Reps.creditsUrl)}" target="_blank" rel="noopener noreferrer">Photo credits and sources</a>.</p>`;
   }
 
+  function selectedReports() { return demo.reports().filter((r) => S.sel.has(r.id) && r.status !== "resolved"); }
+  function actionGroups() { return Actions.buildGroups(selectedReports(), demo.area, repOf, Date.now()); }
+
+  function actionsView() {
+    const pool = demo.filtered({ severity: S.aSev, areaId: S.aArea }).filter((r) => r.status !== "resolved")
+      .sort((a, b) => Core.SEVERITIES.indexOf(b.severity) - Core.SEVERITIES.indexOf(a.severity) || Date.parse(a.createdAt) - Date.parse(b.createdAt));
+    const groups = actionGroups();
+    const rowHtml = (r) => { const ag = Actions.suggestAgency(r.category).primary; return `<li><label class="pick"><input type="checkbox" data-sel="${esc(r.id)}"${S.sel.has(r.id) ? " checked" : ""}> <span><strong>${esc(r.title)}</strong> ${sev(r.severity)} ${st(r.status)}<span class="meta">${repChip(r.areaId, 22)} &middot; ${esc(demo.area(r.areaId).name)} &middot; suggested: ${esc(ag.name)}</span></span></label></li>`; };
+    return `
+      <p class="note">Choose the reports to act on. Each councillor gets a brief with a suggested responsible body for every case. Nothing is sent from here: you copy, print or open an email draft in your own mail program. Reporter names and contact details are never included.</p>
+      <div class="filters">
+        <label>Area<select data-a="aArea">${areaOpts(S.aArea, "All areas")}</select></label>
+        <label>Severity<select data-a="aSev">${sevOpts(S.aSev, "All severities")}</select></label>
+        <button class="btn sec" type="button" data-sel-urgent>Select all high and critical</button>
+        <button class="btn ghost" type="button" data-sel-clear>Clear selection</button>
+      </div>
+      ${S.msg ? `<p class="msg ${S.msg.ok ? "ok" : "err"}" role="status">${esc(S.msg.text)}</p>` : ""}
+      <div class="grid split">
+        <section class="card"><h2>Open reports (${pool.length})</h2><ul class="list picklist" aria-label="Open reports">${pool.slice(0, 80).map(rowHtml).join("") || "<li class=\"note\">No open reports match.</li>"}</ul></section>
+        <section class="card actionlist"><h2>Action list <span class="note">${S.sel.size} selected</span></h2>
+          <label>Cover note for every brief (optional)<textarea data-cover maxlength="400" placeholder="e.g. Please report back on progress by Friday.">${esc(S.cover)}</textarea></label>
+          ${groups.length ? groups.map((g) => groupHtml(g)).join("") : "<p class=\"note\">Select reports on the left to build each councillor's brief.</p>"}
+          ${groups.length ? `<button class="btn" type="button" data-print>Print all briefs / save as PDF</button>` : ""}
+        </section>
+      </div>`;
+  }
+  function groupHtml(g) {
+    const key = g.key;
+    return `<article class="brief-group"><header>${g.rep ? Reps.photo(g.rep, 44) : ""}<div><h3>${esc(g.rep ? g.rep.name : "No councillor matched")}</h3><p class="note">${esc(g.rep ? g.rep.role : "")} &middot; ${g.items.length} case${g.items.length === 1 ? "" : "s"}</p></div></header>
+      <ol class="items">${g.items.map((it) => `<li><strong>${esc(it.title)}</strong> ${sev(it.severity)} <span class="meta">${esc(it.id)} &middot; ${esc(it.area)}${it.landmark ? " &middot; " + esc(it.landmark) : ""} &middot; open ${it.ageDays} d &middot; ${it.confirmations} confirmations</span>
+        <span class="agency">Suggested: <a href="${esc(it.agency.url)}" target="_blank" rel="noopener noreferrer">${esc(it.agency.name)}</a>${it.alternate ? ` or <a href="${esc(it.alternate.url)}" target="_blank" rel="noopener noreferrer">${esc(it.alternate.name)}</a>` : ""}<small>${esc(it.why)}</small></span></li>`).join("")}</ol>
+      <label class="no-print">Your note to this councillor<textarea data-note="${esc(key)}" maxlength="400" placeholder="Anything this councillor should know or do.">${esc(S.notes[key] || "")}</textarea></label>
+      <div class="actions no-print"><button class="btn sec" type="button" data-copy="${esc(key)}">Copy brief</button><button class="btn sec" type="button" data-mail="${esc(key)}">Open email draft</button></div></article>`;
+  }
+  function briefText(key) { const g = actionGroups().find((x) => x.key === key); return g ? { g, text: Actions.composeText(g, S.notes[key], S.cover, Date.now()) } : null; }
+
+  function scenariosView() {
+    const sc = S.scn, def = Scn.SCENARIOS.find((x) => x.id === sc.id);
+    const result = Scn.run(sc.id, demo.reports(), sc, (id) => demo.area(id).name);
+    const param = def.param === "capacity" ? `<label>Cases cleared per week<input type="number" min="1" max="60" data-sc="capacity" value="${esc(sc.capacity)}"></label>`
+      : def.param === "area" ? `<label>Event area<select data-sc="areaId">${areaOpts(sc.areaId)}</select></label>`
+      : def.param === "threshold" ? `<label>Confirmations at least<input type="number" min="1" max="50" data-sc="threshold" value="${esc(sc.threshold)}"></label>` : "";
+    const t = result.table;
+    return `<p class="note">Planning aids that run on the reports in this workspace. They are rules-based projections with stated assumptions, not forecasts, and they never create new reports.</p>
+      <div class="filters"><label>Scenario<select data-sc="id">${options(Scn.SCENARIOS.map((x) => ({ value: x.id, text: x.label })), sc.id)}</select></label>${param}</div>
+      <section class="card"><h2>${esc(def.label)}</h2><p class="note">${esc(def.blurb)}</p><p class="headline">${esc(result.headline)}</p>
+        <div class="grid tiles">${result.metrics.map(([l, v]) => `<div class="card tile"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join("")}</div>
+        ${t.rows.length ? `<table class="scn"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "<p class=\"note\">Nothing in scope right now.</p>"}
+        <h3>Assumptions</h3><ul>${result.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+        ${t.reportIds && t.reportIds.length ? `<button class="btn sec" type="button" data-sel-ids="${esc(t.reportIds.join(","))}">Add these cases to the action list</button>` : ""}
+        ${t.areaIds && t.areaIds.length ? `<button class="btn sec" type="button" data-sel-areas="${esc(t.areaIds.join(","))}" data-sel-cat="${esc(sc.id)}">Add open urgent cases in these areas to the action list</button>` : ""}
+      </section>`;
+  }
+
   function briefView() {
     const b = demo.brief({ days: S.filters.days ? Number(S.filters.days) : 0 });
     return `<section class="card brief"><h2>${esc(b.title)}</h2><p class="note">Generated ${new Date(b.generatedAt).toLocaleString()}</p>
@@ -192,15 +248,28 @@
 
   function render() {
     document.querySelectorAll(".tabs [role=tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === S.tab)));
-    main.innerHTML = ({ overview, map: mapView, reports: reportsView, reps: repsView, report: reportForm, brief: briefView }[S.tab])();
+    main.innerHTML = ({ overview, map: mapView, reports: reportsView, actions: actionsView, scenarios: scenariosView, reps: repsView, report: reportForm, brief: briefView }[S.tab])();
   }
   function go(tab, focus) { $("#demoNotice").textContent = ""; S.tab = tab; S.msg = null; render(); if (focus !== false) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); } }
 
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-rep-area],[data-tab],[data-go],[data-priority-case],[data-id],[data-act],[data-confirm],[data-print],#resetBtn,#tourBtn");
+    const t = e.target.closest("[data-sel-urgent],[data-sel-clear],[data-sel-ids],[data-sel-areas],[data-copy],[data-mail],[data-rep-area],[data-tab],[data-go],[data-priority-case],[data-id],[data-act],[data-confirm],[data-print],#resetBtn,#tourBtn");
     const dot = e.target.closest("circle[data-id]");
     if (dot) { S.selected = dot.dataset.id; render(); return; }
     if (!t) return;
+    if (t.dataset.selUrgent !== undefined) { demo.filtered({ severity: S.aSev, areaId: S.aArea }).filter((r) => r.status !== "resolved" && (r.severity === "high" || r.severity === "critical")).forEach((r) => S.sel.add(r.id)); return render(); }
+    if (t.dataset.selClear !== undefined) { S.sel.clear(); return render(); }
+    if (t.dataset.selIds) { t.dataset.selIds.split(",").forEach((id) => S.sel.add(id)); return go("actions"); }
+    if (t.dataset.selAreas) { const areas = t.dataset.selAreas.split(","); demo.reports().filter((r) => r.status !== "resolved" && areas.includes(r.areaId) && (r.severity === "high" || r.severity === "critical")).forEach((r) => S.sel.add(r.id)); return go("actions"); }
+    if (t.dataset.copy || t.dataset.mail) {
+      const b = briefText(t.dataset.copy || t.dataset.mail);
+      if (!b) return;
+      if (t.dataset.mail) { window.location.href = Actions.mailtoFor(b.g, b.text, Date.now()); return; }
+      const done = () => { S.msg = { ok: true, text: "Brief copied. Paste it into an email or message." }; render(); };
+      const fail = () => { S.msg = { ok: false, text: "Copy was blocked by the browser. Use Print all briefs instead." }; render(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.text).then(done, fail); else fail();
+      return;
+    }
     if (t.dataset.repArea) { S.filters.areaId = t.dataset.repArea; S.filters.category = S.filters.status = ""; S.selected = null; return go("reports"); }
     if (t.dataset.tab) return go(t.dataset.tab);
     if (t.dataset.go) return go(t.dataset.go);
@@ -228,7 +297,16 @@
     if (t.dataset.id && t.classList.contains("row")) { S.selected = t.dataset.id; render(); }
   });
   document.addEventListener("keydown", (e) => { const dot = e.target.closest && e.target.closest("circle[data-id]"); if (dot && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); S.selected = dot.dataset.id; render(); } });
+  document.addEventListener("input", (e) => {
+    const d = e.target.dataset || {};
+    if (d.note) S.notes[d.note] = e.target.value;
+    if (e.target.hasAttribute && e.target.hasAttribute("data-cover")) S.cover = e.target.value;
+  });
   document.addEventListener("change", (e) => {
+    const d = e.target.dataset || {};
+    if (d.sel) { if (e.target.checked) S.sel.add(d.sel); else S.sel.delete(d.sel); S.msg = null; return render(); }
+    if (d.a) { S[d.a] = e.target.value; return render(); }
+    if (d.sc) { S.scn[d.sc] = e.target.type === "number" ? Number(e.target.value) : e.target.value; return render(); }
     const f = e.target.dataset && e.target.dataset.f; if (f) { S.filters[f] = e.target.value; render(); }
     if (e.target.dataset && e.target.dataset.map) { S.mapOpenOnly = e.target.value === "1"; render(); }
   });

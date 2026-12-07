@@ -47,6 +47,8 @@
       <li><button type="button" data-go="map">Map (1 min)</button> Find concentrations of unresolved issues by area.</li>
       <li><button type="button" data-go="report">Report an issue (1 min)</button> Log a pothole, blocked drain or other neighbourhood issue.</li>
       <li><button type="button" data-go="reports">Reports (1.5 min)</button> Verify your report, set its priority, assign it and record the resolution.</li>
+      <li><button type="button" data-go="actions">Action list (1 min)</button> Pick reports and prepare a brief for each councillor, with a suggested agency for every case.</li>
+      <li><button type="button" data-go="scenarios">Scenarios (1 min)</button> Test heavy rain, a clean-up, an event or a work-capacity plan against current reports.</li>
       <li><button type="button" data-go="brief">Executive brief (30 sec)</button> Generate a shareable summary of the current picture.</li>
     </ol>
     <p class="note">Changes are saved on this device. Use <em>Reset activity</em> to start again.</p>
@@ -56,6 +58,8 @@
     <button role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="main">Overview</button>
     <button role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="main">Map</button>
     <button role="tab" id="tab-reports" data-tab="reports" aria-selected="false" aria-controls="main">Reports</button>
+    <button role="tab" id="tab-actions" data-tab="actions" aria-selected="false" aria-controls="main">Action list</button>
+    <button role="tab" id="tab-scenarios" data-tab="scenarios" aria-selected="false" aria-controls="main">Scenarios</button>
     <button role="tab" id="tab-reps" data-tab="reps" aria-selected="false" aria-controls="main">Representatives</button>
     <button role="tab" id="tab-report" data-tab="report" aria-selected="false" aria-controls="main">Report an issue</button>
     <button role="tab" id="tab-brief" data-tab="brief" aria-selected="false" aria-controls="main">Executive brief</button>
@@ -73,6 +77,8 @@
 
   <script src="sando-demo-core.js"></script>
   <script src="sando-representatives.js"></script>
+  <script src="sando-actions.js"></script>
+  <script src="sando-scenarios.js"></script>
   <script src="sando-demo.js"></script>
 </body>
 </html>
