@@ -1,0 +1,97 @@
+/* The Amari gate's ink and tungsten palette, carried through the artist site. */
+body.amari-nocturne {
+  --ink: #0a0807;
+  --ink2: #12100e;
+  --paper: #15110e;
+  --paper2: #100d0b;
+  --gold: #e3ba76;
+  --muted: #ccc0b1;
+  --line: #403022;
+  background: var(--ink);
+  color: #f3e8d9;
+}
+.amari-nocturne .wrap { width: min(100% - 2.25rem, 76rem); }
+.amari-nocturne .section { padding-block: clamp(2rem, 4.6vw, 4rem); border-top: 1px solid var(--line); }
+.amari-nocturne .paper, .amari-nocturne .paper2, .amari-nocturne .life-section {
+  color: inherit;
+  background: linear-gradient(120deg, #1a1310, var(--ink) 70%);
+}
+.amari-nocturne .copy, .amari-nocturne .paper .copy, .amari-nocturne .paper2 .copy { color: #d7cab9; }
+.amari-nocturne .section__head { gap: 1rem; margin-bottom: 1.15rem; }
+.amari-nocturne .section__head h2 { margin-bottom: .15em; }
+.amari-nocturne .eyebrow, .amari-nocturne .kicker, .amari-nocturne .album__date { color: var(--gold); }
+.amari-nocturne .nav { background: #0a0807; border-color: var(--line); }
+.amari-nocturne .btn { color: #110c08; background: var(--gold); border-color: var(--gold); }
+.amari-nocturne .btn--ghost { background: #100c09; color: #f3e8d9; border-color: #876644; }
+.amari-nocturne .btn:hover { background: #f3d29a; color: #110c08; }
+.amari-nocturne .hero { position: relative; display: grid; min-height: clamp(34rem, 65vw, 43rem); isolation: isolate; grid-template-columns: minmax(0, 1fr); background: #0b0807; }
+.amari-nocturne .hero__media, .amari-nocturne .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
+.amari-nocturne .hero__media { z-index: -1; }
+.amari-nocturne .hero__media img { object-fit: cover; object-position: 63% 42%; }
+.amari-nocturne .hero__media::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg,#0b0807 0%,#0b0807e8 24%,#0b08075c 56%,transparent 76%),linear-gradient(0deg,#0b0807 0%,transparent 29%);
+}
+.amari-nocturne .hero__copy { grid-area: 1 / 1; width: min(100% - 2.25rem,76rem); margin-inline: auto; padding: 2rem 0 2.6rem; align-self: center; background: transparent; }
+.amari-nocturne .hero__copy > div { max-width: 33rem; }
+.amari-nocturne .hero h1 { margin-block: .2em; font-size: clamp(4.4rem,11vw,9rem); color: #f9e4bc; }
+.amari-nocturne .hero h1 small { color: var(--gold); }
+.amari-nocturne .hero .lede { max-width: 31ch; color: #ede0cf; }
+.amari-nocturne .hero__cta { margin-top: .6rem; }
+.amari-nocturne .artist-links { margin-top: .9rem; }
+.amari-nocturne .u-hero { position: relative; padding-block: clamp(2rem,5vw,4rem) 1.25rem; }
+.amari-nocturne .u-page-art { isolation: isolate; overflow: hidden; min-height: 13rem; padding-inline: clamp(1rem,3vw,2rem); background-color: #130e0a; background-image: linear-gradient(90deg,#100c09 5%,#100c09db 34%,#100c092e),var(--amari-page-art); background-size: cover; background-position: center,70% 40%; border-bottom: 1px solid #4d3825; }
+.amari-nocturne .u-page-art h1 { color: #f6dfb6; }
+.amari-nocturne .u-page-art--gallery { --amari-page-art: url('/assets/amari-inniss/night/gallery.webp'); }
+.amari-nocturne .u-page-art--audio { --amari-page-art: url('/assets/amari-inniss/night/sound.webp'); }
+.amari-nocturne .u-page-art--about { --amari-page-art: url('/assets/amari-inniss/night/backstage.webp'); }
+.amari-nocturne .u-page-art--worlds { --amari-page-art: url('/assets/amari-inniss/night/album.webp'); }
+.amari-nocturne .u-section { padding-block: 1.3rem 2.2rem; }
+.amari-nocturne .u-realms { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; margin: .9rem 0; }
+.amari-nocturne .u-realm { border-radius: .3rem; min-height: 8rem; padding: .9rem; }
+.amari-nocturne .u-realm__name { color: #fae5c0; }
+.amari-nocturne .u-realm__tag { color: #e2d5c5; }
+.amari-nocturne .u-upcoming { margin-block: 1rem; border-radius: .3rem; }
+.amari-nocturne .u-upcoming p { margin-bottom: 0; }
+.amari-nocturne .u-sub { margin-top: 1.25rem; }
+.amari-nocturne .u-grid { gap: .7rem; }
+.amari-nocturne .u-track, .amari-nocturne .panel, .amari-nocturne .step, .amari-nocturne .quote-card, .amari-nocturne .listen, .amari-nocturne .watch-feature { background: #17100c; color: #f3e8d9; border-color: var(--line); border-radius: .35rem; }
+.amari-nocturne .u-track img { width: 72px; }
+.amari-nocturne .u-track .btn { min-height: 2.6rem; }
+.amari-nocturne #tracklist { gap: .65rem; }
+.amari-nocturne #tracklist .cover img { width: 100%; height: auto; aspect-ratio: 4 / 5; max-width: none; }
+.amari-nocturne .album { grid-template-columns: minmax(0, .82fr) minmax(0,1fr); gap: clamp(1rem,4vw,3rem); }
+.amari-nocturne .album__cover img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .35rem; }
+.amari-nocturne .listen { margin-block: 1rem; padding: 1rem; }
+.amari-nocturne .listen h3 { margin-block: 0 .65rem; }
+.amari-nocturne .profile { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(1rem,4vw,3rem); }
+.amari-nocturne .profile__image { aspect-ratio: 3 / 2; max-width: none; background: #140d09; }
+.amari-nocturne .profile__image img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .3rem; }
+.amari-nocturne .life-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: .7rem; }
+.amari-nocturne .life-card { grid-column: auto; grid-row: auto; margin: 0; border-radius: .3rem; }
+.amari-nocturne .life-card img { width: 100%; height: auto; aspect-ratio: 4 / 5; min-height: 0; object-fit: cover; }
+.amari-nocturne .life-card figcaption { color: #ffe9c4; background: #120d0a; }
+.amari-nocturne .watch-feature img { aspect-ratio: 3 / 2; object-fit: cover; }
+.amari-nocturne .section-disclosure > summary, .amari-nocturne .artist-links > summary { color: #f3d7a8; }
+.amari-nocturne .footer { background: #0b0807; border-color: var(--line); }
+@media (max-width: 740px) {
+  .amari-nocturne .hero { min-height: 35rem; }
+  .amari-nocturne .hero__media { height: 23rem; }
+  .amari-nocturne .hero__media img { object-position: 78% 23%; }
+  .amari-nocturne .hero__media::after { background: linear-gradient(0deg,#0b0807 0%,#0b0807b3 20%,transparent 58%); }
+  .amari-nocturne .hero__copy { align-self: end; padding: 0 0 1.5rem; margin-top: 15rem; }
+  .amari-nocturne .hero h1 { font-size: clamp(3.7rem,16vw,6rem); }
+  .amari-nocturne .hero .lede { margin-block: .65rem; }
+  .amari-nocturne .u-realms { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .amari-nocturne .album, .amari-nocturne .profile { grid-template-columns: minmax(0,1fr); }
+  .amari-nocturne .life-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .amari-nocturne .life-grid .life-card:last-child { grid-column: 1 / -1; }
+  .amari-nocturne .life-grid .life-card:last-child img { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 480px) {
+  .amari-nocturne .u-track { flex-direction: row; padding: .65rem; gap: .65rem; }
+  .amari-nocturne .u-track img { width: 58px; }
+  .amari-nocturne .u-track > div { min-width: 0; }
+  .amari-nocturne .u-realm { min-height: 7.6rem; padding: .7rem; }
+  .amari-nocturne .u-realm__name { font-size: 1.15rem; }
+}

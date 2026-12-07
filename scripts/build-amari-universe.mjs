@@ -37,11 +37,12 @@ function page({ path, title, desc, body, ld }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="https://ftnplatform.org/assets/amari-inniss/album-cover.webp?v=20261004-front">
+<meta property="og:url" content="${url}"><meta property="og:image" content="https://ftnplatform.org/assets/amari-inniss/night/hero.webp">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="stylesheet" href="/css/amari-inniss.css?v=20261004.7"><link rel="stylesheet" href="/css/amari-universe.css?v=${V}">
-</head><body class="u-page">
+<link rel="stylesheet" href="/css/amari-nocturne.css?v=1">
+</head><body class="u-page amari-nocturne">
 ${nav}
 <main id="main" tabindex="-1">${body}</main>
 ${footer}
@@ -55,10 +56,10 @@ ${scripts}
   return f;
 }
 
-const trackCard = (t) => { const r = rec(t); return `<article class="u-track" id="track-${t.id}" data-moods="${t.moods.join(' ')}">
-<img src="${t.art}" width="${t.artWidth}" height="${t.artHeight}" loading="lazy" decoding="async" alt="Cover art for ${esc(t.title)}">
+const trackCard = (t) => { const r = rec(t); const art = "/assets/amari-inniss/night/track-" + String(t.number).padStart(2, "0") + ".webp"; return `<article class="u-track" id="track-${t.id}" data-moods="${t.moods.join(' ')}">
+<img src="${art}" width="320" height="400" loading="lazy" decoding="async" alt="">
 <div><h3><a href="/amari-inniss/music/${t.id}/">${esc(t.title)}</a></h3><p class="u-meta">${esc(t.genre)} · ${badge(t.status)}</p><p class="u-intro">${esc(t.intro)}</p>
-<button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-src="${r.file}" data-art="${t.art}" data-w="${t.artWidth}" data-h="${t.artHeight}" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">Play ${esc(t.title)}</button>
+<button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-src="${r.file}" data-art="${art}" data-w="320" data-h="400" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">Play ${esc(t.title)}</button>
 <p class="u-links"><a href="${t.spotify.url}" rel="noopener" data-event="streaming_link_click" data-track="${t.id}" data-destination="spotify">Hear me on Spotify</a></p></div></article>`; };
 
 const realmCard = (r) => `<a class="u-realm u-realm--${r.status}" href="/amari-inniss/worlds/${r.id}/" data-event="realm_open">
@@ -68,7 +69,7 @@ const worldCls = (id) => `u-world u-world--${id}`;
 // Realm pages
 for (const r of cat.realms) {
   const ts = tracksOf(r.id);
-  const body = `<header class="u-hero wrap ${worldCls(r.id)}"><p class="kicker">My world</p><h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>${badge(r.status)}</header>
+  const body = `<header class="u-hero wrap u-page-art u-page-art--worlds ${worldCls(r.id)}"><p class="kicker">My world</p><h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>${badge(r.status)}</header>
 <section class="wrap u-section" aria-labelledby="rt">
 <h2 id="rt">${ts.length ? 'My music in this world' : 'Nothing released here yet'}</h2>
 ${ts.length ? `<div class="u-grid">${ts.map(trackCard).join('')}</div>` : ''}
@@ -92,11 +93,11 @@ for (const t of cat.tracks) {
 }
 // Worlds index
 page({ path: '/amari-inniss/worlds/', title: 'My Worlds | Amari Inniss', desc: 'My six worlds: Soca & Carnival, Country, Urban, Reggae & Soul, Christmas and New Year. Each one is a different side of me.',
-  body: `<header class="u-hero wrap"><p class="kicker">Come inside</p><h1>My Worlds</h1><p class="lede">I don't live in one box, so I made six. Each world is a different side of me, and each one tells you honestly whether there's music in it yet.</p></header>
+  body: `<header class="u-hero wrap u-page-art u-page-art--worlds"><p class="kicker">Come inside</p><h1>My Worlds</h1><p class="lede">I don't live in one box, so I made six. Each world is a different side of me, and each one tells you honestly whether there's music in it yet.</p></header>
 <section class="wrap u-section"><div class="u-realms">${cat.realms.map(realmCard).join('')}</div></section>` });
 // Music
 page({ path: '/amari-inniss/music/', title: 'My Music | Amari Inniss', desc: 'My debut album, ten tracks, with Spotify links. Doh study Me. Study de music.',
-  body: `<header class="u-hero wrap"><p class="kicker">My latest release</p><h1>My Music</h1><p class="lede">My debut album, <strong>${esc(album.title)}</strong>, came out ${fmtDate(album.released)}: ${cat.tracks.length} tracks, from the fete to the slow wine. ${TAGLINE}</p>
+  body: `<header class="u-hero wrap u-page-art u-page-art--audio"><p class="kicker">My latest release</p><h1>My Music</h1><p class="lede">My debut album, <strong>${esc(album.title)}</strong>, came out ${fmtDate(album.released)}: ${cat.tracks.length} tracks, from the fete to the slow wine. ${TAGLINE}</p>
 <p class="u-meta">Label: ${esc(album.label)} · UPC ${album.upc}</p>
 <p class="actions"><a class="btn" href="${album.spotify.url}" rel="noopener" data-event="album_view">Listen to me on Spotify</a><a class="btn btn--ghost" href="${cat.streaming.allStores}" rel="noopener">All stores</a></p></header>
 <section class="wrap u-section"><h2 class="u-sub">My Latest Releases</h2><div class="u-grid">${cat.tracks.map(trackCard).join('')}</div>
@@ -105,13 +106,13 @@ page({ path: '/amari-inniss/music/', title: 'My Music | Amari Inniss', desc: 'My
     identifier: { '@type': 'PropertyValue', propertyID: 'UPC', value: album.upc }, track: cat.tracks.map((t) => ({ '@type': 'MusicRecording', name: t.title, genre: t.genre })) } });
 // Videos
 page({ path: '/amari-inniss/videos/', title: 'My Videos | Amari Inniss', desc: 'Watch me on YouTube and follow me on Instagram and TikTok.',
-  body: `<header class="u-hero wrap"><p class="kicker">Watch</p><h1>My Videos</h1><p class="lede">My videos and short clips live on my official channels. Come find me there.</p></header>
+  body: `<header class="u-hero wrap u-page-art u-page-art--gallery"><p class="kicker">Watch</p><h1>My Videos</h1><p class="lede">My videos and short clips live on my official channels. Come find me there.</p></header>
 <section class="wrap u-section"><p class="actions"><a class="btn" href="${cat.artist.social.youtube}" rel="noopener" data-event="video_open">YouTube</a>
 <a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a></p>
 <p class="u-note">I'll add individual videos here once each one has been checked.</p></section>` });
 // About
 page({ path: '/amari-inniss/about/', title: 'About Me | Amari Inniss', desc: "I'm Amari Inniss from Trinidad & Tobago. Get to know me, find my official channels and reach my team.",
-  body: `<header class="u-hero wrap u-world u-world--about"><p class="kicker">About me</p><h1>About Me</h1><p class="lede">I'm Amari Inniss. Trinidad and Tobago is at the heart of everything I create, but my music has no borders.</p></header>
+  body: `<header class="u-hero wrap u-page-art u-page-art--about"><p class="kicker">About me</p><h1>About Me</h1><p class="lede">I'm Amari Inniss. Trinidad and Tobago is at the heart of everything I create, but my music has no borders.</p></header>
 <section class="wrap u-section u-about"><p>I move between worlds: Soca, Reggae, Country, Hip-Hop, R&amp;B and whatever else inspires me. I don't believe creativity should live inside a box.</p>
 <p>I'm a digital artist, brought to life through the imagination, creativity and direction of my human team at Boss Entertainment TT. I don't have live concerts, meet-and-greets or appearances. If anything is ever scheduled, you'll hear about it first on my official channels.</p>
 <p>My debut album, ${esc(album.title)}, came out ${fmtDate(album.released)}. Soca for the road, reggae for the slow wine, Trinibad when I have something to say.</p>
