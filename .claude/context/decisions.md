@@ -312,3 +312,9 @@ unmodified — never a replacement for this capability's own deterministic answe
 2. Whatever governance content exists in the 2026-08-10 GOVERNANCE "Master Build" files for the
    v2.x rebuild has not been cross-checked against this register for new founder decisions made in
    that era — if you find one there, add it here rather than letting it live only in that file.
+
+## 2026-12-07 — Sando continuity decisions (Claude, under founder directive "Sando Connect Continuity & Completion")
+- `/sando/` (city review site) and the Cloudflare Pages review project `sando-mayor-review` (Ops Dashboard + `/app/`) are the current review destinations. My earlier `/sando-connect/` route (be9ac85) is superseded and must not be merged.
+- Codex's unmerged branch `codex/sando-website` (2a1d3eb) renames the platform-wide `/community-connect/` product page and registry entry to Sando Connect. Decision: do NOT merge that rename. Sando Connect is a municipal implementation of the reusable Community Connect engine; the FTN product stays "FTN Community Connect". Sando-specific assets in that branch may be cherry-picked.
+- City site links to Sando Connect and the Ops Dashboard are labelled as review/demonstration; the site remains an independent FTN review proposal until the City formally approves it.
+- No photographs of public figures are downloaded or embedded from the web. Mayor/councillor photos only from founder-supplied or City-licensed files, with credit.
