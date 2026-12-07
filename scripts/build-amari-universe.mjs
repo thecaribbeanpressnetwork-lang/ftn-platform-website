@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cat = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/catalogue.json'), 'utf8'));
-const V = '20261207.3';
+const V = '20261207.4';
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const TAGLINE = 'Doh study Me. Study de music.';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -94,12 +94,12 @@ const worldCls = (id) => `u-world u-world--${id}`;
 // Realm pages
 for (const r of cat.realms) {
   const ts = tracksOf(r.id);
-  const body = `<header class="u-hero wrap u-page-art u-page-art--worlds ${worldCls(r.id)}"><p class="kicker">My world</p><h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>${badge(r.status)}</header>
+  const body = `<header class="u-hero wrap ${worldCls(r.id)}"><p class="kicker">My world</p><h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>${badge(r.status)}</header>
 ${r.id === 'soca-carnival' ? marquee('u-marquee--inline') : ''}${r.id === 'reggae-soul' ? marqueeFire('u-marquee--inline') : ''}
 <section class="wrap u-section" aria-labelledby="rt">
-<h2 id="rt">${ts.length ? 'My music in this world' : (studioOf(r.id).length ? 'Released here' : 'Nothing released here yet')}</h2>
+<h2 id="rt">${ts.length ? 'My music in this world' : (studioOf(r.id).length || r.id === 'reggae-soul' ? 'In this world' : 'Nothing released here yet')}</h2>
 ${ts.length ? `<div class="u-grid">${ts.map(trackCard).join('')}</div>` : ''}
-${studioOf(r.id).length || r.id === 'reggae-soul' ? `<h2 class="u-sub">Early listens from the studio</h2><p class="u-note">Songs from my studio. Listen as previews become available.</p><div class="u-grid">${(r.id === 'reggae-soul' ? [studio[0]] : []).concat(studioOf(r.id)).map((t, i) => prevCard(t, i)).join('')}</div>` : ''}
+${studioOf(r.id).length || r.id === 'reggae-soul' ? `<h2 class="u-sub">Early listens from the studio</h2><p class="u-note">Songs from my studio. Press play.</p><div class="u-grid">${(r.id === 'reggae-soul' ? [studio[0]] : []).concat(studioOf(r.id)).map((t, i) => prevCard(t, i)).join('')}</div>` : ''}
 ${r.note ? `<p class="u-note">${esc(r.note)}</p>` : ''}
 <p class="actions"><a class="btn" href="${album.spotify.url}" rel="noopener" data-event="album_view" data-destination="spotify">Hear my album on Spotify</a><a class="btn btn--ghost" href="/amari-inniss/worlds/">All my worlds</a></p>
 <h2 class="u-sub">My other worlds</h2><div class="u-realms">${cat.realms.filter((x) => x.id !== r.id).map(realmCard).join('')}</div>

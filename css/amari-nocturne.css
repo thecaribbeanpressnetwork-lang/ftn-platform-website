@@ -157,3 +157,19 @@ a.u-realm.u-realm--urban{background:linear-gradient(160deg,#16424f,#0b0b14)}
 .u-marquee--fire::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#e31b23 0 33.3%,#fcd116 33.3% 66.6%,#009b3a 66.6%)}
 .u-marquee--fire h2{background:linear-gradient(180deg,#fff3c4,#fcd116 55%,#e31b23);-webkit-background-clip:text;background-clip:text;color:transparent}
 .u-badge--preview{background:#2a1f10;color:#f3d29a;border:1px solid #876644}
+
+/* World headers: each world looks like what it is */
+.amari-nocturne .u-world{position:relative;isolation:isolate;overflow:hidden;min-height:15rem;padding-block:clamp(2rem,6vw,3.5rem);padding-inline:clamp(1rem,3vw,2rem);border:1px solid #4d3825;border-radius:1.5rem;margin-top:1rem}
+.amari-nocturne .u-world h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.amari-nocturne .u-world .lede,.amari-nocturne .u-world .kicker{color:#fbf3e4}
+.u-world--christmas{background:radial-gradient(circle,rgba(255,255,255,.85) 0 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(circle,rgba(255,236,160,.7) 0 2px,transparent 3px) 17px 17px/68px 68px,linear-gradient(160deg,#9b1022 0,#5b0a14 45%,#0f4a2c 100%)!important}
+.u-world--christmas::after{content:"";position:absolute;inset:0 0 auto 0;height:14px;background:repeating-linear-gradient(90deg,#ffd76a 0 10px,#e31b23 10px 20px,#2ba35b 20px 30px,#fff 30px 40px);opacity:.9}
+.u-world--new-year{background:radial-gradient(circle at 18% 28%,#ffd76a 0 2px,transparent 4px),radial-gradient(circle at 78% 22%,#fff 0 2px,transparent 4px),radial-gradient(circle at 52% 68%,#ffd76a 0 2px,transparent 4px),radial-gradient(60% 80% at 80% 10%,rgba(255,215,106,.35) 0,transparent 60%),linear-gradient(160deg,#1b2b63,#05060f)!important}
+.u-world--new-year::after{content:"";position:absolute;right:6%;top:12%;width:clamp(90px,16vw,200px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#ffd76a,transparent 12%,#fff 25%,transparent 37%,#ffd76a 50%,transparent 62%,#fff 75%,transparent 87%,#ffd76a);-webkit-mask:radial-gradient(circle,transparent 0 22%,#000 23% 26%,transparent 27% 40%,#000 41% 43%,transparent 44%);mask:radial-gradient(circle,transparent 0 22%,#000 23% 26%,transparent 27% 40%,#000 41% 43%,transparent 44%);opacity:.7}
+.u-world--country{background:radial-gradient(70% 120% at 85% 0,#e0a53a 0,#a8741f 30%,transparent 62%),linear-gradient(180deg,rgba(0,0,0,0) 62%,#2a1a0a 62%),repeating-linear-gradient(115deg,rgba(255,205,120,.08) 0 2px,transparent 2px 26px),linear-gradient(180deg,#3a2410,#1a1208)!important}
+.u-world--country::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,#120b05 95%),repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.5) 46px 50px,transparent 50px 120px)}
+.u-world--urban{background:radial-gradient(70% 120% at 12% 0,#18808f 0,transparent 58%),radial-gradient(60% 100% at 100% 100%,#c01f5c 0,transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 38px),linear-gradient(180deg,#0b0b14,#14142a)!important}
+.u-world--urban::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#18d6e3,#c01f5c,#7a2cff)}
+.u-world--soca-carnival .kicker,.u-world--reggae-soul .kicker{color:#fff}
+.amari-nocturne .u-hero.u-world h1{color:#fff!important}
+.amari-nocturne .u-hero.u-world .u-badge{background:rgba(0,0,0,.45);color:#fff;border-color:rgba(255,255,255,.55)}
