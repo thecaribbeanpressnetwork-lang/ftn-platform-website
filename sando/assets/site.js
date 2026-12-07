@@ -94,6 +94,7 @@
     if (sameSite && history.length > 1) { e.preventDefault(); history.back(); }
   }));
   // Portrait slot: a missing image falls back to initials rather than a broken icon.
+  document.querySelectorAll('[data-mp] > img').forEach(img => { const mark = () => img.parentElement.classList.add('missing'); img.addEventListener('error', mark, { once: true }); if (img.complete && img.naturalWidth === 0) mark(); });
   document.querySelectorAll('img[data-portrait]').forEach(img => img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true }));
 
   // Directory filter + map
