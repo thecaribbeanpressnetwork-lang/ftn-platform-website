@@ -987,7 +987,8 @@
       ],
       "palette": "soca",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/1990-we-free.webp"
     },
     {
       "id": "bat-in-yuh-crease",
@@ -1000,7 +1001,8 @@
       ],
       "palette": "soca",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/bat-in-yuh-crease.webp"
     },
     {
       "id": "christmas-by-granny",
@@ -1013,7 +1015,8 @@
       ],
       "palette": "christmas",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/christmas-by-granny.webp"
     },
     {
       "id": "sunshine-this-christmas",
@@ -1026,7 +1029,8 @@
       ],
       "palette": "christmas",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/sunshine-this-christmas.webp"
     },
     {
       "id": "christmas-come-home",
@@ -1039,7 +1043,8 @@
       ],
       "palette": "christmas",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/christmas-come-home.webp"
     },
     {
       "id": "1157-fresh-lyrics",
@@ -1052,7 +1057,8 @@
       ],
       "palette": "newyear",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/1157-fresh-lyrics.webp"
     },
     {
       "id": "1157-ballad",
@@ -1065,7 +1071,8 @@
       ],
       "palette": "newyear",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/1157-ballad.webp"
     },
     {
       "id": "midnight-auld-lang-syne",
@@ -1078,7 +1085,8 @@
       ],
       "palette": "newyear",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/midnight-auld-lang-syne.webp"
     },
     {
       "id": "new-year-song",
@@ -1091,7 +1099,8 @@
       ],
       "palette": "newyear",
       "audio": null,
-      "status": "coming-soon"
+      "status": "coming-soon",
+      "art": "/assets/amari-inniss/studio/new-year-song.webp"
     }
   ]
 }

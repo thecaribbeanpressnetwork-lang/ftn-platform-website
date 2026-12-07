@@ -4,7 +4,11 @@ import assert from 'node:assert/strict';
 
 const BASE=process.env.FTN_TEST_BASE||'http://127.0.0.1:3000';
 const xml=await fs.readFile('sitemap.xml','utf8');
-const paths=[...xml.matchAll(/<loc>https:\/\/ftnplatform\.org([^<]*)<\/loc>/g)].map(m=>m[1]||'/').filter(p=>!p.startsWith('/community-connect/'));
+const paths=[...xml.matchAll(/<loc>https:\/\/ftnplatform\.org([^<]*)<\/loc>/g)].map(m=>m[1]||'/')
+  // Isolated applications mounted into this origin from their own repo/Cloudflare project are not
+  // served by this repo's static tree: Community Connect, and Once Upon a Door (/doors/, registry
+  // legalNotice "separate Cloudflare project once-upon-a-door"). Their own release gates cover them.
+  .filter(p=>!p.startsWith('/community-connect/')&&!p.startsWith('/doors/'));
 const browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:1280,height:900}});
 const page=await context.newPage();
@@ -29,4 +33,4 @@ for(const path of paths){
 }
 await context.close();await browser.close();
 if(failures.length){console.error('\n'+failures.join('\n'));process.exit(1);}
-console.log(`\n${paths.length} indexed FTN routes passed (Community Connect excluded by release scope).`);
+console.log(`\n${paths.length} indexed FTN routes passed (Community Connect and the isolated Once Upon a Door mount excluded by release scope).`);
