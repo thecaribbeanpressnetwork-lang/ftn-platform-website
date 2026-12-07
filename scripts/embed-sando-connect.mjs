@@ -31,6 +31,9 @@ function patch(file, from, to) {
   fs.writeFileSync(file, s.split(from).join(to)); n++;
 }
 patch(path.join(mayor, 'index.html'), 'href="/app/"', 'href="/sando/connect/"');
+// Council portraits already live at /sando/assets/people/ (city review site); reuse them, never duplicate.
+patch(path.join(mayor, 'index.html'), 'name="sando-portrait-base" content="assets/people/"', 'name="sando-portrait-base" content="/sando/assets/people/"');
+fs.rmSync(path.join(mayor, 'assets', 'people'), { recursive: true, force: true });
 patch(path.join(connect, 'index.html'), 'href="/"', 'href="/sando/mayor/"');
 patch(path.join(connect, 'config.js'), 'new URL("/app/", location.origin)', 'new URL("/sando/connect/", location.origin)');
 const PAGES = 'https://sando-mayor-review.ftn-platform.pages.dev';

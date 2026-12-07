@@ -19,6 +19,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/sando-crest-16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/sando-crest-32.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <meta name="sando-portrait-base" content="/sando/assets/people/" />
   <link rel="stylesheet" href="sando-demo.css" />
   <link rel="stylesheet" href="assets/brand/sando-emblem.css" />
 </head>
@@ -55,6 +56,7 @@
     <button role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="main">Overview</button>
     <button role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="main">Map</button>
     <button role="tab" id="tab-reports" data-tab="reports" aria-selected="false" aria-controls="main">Reports</button>
+    <button role="tab" id="tab-reps" data-tab="reps" aria-selected="false" aria-controls="main">Representatives</button>
     <button role="tab" id="tab-report" data-tab="report" aria-selected="false" aria-controls="main">Report an issue</button>
     <button role="tab" id="tab-brief" data-tab="brief" aria-selected="false" aria-controls="main">Executive brief</button>
   </nav>
@@ -63,12 +65,14 @@
   <main id="main" tabindex="-1" aria-live="polite"></main>
 
   <footer class="foot">
-    <p>Sando Connect is independent civic technology developed by FTN on the reusable Community Connect Engine. For official municipal services, contact the City Corporation. For emergencies, call 999 or 990.</p>
-    <p><a href="https://rdlg.gov.tt/municipal-corporations/san-fernando-city-corporation/" target="_blank" rel="noopener noreferrer">City Corporation and council directory</a></p>
-    <p>Area names are provisional labels based on electoral district names. Positions on the map are schematic, not surveyed boundaries. Indicators describe the records shown in this workspace.</p>
+    <p class="foot-brand"><img class="city-emblem-sm" src="assets/brand/san-fernando-crest-clear.png" width="36" height="36" alt="" /> <span>City of San Fernando &middot; <em>Sanitas Fortis</em></span></p>
+    <p><strong>Developed and powered by FTN. Maintained by Boss Consulting &amp; Political Strategy Ltd.</strong></p>
+    <p>Independent review version. It has not been commissioned or adopted by the City of San Fernando and is not an official City publication. For official services contact the <a href="https://rdlg.gov.tt/municipal-corporations/san-fernando-city-corporation/" target="_blank" rel="noopener noreferrer">City Corporation</a>. For emergencies, call 999 or 990.</p>
+    <p class="note">Area names are provisional labels based on electoral district names; map positions are schematic. Figures describe the records in this workspace.</p>
   </footer>
 
   <script src="sando-demo-core.js"></script>
+  <script src="sando-representatives.js"></script>
   <script src="sando-demo.js"></script>
 </body>
 </html>

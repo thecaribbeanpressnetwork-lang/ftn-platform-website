@@ -80,3 +80,20 @@ svg.map{width:100%;height:auto;display:block;max-height:70vh}
 
 .reset-notice { max-width: 1200px; margin: 1rem auto 0; padding-inline: 1rem; }
 .reset-notice:empty { display: none; }
+
+/* Representatives: portraits identify who represents an area; they are not decoration. */
+.rep-photo{border-radius:50%;object-fit:cover;background:#1d1d1d;border:1px solid var(--line);flex:0 0 auto;vertical-align:middle}
+.rep-photo.big{border-radius:12px}
+.rep-chip{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.reps-areas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reps-areas li{display:grid;grid-template-columns:36px minmax(0,1.3fr) minmax(40px,1fr) auto;align-items:center;gap:10px}
+.reps-areas .who{display:grid;min-width:0}
+.reps-areas .who small{color:var(--muted)}
+.reps-areas b{min-width:1.5em;text-align:right}
+.filter-rep{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.rep-card{display:flex;gap:14px;align-items:flex-start}
+.rep-card h3{margin:0 0 2px;font-size:16px}
+.rep-card p{margin:4px 0}
+.rep-card .btn{margin:4px 6px 0 0}
+@media (max-width:480px){.reps-areas li{grid-template-columns:36px minmax(0,1fr) auto}.reps-areas li svg{grid-column:2 / 4;order:5}.rep-card{flex-direction:column}}
+.foot-brand{display:flex;align-items:center;gap:10px;margin:0 0 6px;color:var(--text)}.foot-brand img{flex:0 0 auto}

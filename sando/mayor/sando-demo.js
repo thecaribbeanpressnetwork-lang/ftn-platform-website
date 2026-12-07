@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   const Core = window.SandoDemoCore;
+  const Reps = window.SandoRepresentatives;
   let storage = null;
   try { storage = window.localStorage; storage.getItem("sando_demo_probe"); } catch (e) { storage = null; }
   const demo = Core.create({ storage: storage || undefined });
@@ -21,6 +22,18 @@
   const catOpts = (sel, all) => options(Core.CATEGORIES.map((c) => ({ value: c.id, text: c.id })), sel, all);
   const sevOpts = (sel, all) => options(Core.SEVERITIES.map((s) => ({ value: s, text: s[0].toUpperCase() + s.slice(1) })), sel, all);
 
+  const repOf = (areaId) => Reps.byArea(areaId);
+  const repChip = (areaId, px) => { const r = repOf(areaId); return r ? `<span class="rep-chip">${Reps.photo(r, px || 24)}<span>${esc(r.short)}</span></span>` : ""; };
+
+  function areaRepList(areas) {
+    const max = Math.max(1, ...areas.map((a) => a.open));
+    return `<ul class="reps-areas">${areas.map((a) => {
+      const r = repOf(a.areaId);
+      return `<li>${Reps.photo(r, 36)}<span class="who"><strong>${esc(a.name)}</strong><small>${r ? esc(r.short) : ""}</small></span>` +
+        `<svg viewBox="0 0 100 10" preserveAspectRatio="none" height="10" width="100%" aria-hidden="true"><rect width="100" height="10" rx="5" fill="#1d1d1d"/><rect width="${(a.open / max) * 100}" height="10" rx="5" fill="#22c07a"/></svg><b>${a.open}</b></li>`;
+    }).join("")}</ul>`;
+  }
+
   function bars(entries, max) {
     max = max || Math.max(1, ...entries.map((e) => e[1]));
     return `<div class="bars">${entries.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" height="10" width="100%" aria-hidden="true"><rect width="100" height="10" rx="5" fill="#1d1d1d"/><rect width="${Math.max(2, (v / max) * 100)}" height="10" rx="5" fill="#22c07a"/></svg><b>${v}</b></div>`).join("")}</div>`;
@@ -34,7 +47,7 @@
     return `<section class="card mt" aria-labelledby="priority-title">
       <h2 id="priority-title">Priority cases</h2>
       ${priorities.length ? `<ul class="priority-list">${priorities.map((r) =>
-        `<li><button class="row" type="button" data-priority-case="${esc(r.id)}"><span><strong>${esc(r.title)}</strong> ${sev(r.severity)}</span><span class="meta">${esc(demo.area(r.areaId).name)} &middot; ${esc(label(r.status))}</span></button></li>`).join("")}</ul>` : '<p class="note">No open critical or high-severity cases match these filters.</p>'}
+        `<li><button class="row" type="button" data-priority-case="${esc(r.id)}"><span><strong>${esc(r.title)}</strong> ${sev(r.severity)}</span><span class="meta">${repChip(r.areaId, 22)} &middot; ${esc(demo.area(r.areaId).name)} &middot; ${esc(label(r.status))}</span></button></li>`).join("")}</ul>` : '<p class="note">No open critical or high-severity cases match these filters.</p>'}
     </section>`;
   }
 
@@ -59,7 +72,7 @@
       <div class="grid two mt">
         <section class="card"><h2>Reporting trend (8 weeks)</h2><svg viewBox="0 0 320 120" width="100%" role="img" aria-label="Weekly report counts">${trend}</svg></section>
         <section class="card"><h2>Infrastructure categories</h2>${bars(cats)}</section>
-        <section class="card"><h2>Open issues by area</h2>${bars(areas.map((a) => [a.name, a.open]))}</section>
+        <section class="card"><h2>Open issues by area and representative</h2>${areaRepList(areas)}</section>
         <section class="card"><h2>Insights (rules-based counts)</h2>
           <p><strong>Most reported:</strong> ${m.mostReported ? esc(m.mostReported.name) + " (" + m.mostReported.total + ")" : "-"}</p>
           <p><strong>Most improved:</strong> ${m.mostImproved ? esc(m.mostImproved.name) + " (" + pct(m.mostImproved.resolvedShare) + " resolved)" : "-"}</p>
@@ -99,6 +112,7 @@
         <label>Severity<select data-f="severity">${sevOpts(S.filters.severity, "All severities")}</select></label>
         <label>Status<select data-f="status">${options(Core.STATUSES.map((s) => ({ value: s, text: label(s) })), S.filters.status, "All statuses")}</select></label>
       </div>
+      ${S.filters.areaId && repOf(S.filters.areaId) ? `<p class="filter-rep">Showing ${esc(demo.area(S.filters.areaId).name)}, represented by ${Reps.photo(repOf(S.filters.areaId), 40)} <strong>${esc(repOf(S.filters.areaId).name)}</strong> <span class="note">${esc(repOf(S.filters.areaId).role)}</span></p>` : ""}
       ${S.msg ? `<p class="msg ${S.msg.ok ? "ok" : "err"}" role="status">${esc(S.msg.text)}</p>` : ""}
       <p class="note">${rs.length} report${rs.length === 1 ? "" : "s"}. Newest reports appear first.</p>
       <div class="grid split">
@@ -121,7 +135,7 @@
     return `
       <h2>${esc(r.title)}</h2>
       <p>${sev(r.severity)} ${st(r.status)}</p>
-      <dl><dt>Case</dt><dd>${esc(r.id)}</dd><dt>Area</dt><dd>${esc(demo.area(r.areaId).name)} (provisional label)</dd><dt>Category</dt><dd>${esc(r.category)}</dd>
+      <dl><dt>Case</dt><dd>${esc(r.id)}</dd><dt>Area</dt><dd>${esc(demo.area(r.areaId).name)} (provisional label)</dd><dt>Representative</dt><dd>${repChip(r.areaId, 28) || "-"}</dd><dt>Category</dt><dd>${esc(r.category)}</dd>
         <dt>Landmark</dt><dd>${esc(r.landmark || "-")}</dd><dt>Size</dt><dd>${esc(r.size)}</dd><dt>Reporter</dt><dd>${r.anonymous ? "Anonymous (identity never stored)" : "Contributor"}</dd>
         <dt>Evidence</dt><dd>${r.evidenceCount} item${r.evidenceCount === 1 ? "" : "s"}</dd><dt>Confirmations</dt><dd>${r.confirmations}</dd><dt>Confidence</dt><dd>${Core.confidence(r)} / 100 (evidence and confirmations)</dd>
         ${dept ? `<dt>Assigned to</dt><dd>${esc(dept.name)}</dd><dt>Priority</dt><dd>${esc(r.priority)}</dd>` : ""}</dl>
@@ -151,25 +165,43 @@
       </form>`;
   }
 
+  function repsView() {
+    const m = demo.metrics({});
+    const stat = (id) => m.areas.find((a) => a.areaId === id);
+    const card = (r) => {
+      const a = r.areaId ? stat(r.areaId) : null;
+      return `<article class="card rep-card">${Reps.photo(r, 72, "big")}<div><h3>${esc(r.name)}</h3><p class="note">${esc(r.role)}${r.areaId ? ", " + esc(demo.area(r.areaId).name) : ", city-wide"}</p>` +
+        (a ? `<p><strong>${a.open}</strong> open &middot; <strong>${a.highOpen}</strong> high/critical &middot; ${a.resolved} resolved</p><button type="button" class="btn sec" data-rep-area="${esc(r.areaId)}">View area reports</button> ` : `<p class="note">Aldermen serve the whole city, so no single area applies.</p>`) +
+        `<a class="btn ghost" href="${esc(Reps.link(r))}" target="_blank" rel="noopener noreferrer">City profile</a></div></article>`;
+    };
+    return `<p class="note">Elected representatives of the San Fernando City Corporation, shown so each report area can be matched to the person who represents it. Counts reflect the records in this workspace.</p>
+      <h2>District councillors</h2><div class="grid two">${Reps.all.filter((r) => r.areaId).map(card).join("")}</div>
+      <h2 class="mt">Aldermen (city-wide)</h2><div class="grid two">${Reps.citywide.map(card).join("")}</div>
+      <p class="note mt">Photographs are used with the founder's recorded clearance; the original photographer is not established and any photo is removed on request. <a href="${esc(Reps.creditsUrl)}" target="_blank" rel="noopener noreferrer">Photo credits and sources</a>.</p>`;
+  }
+
   function briefView() {
     const b = demo.brief({ days: S.filters.days ? Number(S.filters.days) : 0 });
     return `<section class="card brief"><h2>${esc(b.title)}</h2><p class="note">Generated ${new Date(b.generatedAt).toLocaleString()}</p>
-      <ul>${b.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p><strong>Method:</strong> ${esc(b.method)}</p>
+      <ul>${b.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+      <h3>Open issues by representative</h3>${areaRepList(demo.metrics({ days: S.filters.days ? Number(S.filters.days) : 0 }).areas.slice().sort((a, b) => b.open - a.open))}
+      <p><strong>Method:</strong> ${esc(b.method)}</p>
       <p class="note">Independent civic technology by FTN. Figures reflect records in this workspace.</p>
       <button class="btn" data-print>Print / save as PDF</button></section>`;
   }
 
   function render() {
     document.querySelectorAll(".tabs [role=tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === S.tab)));
-    main.innerHTML = ({ overview, map: mapView, reports: reportsView, report: reportForm, brief: briefView }[S.tab])();
+    main.innerHTML = ({ overview, map: mapView, reports: reportsView, reps: repsView, report: reportForm, brief: briefView }[S.tab])();
   }
   function go(tab, focus) { $("#demoNotice").textContent = ""; S.tab = tab; S.msg = null; render(); if (focus !== false) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); } }
 
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-tab],[data-go],[data-priority-case],[data-id],[data-act],[data-confirm],[data-print],#resetBtn,#tourBtn");
+    const t = e.target.closest("[data-rep-area],[data-tab],[data-go],[data-priority-case],[data-id],[data-act],[data-confirm],[data-print],#resetBtn,#tourBtn");
     const dot = e.target.closest("circle[data-id]");
     if (dot) { S.selected = dot.dataset.id; render(); return; }
     if (!t) return;
+    if (t.dataset.repArea) { S.filters.areaId = t.dataset.repArea; S.filters.category = S.filters.status = ""; S.selected = null; return go("reports"); }
     if (t.dataset.tab) return go(t.dataset.tab);
     if (t.dataset.go) return go(t.dataset.go);
     if (t.dataset.priorityCase) {

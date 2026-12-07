@@ -6,7 +6,7 @@
 
    Purpose:
    - Controls the public Public Beta launch experience.
-   - Manages Independence Day countdown.
+   - Tracks the public reporting launch date (single source: FTN_CONFIG.LAUNCH_DATE).
    - Supports "Become a Founding Member" messaging.
    - Coordinates Preview Mode and Live Mode state.
    - Provides launch progress, milestones, and announcements.
@@ -31,7 +31,8 @@
   const VERSION = "1.0.0-preview";
 
   const CONFIG = Object.freeze({
-    launchDate: "2026-08-31T00:00:00-04:00",
+    // One launch date for the whole app: config.js owns it, this is only the fallback.
+    launchDate: (window.FTN_CONFIG && window.FTN_CONFIG.LAUNCH_DATE) || "2026-08-25T00:00:00-04:00",
     launchDateLabel: "Community reporting",
     launchOccasion: "San Fernando",
     targetFounders: 100000,
