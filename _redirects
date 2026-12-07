@@ -80,3 +80,6 @@
 # Boss Consulting share-friendly alias.
 /BossConsulting /boss-consulting/ 301
 /BossConsulting/ /boss-consulting/ 301
+
+# Sando: Mayor's Corner moved so /sando/mayor/ can serve the Ops Dashboard.
+/sando/mayor.html /sando/mayors-corner.html 301

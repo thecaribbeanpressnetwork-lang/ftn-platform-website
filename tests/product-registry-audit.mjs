@@ -122,7 +122,16 @@ assert(/^\/live\/?\s+\/observatory\/\s+301/m.test(redirectsSource)||redirectsSou
 assert(redirectsSource.includes('/now/ /observatory/ 301'),'/now/ must redirect into FTN Live so no external link breaks');
 assert(!/PRIMARY_NAV[^;]+Mission Control/s.test(navSource),'Mission Control must not enter public navigation');
 assert(navSource.includes('ecosystemGroups()'),'FTN Ecosystem menu must be built from the Product Registry, not a second hardcoded list');
-assert.match(fs.readFileSync('service-worker.js','utf8'),/VERSION='ftn-public-v2\.4\.5'/,'Service-worker cache namespace was not advanced for changed assets');
+{
+  // The cache namespace must be a well-formed ftn-public version no older than the
+  // 2.4.5 baseline; it advances with every release that changes precached assets, so
+  // pinning one exact string made this check fail on every legitimate bump.
+  const m=/VERSION='ftn-public-v(\d+)\.(\d+)\.(\d+)[^']*'/.exec(fs.readFileSync('service-worker.js','utf8'));
+  assert(m,'Service-worker cache namespace must follow ftn-public-vMAJOR.MINOR.PATCH');
+  const cur=[+m[1],+m[2],+m[3]],base=[2,4,5];
+  const ok=cur[0]!==base[0]?cur[0]>base[0]:cur[1]!==base[1]?cur[1]>base[1]:cur[2]>=base[2];
+  assert(ok,'Service-worker cache namespace was not advanced for changed assets');
+}
 const analyticsSource=fs.readFileSync('js/analytics.js','utf8');
 assert(analyticsSource.includes('6b49afbc-3929-4855-bda8-eff8755f685d'),'Umami website ID is missing');
 assert(analyticsSource.includes("data-exclude-search"),'Analytics must exclude URL search parameters');

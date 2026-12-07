@@ -1,0 +1,19 @@
+{
+  "description": "Local demo image bank for Community Connect's demo/preview mode reports. Intended to eventually replace demo-engine.js's procedural SVG placeholders (see demoVisual() in demo-engine.js) once real category-representative images are added here. Not wired into the app yet -- structure only.",
+  "status": "empty -- folders exist, no image files added yet",
+  "namingConvention": "assets/demo/issues/<category-slug>/<n>.jpg, numbered sequentially starting at 1 within each category folder (1.jpg, 2.jpg, 3.jpg, ...). Any consistent web-friendly format (jpg/webp) is fine as long as the numbering is sequential with no gaps.",
+  "licensingNote": "Only add images your organization holds clear usage rights to (licensed stock, commissioned photography, or your own photos). Do not add scraped or unlicensed images -- this app may ship publicly.",
+  "categories": [
+    { "slug": "road-issue", "reportCategory": "Road Issue", "suggestedSubjects": ["pothole", "damaged road surface"] },
+    { "slug": "drainage-issue", "reportCategory": "Drainage Issue", "suggestedSubjects": ["flooding", "blocked drain"] },
+    { "slug": "garbage-illegal-dumping", "reportCategory": "Garbage / Illegal Dumping", "suggestedSubjects": ["garbage dumping", "overflowing bin"] },
+    { "slug": "streetlight", "reportCategory": "Streetlight", "suggestedSubjects": ["broken streetlight"] },
+    { "slug": "water-supply", "reportCategory": "Water Supply", "suggestedSubjects": ["burst pipe", "dry standpipe"] },
+    { "slug": "public-safety", "reportCategory": "Public Safety", "suggestedSubjects": ["fallen tree", "abandoned vehicle", "hazardous obstruction"] },
+    { "slug": "community-facility", "reportCategory": "Community Facility", "suggestedSubjects": ["damaged community center", "broken playground equipment"] },
+    { "slug": "noise-complaint", "reportCategory": "Noise Complaint", "suggestedSubjects": ["construction site"] },
+    { "slug": "community-suggestion", "reportCategory": "Community Suggestion", "suggestedSubjects": ["proposed improvement site"] },
+    { "slug": "community-appreciation", "reportCategory": "Community Appreciation", "suggestedSubjects": ["community cleanup", "neighborhood volunteer day"] },
+    { "slug": "other", "reportCategory": "Other", "suggestedSubjects": ["general community issue"] }
+  ]
+}

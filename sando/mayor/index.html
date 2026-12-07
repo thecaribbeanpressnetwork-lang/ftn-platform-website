@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
+  <title>Sando Connect - Mayor Parris’ Ops Dashboard</title>
+  <meta name="description" content="Track reports, review infrastructure priorities and follow resolutions across San Fernando. Powered by FTN." />
+  <meta property="og:title" content="Sando Connect - Mayor Parris’ Ops Dashboard" />
+  <meta property="og:description" content="Your City. Your Voice. Your Connection. Mayoral operations and citizen reporting, powered by FTN." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ftnplatform.org/sando/mayor/assets/brand/og-sando-mayor-review.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="San Fernando crest and Sando Connect, Mayor Parris' Ops Dashboard, powered by FTN" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/sando-crest-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/sando-crest-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="sando-demo.css" />
+  <link rel="stylesheet" href="assets/brand/sando-emblem.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="brand">
+      <img class="city-emblem" src="assets/brand/san-fernando-crest-clear.png" width="72" height="72" alt="San Fernando emblem concept" />
+      <div>
+        <p class="eyebrow">Sando Connect &middot; Powered by FTN</p>
+        <h1>Mayor Parris’ Ops Dashboard</h1>
+        <p class="tagline">Review priorities, check assignments and follow resolutions across San Fernando.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn ghost" href="/sando/connect/">Citizen app</a>
+      <button id="tourBtn" class="btn ghost" type="button" aria-expanded="false" aria-controls="tour">5-minute tour</button>
+      <button id="resetBtn" class="btn ghost" type="button">Reset activity</button>
+    </div>
+  </header>
+
+  <section id="tour" class="tour" hidden aria-label="Five-minute guided tour">
+    <ol>
+      <li><button type="button" data-go="overview">Overview (1 min)</button> Compare open, resolved and critical cases and see how long cases took to close.</li>
+      <li><button type="button" data-go="map">Map (1 min)</button> Find concentrations of unresolved issues by area.</li>
+      <li><button type="button" data-go="report">Report an issue (1 min)</button> Log a pothole, blocked drain or other neighbourhood issue.</li>
+      <li><button type="button" data-go="reports">Reports (1.5 min)</button> Verify your report, set its priority, assign it and record the resolution.</li>
+      <li><button type="button" data-go="brief">Executive brief (30 sec)</button> Generate a shareable summary of the current picture.</li>
+    </ol>
+    <p class="note">Changes are saved on this device. Use <em>Reset activity</em> to start again.</p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Ops Dashboard sections">
+    <button role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="main">Overview</button>
+    <button role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="main">Map</button>
+    <button role="tab" id="tab-reports" data-tab="reports" aria-selected="false" aria-controls="main">Reports</button>
+    <button role="tab" id="tab-report" data-tab="report" aria-selected="false" aria-controls="main">Report an issue</button>
+    <button role="tab" id="tab-brief" data-tab="brief" aria-selected="false" aria-controls="main">Executive brief</button>
+  </nav>
+
+  <p id="demoNotice" class="note reset-notice" role="status"></p>
+  <main id="main" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p>Sando Connect is independent civic technology developed by FTN on the reusable Community Connect Engine. For official municipal services, contact the City Corporation. For emergencies, call 999 or 990.</p>
+    <p><a href="https://rdlg.gov.tt/municipal-corporations/san-fernando-city-corporation/" target="_blank" rel="noopener noreferrer">City Corporation and council directory</a></p>
+    <p>Area names are provisional labels based on electoral district names. Positions on the map are schematic, not surveyed boundaries. Indicators describe the records shown in this workspace.</p>
+  </footer>
+
+  <script src="sando-demo-core.js"></script>
+  <script src="sando-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* Review entry only. Photo: Innis Francis, Trinidad Guardian, 23 January 2024. */
+.mayor-entry {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 322px);
+  min-height: 72px;
+  margin: 10px 0 16px auto;
+  padding: 9px 13px;
+  border: 1px solid #3a6b96;
+  border-radius: 12px;
+  background: #111f2e;
+  color: #f6f9fd;
+  text-decoration: none;
+}
+.mayor-entry:hover { background: #182c40; color: #fff; }
+.mayor-entry:focus-visible { outline: 2px solid #a1ccff; outline-offset: 3px; }
+.mayor-entry__portrait {
+  display: block;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #243953;
+}
+.mayor-entry__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 4%;
+  transform: scale(1.16);
+  transform-origin: 59% 34%;
+}
+.mayor-entry strong, .mayor-entry__action { display: block; }
+.mayor-entry strong { font-size: 1rem; }
+.mayor-entry__action { color: #a9d0f7; font-size: .875rem; }
+.mayor-entry__arrow { color: #a9d0f7; font-size: 1.2rem; }
+@media (max-width: 620px) {
+  .mayor-entry { width: 100%; }
+}
+
