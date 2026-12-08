@@ -418,7 +418,7 @@ await test('isolation: no backend, no Mayor Ops Dashboard link, only allowed hos
   const cfg = await page.evaluate(() => ({ review: window.SANDO_LOCAL_REVIEW, local: FTN_CONFIG.LOCAL_REVIEW, url: FTN_CONFIG.SUPABASE_URL || '', key: FTN_CONFIG.SUPABASE_ANON_KEY || FTN_CONFIG.SUPABASE_KEY || '' }));
   assert.equal(cfg.review, true); assert.equal(cfg.local, true);
   assert.equal(cfg.url, ''); assert.equal(cfg.key, '');
-  const allowed = new Set(['127.0.0.1:8099', 'api.open-meteo.com', 'tile.openstreetmap.org', 'a.tile.openstreetmap.org', 'b.tile.openstreetmap.org', 'c.tile.openstreetmap.org', 'fonts.googleapis.com', 'fonts.gstatic.com']);
+  const allowed = new Set(['127.0.0.1:8099', 'tile.openstreetmap.org', 'a.tile.openstreetmap.org', 'b.tile.openstreetmap.org', 'c.tile.openstreetmap.org', 'fonts.googleapis.com', 'fonts.gstatic.com']);
   for (const h of hosts.keys()) assert(allowed.has(h) || /openstreetmap\.org$/.test(h), 'unexpected host contacted: ' + h);
   assert(![...hosts.keys()].some((h) => /supabase/.test(h)), 'no Supabase traffic');
   const files = ['index.html', 'home.js', 'ui.js', 'sando-pulse.js', 'agreement.js'].map((f) => readFileSync(resolve(root, 'sando/connect', f), 'utf8')).join('\n');

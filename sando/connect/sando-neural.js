@@ -1,12 +1,11 @@
-/* Sando Connect — The Neural Layer (home experience)
+/* Sando Connect, home experience (v1.1.0)
    Browser global: window.SandoNeural
 
-   What it is: an artistic simulation. The screen is styled as a transparent, glass civic device
-   with stylised internal components. It does not read, detect or claim anything about the real
-   inside of the phone, and it does not fingerprint. The device style is a user choice
-   (default: universal). The only device-related code is a button the visitor presses to
-   suggest a style from their own browser's user-agent string; nothing is sent or stored
-   except the style they pick.
+   Two editions share every component and differ only by CSS tokens: CIVIC (default, graphite
+   and champagne) and NEURAL (near-black, transparent glass). The choice is remembered on this
+   device. It is never inferred from age, device model or any identity signal. A ?edition= URL
+   parameter is a one-time review override and is not saved. Low-power devices
+   (deviceMemory or hardwareConcurrency <= 2) default to Reduced effects, which removes blur.
 
    Data rules: every figure is labelled LIVE / LATEST OFFICIAL / HISTORICAL / FORECAST /
    CALCULATED / ESTIMATED / DEMONSTRATION, with source, scope, period and verification date.
@@ -18,27 +17,16 @@
 (function () {
   "use strict";
 
-  const VERSION = "1.0.0-neural";
+  const VERSION = "1.1.0";
   const TZ = "America/Port_of_Spain";
   const LAT = 10.2796;
   const LON = -61.4684;
   const PREF_KEY = "sando_neural_prefs_v1";
-  const WX_KEY = "sando_neural_wx_v1";
-  const WX_TTL = 15 * 60 * 1000;
-  const WX_URL =
-    "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
-    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day" +
-    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
-    "&timezone=America%2FPort_of_Spain&forecast_days=7";
+  const WX_KEY = "sando_neural_wx_v2";
+  const WX_TTL = 30 * 60 * 1000;
+  /* Same-origin adapter for MET Norway Locationforecast (CC BY 4.0). A browser cannot send the User-Agent MET requires, so /sando/weather does. */
+  const WX_URL = "/sando/weather";
   const CITY = "https://ftnplatform.org/sando/";
-  const DEVICES = {
-    universal: "Universal transparent device",
-    samsung: "Samsung Galaxy style",
-    iphone: "iPhone style",
-    xiaomi: "Xiaomi / Redmi style",
-    android: "Other Android style"
-  };
-
   const S = {
     root: null, host: null, content: null, prefs: null,
     wx: null, wxState: "idle", wxBusy: false, wxErr: null,
@@ -72,7 +60,7 @@
   function visible() { return document.visibilityState !== "hidden"; }
 
   function chip(label) {
-    const m = { "LIVE": "live", "LATEST OFFICIAL": "official", "HISTORICAL": "historical", "FORECAST": "forecast", "CALCULATED": "calculated", "ESTIMATED": "estimated", "DEMONSTRATION": "demo" };
+    const m = { "RECURRING VENUE": "recurring-venue", "REPORTED": "reported", "LIVE": "live", "LATEST OFFICIAL": "official", "HISTORICAL": "historical", "FORECAST": "forecast", "CALCULATED": "calculated", "ESTIMATED": "estimated", "DEMONSTRATION": "demo" };
     return '<span class="nl-chip nl-chip--' + (m[label] || "calculated") + '">' + esc(label) + "</span>";
   }
   function extLink(url, text) {
@@ -96,8 +84,17 @@
       theme: ["auto", "day", "night"].includes(p.theme) ? p.theme : "auto",
       fx: ["full", "reduced"].includes(p.fx) ? p.fx : (reduceMotion() ? "reduced" : "full"),
       contrast: ["standard", "high"].includes(p.contrast) ? p.contrast : (mq("(prefers-contrast: more)") ? "high" : "standard"),
-      device: Object.prototype.hasOwnProperty.call(DEVICES, p.device) ? p.device : "universal"
+      edition: ["civic", "neural"].includes(p.edition) ? p.edition : "civic"
     };
+    /* Low-power default: only when the visitor has not chosen effects themselves. No age or identity inference. */
+    if (!p.fx && ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2))) S.prefs.fx = "reduced";
+    /* One-time ?edition= override for review links. It is not saved; the Display sheet is the way to choose and remember. */
+    try {
+      const q = new URLSearchParams(location.search).get("edition");
+      if (q === "civic" || q === "neural") S.prefs.edition = q;
+      const th = new URLSearchParams(location.search).get("theme");
+      if (th === "day" || th === "night") S.prefs.theme = th;
+    } catch (e) { /* no URLSearchParams */ }
   }
   function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(S.prefs)); } catch (e) { /* storage may be blocked; preferences just won't persist */ } }
 
@@ -117,90 +114,21 @@
     S.root.dataset.fx = S.prefs.fx;
     S.root.dataset.contrast = S.prefs.contrast;
     S.root.dataset.phase = phaseFor(now);
-    S.root.dataset.device = S.prefs.device;
+    S.root.dataset.edition = S.prefs.edition;
   }
-
-  /* ---------------- transparent device (decorative SVG) ---------------- */
-
-  const PRESETS = {
-    universal: { cam: "pill", chip: [150, 240], batt: [{ x: 44, y: 400, w: 272, h: 250 }] },
-    samsung: { cam: "v3", chip: [190, 230], batt: [{ x: 44, y: 380, w: 272, h: 290 }] },
-    iphone: { cam: "sq", chip: [190, 250], batt: [{ x: 44, y: 400, w: 150, h: 260 }, { x: 206, y: 470, w: 110, h: 190 }] },
-    xiaomi: { cam: "wide", chip: [210, 340], batt: [{ x: 44, y: 430, w: 272, h: 230 }] },
-    android: { cam: "two", chip: [150, 280], batt: [{ x: 44, y: 410, w: 272, h: 260 }] }
-  };
-  function lens(cx, cy, r) { return '<circle class="nl-dv-lens" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/><circle class="nl-dv-line" cx="' + cx + '" cy="' + cy + '" r="' + Math.round(r / 2.4) + '"/>'; }
-  function cameraSvg(kind) {
-    if (kind === "v3") return '<rect class="nl-dv-part" x="34" y="40" width="62" height="150" rx="31"/>' + lens(65, 76, 15) + lens(65, 115, 15) + lens(65, 154, 15);
-    if (kind === "sq") return '<rect class="nl-dv-part" x="34" y="40" width="108" height="108" rx="28"/>' + lens(66, 70, 17) + lens(112, 70, 17) + lens(89, 114, 17);
-    if (kind === "wide") return '<rect class="nl-dv-part" x="34" y="40" width="176" height="84" rx="24"/>' + lens(86, 82, 30) + lens(160, 66, 13) + lens(160, 100, 13);
-    if (kind === "two") return '<rect class="nl-dv-part" x="34" y="40" width="100" height="54" rx="27"/>' + lens(62, 67, 16) + lens(106, 67, 16);
-    return '<rect class="nl-dv-part" x="110" y="38" width="140" height="46" rx="23"/>' + lens(150, 61, 14) + lens(210, 61, 14);
-  }
-  function phoneSvg(key) {
-    const p = PRESETS[key] || PRESETS.universal;
-    let s = '<svg class="nl-phone" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">';
-    s += '<rect class="nl-dv-frame" x="5" y="5" width="350" height="770" rx="46"/><rect class="nl-dv-part" x="18" y="18" width="324" height="744" rx="34"/>';
-    s += '<path class="nl-dv-line" d="M18 120 Q180 100 342 120M18 700 Q180 722 342 700M30 22 L30 70M330 22 L330 70M30 740 L30 700M330 740 L330 700"/>';
-    s += cameraSvg(p.cam);
-    const cx = p.chip[0], cy = p.chip[1];
-    s += '<rect class="nl-dv-glow" x="' + cx + '" y="' + cy + '" width="72" height="72" rx="10"/><rect class="nl-dv-line" x="' + (cx + 14) + '" y="' + (cy + 14) + '" width="44" height="44" rx="6"/>';
-    s += '<path class="nl-dv-line" d="M' + cx + " " + (cy + 20) + " H30 M" + cx + " " + (cy + 52) + " H30 M" + (cx + 72) + " " + (cy + 20) + " H330 M" + (cx + 72) + " " + (cy + 52) + " H330 M" + (cx + 20) + " " + cy + " V150 M" + (cx + 52) + " " + (cy + 72) + " V400" + '"/>';
-    p.batt.forEach((b) => {
-      s += '<rect class="nl-dv-batt" x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="20"/>';
-      s += '<path class="nl-dv-line" d="M' + (b.x + 20) + " " + (b.y + b.h / 3) + " H" + (b.x + b.w - 20) + " M" + (b.x + 20) + " " + (b.y + (2 * b.h) / 3) + " H" + (b.x + b.w - 20) + '"/>';
-    });
-    const b0 = p.batt[0];
-    s += '<circle class="nl-dv-line" cx="' + (b0.x + b0.w / 2) + '" cy="' + (b0.y + b0.h / 2) + '" r="46"/><circle class="nl-dv-line" cx="' + (b0.x + b0.w / 2) + '" cy="' + (b0.y + b0.h / 2) + '" r="30"/>';
-    s += '<path class="nl-dv-line" d="M180 670 V742 M150 742 h60 v12 h-60 z M120 748 h8 M138 748 h8 M214 748 h8 M232 748 h8"/>';
-    s += '<circle class="nl-dv-line" cx="34" cy="34" r="4"/><circle class="nl-dv-line" cx="326" cy="34" r="4"/><circle class="nl-dv-line" cx="34" cy="746" r="4"/><circle class="nl-dv-line" cx="326" cy="746" r="4"/>';
-    s += "</svg>";
-    return s;
-  }
-  function surfaceSvg() {
-    let s = '<svg class="nl-surface" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">';
-    s += '<rect class="nl-dv-frame" x="20" y="20" width="1560" height="860" rx="40"/><rect class="nl-dv-part" x="44" y="44" width="1512" height="812" rx="28"/>';
-    for (let i = 0; i < 6; i++) s += '<rect class="nl-dv-line" x="' + (80 + i * 245) + '" y="80" width="225" height="90" rx="14"/>';
-    s += '<rect class="nl-dv-batt" x="80" y="640" width="560" height="190" rx="22"/><rect class="nl-dv-glow" x="760" y="360" width="120" height="120" rx="16"/><rect class="nl-dv-line" x="786" y="386" width="68" height="68" rx="8"/>';
-    s += '<path class="nl-dv-line" d="M760 420 H80 M880 420 H1520 M820 360 V170 M820 480 V640 M1000 640 H1520 V830 H1000 Z"/>';
-    s += '<circle class="nl-dv-lens" cx="1500" cy="110" r="14"/><circle class="nl-dv-line" cx="1500" cy="110" r="6"/><circle class="nl-dv-line" cx="100" cy="800" r="6"/><circle class="nl-dv-line" cx="1500" cy="800" r="6"/>';
-    s += "</svg>";
-    return s;
-  }
-  function deviceMarkup() { return phoneSvg(S.prefs.device) + surfaceSvg(); }
 
   /* ---------------- clock + sun ---------------- */
 
   function sunFor(date) {
     try { return window.SandoPulse && window.SandoPulse._internals ? window.SandoPulse._internals.sunTimes(date) : null; } catch (e) { return null; }
   }
-  function frac(date) { const p = parts(date); return (p.hour * 3600 + p.minute * 60 + p.second) / 86400; }
-  function polar(f, r) { const a = f * 2 * Math.PI - Math.PI / 2; return [44 + r * Math.cos(a), 44 + r * Math.sin(a)]; }
-  function arcPath(f1, f2, r) {
-    const a = polar(f1, r), b = polar(f2, r);
-    const large = ((f2 - f1 + 1) % 1) > 0.5 ? 1 : 0;
-    return "M" + a[0].toFixed(2) + " " + a[1].toFixed(2) + " A" + r + " " + r + " 0 " + large + " 1 " + b[0].toFixed(2) + " " + b[1].toFixed(2);
-  }
-  function orbitSvg(now) {
-    const sun = sunFor(now);
-    const n = polar(frac(now), 36);
-    let arc = "";
-    if (sun) arc = '<path class="d" d="' + arcPath(frac(sun.sunrise), frac(sun.sunset), 36) + '"/>';
-    return '<svg class="nl-orbit" viewBox="0 0 88 88" aria-hidden="true" focusable="false"><circle class="t" cx="44" cy="44" r="36"/>' + arc + '<circle class="n" cx="' + n[0].toFixed(2) + '" cy="' + n[1].toFixed(2) + '" r="5"/><text x="44" y="48" text-anchor="middle" font-size="10" fill="#b9c9c6" font-family="Inter,sans-serif">24h</text></svg>';
-  }
   function clockMarkup(now) {
     const p = parts(now);
-    const hh = String(p.hour).padStart(2, "0"), mm = String(p.minute).padStart(2, "0"), ss = String(p.second).padStart(2, "0");
-    return '<div class="nl-card" data-nl="clock">' +
-      '<div class="nl-clock" data-nl-orbit>' + orbitSvg(now) +
-      "<div>" +
-      '<p class="nl-time" aria-hidden="true"><span data-nl-hm>' + hh + ":" + mm + '</span><span data-nl-ss>:' + ss + '</span><small>AST</small></p>' +
+    const hh = String(p.hour).padStart(2, "0"), mm = String(p.minute).padStart(2, "0");
+    return '<section class="nl-card nl-status" aria-label="San Fernando time and weather"><div class="nl-clock" data-nl="clock">' +
+      '<p class="nl-time" aria-hidden="true"><span data-nl-hm>' + hh + ":" + mm + "</span><small>AST</small></p>" +
       '<p class="nl-sr" data-nl-sr-time>San Fernando time ' + hh + ":" + mm + ", Atlantic Standard Time.</p>" +
-      '<p class="nl-date" data-nl-date>' + esc(DATE_LONG.format(now)) + "</p>" +
-      '<p class="nl-zone">San Fernando &middot; Atlantic Standard Time (UTC&minus;4)</p>' +
-      "</div></div>" +
-      '<details class="nl-details" data-nl-sun><summary>Sunrise, sunset and daylight</summary><div data-nl-sunbody></div></details>' +
-      "</div>";
+      '<p class="nl-date" data-nl-date>' + esc(DATE_SHORT.format(now)) + "</p></div>" + weatherMarkup() + "</section>";
   }
   function sunBody(now) {
     const s = sunFor(now);
@@ -212,21 +140,16 @@
     if (!S.root) return;
     const now = new Date();
     const p = parts(now);
-    const hm = $(S.root, "[data-nl-hm]"), ss = $(S.root, "[data-nl-ss]");
-    if (!hm || !ss) return;
+    const hm = $(S.root, "[data-nl-hm]");
+    if (!hm) return;
     const hh = String(p.hour).padStart(2, "0"), mm = String(p.minute).padStart(2, "0");
     const newHm = hh + ":" + mm;
-    ss.textContent = ":" + String(p.second).padStart(2, "0");
     if (hm.textContent !== newHm) {
       hm.textContent = newHm;
       const sr = $(S.root, "[data-nl-sr-time]");
       if (sr) sr.textContent = "San Fernando time " + newHm + ", Atlantic Standard Time.";
       const d = $(S.root, "[data-nl-date]");
-      if (d) d.textContent = DATE_LONG.format(now);
-      const orb = $(S.root, "[data-nl-orbit]");
-      if (orb) orb.firstElementChild.outerHTML = orbitSvg(now);
-      const sb = $(S.root, "[data-nl-sunbody]");
-      if (sb && sb.parentElement.open) sb.innerHTML = sunBody(now);
+      if (d) d.textContent = DATE_SHORT.format(now);
       applyPrefs();
       renderNow();
       if (S.prefs.theme === "auto") applyPrefs();
@@ -250,9 +173,38 @@
     else inner = cloud;
     return '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">' + inner + "</svg>";
   }
+  const MET_CODE = { clearsky: 0, fair: 1, partlycloudy: 2, cloudy: 3, fog: 45, lightrain: 61, lightrainshowers: 80, rain: 63, rainshowers: 81, heavyrain: 65, heavyrainshowers: 82, sleet: 67, lightsleet: 67, heavysleet: 67, snow: 63, lightsnow: 61, heavysnow: 65 };
+  function metCode(sym) {
+    if (!sym) return { code: 3, day: 1 };
+    const day = /_night$/.test(sym) ? 0 : 1;
+    const base = sym.replace(/_(day|night|polartwilight)$/, "");
+    if (/thunder/.test(base)) return { code: 95, day: day };
+    return { code: Object.prototype.hasOwnProperty.call(MET_CODE, base) ? MET_CODE[base] : 3, day: day };
+  }
+  /* Pure, exported for tests: adapter JSON -> the shape the panels render. */
+  function normalizeMet(j) {
+    if (!j || j.kind !== "model-forecast" || !j.current || typeof j.current.temp !== "number" || !Array.isArray(j.daily) || j.daily.length < 2) return null;
+    const cm = metCode(j.current.symbol);
+    const o = { time: [], weather_code: [], temperature_2m_max: [], temperature_2m_min: [], precipitation_probability_max: [], partial: [] };
+    j.daily.forEach((d) => { o.time.push(d.date); o.weather_code.push(metCode(d.symbol).code); o.temperature_2m_max.push(d.tmax); o.temperature_2m_min.push(d.tmin); o.precipitation_probability_max.push(typeof d.pop === "number" ? d.pop : null); o.partial.push(!!d.partial); });
+    return { source: j.source, license: j.license, updatedAt: j.updatedAt, current: { temperature_2m: j.current.temp, apparent_temperature: typeof j.current.feels === "number" ? j.current.feels : j.current.temp, weather_code: cm.code, is_day: cm.day }, daily: o };
+  }
   function readWxCache() { try { const j = JSON.parse(localStorage.getItem(WX_KEY) || "null"); return j && j.data && j.at ? j : null; } catch (e) { return null; } }
   function validWx(j) { return j && j.current && typeof j.current.temperature_2m === "number" && j.daily && Array.isArray(j.daily.time) && j.daily.time.length >= 2; }
 
+  /* One shared adapter request per page view: the home panel and the Pulse ticker both call this, so the page makes a single request. */
+  function sharedWxFetch(force) {
+    const w = window;
+    if (!force && w.__sandoWxP && Date.now() - w.__sandoWxAt < 60000) return w.__sandoWxP;
+    w.__sandoWxAt = Date.now();
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const to = setTimeout(() => ctl && ctl.abort(), 6000);
+    w.__sandoWxP = fetch("/sando/weather", { signal: ctl ? ctl.signal : undefined, cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .finally(() => clearTimeout(to));
+    w.__sandoWxP.catch(() => { w.__sandoWxAt = 0; });
+    return w.__sandoWxP;
+  }
   function wxLoad(force) {
     const cached = readWxCache();
     if (cached && validWx(cached.data) && !force && Date.now() - cached.at < WX_TTL) {
@@ -262,11 +214,9 @@
     if (cached && validWx(cached.data) && !S.wx) { S.wx = cached; S.wxState = "stale"; renderWeather(); }
     S.wxBusy = true;
     if (!S.wx) { S.wxState = "loading"; renderWeather(); }
-    const ctl = typeof AbortController === "function" ? new AbortController() : null;
-    const to = setTimeout(() => ctl && ctl.abort(), 6000);
-    fetch(WX_URL, { signal: ctl ? ctl.signal : undefined, cache: "no-store" })
-      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then((j) => {
+    sharedWxFetch(force)
+      .then((raw) => {
+        const j = normalizeMet(raw);
         if (!validWx(j)) throw new Error("unexpected response");
         S.wx = { at: Date.now(), data: j }; S.wxState = "ok"; S.wxErr = null;
         try { localStorage.setItem(WX_KEY, JSON.stringify(S.wx)); } catch (e) { /* cache is optional */ }
@@ -275,7 +225,7 @@
         S.wxErr = String((e && e.message) || e);
         S.wxState = S.wx ? "stale" : "error";
       })
-      .finally(() => { clearTimeout(to); S.wxBusy = false; renderWeather(); refreshSheet("weather"); });
+      .finally(() => { S.wxBusy = false; renderWeather(); refreshSheet("weather"); });
   }
   function wxUpdatedText() {
     if (!S.wx) return "";
@@ -283,20 +233,16 @@
     return "Updated " + HM.format(new Date(S.wx.at)) + " AST" + (mins > 0 ? " (" + mins + " min ago)" : "");
   }
   function weatherMarkup() {
-    const head = '<div class="nl-card__head"><h2>Weather</h2><span>' + chip(S.wxState === "stale" ? "FORECAST" : "LIVE") + "</span></div>";
     if (!S.wx) {
-      if (S.wxState === "loading" || S.wxState === "idle") return '<div class="nl-card" data-nl="weather">' + head + '<p class="nl-muted">Loading the San Fernando forecast&hellip;</p></div>';
-      return '<div class="nl-card" data-nl="weather">' + head + '<p class="nl-muted">Weather is unavailable right now. The rest of Sando Connect still works.</p><button type="button" class="nl-link" data-nl-wx-retry>Try again</button>' + warnRow() + "</div>";
+      if (S.wxState === "loading" || S.wxState === "idle") return '<div class="nl-wxc" data-nl="weather"><p class="nl-muted">Loading forecast&hellip;</p></div>';
+      return '<div class="nl-wxc" data-nl="weather"><p class="nl-muted">Weather unavailable right now.</p><button type="button" class="nl-link" data-nl-wx-retry>Try again</button></div>';
     }
     const j = S.wx.data, c = j.current, d = j.daily;
-    const txt = WXT[c.weather_code] || "Conditions reported";
-    const staleNote = S.wxState === "stale" ? '<p class="nl-muted" role="status">Showing the last saved forecast. ' + esc(wxUpdatedText()) + ". Refresh failed.</p>" : "";
-    return '<div class="nl-card" data-nl="weather">' + head +
-      '<button type="button" class="nl-row" data-nl-open="weather" aria-label="Weather now ' + Math.round(c.temperature_2m) + ' degrees, ' + esc(txt) + '. Open 7-day forecast"><span class="nl-wx-now">' + wxIcon(c.weather_code, c.is_day) +
-      '<span><span class="nl-wx-temp">' + Math.round(c.temperature_2m) + "°C</span><span class=\"nl-wx-sub\" style=\"display:block\">" + esc(txt) + " &middot; feels " + Math.round(c.apparent_temperature) + "°</span></span></span><span>7-day &rsaquo;</span></button>" +
-      '<div class="nl-wx-grid"><div><b>Today</b>' + Math.round(d.temperature_2m_max[0]) + "° / " + Math.round(d.temperature_2m_min[0]) + '°</div><div><b>Rain chance</b>' + (d.precipitation_probability_max[0] == null ? "n/a" : d.precipitation_probability_max[0] + "%") + "</div><div><b>Tomorrow</b>" + Math.round(d.temperature_2m_max[1]) + "° / " + Math.round(d.temperature_2m_min[1]) + "°</div></div>" +
-      warnRow() + staleNote +
-      '<p class="nl-muted">Model forecast from Open-Meteo.com. ' + esc(wxUpdatedText()) + "</p></div>";
+    const txt = WXT[c.weather_code] || "Conditions";
+    const rain = d.precipitation_probability_max[0] == null ? "" : " &middot; rain " + d.precipitation_probability_max[0] + "%";
+    return '<div class="nl-wxc" data-nl="weather"><button type="button" class="nl-wxbtn" data-nl-open="weather" aria-label="Forecast now ' + Math.round(c.temperature_2m) + ' degrees, ' + esc(txt) + '. Open 7-day forecast">' + wxIcon(c.weather_code, c.is_day) +
+      '<span class="nl-wx-temp">' + Math.round(c.temperature_2m) + '°</span><span class="nl-wx-sub">' + esc(txt) + (rain ? "<small>" + rain.replace(" &middot; ", "") + "</small>" : "") + '</span><span class="nl-wx-more" aria-hidden="true">&rsaquo;</span></button>' +
+      '<p class="nl-wxnote">' + chip("FORECAST") + (S.wxState === "stale" ? " saved copy, refresh failed" : " MET Norway model") + '</p></div>';
   }
   function warnRow() {
     const u = (S.content && S.content.official && S.content.official.weatherWarnings) || "https://www.metoffice.gov.tt/warnings";
@@ -319,10 +265,10 @@
       list += "<li><span>" + esc(lab) + "</span>" + wxIcon(d.weather_code[i], 1) + "<span>" + esc(WXT[d.weather_code[i]] || "") + " &middot; " + Math.round(d.temperature_2m_max[i]) + "° / " + Math.round(d.temperature_2m_min[i]) + '°</span><span class="p">' + (d.precipitation_probability_max[i] == null ? "" : d.precipitation_probability_max[i] + "% rain") + "</span></li>";
     }
     list += "</ul>";
-    const sunr = new Date(d.sunrise[0] + "-04:00"), suns = new Date(d.sunset[0] + "-04:00");
-    return '<p class="nl-muted">' + chip("LIVE") + " now " + chip("FORECAST") + " daily outlook. " + esc(wxUpdatedText()) + (S.wxState === "stale" ? ". Refresh failed, showing saved data." : ".") + "</p>" + list +
-      '<h3>Sun</h3><p>Sunrise ' + HM.format(sunr) + " &middot; Sunset " + HM.format(suns) + "</p>" + warnRow() +
-      '<h3>Source</h3><p>Open-Meteo.com model forecast for San Fernando (' + LAT + ", " + LON + "), 7 days. Open-Meteo data is licensed CC BY 4.0. A 10-day outlook is not offered because accuracy falls off past about a week. This is a computer model forecast, not an official Trinidad and Tobago Meteorological Service forecast.</p>" +
+    const sn = sunFor(new Date());
+    return '<p class="nl-muted">' + chip("FORECAST") + " model values for now and for each day. " + esc(wxUpdatedText()) + (S.wxState === "stale" ? ". Refresh failed, showing saved data." : ".") + "</p>" + list +
+      (sn ? '<h3>Sun</h3><p>Sunrise ' + HM.format(sn.sunrise) + " &middot; Sunset " + HM.format(sn.sunset) + " " + chip("CALCULATED") + "</p>" : "") + warnRow() +
+      '<h3>Source</h3><p>MET Norway Locationforecast 2.0 for San Fernando (' + LAT + ", " + LON + "), up to 7 days, licensed CC BY 4.0. It is delivered through the FTN weather adapter, which identifies Sando Connect to MET and caches for 3 hours. This is a computer model forecast: not an observation and not an official Trinidad and Tobago Meteorological Service forecast. Today may be a partial day.</p>" +
       '<button type="button" class="nl-link" data-nl-wx-retry>Refresh forecast</button>';
   }
 
@@ -370,15 +316,16 @@
     const host = $(S.root, "[data-nl-now]");
     if (!host) return;
     const now = new Date();
-    const ph = phaseFor(now);
     const reg = S.content && S.content.events ? S.content.events.records : [];
     const b = buckets(reg, now);
-    const rows = [["today", "Today"], ["tonight", "Tonight"], ["tomorrow", "Tomorrow"], ["week", "This week"]];
-    const emph = ph === "evening" || ph === "night" ? "tonight" : "today";
-    host.innerHTML = '<ul class="nl-rows">' + rows.map((r) => {
-      const n = b[r[0]].length;
-      return '<li><button type="button" class="nl-row" data-nl-open="happening" data-nl-tab="' + r[0] + '"' + (r[0] === emph ? ' aria-current="true"' : "") + "><b>" + r[1] + "</b><span>" + (n ? n + " verified" : "None verified") + "</span></button></li>";
-    }).join("") + "</ul>" + '<p class="nl-muted">' + (nextText(b) ? "Next: " + esc(nextText(b)) : "No verified upcoming San Fernando event in the sources reviewed.") + '</p><button type="button" class="nl-link" data-nl-open="afterdark">What to do tonight &rsaquo;</button>';
+    const rows = [["today", "Today"], ["tonight", "Tonight"], ["tomorrow", "Tomorrow"], ["week", "This week"]].filter((r) => b[r[0]].length);
+    const nx = nextText(b);
+    let h = "";
+    if (rows.length) h += '<ul class="nl-rows">' + rows.map((r) => '<li><button type="button" class="nl-row" data-nl-open="happening" data-nl-tab="' + r[0] + '"><b>' + r[1] + "</b><span>" + b[r[0]].length + " verified</span></button></li>").join("") + "</ul>";
+    else h += '<p class="nl-empty">No verified event in the next 7 days.</p>';
+    if (nx) h += '<p class="nl-next"><b>Next verified:</b> ' + esc(nx) + "</p>";
+    h += '<p class="nl-actions"><button type="button" class="nl-link" data-nl-open="happening">All verified events &rsaquo;</button><button type="button" class="nl-link" data-nl-open="afterdark">Venues and nightlife &rsaquo;</button></p>';
+    host.innerHTML = h;
   }
 
   /* ---------------- National Pulse ---------------- */
@@ -387,7 +334,7 @@
     if (S.natState === "loading" || S.natState === "ok") return;
     S.natState = "loading";
     const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).catch(() => null);
-    Promise.all([get("/data/crime-statistics.json"), get("/data/fx-usd-ttd.json")]).then((x) => {
+    Promise.all([get("/data/crime-statistics.json"), get("/data/fx-usd-ttd.json"), loadContent()]).then((x) => {
       S.crime = x[0]; S.fx = x[1];
       S.natState = x[0] || x[1] ? "ok" : "error";
       renderNational(); refreshSheet("national");
@@ -426,7 +373,13 @@
       h += '<p class="nl-muted">Reported murders, Trinidad and Tobago (count, not a rate)</p><p class="nl-nat-big">' + nf0.format(m.count) + ' <span class="nl-trend" aria-label="' + (m.diff >= 0 ? "up " : "down ") + Math.abs(m.diff) + ' on ' + m.prevYear + '">' + arrow(m.pct) + " " + signed(m.diff, 0) + " (" + signed(m.pct, 1) + "%)</span></p>" +
         '<p class="nl-muted">Calendar year ' + m.year + " against calendar year " + m.prevYear + " (" + nf0.format(m.prevCount) + "), identical full-year periods, national scope. " + chip("HISTORICAL") + " Latest full year published.</p>";
     }
-    if (f.ytd) {
+    const nc = S.content && S.content.nationalComparison && S.content.nationalComparison.murders;
+    if (nc) {
+      const df = nc.count - nc.prevCount, pc = (df / nc.prevCount) * 100;
+      h += '<p class="nl-muted">Same period, 1 Jan to 30 Nov, national</p><p class="nl-nat-big">' + nf0.format(nc.count) + ' <span class="nl-trend" aria-label="' + (df >= 0 ? "up " : "down ") + Math.abs(df) + ' on ' + nc.prevYear + '">' + arrow(pc) + " " + signed(df, 0) + " (" + signed(pc, 1) + "%)</span></p>" +
+        '<p class="nl-muted">' + nc.year + " against " + nc.prevYear + " (" + nf0.format(nc.prevCount) + ") and " + nc.baselineYear + " (" + nf0.format(nc.baselineCount) + "), identical 1 Jan to 30 Nov windows. " + chip("REPORTED") + " Secondary report of the Police Service performance report.</p>";
+    }
+    if (f.ytd && !nc) {
       const y = f.ytd;
       h += '<div class="nl-warn">' + (y.stale
         ? y.year + " year to date is not shown as current. The Police Service page figure (" + nf0.format(y.reported) + ") has not changed across " + y.unchangedSnapshots + " daily snapshots since " + esc(y.since) + ", so it is treated as unverified. A same-date comparison with last year is not possible from stored data."
@@ -440,7 +393,8 @@
     if (detailed) {
       h += "<h3>Sources and method</h3><ul class=\"nl-plain\">";
       if (f.murders) h += "<li>Murders: " + extLink(f.murders.source.url, f.murders.source.name) + ". Compiled by " + esc(f.murders.source.publisherSource) + ". Retrieved " + esc(f.murders.source.retrieved) + ". Counts are reported murders per calendar year. Change = count minus the earlier year, percentage = change divided by the earlier year.</li>";
-      if (f.ytd) h += "<li>Year to date: " + extLink(f.ytd.sourceUrl, f.ytd.sourceName) + ". Stored daily by FTN. Not used for comparison.</li>";
+      if (nc) h += "<li>Same-period murders: " + extLink(S.content.nationalComparison.murders.reportedBy.url, nc.reportedBy.name) + " reporting the TTPS November Monthly Performance Report (primary document not retrieved). Retrieved " + esc(nc.retrieved) + ". National scope, not San Fernando.</li>";
+      if (f.ytd) h += "<li>Police Service page figure (stale, not shown as current): " + extLink(f.ytd.sourceUrl, f.ytd.sourceName) + ". Stored daily by FTN. Not used for comparison.</li>";
       if (f.fx) h += "<li>Exchange rate: " + extLink(f.fx.source.url, f.fx.source.name) + ". Monthly figure, retrieved " + esc(f.fx.source.retrieved) + ". Not a live market rate.</li>";
       h += "<li>This view is neutral by design. It is not a crime map, a prediction or a ranking.</li></ul>";
       h += '<p class="nl-muted">Further indicators (inflation, employment, fuel prices) are added only when a verified read-only source is connected. None is shown until then.</p>';
@@ -477,9 +431,18 @@
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><path d="M12 7v4M12 13.5v.01"/></svg>',
     city: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>',
     more: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.8-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>',
+    brief: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>',
+    note: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-3"/></svg>',
+    list: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    tv: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
     set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'
   };
-  const SHEET_TITLES = { weather: "Weather in San Fernando", happening: "Happening in Sando", afterdark: "Sando After Dark", legends: "Sando Legends", young: "Young Sando", opencity: "Open City", national: "National Pulse", ttt: "Watch TTT", more: "More services", display: "Display and accessibility" };
+  const SHEET_TITLES = { weather: "Weather in San Fernando", happening: "Happening in Sando", afterdark: "Sando After Dark", legends: "Sando Legends", young: "Young Sando", opencity: "Open City", national: "National Pulse", ttt: "Watch TTT", more: "More services", display: "Display and accessibility", opportunities: "Opportunities", culture: "Culture and local business" };
 
   function sheetBody(id) {
     const c = S.content;
@@ -492,6 +455,8 @@
     if (id === "national") return '<p class="nl-muted">National Pulse reuses data already in FTN (CSO, Police Service, Central Bank). Nothing here is live unless it says LIVE.</p>' + nationalMarkup(nationalFigures(S.crime, S.fx), true);
     if (id === "ttt") return tttSheet(c);
     if (id === "more") return moreSheet(c);
+    if (id === "opportunities") return opportunitiesSheet(c);
+    if (id === "culture") return cultureSheet(c);
     if (id === "display") return displaySheet();
     return "";
   }
@@ -504,7 +469,7 @@
     const tab = S.sheetTab && b[S.sheetTab] ? S.sheetTab : "today";
     let h = '<div class="nl-tabs" role="tablist" aria-label="When">' + tabs.map((t) => '<button type="button" role="tab" aria-selected="' + (t[0] === tab) + '" data-nl-tab-set="' + t[0] + '">' + t[1] + " (" + b[t[0]].length + ")</button>").join("") + "</div>";
     const list = b[tab];
-    if (!list.length) h += '<div class="nl-item"><p><b>No verified San Fernando event in this window.</b></p><p class="nl-muted">Nothing is listed unless a public source was read and checked. Expired events are removed automatically.</p></div>';
+    if (!list.length) h += '<div class="nl-item"><p><b>No verified San Fernando event in this window.</b></p><p class="nl-muted">Only dated events checked against a public source are listed here. Recurring venue activity is under After Dark, and general suggestions are never shown as events. Expired events are removed automatically.</p></div>';
     list.forEach((e) => {
       h += '<article class="nl-item"><h4>' + esc(e.name) + "</h4><p>" + esc(eventWhen(e)) + "</p><p>" + esc(e.venue) + "</p><p>" + esc(e.category) + " &middot; " + esc(e.geographicScope) + " " + chip(e.classification || "LATEST OFFICIAL") + "</p><p class=\"nl-muted\">Source: " + extLink(e.sourceUrl, e.source) + " &middot; verified " + esc(e.verifiedOn) + " &middot; status: " + esc(e.status) + "</p><p>" + extLink(e.publicLink, "Public page") + "</p></article>";
     });
@@ -517,7 +482,7 @@
     const a = c.afterDark;
     let h = '<p class="nl-muted">' + esc(a.note) + "</p><h3>Venues</h3>";
     a.venues.forEach((v) => {
-      h += '<article class="nl-item"><h4>' + esc(v.name) + "</h4><p>" + esc(v.category) + " &middot; " + esc(v.audience) + "</p><p>" + esc(v.detail) + '</p><p class="nl-muted">Hours: ' + esc(v.hours) + " &middot; Tonight: " + esc(v.tonight) + "<br>Source: " + extLink(v.sourceUrl, v.source) + " &middot; verified " + esc(v.verifiedOn) + "</p></article>";
+      h += '<article class="nl-item"><h4>' + esc(v.name) + "</h4><p>" + esc(v.category) + " &middot; " + esc(v.audience) + "</p><p>" + esc(v.detail) + '</p><p class="nl-muted">' + chip("RECURRING VENUE") + " Hours: " + esc(v.hours) + " &middot; Tonight: " + esc(v.tonight) + "<br>Source: " + extLink(v.sourceUrl, v.source) + " &middot; verified " + esc(v.verifiedOn) + "</p></article>";
     });
     h += "<h3>Not yet verified</h3>";
     a.emptyCategories.forEach((e) => { h += '<div class="nl-item"><p><b>' + esc(e.label) + "</b></p><p class=\"nl-muted\">" + esc(e.reason) + "</p></div>"; });
@@ -559,20 +524,34 @@
     return "<h3>Participate</h3><div class=\"nl-group\">" +
       tile("Report an issue", "Photo, location, track", 'data-nl-go="report"') + tile("Track reports", "On this device", 'data-nl-go="history"') + tile("City map", "Explore communities", 'data-nl-go="activity"') + "</div>" +
       "<h3>City</h3><div class=\"nl-group\">" + city("City website", "Return to the City site", o.cityWebsite) + city("Find my councillor", "Districts and representatives", o.findCouncillor) + city("Local business", "City directory", o.localBusiness) + city("Services and notices", "City services", o.services) + "</div>" +
-      "<h3>Know</h3><div class=\"nl-group\">" +
-      tile("Happening in Sando", "Today to upcoming", 'data-nl-open="happening"') + tile("After Dark", "What to do tonight", 'data-nl-open="afterdark"') + tile("Sando Pulse", "Full city statistics", 'data-nl-go="pulse"') + tile("Open City", "Municipal finance", 'data-nl-open="opencity"') + tile("National Pulse", "Trinidad and Tobago", 'data-nl-open="national"') + tile("Sando Legends", "People and history", 'data-nl-open="legends"') + tile("Young Sando", "Sport, study, skills", 'data-nl-open="young"') + tile("Weather", "7-day forecast", 'data-nl-open="weather"') + "</div>" +
-      "<h3>Watch</h3><div class=\"nl-group\">" + tile("Watch TTT", "Official site", 'data-nl-open="ttt"') + ext("Official weather warnings", "TTMS", o.weatherWarnings) + "</div>" +
+      "<h3>Official</h3><div class=\"nl-group\">" + ext("Official weather warnings", "TTMS", o.weatherWarnings) + ext("FTN Events", "Wider Caribbean listings", (o.ftnEvents || "https://ftnplatform.org/events/")) + tile("Sando Pulse", "Full city statistics", 'data-nl-go="pulse"') + "</div>" +
       "<h3>Display</h3><div class=\"nl-group\">" + tile("Display and accessibility", "Day, night, contrast, effects", 'data-nl-open="display"') + "</div>";
   }
   function displaySheet() {
     const p = S.prefs;
     const seg = (key, opts) => '<div class="nl-seg" role="group" aria-label="' + key + '">' + opts.map((o) => '<button type="button" aria-pressed="' + (p[key] === o[0]) + '" data-nl-pref="' + key + '" data-nl-val="' + o[0] + '">' + o[1] + "</button>").join("") + "</div>";
-    return '<h3>Theme</h3>' + seg("theme", [["auto", "Auto (day/night)"], ["day", "Day"], ["night", "Night"]]) +
+    return '<h3>Edition</h3>' + seg("edition", [["civic", "Civic"], ["neural", "Neural"]]) + '<p class="nl-muted">Same content and features in both. Civic is a graphite executive look. Neural is darker with floating glass. Your choice is remembered on this device only.</p>' +
+      '<h3>Theme</h3>' + seg("theme", [["auto", "Auto (day/night)"], ["day", "Day"], ["night", "Night"]]) +
       "<h3>Contrast</h3>" + seg("contrast", [["standard", "Standard"], ["high", "High contrast"]]) +
-      "<h3>Effects</h3>" + seg("fx", [["full", "Full"], ["reduced", "Reduced effects"]]) + '<p class="nl-muted">Reduced effects removes blur, animation and the entrance sequence. It is also used automatically if your device asks for reduced motion.</p>' +
-      "<h3>Device look</h3>" + seg("device", Object.keys(DEVICES).map((k) => [k, DEVICES[k]])) +
-      '<p><button type="button" class="nl-link" data-nl-match>Suggest a style for my phone</button> <span class="nl-muted" data-nl-match-out role="status"></span></p>' +
-      '<p class="nl-muted">The glass device behind the screen is an artistic simulation. It does not show or detect the real inside of your phone, and nothing about your device is sent or stored. The suggestion button reads only your browser\'s own description of itself, on your tap, to pick a style locally.</p>';
+      "<h3>Effects</h3>" + seg("fx", [["full", "Full"], ["reduced", "Reduced effects"]]) + '<p class="nl-muted">Reduced effects removes blur and transitions. It is also applied automatically if your device asks for reduced motion or has limited capability.</p>';
+  }
+  function opportunitiesSheet(c) {
+    const o = (c && c.official) || {};
+    return '<p class="nl-muted">Sando Connect does not list jobs or grants itself. These open FTN Opportunities and City pages, read-only. Nothing here is a recommendation or a guarantee of availability.</p><div class="nl-group">' +
+      '<button type="button" class="nl-tile" data-nl-ext-url="' + esc(o.ftnOpportunities || "https://ftnplatform.org/opportunities/") + '"><b>FTN Opportunities</b><span>Jobs, grants, programmes</span></button>' +
+      '<a class="nl-tile" href="' + esc(o.notices || CITY + "notices.html") + '" data-ftn-city><b>City notices</b><span>Tenders and public notices</span></a>' +
+      '<a class="nl-tile" href="' + esc(o.localBusiness || CITY + "directory.html") + '" data-ftn-city><b>Local business</b><span>City directory</span></a></div>';
+  }
+  function cultureSheet(c) {
+    const o = (c && c.official) || {};
+    const ev = c && c.events && c.events.records && c.events.records[0];
+    const x = (label, sub, url) => '<button type="button" class="nl-tile" data-nl-ext-url="' + esc(url) + '"><b>' + label + "</b><span>" + sub + "</span></button>";
+    let h = '<p class="nl-muted">Culture and local business discovery. Verified events, recurring venue activity and general suggestions are kept separate, and nothing is invented.</p>';
+    if (ev) h += "<h3>Verified event " + chip(ev.classification || "LATEST OFFICIAL") + '</h3><article class="nl-item"><h4>' + esc(ev.name) + "</h4><p>" + esc(eventWhen(ev)) + '</p><p class="nl-muted">Source: ' + extLink(ev.sourceUrl, ev.source) + " &middot; verified " + esc(ev.verifiedOn) + "</p></article>";
+    h += '<h3>Recurring venue activity</h3><p class="nl-muted">Published venue hours and regular nights are under <button type="button" class="nl-link" data-nl-open="afterdark">After Dark</button>. They are not confirmed for a specific date.</p>';
+    h += '<h3>FTN culture, read-only</h3><div class="nl-group">' + x("FTN Events", "Caribbean listings", o.ftnEvents || "https://ftnplatform.org/events/") + x("FTN Radio", "Listen", o.ftnRadio || "https://ftnplatform.org/radio/") + x("FTN Riddim", "Music tools", o.ftnRiddim || "https://ftnplatform.org/riddim/") + x("FTN Kaiso", "Calypso and soca", o.ftnKaiso || "https://ftnplatform.org/kaiso/") + x("FTN Screen", "Film and TV", o.ftnScreen || "https://ftnplatform.org/screen/") + "</div>";
+    h += '<h3>Local business</h3><p><a class="nl-link" href="' + esc(o.localBusiness || CITY + "directory.html") + '" data-ftn-city>City business directory &rsaquo;</a></p>';
+    return h;
   }
 
   /* Open City: Budget Clock + transparency table + adapter */
@@ -629,7 +608,7 @@
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-labelledby", "nlSheetTitle");
-    el.innerHTML = '<div class="nl-sheet__panel" data-nl-panel><div class="nl-sheet__head"><h2 id="nlSheetTitle">' + esc(SHEET_TITLES[id]) + '</h2><button type="button" class="nl-iconbtn" data-nl-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div data-nl-body></div></div>';
+    el.innerHTML = '<div class="nl-sheet__panel" data-nl-panel><div class="nl-sheet__head"><h2 id="nlSheetTitle">' + esc(SHEET_TITLES[id]) + '</h2><button type="button" class="nl-iconbtn" data-nl-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div data-nl-body></div></div>';
     S.root.appendChild(el);
     S.sheet = el;
     document.body.classList.add("nl-sheet-open");
@@ -664,47 +643,37 @@
 
   function reportButton() {
     return '<div data-nl="report"><button type="button" class="nl-report" data-nl-go="report">' +
-      '<svg class="nl-report__sym" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><defs><linearGradient id="nlrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#a8ffe0" stop-opacity=".7"/></linearGradient></defs><circle cx="28" cy="28" r="26" fill="rgba(255,255,255,.08)" stroke="url(#nlrg)" stroke-width="1.5"/><path d="M28 8c-8.3 0-15 6.4-15 14.4 0 10.2 15 25.6 15 25.6s15-15.4 15-25.6C43 14.4 36.3 8 28 8z" fill="rgba(4,40,30,.55)" stroke="url(#nlrg)" stroke-width="2"/><path d="M28 16v10" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="28" cy="32" r="2.2" fill="#fff"/></svg>' +
+      '<svg class="nl-report__sym" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 4c-6.6 0-12 5.1-12 11.5C8 23.6 20 36 20 36s12-12.4 12-20.5C32 9.1 26.6 4 20 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 11v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="24" r="1.8" fill="currentColor"/></svg>' +
       '<span><span class="nl-report__title">REPORT AN ISSUE</span><span class="nl-report__sub">Photo &middot; Location &middot; Track</span></span></button></div>';
-  }
-  function introMarkup() {
-    return '<div class="nl-intro" data-nl-intro role="presentation"><svg viewBox="0 0 360 260" aria-hidden="true" focusable="false"><path class="nl-trace" d="M20 130 H110 L140 100 H220 L250 130 H340"/><path class="nl-trace" d="M20 90 H70 L100 60 H170 V20"/><path class="nl-trace" d="M340 170 H290 L260 200 H190 V240"/><path class="nl-trace" d="M20 170 H80 L110 200 H150"/></svg><img src="assets/brand/san-fernando-crest-clear.png" alt="" width="74" height="74"><p>Sando Connect</p></div>';
   }
   function dockMarkup() {
     const b = (attrs, icon, label, cls) => '<button type="button" ' + attrs + (cls ? ' class="' + cls + '"' : "") + ">" + icon + "<span>" + label + "</span></button>";
-    return '<nav class="nl-dock" aria-label="Quick actions">' +
-      b('data-nl-open="happening"', ICON.cal, "Happening") + b('data-nl-open="weather"', ICON.sun, "Weather") + b('data-nl-go="report"', ICON.pin, "Report", "is-report") + b('data-nl-open="opencity"', ICON.city, "Open City") + b('data-nl-open="more"', ICON.more, "More") + "</nav>";
+    return '<nav class="nl-dock" aria-label="Main">' +
+      b('data-nl-home', ICON.city, "Home") + b('data-nl-open="happening"', ICON.cal, "Happening") + b('data-nl-go="report"', ICON.pin, "Report", "is-report") + b('data-nl-open="opencity"', ICON.coin, "Open City") + b('data-nl-open="more"', ICON.more, "More") + "</nav>";
+  }
+  function navPanel() {
+    const t = (attrs, icon, label) => '<button type="button" class="nl-nav__i" ' + attrs + ">" + icon + "<span>" + label + "</span></button>";
+    return '<nav class="nl-card nl-nav" aria-label="Explore Sando">' +
+      t('data-nl-open="afterdark"', ICON.moon, "After Dark") + t('data-nl-open="legends"', ICON.star, "Legends") + t('data-nl-open="young"', ICON.spark, "Young Sando") + t('data-nl-open="opportunities"', ICON.brief, "Opportunities") +
+      t('data-nl-open="culture"', ICON.note, "Culture") + t('data-nl-open="national"', ICON.chart, "National") + t('data-nl-go="history"', ICON.list, "My reports") + t('data-nl-open="ttt"', ICON.tv, "Watch TTT") + "</nav>";
   }
   function build() {
     const now = new Date();
     S.host.innerHTML =
       '<div class="nl-root" data-nl-root>' +
-      '<div class="nl-device" aria-hidden="true" data-nl-device></div>' +
-      (shouldIntro() ? introMarkup() : "") +
-      '<div class="nl-wrap"><header class="nl-top"><a class="nl-crest" href="' + CITY + '" data-ftn-city aria-label="San Fernando City website"><img src="assets/brand/san-fernando-crest-clear.png" alt="San Fernando crest" width="46" height="46"></a>' +
+      '<div class="nl-wrap"><header class="nl-top"><a class="nl-crest" href="' + CITY + '" data-ftn-city aria-label="San Fernando City website"><img src="assets/brand/san-fernando-crest-clear.png" alt="San Fernando crest" width="40" height="40"></a>' +
       '<div class="nl-title"><b>Sando Connect</b><span>See it. Report it. Improve it.</span></div>' +
       '<div class="nl-chips"><span class="nl-offline" data-nl-offline role="status">Offline</span><button type="button" class="nl-iconbtn" data-nl-open="display" aria-label="Display and accessibility">' + ICON.set + "</button></div></header>" +
       '<main class="nl-stack" id="nlMain">' +
-      clockMarkup(now) + reportButton() + weatherMarkup() +
-      '<section class="nl-card" data-nl="now" aria-labelledby="nlNowT"><div class="nl-card__head"><h2 id="nlNowT">Happening in Sando</h2><span class="nl-chip nl-chip--official">VERIFIED ONLY</span></div><div data-nl-now></div></section>' +
+      clockMarkup(now) + reportButton() + navPanel() +
       '<section class="nl-card" data-nl="perf" aria-labelledby="nlPerfT"><div class="nl-card__head"><h2 id="nlPerfT">How San Fernando is performing</h2></div><div data-nl-pulse></div></section>' +
       '<section class="nl-card" data-nl="national" aria-labelledby="nlNatT"><div class="nl-card__head"><h2 id="nlNatT">How Trinidad and Tobago is performing</h2></div><div data-nl-national><p class="nl-muted">Loading national figures&hellip;</p></div><button type="button" class="nl-link" data-nl-open="national">Sources and method &rsaquo;</button></section>' +
       '<section class="nl-card" data-nl="factoid" aria-labelledby="nlFactT"><div class="nl-card__head"><h2 id="nlFactT">Did you know, Sando?</h2></div><div data-nl-fact></div></section>' +
-      '<section class="nl-card" data-nl="participate" aria-labelledby="nlPartT"><div class="nl-card__head"><h2 id="nlPartT">How to take part</h2></div><div class="nl-tiles">' +
-      '<a class="nl-tile" href="' + CITY + 'districts.html" data-ftn-city><b>Find my councillor</b><span>City website</span></a>' +
-      '<button type="button" class="nl-tile" data-nl-go="history"><b>Track my reports</b><span>On this device</span></button>' +
-      '<button type="button" class="nl-tile" data-nl-open="young"><b>Young Sando</b><span>Sport, study, skills</span></button>' +
-      '<button type="button" class="nl-tile" data-nl-open="ttt"><b>Watch TTT</b><span>Official site</span></button></div></section>' +
+      '<section class="nl-card" data-nl="now" aria-labelledby="nlNowT"><div class="nl-card__head"><h2 id="nlNowT">Happening in Sando</h2><span class="nl-chip nl-chip--official">VERIFIED ONLY</span></div><div data-nl-now></div></section>' +
       "</main></div>" + dockMarkup() + "</div>";
     S.root = $(S.host, "[data-nl-root]");
-    $(S.root, "[data-nl-device]").innerHTML = deviceMarkup();
     applyPrefs();
     bind();
-  }
-  function shouldIntro() {
-    if (S.prefs.fx === "reduced" || S.prefs.contrast === "high" || reduceMotion()) return false;
-    try { if (sessionStorage.getItem("sando_neural_intro") === "1") return false; sessionStorage.setItem("sando_neural_intro", "1"); } catch (e) { /* no storage: show once per mount */ }
-    return true;
   }
 
   /* ---------------- events ---------------- */
@@ -713,8 +682,7 @@
     const root = S.root;
     root.addEventListener("click", (e) => {
       const t = e.target;
-      const intro = t.closest && t.closest("[data-nl-intro]");
-      if (intro) { intro.classList.add("is-done"); return; }
+      if (t.closest("[data-nl-home]")) { e.preventDefault(); closeSheet(true); go("home"); window.scrollTo(0, 0); return; }
       const open = t.closest("[data-nl-open]");
       if (open) { e.preventDefault(); openSheet(open.getAttribute("data-nl-open"), { tab: open.getAttribute("data-nl-tab") }); return; }
       const g = t.closest("[data-nl-go]");
@@ -731,15 +699,7 @@
       if (pref) {
         S.prefs[pref.getAttribute("data-nl-pref")] = pref.getAttribute("data-nl-val");
         savePrefs(); applyPrefs();
-        if (pref.getAttribute("data-nl-pref") === "device") $(S.root, "[data-nl-device]").innerHTML = deviceMarkup();
         fillSheet("display");
-        return;
-      }
-      if (t.closest("[data-nl-match]")) {
-        const ua = navigator.userAgent || "";
-        const k = /iPhone|iPad|iPod/i.test(ua) ? "iphone" : /SM-|Samsung/i.test(ua) ? "samsung" : /Redmi|Xiaomi|POCO|MIUI|HyperOS/i.test(ua) ? "xiaomi" : /Android/i.test(ua) ? "android" : "universal";
-        S.prefs.device = k; savePrefs(); $(S.root, "[data-nl-device]").innerHTML = deviceMarkup(); fillSheet("display");
-        const out = $(S.sheet, "[data-nl-match-out]"); if (out) out.textContent = "Style set to: " + DEVICES[k] + ".";
         return;
       }
       if (S.sheet && t === S.sheet) closeSheet();
@@ -755,10 +715,6 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    const intro = $(root, "[data-nl-intro]");
-    if (intro) setTimeout(() => intro.classList.add("is-done"), 2300);
-    const det = $(root, "[data-nl-sun]");
-    if (det) det.addEventListener("toggle", () => { if (det.open) $(det, "[data-nl-sunbody]").innerHTML = sunBody(new Date()); });
 
     if (!S.bound) {
       S.bound = true;
@@ -777,7 +733,7 @@
     if (!on) closeSheet(true);
     if (on) { startTick(); applyPrefs(); } else stopTick();
   }
-  function startTick() { stopTick(); if (S.root) S.tick = setInterval(() => { if (visible()) tickClock(); }, 1000); }
+  function startTick() { stopTick(); if (S.root) S.tick = setInterval(() => { if (visible()) tickClock(); }, 15000); }
   function stopTick() { if (S.tick) { clearInterval(S.tick); S.tick = null; } }
 
   /* ---------------- public ---------------- */
@@ -805,6 +761,6 @@
 
   window.SandoNeural = Object.freeze({
     VERSION, mount, openSheet, closeSheet,
-    _internals: Object.freeze({ buckets, nationalFigures, phaseFor, factoidOfDay: (d) => factoidOfDay(d), parts, eventWhen, prefs: () => S.prefs })
+    _internals: Object.freeze({ normalizeMet, buckets, nationalFigures, phaseFor, factoidOfDay: (d) => factoidOfDay(d), parts, eventWhen, prefs: () => S.prefs, _setEdition: (e) => { S.prefs.edition = e; applyPrefs(); } })
   });
 })();

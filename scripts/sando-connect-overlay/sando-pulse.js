@@ -28,11 +28,7 @@
   const REGISTRY_URL = "data/municipal-stats.json";
   const CITY_SITE = "/sando/";
   const CENTER = { lat: 10.2796, lon: -61.4684 };
-  const WEATHER_URL =
-    "https://api.open-meteo.com/v1/forecast?latitude=" + CENTER.lat +
-    "&longitude=" + CENTER.lon +
-    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation" +
-    "&timezone=America%2FPort_of_Spain";
+  /* Same-origin MET Norway adapter (CC BY 4.0), shared with the home screen. Never a direct provider call from the browser. */
   const ROTATE_MS = 8000;
   const TICKER_MS = 7000;
 
@@ -307,23 +303,35 @@
 
   const WX = { 0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain", 80: "Showers", 81: "Showers", 82: "Heavy showers", 95: "Thunderstorm", 96: "Thunderstorm", 99: "Thunderstorm" };
 
+  /* One shared adapter request per page view: the home panel and the Pulse ticker both call this, so the page makes a single request. */
+  function sharedWxFetch(force) {
+    const w = window;
+    if (!force && w.__sandoWxP && Date.now() - w.__sandoWxAt < 60000) return w.__sandoWxP;
+    w.__sandoWxAt = Date.now();
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const to = setTimeout(() => ctl && ctl.abort(), 6000);
+    w.__sandoWxP = fetch("/sando/weather", { signal: ctl ? ctl.signal : undefined, cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .finally(() => clearTimeout(to));
+    w.__sandoWxP.catch(() => { w.__sandoWxAt = 0; });
+    return w.__sandoWxP;
+  }
   function fetchWeather() {
     if (S.weatherPending || (S.weather && Date.now() - S.weatherAt < 15 * 60000)) return;
     S.weatherPending = true;
-    const ctl = typeof AbortController === "function" ? new AbortController() : null;
-    const to = setTimeout(() => ctl && ctl.abort(), 5000);
-    fetch(WEATHER_URL, { signal: ctl ? ctl.signal : undefined, cache: "no-store" })
-      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    sharedWxFetch(false)
       .then((j) => {
-        const c = j && j.current;
-        if (!c || typeof c.temperature_2m !== "number") throw new Error("no data");
-        S.weather = { temp: c.temperature_2m, feels: c.apparent_temperature, wind: c.wind_speed_10m, rain: c.precipitation, text: WX[c.weather_code] || "Conditions reported", at: c.time };
+        const c = j && j.kind === "model-forecast" && j.current;
+        if (!c || typeof c.temp !== "number") throw new Error("no data");
+        const sym = String(c.symbol || "").replace(/_(day|night|polartwilight)$/, "");
+        const text = /thunder/.test(sym) ? "Thunderstorm" : /heavyrain/.test(sym) ? "Heavy rain" : /rainshowers/.test(sym) ? "Showers" : /rain/.test(sym) ? "Rain" : sym === "clearsky" ? "Clear" : sym === "fair" ? "Mostly clear" : sym === "partlycloudy" ? "Partly cloudy" : sym === "cloudy" ? "Overcast" : sym === "fog" ? "Fog" : "Conditions forecast";
+        S.weather = { temp: c.temp, feels: c.feels, wind: typeof c.windMs === "number" ? c.windMs * 3.6 : null, rain: c.precipMm, text: text, at: j.validAt };
         S.weatherAt = Date.now();
         S.tick.items = buildTickerItems();
         renderTickers();
       })
       .catch(() => { /* weather is optional; ticker simply omits it */ })
-      .finally(() => { clearTimeout(to); S.weatherPending = false; });
+      .finally(() => { S.weatherPending = false; });
   }
 
   /* ---------- Content builders ---------- */
@@ -405,7 +413,7 @@
     }
     if (S.weather) {
       const w = S.weather;
-      out.push({ label: "LIVE", tag: "Weather", text: "San Fernando now: " + Math.round(w.temp) + "°C, " + w.text.toLowerCase() + ", wind " + Math.round(w.wind) + " km/h. Open-Meteo reading, not an official TTMS forecast." });
+      out.push({ label: "FORECAST", tag: "Weather", text: "San Fernando model forecast: " + Math.round(w.temp) + "°C, " + w.text.toLowerCase() + (w.wind == null ? "" : ", wind " + Math.round(w.wind) + " km/h") + ". MET Norway model, not an observation or an official TTMS forecast." });
     }
     return out;
   }

@@ -29,3 +29,19 @@ metadata text was 4.3–4.4:1 contrast; test assumptions about hover-pause and r
 - No screen-reader session; axe cannot catch everything.
 - Open-Meteo weather depends on network; failure path degrades silently but was not forced in a test.
 - Real citizen submissions and the production security gates were not exercised (disabled by design).
+
+## Final refinement run (2026-12-07, local)
+| Suite | Result |
+|---|---|
+| `node tests/sando-neural-audit.mjs` (both editions, day/night, 320/360/390/768/desktop, 200% text, keyboard, reduced motion, high contrast, offline/weather failure, theme persistence, consent accept/reject, nav, overflow, axe) | 33 / 33 |
+| `node tests/sando-weather-adapter-audit.mjs` (shape, malformed rejection, User-Agent, fixed coordinates, cache, stale/503, hygiene) | 5 / 5 |
+| `node tests/sando-connect-pulse-audit.mjs` (open-meteo removed from allowed hosts) | 19 / 19 |
+| Static CI gates, sitemap, footer, deployment-artifact | exit 0 |
+
+`/ricardogill` horizontal overflow: **not reproduced** on either the pre-Neural baseline or the PR head; recorded as unreproduced, no change made to that page.
+
+### Not tested
+- Preview `/sando/weather` response until pushed and deployed; MET behaviour under real rate limits.
+- Re-embed reproducibility (private stage dir unavailable here).
+- Physical devices, installed PWA, low-power real hardware, screen reader session.
+- Real citizen submissions (disabled by design).

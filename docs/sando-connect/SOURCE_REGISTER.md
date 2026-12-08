@@ -34,7 +34,7 @@ Classification labels: LIVE, LATEST OFFICIAL, HISTORICAL, ESTIMATED, CALCULATED,
 - Actual expenditure and the recurrent/development split are shown as *not published / not verified*.
 
 ## Not integrated (honest gaps)
-- TTMS (Trinidad & Tobago Meteorological Service) was not accessible: weather uses Open-Meteo and is
+- TTMS (Trinidad & Tobago Meteorological Service) was not accessible: weather uses MET Norway (model forecast) and is
   labelled not official.
 - No verified live feed for road closures or garbage collection: ticker links to the notices page.
 - Urban area versus municipal boundary: only city-level (municipal) census figures are used.
@@ -46,4 +46,5 @@ Full records with URLs are in `sando/connect/data/sando-content.json`.
 - After Dark: Naparima Bowl (Ministry of Tourism, Culture and the Arts), Skinner Park (Pan On The Net), Mannie Ramjohn Stadium (FIFA+). Hours not verified.
 - Legends: Hasely Crawford, Noor Hassanali, Sam Selvon, Adrian Cola Rienzi, with per-record sources.
 - National: CSO annual murders 2015–2024 (via `/data/crime-statistics.json`); Central Bank monthly USD/TTD (via `/data/fx-usd-ttd.json`).
-- Weather: Open-Meteo.com (CC BY 4.0); TTMS linked only.
+- Weather: MET Norway Locationforecast 2.0 (api.met.no, CC BY 4.0, identifying User-Agent, via `/sando/weather`); TTMS linked only. Open-Meteo no longer used.
+- National murders (secondary): Caribbean National Weekly reporting TTPS November figures, retrieved 2026-12-07; same-window 01 Jan–30 Nov, 306 (prior year 336, baseline 563). Primary TTPS release not retrieved. The earlier police figure of 120 is stale and must never be shown as current.

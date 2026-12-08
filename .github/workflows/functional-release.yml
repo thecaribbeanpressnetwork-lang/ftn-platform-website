@@ -26,6 +26,9 @@ jobs:
       - name: Audit Git-owned FTN backend source
         run: node tests/backend-source-audit.mjs
 
+      - name: Audit Sando Connect weather adapter (MET Norway, fixed location, caching, identification)
+        run: node tests/sando-weather-adapter-audit.mjs
+
       - name: Audit FTN ibis Intelligence Gateway failover and deterministic answers
         run: node --experimental-strip-types tests/ibis-intelligence-gateway-audit.mjs
 

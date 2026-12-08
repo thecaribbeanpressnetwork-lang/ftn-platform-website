@@ -48,3 +48,8 @@ not silently drop them. Edit the overlay copies as well as `sando/connect/`.
 - **Severity is derived from urgency.** The single `urgency` select (`reports.js`, `id: "urgency"`) is stored as `severity` (default Medium); positive categories skip it. There is no separate severity control. Documented behaviour, not changed.
 - **Shared-engine check.** Reused: SandoPulse, FTNUI, FTNAgreement, FTNReports, SandoRepresentatives, the existing crime/FX data files. FTN Events (`js/events-workspace.js`) was inspected: it renders a workspace and exposes no machine-readable feed, so Happening reads a small sourced registry instead. Revisit when Events publishes a JSON feed.
 - **Re-embed.** All 10 changed or new files are in `scripts/sando-connect-overlay/` and byte-identical to the working copies. The private stage directory needed for a full `embed-sando-connect.mjs` run is not available in this workspace, so a full re-embed was not executed.
+
+## Final refinement addendum (2026-12-07)
+- Rows 1–23 unchanged. Civic and Neural editions share identical report and news-tip flows; consent is still action-triggered (`FTNAgreement.require`) with the same five items and stored record.
+- Report-flow screenshots of both editions at identical viewports are in `docs/sando-connect/screenshots/`.
+- Issue size remains missing and severity remains derived from urgency (upstream parity, not changed). No shared DB schema was changed. Review-mode isolation (no Supabase traffic, no Mayor Ops link) is asserted by test.
