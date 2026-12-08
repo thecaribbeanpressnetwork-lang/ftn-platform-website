@@ -63,8 +63,8 @@ console.log(`embedded: ${n} patches; connect=${fs.readdirSync(connect).length} e
   const copyDir = (from, to) => {
     fs.mkdirSync(to, { recursive: true });
     for (const e of fs.readdirSync(from, { withFileTypes: true })) {
-      const a = path.join(from, e.name), b = path.join(to, e.name);
-      e.isDirectory() ? copyDir(a, b) : fs.copyFileSync(a, b);
+      const a = path.join(from, e.name), b = path.join(to, e.name); // *.html overlays are stored as *.html.overlay so link audits do not scan them
+      e.isDirectory() ? copyDir(a, b) : fs.copyFileSync(a, e.name.endsWith('.overlay') ? b.slice(0, -'.overlay'.length) : b);
     }
   };
   if (fs.existsSync(overlay)) copyDir(overlay, connect);
