@@ -53,3 +53,19 @@ for (const f of [path.join(connect, 'index.html'), path.join(mayor, 'index.html'
 // The Mayor's executive dashboard is not a public citizen service: no public page links to it.
 fs.writeFileSync(path.join(connect, 'index.html'), fs.readFileSync(path.join(connect, 'index.html'), 'utf8').replace(/\s*<a class="mayor-entry" href="\/sando\/mayor\/">[\s\S]*?<\/a>\n/, '\n'));
 console.log(`embedded: ${n} patches; connect=${fs.readdirSync(connect).length} entries, mayor=${fs.readdirSync(mayor).length} entries`);
+
+// Sando Connect modernization overlay (consent page, Back handling, Sando Pulse, municipal
+// statistics registry). These files are FTN-site-specific and must survive a re-embed of the
+// upstream Community Connect app, so they are re-applied last. Edit the overlay copies, not
+// only sando/connect/, or the next embed will revert the change.
+{
+  const overlay = path.join(path.dirname(new URL(import.meta.url).pathname), 'sando-connect-overlay');
+  const copyDir = (from, to) => {
+    fs.mkdirSync(to, { recursive: true });
+    for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+      const a = path.join(from, e.name), b = path.join(to, e.name);
+      e.isDirectory() ? copyDir(a, b) : fs.copyFileSync(a, b);
+    }
+  };
+  if (fs.existsSync(overlay)) copyDir(overlay, connect);
+}

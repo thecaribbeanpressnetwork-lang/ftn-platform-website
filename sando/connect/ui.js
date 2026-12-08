@@ -44,6 +44,7 @@
     founders: ["#foundersSection", "#launchPanel", "[data-section='founders']"],
     launch: ["#launchPanel", "#previewLaunchSection", "[data-section='launch']"],
     brief: ["#executiveBriefV2", "[data-section='brief']"],
+    pulse: ["#pulseSection", "[data-section='pulse']"],
     leaderboards: ["#leaderboardsPanel", "[data-section='leaderboards']"],
     // Missing entry here previously made showSection("success") silently
     // fall back to the default section (home) and return a truthy element,
@@ -184,8 +185,20 @@
     updateActiveNav();
     closeDrawer();
 
+    // Sando Connect directive item 2: user-initiated navigation pushes a real
+    // history entry so the browser/OS Back control walks back through the
+    // sections the visitor actually used. Initial load, popstate and
+    // hashchange pass replaceHistory:true and never add entries.
     if (!options.replaceHistory) {
-      history.replaceState(null, "", `#${section}`);
+      const idx = STATE.historyIdx || 0;
+      if (location.hash === `#${section}`) {
+        history.replaceState({ ftnSection: section, ftnIdx: idx }, "", `#${section}`);
+      } else {
+        STATE.historyIdx = idx + 1;
+        history.pushState({ ftnSection: section, ftnIdx: STATE.historyIdx }, "", `#${section}`);
+      }
+    } else if (!history.state || !history.state.ftnSection) {
+      history.replaceState({ ftnSection: section, ftnIdx: STATE.historyIdx || 0 }, "", `#${section}`);
     }
 
     if (options.restoreScroll && STATE.options.restoreScroll) {
@@ -283,6 +296,13 @@
 
   function bindNavigation() {
     document.addEventListener("click", (event) => {
+      const backBtn = event.target.closest("[data-ftn-back]");
+      if (backBtn) {
+        event.preventDefault();
+        goBack();
+        return;
+      }
+
       const navTarget = event.target.closest("[data-section-target], [data-nav-target], [data-ui-section]");
       if (!navTarget) return;
 
@@ -335,10 +355,53 @@
   }
 
   function bindHashRouting() {
+    // Back/Forward: restore the section recorded on the history entry.
+    window.addEventListener("popstate", (event) => {
+      if (STATE.modalStack?.length) closeModal();
+      STATE.historyIdx = (event.state && event.state.ftnIdx) || 0;
+      const section = normalizeSection((event.state && event.state.ftnSection) || location.hash);
+      if (section && section !== STATE.activeSection) {
+        showSection(section, { replaceHistory: true, restoreScroll: true });
+      }
+    });
+
+    // Manually edited hashes still route; popstate-driven changes are already handled above.
     window.addEventListener("hashchange", () => {
       const section = normalizeSection(location.hash);
-      if (section) showSection(section, { replaceHistory: true, restoreScroll: true });
+      if (section && section !== STATE.activeSection) {
+        showSection(section, { replaceHistory: true, restoreScroll: true });
+      }
     });
+  }
+
+  /* Back handling (directive item 2).
+     - If this visit pushed in-app history entries, step back through them.
+     - Otherwise (direct entry, WhatsApp / another site, new tab, installed PWA
+       cold start) there is nothing to go back to inside the app: go Home first,
+       and from Home return to the City Website. Never strand the visitor and
+       never rely on document.referrer. */
+  const CITY_SITE_URL = "https://ftnplatform.org/sando/";
+
+  function goBack() {
+    if (STATE.modalStack?.length) { closeModal(); return "modal"; }
+    if (STATE.drawerOpen) { closeDrawer(); return "drawer"; }
+    if ((STATE.historyIdx || 0) > 0) {
+      history.back();
+      return "history";
+    }
+    if (STATE.activeSection && STATE.activeSection !== "home") {
+      showSection("home", { replaceHistory: true });
+      return "home";
+    }
+    returnToCityWebsite();
+    return "city";
+  }
+
+  function returnToCityWebsite() {
+    // Same-origin in production (ftnplatform.org/sando/); absolute URL keeps it
+    // correct from previews, the installed PWA and a bare WhatsApp in-app browser.
+    const sameOrigin = location.origin === "https://ftnplatform.org";
+    location.assign(sameOrigin ? "/sando/" : CITY_SITE_URL);
   }
 
   function refreshSection(section) {
@@ -569,9 +632,11 @@
           ${Object.entries(NAV_LABELS).map(([section, label]) => `
             <button type="button" data-section-target="${escapeHtml(section)}">${escapeHtml(label)}</button>
           `).join("")}
+          <button type="button" data-section-target="pulse">Sando Pulse</button>
         </nav>
 
         <div class="ftn-drawer__foot">
+          <a class="ftn-drawer__city" href="${CITY_SITE_URL}" data-ftn-city>&larr; Return to City Website</a>
           <button type="button" data-open-policy>Privacy Policy &amp; Terms</button>
         </div>
       </div>
@@ -1386,6 +1451,9 @@
     showReport,
     showActivity,
     showFounders,
+
+    goBack,
+    returnToCityWebsite,
 
     openDrawer,
     closeDrawer,

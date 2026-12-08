@@ -67,6 +67,7 @@
        reports.js already checks STATE.supabaseReady before every call, so
        loading this after the DOM/other scripts is safe. -->
   <link rel="stylesheet" href="assets/brand/mayor-entry.css" />
+  <link rel="stylesheet" href="sando-pulse.css?v=pulse-1" />
 </head>
 
 <body>
@@ -75,67 +76,74 @@
   <!-- shown only on first launch or when the agreement changes) -->
   <!-- ====================================================== -->
 
-  <div id="agreementGate" class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreementTitle" hidden aria-hidden="true">
+  <div id="agreementGate" class="agreement-gate agreement-gate--compact" role="dialog" aria-modal="true" aria-labelledby="agreementTitle" hidden aria-hidden="true">
     <div class="agreement-gate__panel">
       <div class="agreement-gate__brand">
-        <img src="assets/brand/san-fernando-crest-clear.png" alt="" width="44" height="44" />
+        <img src="assets/brand/san-fernando-crest-clear.png" alt="" width="40" height="40" />
         <div>
           <p class="eyebrow">Powered by FTN</p>
-          <h2 id="agreementTitle">Welcome to Sando Connect</h2>
+          <h2 id="agreementTitle">Before you start</h2>
         </div>
       </div>
 
-      <p class="agreement-gate__intro">Report. Connect. Improve. Please review and confirm the following before you continue.</p>
-
-      <div class="agreement-gate__scroll">
-        <section class="agreement-gate__policy">
-          <h3>Privacy Policy</h3>
-          <ul>
-            <li>Your reports and any details you choose to enter are stored on this device.</li>
-            <li>Location is used only to help identify where a situation is occurring. You choose it yourself on a map, and can change it at any time.</li>
-            <li>Sando Connect does not sell your information and does not use it for advertising.</li>
-            <li>You may use Sando Connect anonymously at any time.</li>
-          </ul>
-        </section>
-
-        <section class="agreement-gate__policy">
-          <h3>Terms of Use</h3>
-          <ul>
-            <li>Sando Connect is developed and powered by FTN and maintained by Boss Consulting &amp; Political Strategy Ltd. It is an independent review version: it has not been commissioned or adopted by the City of San Fernando, is not an official City Corporation service and does not guarantee municipal action.</li>
-            <li>Sando Connect is a civic reporting tool, not an emergency response service. For emergencies, contact your local emergency services directly.</li>
-            <li>Please submit only genuine, honest reports made in good faith.</li>
-            <li>Sando Connect does not automatically send reports to any organization. Reports may show suggested stakeholders who commonly handle that kind of issue, for your own awareness.</li>
-            <li>False, harmful, or abusive submissions are not permitted.</li>
-            <li>Reports entered here are available on this device.</li>
-          </ul>
-        </section>
-      </div>
+      <p class="agreement-gate__intro">Sando Connect is an independent review version. Confirm the points below to continue. Nothing optional is switched on for you.</p>
 
       <form id="agreementForm" class="agreement-gate__checks" novalidate>
-        <label class="agreement-check">
-          <input type="checkbox" id="agreeAge" />
-          <span>I am at least 16 years old.</span>
-        </label>
-        <label class="agreement-check">
-          <input type="checkbox" id="agreePrivacy" />
-          <span>I accept the Privacy Policy.</span>
-        </label>
-        <label class="agreement-check">
-          <input type="checkbox" id="agreeTerms" />
-          <span>I accept the Terms of Use.</span>
-        </label>
-        <label class="agreement-check">
-          <input type="checkbox" id="agreeNotEmergency" />
-          <span>I understand Sando Connect is <strong>not</strong> an emergency service.</span>
-        </label>
-        <label class="agreement-check">
-          <input type="checkbox" id="agreeHonest" />
-          <span>I agree to submit information honestly and in good faith.</span>
+        <label class="agreement-check agreement-check--all">
+          <input type="checkbox" id="agreeAll" />
+          <span><strong>Agree to all required items</strong></span>
         </label>
 
-        <p id="agreementError" class="agreement-gate__error" role="alert" hidden>Please confirm all five statements to continue.</p>
+        <div class="agreement-gate__list" role="group" aria-label="Required agreements">
+          <label class="agreement-check">
+            <input type="checkbox" id="agreeAge" />
+            <span>I am at least 16 years old.</span>
+          </label>
+          <label class="agreement-check">
+            <input type="checkbox" id="agreePrivacy" />
+            <span>I accept the <a href="/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          </label>
+          <label class="agreement-check">
+            <input type="checkbox" id="agreeTerms" />
+            <span>I accept the <a href="/legal/terms-of-service/" target="_blank" rel="noopener">Terms of Use</a>.</span>
+          </label>
+          <label class="agreement-check">
+            <input type="checkbox" id="agreeNotEmergency" />
+            <span>I understand this is <strong>not</strong> an emergency service.</span>
+          </label>
+          <label class="agreement-check">
+            <input type="checkbox" id="agreeHonest" />
+            <span>I will submit information honestly and in good faith.</span>
+          </label>
+        </div>
 
-        <button id="agreementContinueBtn" type="submit" class="primary">Continue to Sando Connect</button>
+        <details class="agreement-gate__details">
+          <summary>Key points of the Privacy Policy and Terms</summary>
+          <div class="agreement-gate__policy">
+            <h3>Privacy</h3>
+            <ul>
+              <li>Your reports and any details you enter are stored on this device.</li>
+              <li>Location is used only to place a situation on the map. You choose it yourself and can change it.</li>
+              <li>Sando Connect does not sell your information or use it for advertising.</li>
+              <li>You may use Sando Connect anonymously at any time.</li>
+            </ul>
+            <h3>Terms</h3>
+            <ul>
+              <li>Developed and powered by FTN and maintained by Boss Consulting &amp; Political Strategy Ltd. It is an independent review version: not commissioned or adopted by the City of San Fernando, not an official City Corporation service, and it does not guarantee municipal action.</li>
+              <li>A civic reporting tool, not an emergency service. In an emergency, contact emergency services directly.</li>
+              <li>Please submit only genuine reports made in good faith. False, harmful or abusive submissions are not permitted.</li>
+              <li>Reports are not automatically sent to any organization. Suggested stakeholders are shown for your own awareness.</li>
+            </ul>
+            <p class="agreement-gate__full">Complete documents: <a href="/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> · <a href="/legal/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a></p>
+          </div>
+        </details>
+
+        <p id="agreementError" class="agreement-gate__error" role="alert" hidden>Please confirm all five items to continue, or use Agree to all.</p>
+
+        <div class="agreement-gate__actions">
+          <button id="agreementContinueBtn" type="submit" class="primary">Continue</button>
+          <a id="agreementDeclineBtn" class="agreement-gate__decline" href="https://ftnplatform.org/sando/" data-ftn-city>No thanks, return to City Website</a>
+        </div>
       </form>
 
       <button id="agreementCloseBtn" type="button" class="secondary agreement-gate__close" hidden>Close</button>
@@ -171,10 +179,13 @@
         </div>
       </div>
 
+      <a class="ftn-city-return" href="https://ftnplatform.org/sando/" data-ftn-city>&larr; City Website</a>
+
       <nav class="broadcast-nav" aria-label="Primary navigation">
         <a href="#dashboard" data-section-target="dashboard">Snapshot</a>
         <a href="#report" data-section-target="report">Report</a>
         <a href="#activity" data-section-target="activity">Activity</a>
+        <a href="#pulse" data-section-target="pulse">Pulse</a>
       </nav>
 
       <div class="broadcast-status beta-status" aria-label="Platform status">
@@ -207,6 +218,9 @@
     <!-- ====================================================== -->
 
     <section id="homeSection" data-section="home" class="panel hidden" aria-label="Sando Connect home"></section>
+
+    <!-- Sando Pulse: municipal intelligence layer (expanded view). Rendered by sando-pulse.js. -->
+    <section id="pulseSection" data-section="pulse" class="panel hidden" aria-label="Sando Pulse"></section>
 
     <!-- Static, empty, top-level container for the Founding Membership /
          launch panel (rendered by launch.js's renderPanel()). Without this,
@@ -1106,7 +1120,7 @@
             Every report you've submitted from this device, in one place. No account needed.
           </p>
         </div>
-        <button type="button" class="secondary small" data-section-target="home">← Back</button>
+        <button type="button" class="secondary small" data-ftn-back>← Back</button>
       </div>
 
       <div id="reportHistoryList" class="reports">
@@ -1145,7 +1159,7 @@
             contact emergency services directly.
           </p>
         </div>
-        <button type="button" class="secondary small" data-section-target="home">← Back</button>
+        <button type="button" class="secondary small" data-ftn-back>← Back</button>
       </div>
 
       <form id="newsTipForm" class="form" novalidate>
@@ -1552,6 +1566,7 @@
 
   <script src="launch.js"></script>
   <script src="preview.js"></script>
+  <script src="sando-pulse.js?v=pulse-1"></script>
   <script src="home.js"></script>
   <script src="founders.js"></script>
   <script src="certificate.js"></script>

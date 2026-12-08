@@ -94,6 +94,7 @@
 
     el.innerHTML = `
       <section class="ftn-home-shell">
+        <a class="ftn-home-cityrow" href="https://ftnplatform.org/sando/" data-ftn-city>&larr; Return to City Website</a>
         <div class="ftn-home-hero">
           <div class="ftn-home-mode-indicator ftn-home-mode-indicator--live" aria-label="${escapeHtml(mode.label)}">
             <span class="ftn-home-mode-dot" aria-hidden="true"></span>
@@ -103,14 +104,6 @@
           <p class="eyebrow">Sando Connect</p>
           <h1>See it. Report it. Improve it.</h1>
           <p class="ftn-home-lede">Report local issues and follow what happens next in San Fernando.</p>
-        </div>
-
-        <div class="ftn-home-pulse" aria-live="polite">
-          <span class="ftn-home-pulse__dot" aria-hidden="true"></span>
-          <div class="ftn-home-pulse__body">
-            <p class="eyebrow">Community Pulse</p>
-            <p class="ftn-home-pulse__text">${escapeHtml(pulse.text)}</p>
-          </div>
         </div>
 
         <div class="ftn-home-actions">
@@ -131,11 +124,26 @@
             <span class="ftn-home-action__external-mark" aria-hidden="true">↗</span>
           </a>
         </div>
+
+        <div class="ftn-home-pulse-host" data-sando-pulse-host>
+          <div class="ftn-home-pulse" aria-live="polite">
+            <span class="ftn-home-pulse__dot" aria-hidden="true"></span>
+            <div class="ftn-home-pulse__body">
+              <p class="eyebrow">Community Pulse</p>
+              <p class="ftn-home-pulse__text">${escapeHtml(pulse.text)}</p>
+            </div>
+          </div>
+        </div>
       </section>
     `;
 
     bindEvents(el);
     animate(el);
+
+    // Sando Pulse replaces the single-line strip when its module is present;
+    // the strip above stays as the no-JS / failed-module fallback.
+    const pulseHost = el.querySelector("[data-sando-pulse-host]");
+    if (pulseHost && window.SandoPulse?.mountHome) window.SandoPulse.mountHome(pulseHost);
 
     return el;
   }
