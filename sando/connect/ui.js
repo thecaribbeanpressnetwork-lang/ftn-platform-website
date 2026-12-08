@@ -143,7 +143,9 @@
   function showInitialSection() {
     const saved = readJson(STORAGE_KEY, {});
     const hashSection = normalizeSection(location.hash.replace("#", ""));
-    const section = hashSection || saved.activeSection || STATE.options.defaultSection || "home";
+    let section = hashSection || saved.activeSection || STATE.options.defaultSection || "home";
+    // A remembered (not explicitly linked) report page must not pop consent on startup.
+    if (!hashSection && CONSENT_PURPOSE[section] && window.FTNAgreement && !window.FTNAgreement.hasCurrent()) section = "home";
 
     showSection(section, { replaceHistory: true, restoreScroll: true });
   }
@@ -152,8 +154,24 @@
      02. NAVIGATION
   ======================================================== */
 
+  // Sections that collect or process personal data (report text, evidence, location,
+  // contact details). Everything else is public information and never asks for consent.
+  const CONSENT_PURPOSE = Object.freeze({
+    report: "Reporting can include a photo, your location and, if you choose, contact details.",
+    newstip: "A news tip can include a photo, your location and, if you choose, contact details."
+  });
+
   function showSection(sectionName, options = {}) {
     const section = normalizeSection(sectionName) || STATE.options.defaultSection || "home";
+    if (CONSENT_PURPOSE[section] && window.FTNAgreement && !window.FTNAgreement.hasCurrent()) {
+      // Keep the visitor on a public page while they decide; "Not now" simply stays there.
+      let shown = resolveSection(STATE.activeSection || "home");
+      if (!STATE.activeSection || (shown && shown.hidden)) shown = showSection("home", { replaceHistory: true });
+      window.FTNAgreement.require(CONSENT_PURPOSE[section]).then((ok) => {
+        if (ok) showSection(sectionName, options);
+      });
+      return shown;
+    }
     const target = resolveSection(section);
 
     saveCurrentScroll();

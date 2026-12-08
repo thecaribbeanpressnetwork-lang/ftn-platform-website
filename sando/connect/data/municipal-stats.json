@@ -17,6 +17,7 @@
   "LIVE": "Measured now from a running source (for example this device's own reports, or a live weather reading).",
   "LATEST OFFICIAL": "The most recent figure published by the responsible official body.",
   "HISTORICAL": "A past, fixed figure (for example a census count). Never animated.",
+  "FORECAST": "A model projection of a future value (for example a weather outlook). Not an official forecast unless the source says so.",
   "ESTIMATED": "A reported or approximate figure that is not confirmed against a primary document.",
   "CALCULATED": "Derived by FTN from the inputs and formula stated on the record.",
   "DEMONSTRATION": "Sample data that exists only to show how the feature works. Not real."

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "registry": "sando-connect-content",
+  "description": "Source-backed content registries for Sando Connect (events, After Dark, legends, factoids, Young Sando, Open City, official links). Every record carries a source and a verification date. Nothing here is generated or invented. Add a record only with a source URL that was actually read; remove or mark it when the source no longer supports it.",
+  "classifications": ["LIVE", "LATEST OFFICIAL", "HISTORICAL", "FORECAST", "CALCULATED", "ESTIMATED", "DEMONSTRATION"],
+  "verifiedOn": "2026-12-07",
+  "events": {
+    "note": "Only publicly advertised activities with a read source. Expired records drop out automatically (end time passed). No San Fernando-specific listing for the current week was found in the sources reviewed, so the lists stay empty rather than guessed.",
+    "records": [
+      {
+        "id": "carnival-2027-national",
+        "name": "Trinidad and Tobago Carnival 2027 (Carnival Monday and Tuesday)",
+        "start": "2027-02-08T00:00:00-04:00",
+        "end": "2027-02-09T23:59:59-04:00",
+        "venue": "National festival. Main parades are in Port of Spain. A San Fernando programme has not been published in the sources reviewed.",
+        "category": "Carnival",
+        "geographicScope": "National",
+        "source": "Visit Trinidad (Tourism Trinidad), Carnival page",
+        "sourceUrl": "https://visittrinidad.tt/things-to-do/carnival/",
+        "verifiedOn": "2026-12-07",
+        "status": "Dates published",
+        "publicLink": "https://visittrinidad.tt/things-to-do/carnival/",
+        "classification": "LATEST OFFICIAL"
+      }
+    ],
+    "sources": [
+      { "name": "Ministry of Education, National Schools' Panorama schedule", "url": "https://moe.gov.tt/?p=13111", "note": "2026 finals were at Skinner Park, San Fernando (19 January and 9 February 2026). A 2027 schedule had not been published in the sources reviewed." },
+      { "name": "Pan Trinbago Panorama schedule (Pan On The Net)", "url": "https://www.panonthenet.com/tnt/2026/schedule.htm", "note": "Independent listing. Small Conventional finals 2026 were at Skinner Park on 10 January 2026. 2027 not yet published in the sources reviewed." },
+      { "name": "FTN Events", "url": "https://ftnplatform.org/events/", "note": "Read-only reuse of FTN Events data. The only records in it at this check were expired CPL T20 fixtures, so none are shown." }
+    ]
+  },
+  "afterDark": {
+    "note": "Venues are shown with what a source says about them. A listed venue is not a claim that it is open or hosting anything tonight. No restaurant, cinema, karaoke or nightlife listing was verified in this pass, so those categories say so. All-ages is the default. Adult nightlife would be labelled separately.",
+    "venues": [
+      {
+        "id": "naparima-bowl",
+        "name": "Naparima Bowl",
+        "category": "Performing arts venue",
+        "audience": "All ages (varies by event)",
+        "detail": "Performance venue in San Fernando listed among national tourism facilities. Whether anything is on tonight is not verified.",
+        "source": "Ministry of Tourism, Culture and the Arts, tourism facilities",
+        "sourceUrl": "https://mtca.gov.tt/tourism_facilities/page/2",
+        "verifiedOn": "2026-12-07",
+        "hours": "Normal opening hours not verified",
+        "tonight": "Not confirmed"
+      },
+      {
+        "id": "skinner-park",
+        "name": "Skinner Park, Todd Street",
+        "category": "Sports and festival ground",
+        "audience": "All ages (varies by event)",
+        "detail": "Hosts the National Panorama Small Band finals and, in 2026, the National Schools' Panorama finals. Events are ticketed or scheduled individually.",
+        "source": "Pan On The Net, Panorama 2026 schedule; Trinidad Guardian",
+        "sourceUrl": "https://www.panonthenet.com/tnt/2026/schedule.htm",
+        "verifiedOn": "2026-12-07",
+        "hours": "Event-based",
+        "tonight": "Not confirmed"
+      },
+      {
+        "id": "mannie-ramjohn",
+        "name": "Mannie Ramjohn Stadium",
+        "category": "Football and sport",
+        "audience": "All ages (varies by event)",
+        "detail": "Venue in San Fernando for Club Sando FC home fixtures, for example a TT Pro League match on 22 February 2026.",
+        "source": "FIFA+ match page",
+        "sourceUrl": "https://www.plus.fifa.com/en/content/5ad5b165-5ec6-4b38-bda6-89b4a44d4aa6",
+        "verifiedOn": "2026-12-07",
+        "hours": "Event-based",
+        "tonight": "Not confirmed"
+      }
+    ],
+    "emptyCategories": [
+      { "label": "Restaurants and food", "reason": "No listing with a readable source and confirmed hours was verified in this pass." },
+      { "label": "Live music and karaoke", "reason": "No advertised event with a source was found for the current period." },
+      { "label": "Cinema", "reason": "No San Fernando cinema listing was verified in this pass." },
+      { "label": "Markets", "reason": "No market schedule with a source was verified in this pass." },
+      { "label": "Nightlife (adults)", "reason": "Not listed. Adult venues would be shown under a separate, clearly labelled heading." }
+    ]
+  },
+  "legends": {
+    "note": "Each person has a documented link to San Fernando. No photograph is shown until a licensed image is cleared. Nothing here is a full biography, only facts that sources support.",
+    "records": [
+      {
+        "id": "hasely-crawford",
+        "name": "Hasely Crawford",
+        "tagline": "First Olympic gold medallist of Trinidad and Tobago",
+        "connection": "Born in San Fernando on 16 August 1950 and schooled there.",
+        "facts": [
+          "Won the men's 100 metres at the 1976 Montreal Olympics on 24 July 1976, in 10.06 seconds.",
+          "It was Trinidad and Tobago's first Olympic gold medal.",
+          "Attended San Fernando Boys' Government School, ASJA Boys' College and the San Fernando Technical Institute."
+        ],
+        "sources": [
+          { "name": "NGC, Hasely Crawford biography", "url": "https://ngc.co.tt/corporate-social-responsibility/above-beyond-programme/hasely-crawford-1976-fastest-man-alive/" },
+          { "name": "Olympedia", "url": "https://www.olympedia.org/athletes/76913" },
+          { "name": "World Athletics", "url": "https://worldathletics.org/news/news/hasely-crawford-inducted-into-cac-hall-of-fam" }
+        ],
+        "photo": null,
+        "photoStatus": "No licensed photograph cleared yet",
+        "verifiedOn": "2026-12-07"
+      },
+      {
+        "id": "noor-hassanali",
+        "name": "Noor Hassanali",
+        "tagline": "Second President of Trinidad and Tobago",
+        "connection": "Born in San Fernando on 13 August 1918 and educated at Naparima College.",
+        "facts": [
+          "Served as President from 1987 to 1997.",
+          "The first Muslim head of state in the Americas and the first President of Indian descent.",
+          "A judge and lawyer before taking office."
+        ],
+        "sources": [
+          { "name": "Parliament of Trinidad and Tobago, Former Presidents", "url": "https://www.ttparliament.org/former-presidents-of-the-republic/noor-hassanali/" },
+          { "name": "Newsday, Noor Hassanali: President for all", "url": "https://archives.newsday.co.tt/?p=43165" }
+        ],
+        "photo": null,
+        "photoStatus": "No licensed photograph cleared yet",
+        "verifiedOn": "2026-12-07"
+      },
+      {
+        "id": "sam-selvon",
+        "name": "Samuel Selvon",
+        "tagline": "Novelist of The Lonely Londoners",
+        "connection": "Born in San Fernando on 20 May 1923 and educated at Naparima College.",
+        "facts": [
+          "Moved to London in 1950 and published The Lonely Londoners in 1956.",
+          "The novel is known for using Caribbean creolised English for both narration and dialogue."
+        ],
+        "sources": [
+          { "name": "Penguin, author and book page", "url": "https://www.penguin.co.uk/books/57514/the-lonely-londoners/9780141188416.html" },
+          { "name": "Princeton Commons, Samuel Selvon biography", "url": "https://commons.princeton.edu/london/?p=899" }
+        ],
+        "photo": null,
+        "photoStatus": "No licensed photograph cleared yet",
+        "verifiedOn": "2026-12-07"
+      },
+      {
+        "id": "adrian-cola-rienzi",
+        "name": "Adrian Cola Rienzi",
+        "tagline": "Lawyer, trade unionist and Mayor of San Fernando",
+        "connection": "Raised in San Fernando, worked there as a law clerk and later served as its Mayor.",
+        "facts": [
+          "Born Krishna Deonarine in 1905 in Palmyra, on the edge of San Fernando.",
+          "Founding president of the Oilfield Workers' Trade Union and the All Trinidad Sugar Estates and Factory Workers' Trade Union.",
+          "Served on the San Fernando Borough Council, three terms of it as Mayor, and sat on the Legislative Council for the Victoria seat.",
+          "Awarded the Order of the Republic of Trinidad and Tobago in 2012."
+        ],
+        "sources": [
+          { "name": "Newsday, Life, work of Adrian Cola Rienzi celebrated", "url": "https://newsday.co.tt/?p=956010" },
+          { "name": "UWI Today, book review", "url": "https://sta.uwi.edu/UWIToday/archive/june_2022/article10.asp" },
+          { "name": "NCIC lecture notice (Order of the Republic, 2012)", "url": "https://buzz.tt/event/view/ncic-quarterly-distinguished-lecture-series-adrian-cola-rienzi" }
+        ],
+        "photo": null,
+        "photoStatus": "No licensed photograph cleared yet",
+        "verifiedOn": "2026-12-07"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "panorama-skinner-2007",
+        "title": "Panorama finals come south",
+        "date": "2007-02-17",
+        "detail": "The national Panorama finals were staged at Skinner Park, San Fernando, for the first time.",
+        "source": "Newsday, 16 February 2007, via UWI repository",
+        "sourceUrl": "https://uwispace.sta.uwi.edu/items/0ba559e1-5df1-4a3b-853a-87f6515ad450/full",
+        "verifiedOn": "2026-12-07"
+      },
+      {
+        "id": "schools-panorama-skinner-2026",
+        "title": "Schools' Panorama at Skinner Park",
+        "date": "2026-01-19",
+        "detail": "The primary and secondary National Schools' Panorama finals were staged in San Fernando for the first time.",
+        "source": "Trinidad Guardian",
+        "sourceUrl": "https://guardian.co.tt/news/st-margarets-boys-scores-schools-panorama-hattrick-6.2.2495515.16cc114a2d",
+        "verifiedOn": "2026-12-07"
+      }
+    ]
+  },
+  "factoids": {
+    "note": "Each factoid is a short sentence that a listed source supports. The factoid of the day cycles through this list by San Fernando calendar date. Add records only with a read source.",
+    "records": [
+      { "id": "f-crawford-gold", "text": "Hasely Crawford, born in San Fernando, won Trinidad and Tobago's first Olympic gold medal in the 100 metres at Montreal in 1976.", "source": "Olympics.com", "sourceUrl": "https://olympics.com/en/athletes/hasely-crawford", "verifiedOn": "2026-12-07" },
+      { "id": "f-hassanali", "text": "Noor Hassanali, born in San Fernando, was President of Trinidad and Tobago from 1987 to 1997 and the first Muslim head of state in the Americas.", "source": "Parliament of Trinidad and Tobago", "sourceUrl": "https://www.ttparliament.org/former-presidents-of-the-republic/noor-hassanali/", "verifiedOn": "2026-12-07" },
+      { "id": "f-selvon", "text": "Samuel Selvon, born in San Fernando, wrote The Lonely Londoners in 1956, a novel told in Caribbean creolised English.", "source": "Penguin", "sourceUrl": "https://www.penguin.co.uk/books/57514/the-lonely-londoners/9780141188416.html", "verifiedOn": "2026-12-07" },
+      { "id": "f-rienzi", "text": "Adrian Cola Rienzi, who grew up in San Fernando, served three terms as its Mayor and helped found two of the country's major trade unions.", "source": "Newsday", "sourceUrl": "https://newsday.co.tt/?p=956010", "verifiedOn": "2026-12-07" },
+      { "id": "f-skinner-2007", "text": "The national Panorama finals were held at Skinner Park for the first time in 2007.", "source": "Newsday via UWI repository", "sourceUrl": "https://uwispace.sta.uwi.edu/items/0ba559e1-5df1-4a3b-853a-87f6515ad450/full", "verifiedOn": "2026-12-07" },
+      { "id": "f-city-status", "text": "San Fernando was conferred city status on 18 November 1988.", "source": "Sando Pulse registry (city status record)", "sourceUrl": "data/municipal-stats.json", "verifiedOn": "2026-12-07" }
+    ]
+  },
+  "young": {
+    "note": "Official links only, grouped by interest. Opening a link leaves Sando Connect. No personal information or location is asked for here.",
+    "groups": [
+      { "label": "Sport", "links": [
+        { "name": "Ministry of Sport and Youth Affairs", "url": "https://msya.gov.tt/about/", "note": "National sport and youth programmes." },
+        { "name": "Trinidad and Tobago Olympic Committee", "url": "https://ttoc.org/", "note": "Olympic sports and affiliate bodies." }
+      ] },
+      { "label": "Athletics", "links": [
+        { "name": "National Association of Athletics Administrations (NAAATT)", "url": "https://naaatt.org/", "note": "Track and field clubs, meets and results." }
+      ] },
+      { "label": "Football", "links": [
+        { "name": "Club Sando FC match listing (FIFA+)", "url": "https://www.plus.fifa.com/en/content/5ad5b165-5ec6-4b38-bda6-89b4a44d4aa6", "note": "Example fixture page. Club Sando plays home matches at Mannie Ramjohn Stadium." }
+      ] },
+      { "label": "Education and scholarships", "links": [
+        { "name": "GATE tuition assistance (Ministry of Education)", "url": "https://www.moe.gov.tt/gate-faqs/", "note": "Tuition support for approved tertiary programmes." },
+        { "name": "National Scholarships and Bursaries", "url": "https://www.scholarships.moe.gov.tt/", "note": "Application portal named in the Ministry's bursary notice." },
+        { "name": "TTConnect, GATE eServices", "url": "https://www.ttconnect.gov.tt/?p=3561", "note": "How to register for a GATE eService ID." }
+      ] },
+      { "label": "Libraries and learning", "links": [
+        { "name": "National Library and Information System (NALIS)", "url": "https://www.nalis.gov.tt/", "note": "Public libraries and online resources. The San Fernando North library closed on 21 March 2026 and NALIS said services move to a larger San Fernando location." }
+      ] },
+      { "label": "Arts and school competitions", "links": [
+        { "name": "National Schools' Panorama (Ministry of Education)", "url": "https://moe.gov.tt/?p=13111", "note": "School steelband competition. 2026 finals were at Skinner Park." }
+      ] }
+    ],
+    "gaps": ["Cricket clubs and academies, swimming, youth organisations and community programmes in San Fernando were not verified in this pass and are not listed."]
+  },
+  "openCity": {
+    "note": "The FY2027 recurrent estimate is one part of the municipal budget. It is not the entire budget, and the Budget Clock shows an even allocation pace, not spending. Showing these headings does not mean the Mayor or the Corporation has agreed to publish more.",
+    "rows": [
+      { "label": "Approved allocation, recurrent (FY2027)", "state": "metric", "metricId": "sfo.budget.fy2027.recurrent" },
+      { "label": "Original estimate, recurrent (FY2026)", "state": "metric", "metricId": "sfo.budget.fy2026.original" },
+      { "label": "Development programme estimate", "state": "gap", "text": "Not shown. Secondary sources disagree and no primary figure was verified." },
+      { "label": "Actual expenditure", "state": "gap", "text": "Not published for FY2027 in the sources reviewed." },
+      { "label": "Budget utilisation", "state": "gap", "text": "Cannot be calculated without published actual expenditure." },
+      { "label": "Project expenditure", "state": "gap", "text": "No project-level expenditure was found in a published, readable form." },
+      { "label": "Procurement notices", "state": "gap", "text": "No municipal notice feed was connected. Public notices are on the City website." },
+      { "label": "Infrastructure investment and delivery progress", "state": "gap", "text": "No published delivery data was found." }
+    ],
+    "adapter": {
+      "description": "Future-ready read-only adapter. When the Corporation publishes a machine-readable financial document, add one record to publications below. The panel will list it with its source and date. Nothing is shown from this array until a record is added.",
+      "recordShape": { "id": "string", "title": "string", "category": "allocation | expenditure | procurement | project | infrastructure", "period": "string", "value": "number or null", "unit": "TTD or text", "sourceOrganization": "string", "sourceUrl": "https URL", "publicationDate": "YYYY-MM-DD", "verifiedOn": "YYYY-MM-DD", "classification": "one of classifications" },
+      "publications": []
+    },
+    "links": [
+      { "name": "San Fernando City Corporation public notices", "url": "https://ftnplatform.org/sando/notices.html" }
+    ]
+  },
+  "official": {
+    "cityWebsite": "https://ftnplatform.org/sando/",
+    "findCouncillor": "https://ftnplatform.org/sando/districts.html",
+    "localBusiness": "https://ftnplatform.org/sando/directory.html",
+    "services": "https://ftnplatform.org/sando/services.html",
+    "notices": "https://ftnplatform.org/sando/notices.html",
+    "weatherWarnings": "https://www.metoffice.gov.tt/warnings",
+    "ttt": { "name": "TTT (Trinidad and Tobago Television)", "url": "https://www.ttt.live/", "note": "Opens the official TTT site. Sando Connect does not rebroadcast or embed the stream." },
+    "ftnEvents": "https://ftnplatform.org/events/"
+  }
+}

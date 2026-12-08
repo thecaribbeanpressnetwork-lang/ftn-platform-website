@@ -40,6 +40,7 @@
     "LIVE": "live",
     "LATEST OFFICIAL": "official",
     "HISTORICAL": "historical",
+    "FORECAST": "forecast",
     "ESTIMATED": "estimated",
     "CALCULATED": "calculated",
     "DEMONSTRATION": "demo"

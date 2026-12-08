@@ -89,6 +89,9 @@
     const el = resolve(STATE.target);
     if (!el) return null;
 
+    // Neural Layer home (sando-neural.js). The legacy shell below remains the fallback.
+    if (window.SandoNeural && window.SandoNeural.mount && window.SandoNeural.mount(el)) return el;
+
     const pulse = getPulseSummary();
     const mode = getModeInfo();
 

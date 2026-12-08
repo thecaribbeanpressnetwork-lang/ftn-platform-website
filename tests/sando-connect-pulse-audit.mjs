@@ -28,17 +28,21 @@ const browser = await chromium.launch({ headless: true, executablePath: exe });
 const MOBILE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: 'Asia/Tokyo' };
 const DESKTOP = { viewport: { width: 1280, height: 800 }, timezoneId: 'America/Los_Angeles' };
 
-async function open(opts, { accept = true, url = CONNECT, pre } = {}) {
+async function open(opts, { accept = true, url = CONNECT, pre, gate = true, trigger = false } = {}) {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   if (pre) await pre(ctx, page);
   await page.goto(url, { waitUntil: 'networkidle' });
+  if (trigger) await page.evaluate(() => window.FTNUI.showSection('report'));
+  // Consent is now requested only when a report/tip is started (Neural Layer directive).
+  if (accept && gate) await page.evaluate(() => window.FTNUI.showSection('report'));
   if (accept && await page.locator('#agreementGate').isVisible()) {
     await page.check('#agreeAll');
     await page.click('#agreementContinueBtn');
     await page.waitForTimeout(900);
+    await page.evaluate(() => window.FTNUI.showSection('home'));
     await page.evaluate(() => document.activeElement && document.activeElement.blur());
     await page.mouse.move(1, 1);
   }
@@ -48,7 +52,7 @@ const overflowX = (page) => page.evaluate(() => document.documentElement.scrollW
 
 // ---------------------------------------------------------------- consent gate
 await test('consent: compact, nothing pre-selected, decline link, policy links', async () => {
-  const { ctx, page } = await open(MOBILE, { accept: false });
+  const { ctx, page } = await open(MOBILE, { accept: false, trigger: true });
   const info = await page.evaluate((ids) => {
     const panel = document.querySelector('#agreementGate .agreement-gate__panel');
     return {
@@ -69,15 +73,16 @@ await test('consent: compact, nothing pre-selected, decline link, policy links',
   assert(!info.scrolls, 'gate needs no scrolling on a 390x844 phone');
   assert(info.checked.every((c) => c === false) && info.all === false, 'nothing pre-selected');
   assert.equal(info.allCheckboxes, 6, 'Agree-all plus five required items, no optional consent invented');
-  assert.equal(info.decline, 'https://ftnplatform.org/sando/');
+  assert.equal(info.decline, '#', 'decline stays on the public page (no redirect)');
   assert.deepEqual(info.links, ['/legal/privacy-policy/', '/legal/terms-of-service/']);
   assert.equal(info.detailsOpen, false, 'policy details collapsed by default');
+  await page.waitForTimeout(600); // let the gate's entrance animation settle
   assert.equal(await overflowX(page), 0);
   await ctx.close();
 });
 
 await test('consent: Agree to all, individual control, required blocks Continue, persistence and versioning', async () => {
-  const { ctx, page } = await open(MOBILE, { accept: false });
+  const { ctx, page } = await open(MOBILE, { accept: false, trigger: true });
   await page.click('#agreementContinueBtn');
   assert(await page.locator('#agreementError').isVisible(), 'error when nothing agreed');
   assert.equal(await page.evaluate(() => localStorage.getItem('ftn_agreement_v1')), null, 'nothing stored before consent');
@@ -102,23 +107,28 @@ await test('consent: Agree to all, individual control, required blocks Continue,
   assert(await page.locator('#agreementGate').isHidden(), 'persisted across reload');
   // A changed policy version brings the gate back.
   await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('ftn_agreement_v1')); r.agreementVersion = '0.9'; localStorage.setItem('ftn_agreement_v1', JSON.stringify(r)); });
-  await page.reload({ waitUntil: 'networkidle' });
-  assert(await page.locator('#agreementGate').isVisible(), 'gate returns when the policy version changes');
+  await page.goto(CONNECT, { waitUntil: 'networkidle' });
+  assert(await page.locator('#agreementGate').isHidden(), 'no gate at load any more');
+  await page.evaluate(() => window.FTNUI.showSection('report'));
+  assert(await page.locator('#agreementGate').isVisible(), 'gate returns when the policy version changes and a report starts');
   await ctx.close();
 });
 
-await test('consent: decline leaves to the City Website and stores nothing', async () => {
-  const { ctx, page } = await open(MOBILE, { accept: false, pre: async (c) => {
+await test('consent: decline returns to public information and stores nothing', async () => {
+  const { ctx, page } = await open(MOBILE, { accept: false, trigger: true, pre: async (c) => {
     await c.route('https://ftnplatform.org/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>city</title>city' }));
   } });
-  await Promise.all([page.waitForURL('https://ftnplatform.org/sando/'), page.click('#agreementDeclineBtn')]);
+  await page.click('#agreementDeclineBtn');
+  await page.waitForTimeout(300);
+  assert(page.url().includes('/sando/connect/'), 'declining keeps the visitor on the public page');
+  assert(await page.locator('#agreementGate').isHidden(), 'gate closes on decline');
   const stored = await page.evaluate(() => localStorage.getItem('ftn_agreement_v1'));
   assert.equal(stored, null);
   await ctx.close();
 });
 
 await test('consent: desktop layout', async () => {
-  const { ctx, page } = await open(DESKTOP, { accept: false });
+  const { ctx, page } = await open(DESKTOP, { accept: false, trigger: true });
   const box = await page.locator('#agreementGate .agreement-gate__panel').boundingBox();
   assert(box.width <= 500 && box.height <= 760, `desktop panel ${box.width}x${box.height}`);
   assert.equal(await overflowX(page), 0);
@@ -143,11 +153,11 @@ await test('back: browser history walks sections (push + popstate)', async () =>
 });
 
 await test('back: direct entry / WhatsApp (no history) goes Home, then to the City Website', async () => {
-  const { ctx, page } = await open(MOBILE, { url: CONNECT + '#report', pre: async (c, p) => {
+  const { ctx, page } = await open(MOBILE, { url: CONNECT + '#history', gate: false, pre: async (c, p) => {
     await p.setExtraHTTPHeaders({ Referer: 'https://wa.me/' });
     await c.route('https://ftnplatform.org/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>city</title>city' }));
   } });
-  assert.equal(await page.evaluate(() => FTNUI.getUIState().activeSection), 'report');
+  assert.equal(await page.evaluate(() => FTNUI.getUIState().activeSection), 'history');
   const first = await page.evaluate(() => FTNUI.goBack());
   assert.equal(first, 'home', 'first Back from a deep link lands on Home, not on a blank or external page');
   assert.equal(await page.evaluate(() => FTNUI.getUIState().activeSection), 'home');
@@ -161,7 +171,7 @@ await test('back: in-page Back buttons and every Return-to-City link', async () 
   const links = await page.evaluate(() => {
     FTNUI.openDrawer();
     return {
-      home: document.querySelector('.ftn-home-cityrow')?.getAttribute('href'),
+      home: (document.querySelector('.ftn-home-cityrow') || document.querySelector('.nl-crest'))?.getAttribute('href'),
       drawer: document.querySelector('.ftn-drawer__city')?.getAttribute('href'),
       header: document.querySelector('.ftn-city-return')?.getAttribute('href'),
       backButtons: [...document.querySelectorAll('[data-ftn-back]')].length
@@ -184,7 +194,7 @@ await test('back: in-page Back buttons and every Return-to-City link', async () 
 });
 
 await test('back: installed-PWA style start (standalone display, cold start at #dashboard)', async () => {
-  const { ctx, page } = await open(MOBILE, { url: CONNECT + '#dashboard' });
+  const { ctx, page } = await open(MOBILE, { url: CONNECT + '#dashboard', gate: false });
   const r = await page.evaluate(() => FTNUI.goBack());
   assert.equal(r, 'home');
   await ctx.close();
@@ -210,7 +220,7 @@ await test('registry: required fields, classifications, no fabricated figures', 
   const reg = JSON.parse(readFileSync(resolve(root, 'sando/connect/data/municipal-stats.json'), 'utf8'));
   const required = ['id', 'name', 'value', 'unit', 'jurisdiction', 'sourceOrganization', 'sourceUrl', 'referencePeriod', 'publicationDate', 'verificationDate', 'classification', 'methodology', 'updateFrequency'];
   const labels = Object.keys(reg.classifications);
-  assert.deepEqual(labels.sort(), ['CALCULATED', 'DEMONSTRATION', 'ESTIMATED', 'HISTORICAL', 'LATEST OFFICIAL', 'LIVE']);
+  assert.deepEqual(labels.sort(), ['CALCULATED', 'DEMONSTRATION', 'ESTIMATED', 'FORECAST', 'HISTORICAL', 'LATEST OFFICIAL', 'LIVE']);
   const ids = new Set();
   for (const m of reg.metrics) {
     for (const k of required) assert(k in m, `${m.id} missing ${k}`);

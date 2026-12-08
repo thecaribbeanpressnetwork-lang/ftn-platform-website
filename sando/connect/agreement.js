@@ -21,7 +21,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "1.1.0"; // 1.1.0: compact gate + Agree to all (policy text and AGREEMENT_VERSION unchanged)
+  const VERSION = "1.2.0"; // 1.2.0: consent is requested in the action flow (report, evidence, location), never before public information; policy text and AGREEMENT_VERSION unchanged
   const AGREEMENT_VERSION = "1.0";
   const STORAGE_KEY = "ftn_agreement_v1";
 
@@ -33,7 +33,7 @@
     "agreeHonest"
   ];
 
-  const STATE = { els: {} };
+  const STATE = { els: {}, pending: null };
 
   function init() {
     cacheElements();
@@ -41,14 +41,52 @@
 
     bindCloseButton();
 
-    if (hasCurrentAgreement()) {
-      release();
-      return api;
-    }
-
-    show();
+    // Public information (time, weather, statistics, events, history, finances) is
+    // shown with no agreement screen. Consent is requested only by require(), when a
+    // visitor starts an action that collects or processes personal data.
+    release();
     bindForm();
+    bindDecline();
     return api;
+  }
+
+  // Resolves true when a current agreement exists or is given now; false when the
+  // visitor chooses "Not now". Nothing is stored unless they agree.
+  function require(purpose) {
+    if (hasCurrentAgreement()) return Promise.resolve(true);
+    if (STATE.pending) return STATE.pending.promise;
+    const lead = STATE.els.gate?.querySelector("[data-agreement-purpose]");
+    if (lead) lead.textContent = purpose || "Before you continue, please review how your information is handled.";
+    let resolve;
+    const promise = new Promise((r) => { resolve = r; });
+    STATE.pending = { promise, resolve, opener: document.activeElement };
+    show();
+    STATE.els.all?.focus();
+    return promise;
+  }
+
+  function settle(ok) {
+    const pending = STATE.pending;
+    STATE.pending = null;
+    release();
+    if (pending) {
+      pending.resolve(ok);
+      try { pending.opener?.focus?.(); } catch { /* element gone */ }
+    }
+  }
+
+  function bindDecline() {
+    const link = document.getElementById("agreementDeclineBtn");
+    if (!link || link.dataset.bound === "true") return;
+    link.dataset.bound = "true";
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (STATE.els.error) STATE.els.error.hidden = true;
+      settle(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && STATE.pending) settle(false);
+    });
   }
 
   function cacheElements() {
@@ -169,7 +207,7 @@
     };
 
     writeJson(STORAGE_KEY, record);
-    release();
+    settle(true);
 
     document.dispatchEvent(new CustomEvent("agreement:accepted", { detail: record }));
   }
@@ -203,6 +241,8 @@
     VERSION,
     AGREEMENT_VERSION,
     init,
+    require,
+    hasCurrent: hasCurrentAgreement,
     getRecord,
     reset,
     showPolicy,

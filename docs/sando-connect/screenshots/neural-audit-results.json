@@ -1,0 +1,107 @@
+{
+ "at": "2026-12-08T02:31:36.264Z",
+ "pass": 25,
+ "fail": 0,
+ "results": [
+  {
+   "name": "renders the Neural home, no console errors, crest links to City site",
+   "ok": true
+  },
+  {
+   "name": "no consent gate at load; public information is visible first",
+   "ok": true
+  },
+  {
+   "name": "consent appears only when a report starts; decline keeps the visitor on the page and stores nothing",
+   "ok": true
+  },
+  {
+   "name": "consent: Agree to all then reaches the report flow",
+   "ok": true
+  },
+  {
+   "name": "#report deep link asks for consent, not the home gate",
+   "ok": true
+  },
+  {
+   "name": "widths 320..1920: no horizontal overflow, report button >=48px tall and in view",
+   "ok": true
+  },
+  {
+   "name": "text scaling 200%: no horizontal overflow",
+   "ok": true
+  },
+  {
+   "name": "clock: America/Port_of_Spain regardless of device timezone",
+   "ok": true
+  },
+  {
+   "name": "weather: values, provider, updated time, TTMS not claimed, 7-day sheet",
+   "ok": true
+  },
+  {
+   "name": "weather outage: graceful message, rest of the page works",
+   "ok": true
+  },
+  {
+   "name": "weather outage with a saved forecast shows stale data honestly",
+   "ok": true
+  },
+  {
+   "name": "Happening: five windows, expiry, real sourced events only",
+   "ok": true
+  },
+  {
+   "name": "After Dark, Legends, Young Sando, Open City, National Pulse, TTT, More open as dialogs with sources",
+   "ok": true
+  },
+  {
+   "name": "Open City: figures match the brief and are not misrepresented",
+   "ok": true
+  },
+  {
+   "name": "National Pulse: neutral, comparable-period rule, stale 2026 figure not shown as current",
+   "ok": true
+  },
+  {
+   "name": "factoid of the day is stable within a day and sourced",
+   "ok": true
+  },
+  {
+   "name": "time-aware emphasis changes order only; every section stays in the DOM",
+   "ok": true
+  },
+  {
+   "name": "display settings: theme, contrast, effects, device presets persist; no device data stored",
+   "ok": true
+  },
+  {
+   "name": "reduced motion: no intro, no running animation on the clock/report",
+   "ok": true
+  },
+  {
+   "name": "intro (full motion) is interruptible by tap and shown once per session",
+   "ok": true
+  },
+  {
+   "name": "isolation: only allowed hosts, no Mayor Ops Dashboard, no tracking, no camera API use",
+   "ok": true
+  },
+  {
+   "name": "offline: app shell still renders with the saved forecast",
+   "ok": true
+  },
+  {
+   "name": "no polling while backgrounded",
+   "ok": true
+  },
+  {
+   "name": "accessibility: axe on mobile home, desktop home and an open sheet (day and night, high contrast)",
+   "ok": true
+  },
+  {
+   "name": "screenshots (real renders)",
+   "ok": true
+  }
+ ]
+}

@@ -68,6 +68,7 @@
        loading this after the DOM/other scripts is safe. -->
   <link rel="stylesheet" href="assets/brand/mayor-entry.css" />
   <link rel="stylesheet" href="sando-pulse.css?v=pulse-1" />
+  <link rel="stylesheet" href="sando-neural.css?v=nl-1" />
 </head>
 
 <body>
@@ -82,11 +83,11 @@
         <img src="assets/brand/san-fernando-crest-clear.png" alt="" width="40" height="40" />
         <div>
           <p class="eyebrow">Powered by FTN</p>
-          <h2 id="agreementTitle">Before you start</h2>
+          <h2 id="agreementTitle">Before you report</h2>
         </div>
       </div>
 
-      <p class="agreement-gate__intro">Sando Connect is an independent review version. Confirm the points below to continue. Nothing optional is switched on for you.</p>
+      <p class="agreement-gate__intro"><span data-agreement-purpose>Reporting can include a photo and a location.</span> Sando Connect is an independent review version. Nothing optional is switched on for you, and public information never needs this.</p>
 
       <form id="agreementForm" class="agreement-gate__checks" novalidate>
         <label class="agreement-check agreement-check--all">
@@ -142,7 +143,7 @@
 
         <div class="agreement-gate__actions">
           <button id="agreementContinueBtn" type="submit" class="primary">Continue</button>
-          <a id="agreementDeclineBtn" class="agreement-gate__decline" href="https://ftnplatform.org/sando/" data-ftn-city>No thanks, return to City Website</a>
+          <a id="agreementDeclineBtn" class="agreement-gate__decline" href="#" role="button">Not now, keep browsing</a>
         </div>
       </form>
 
@@ -1567,6 +1568,7 @@
   <script src="launch.js"></script>
   <script src="preview.js"></script>
   <script src="sando-pulse.js?v=pulse-1"></script>
+  <script src="sando-neural.js?v=nl-1"></script>
   <script src="home.js"></script>
   <script src="founders.js"></script>
   <script src="certificate.js"></script>
