@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cat = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/catalogue.json'), 'utf8'));
-const V = '20261207.3';
+const V = '20261209.1';
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const TAGLINE = 'Doh study Me. Study de music.';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -35,6 +35,7 @@ const nav = `<a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Amari Inniss navigation"><div class="wrap nav__in">
 <a class="u-back" href="/amari-inniss/" aria-label="Go back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a class="wordmark" href="/amari-inniss/">AMARI <span>INNISS</span></a>
+<span class="langsw" role="group" aria-label="Language"><a class="langsw__a" href="@@EN@@" hreflang="en" lang="en" data-lang="en">EN</a><span class="langsw__sep" aria-hidden="true">|</span><a class="langsw__a" href="@@JA@@" hreflang="ja" lang="ja" data-lang="ja">日本語</a></span>
 <details class="nav__menu"><summary>Menu</summary><div class="nav__links">
 <a href="/amari-inniss/about/">About Me</a><a href="/amari-inniss/music/">My Music</a><a href="/amari-inniss/worlds/">My Worlds</a><a href="/amari-inniss/videos/">My Videos</a><a href="/amari-inniss/about/#follow">Follow Me</a><a href="/amari-inniss/about/#contact">Contact My Team</a>
 <a class="btn" href="${album.spotify.url}" rel="noopener">Listen on Spotify</a></div></details></div></nav>`;
@@ -198,7 +199,7 @@ ${vSection('music-videos', 'Music Videos', 'Full-length videos for the songs.', 
 ${vSection('visualizers', 'Visualizers', '', visualizers.map(withSong).join(''))}
 <section class="wrap u-section vid-sec" id="shorts" aria-labelledby="shorts-h"><h2 class="u-sub" id="shorts-h">Shorts</h2><p class="u-note">${vShort.length} Shorts. Quick looks at the songs and the dances.</p>
 <div class="vid-grid vid-grid--shorts" id="shortsGrid">${vShort.map((v, i) => vidCard(v).replace('class="vid vid--short"', `class="vid vid--short${i >= 12 ? ' is-extra' : ''}"`)).join('')}</div>
-<p class="actions"><button type="button" class="btn btn--ghost" id="shortsMore" aria-expanded="false" aria-controls="shortsGrid">Show all ${vShort.length} Shorts</button><a class="btn btn--ghost" href="${vids.channels.main.url}/shorts" rel="noopener">All Shorts on YouTube</a></p></section>
+<p class="actions"><button type="button" class="btn btn--ghost" id="shortsMore" data-less="Show fewer Shorts" aria-expanded="false" aria-controls="shortsGrid">Show all ${vShort.length} Shorts</button><a class="btn btn--ghost" href="${vids.channels.main.url}/shorts" rel="noopener">All Shorts on YouTube</a></p></section>
 ${vSection('japanese', 'Japanese channel | 日本語チャンネル', 'My Japanese channel shares these songs with Japanese titles. Some are Japanese versions; others are the English originals.', vJa.map((v) => vidCard(v)).join(''))}
 <section class="wrap u-section"><p class="actions"><a class="btn" href="${vids.channels.main.url}" rel="noopener" data-event="video_open">My YouTube channel</a><a class="btn btn--ghost" href="${vids.channels.ja.url}" rel="noopener">日本語チャンネル</a><a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a></p></section>`,
   ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'My Videos | Amari Inniss', url: 'https://ftnplatform.org/amari-inniss/videos/', hasPart: [...vFeatured, ...musicVideos, ...vJa].map((v) => ({ '@type': 'VideoObject', name: v.title, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, url: ytWatch(v) })) } });

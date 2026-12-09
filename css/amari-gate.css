@@ -94,3 +94,5 @@
 @media (max-height:520px) and (min-aspect-ratio:1/1){.gate__backdrop{height:46vh}.gate__ui{top:46vh}.gate__note}
 
 .gate__enter::after{bottom:.05rem}
+/* Language switch on the entrance: quiet, top-right, not a call to action */
+.langsw--gate{position:absolute;top:max(.9rem,env(safe-area-inset-top,0px));right:1rem;z-index:3}

@@ -97,3 +97,12 @@ body.has-player .footer{padding-bottom:7rem}.u-play[aria-pressed=true]{backgroun
 .vid__play:focus-visible{outline:2px solid #ffd678;outline-offset:-4px}
 .vid__meta{padding:.7rem .8rem .9rem}.vid__meta h3{margin:0 0 .3rem;font-size:.95rem;line-height:1.3;color:#fff}
 .vid__yt{display:inline-flex;align-items:center;min-height:44px;color:#ffd678;font:700 .85rem Arial,Helvetica,sans-serif}
+
+/* EN | 日本語 switch */
+.langsw{display:inline-flex;align-items:center;gap:.15rem;font:700 .8rem Arial,Helvetica,'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif;letter-spacing:.06em;margin-left:auto;margin-right:.6rem}
+.langsw__a{color:#d8cdbd;text-decoration:none;padding:.5rem .55rem;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:.4rem}
+.langsw__a[aria-current="true"]{color:#ffd678;text-decoration:underline;text-underline-offset:.3em}
+.langsw__a:hover,.langsw__a:focus-visible{color:#fff}.langsw__a:focus-visible{outline:2px solid #ffd678;outline-offset:1px}
+.langsw__sep{color:#8a7f6e}
+html[lang="ja"] body{font-family:Arial,Helvetica,'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP',Meiryo,sans-serif}
+html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{line-height:1.4;letter-spacing:.02em}

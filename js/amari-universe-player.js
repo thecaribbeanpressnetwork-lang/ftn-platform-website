@@ -3,6 +3,8 @@
    - Plays only FTN-hosted files listed in assets/amari-inniss/catalogue.json (public-current recordings).
    - No autoplay: audio starts only from a user press. Last track/position is remembered per tab (sessionStorage), paused. */
 (function () {
+  var JA = document.documentElement.lang === 'ja';
+  function T(en, ja) { return JA ? ja : en; }
   'use strict';
   var audio = document.getElementById('upAudio');
   var bar = document.getElementById('uPlayer');
@@ -27,7 +29,7 @@
   }
   function show(c) {
     bar.hidden = false; art.src = c.art; art.width = c.w || 40; art.height = c.h || 50;
-    art.alt = 'Cover art for ' + c.title; title.textContent = c.title; sub.textContent = c.sub;
+    art.alt = T('Cover art for ', '') + c.title + T('', ' のカバーアート'); title.textContent = c.title; sub.textContent = c.sub;
     prev.disabled = queue.length < 2 && !repeat; next.disabled = queue.length < 2 && !repeat;
     document.body.classList.add('has-player');
     document.querySelectorAll('.u-play').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.track === c.id && !audio.paused ? 'true' : 'false'); });
@@ -45,11 +47,11 @@
     if (resume) { audio.addEventListener('loadedmetadata', function f() { audio.removeEventListener('loadedmetadata', f); try { audio.currentTime = resume; } catch (e) {} }); audio.load(); }
     if (start) {
       var p = audio.play();
-      if (p && p.catch) p.catch(function () { say('Playback was blocked. Press Play.'); });
+      if (p && p.catch) p.catch(function () { say(T('Playback was blocked. Press Play.', '再生がブロックされました。再生ボタンを押してください。')); });
       track('track_view', { track: c.id });
     }
   }
-  function toggle() { if (!audio.src) return; if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () { say('Playback was blocked. Press Play.'); }); } else audio.pause(); }
+  function toggle() { if (!audio.src) return; if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () { say(T('Playback was blocked. Press Play.', '再生がブロックされました。再生ボタンを押してください。')); }); } else audio.pause(); }
 
   document.addEventListener('click', function (e) {
     var al = e.target.closest && e.target.closest('.u-play-album');
@@ -66,20 +68,20 @@
   next.addEventListener('click', function () { load(idx + 1, true); });
   seek.addEventListener('input', function () { seeking = true; if (audio.duration) time.textContent = fmt(seek.value / 1000 * audio.duration) + ' / ' + fmt(audio.duration); });
   seek.addEventListener('change', function () { if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration; seeking = false; });
-  audio.addEventListener('play', function () { playBtn.textContent = 'Pause'; playBtn.setAttribute('aria-label', 'Pause'); if (queue[idx]) { show(queue[idx]); say('Playing ' + queue[idx].title); } });
-  audio.addEventListener('pause', function () { playBtn.textContent = 'Play'; playBtn.setAttribute('aria-label', 'Play'); if (queue[idx]) show(queue[idx]); save(); });
-  audio.addEventListener('ended', function () { if (repeat === 2) { audio.currentTime = 0; audio.play(); } else if (idx < queue.length - 1 || repeat === 1) load(idx + 1, true); else say('End of list.'); });
+  audio.addEventListener('play', function () { playBtn.textContent = T('Pause', '一時停止'); playBtn.setAttribute('aria-label', T('Pause', '一時停止')); if (queue[idx]) { show(queue[idx]); say(T('Playing ', '再生中：') + queue[idx].title); } });
+  audio.addEventListener('pause', function () { playBtn.textContent = T('Play', '再生'); playBtn.setAttribute('aria-label', T('Play', '再生')); if (queue[idx]) show(queue[idx]); save(); });
+  audio.addEventListener('ended', function () { if (repeat === 2) { audio.currentTime = 0; audio.play(); } else if (idx < queue.length - 1 || repeat === 1) load(idx + 1, true); else say(T('End of list.', 'リストの最後です。')); });
   audio.addEventListener('timeupdate', function () {
     if (!seeking && audio.duration) { seek.value = Math.round(audio.currentTime / audio.duration * 1000); time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration); }
     if (Math.floor(audio.currentTime) % 5 === 0) save();
   });
-  audio.addEventListener('error', function () { say('This track could not be loaded. Try again later.'); });
-  var RL = ['off', 'all', 'one'];
-  rep.addEventListener('click', function () { repeat = (repeat + 1) % 3; rep.setAttribute('aria-pressed', repeat ? 'true' : 'false'); rep.setAttribute('aria-label', 'Repeat: ' + RL[repeat]); rep.textContent = repeat === 2 ? 'Repeat 1' : 'Repeat'; if (queue[idx]) show(queue[idx]); say('Repeat ' + RL[repeat]); });
+  audio.addEventListener('error', function () { say(T('This track could not be loaded. Try again later.', 'この曲を読み込めませんでした。後でもう一度お試しください。')); });
+  var RL = JA ? ['オフ', 'すべて', '1曲'] : ['off', 'all', 'one'];
+  rep.addEventListener('click', function () { repeat = (repeat + 1) % 3; rep.setAttribute('aria-pressed', repeat ? 'true' : 'false'); rep.setAttribute('aria-label', T('Repeat: ', 'リピート：') + RL[repeat]); rep.textContent = repeat === 2 ? T('Repeat 1', 'リピート1曲') : T('Repeat', 'リピート'); if (queue[idx]) show(queue[idx]); say(T('Repeat ', 'リピート：') + RL[repeat]); });
   shr.addEventListener('click', function () {
     var c = queue[idx]; if (!c) return;
     var u = location.origin + c.url, t = c.title + ' \u2014 Amari Inniss';
-    var fb = function () { if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { say('Link copied.'); }, function () { say('Copy this link: ' + u); }); else say('Copy this link: ' + u); };
+    var fb = function () { if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { say(T('Link copied.', 'リンクをコピーしました。')); }, function () { say(T('Copy this link: ', 'このリンクをコピーしてください：') + u); }); else say(T('Copy this link: ', 'このリンクをコピーしてください：') + u); };
     if (navigator.share) navigator.share({ title: t, url: u }).catch(function (e) { if (e && e.name !== 'AbortError') fb(); }); else fb();
   });
   /* Keyboard: Space/K play-pause, J/L or arrows seek 5s, N/P next/previous. Only when focus is not on a control that uses these keys. */
@@ -100,18 +102,20 @@
   }
 
   /* ---- Soft navigation so playback survives moving between realms ---- */
-  var SOFT = /^\/amari-inniss\/(?:(?:worlds|music|videos|about)\/.*)?$/;
+  var SOFT = /^\/amari-inniss\/(?:ja\/)?(?:(?:worlds|music|videos|about)\/.*)?$/;
   function swap(html, url, push) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var nm = doc.getElementById('main'); if (!nm) { location.href = url; return; }
     document.getElementById('main').innerHTML = nm.innerHTML;
     document.title = doc.title;
+    var osw = document.querySelector('.nav .langsw'), nsw = doc.querySelector('.nav .langsw'); if (osw && nsw) osw.innerHTML = nsw.innerHTML;
+    ['en', 'ja', 'x-default'].forEach(function (hl) { var o = document.querySelector('link[rel=alternate][hreflang="' + hl + '"]'), n = doc.querySelector('link[rel=alternate][hreflang="' + hl + '"]'); if (o && n) o.href = n.href; });
     var cn = document.querySelector('link[rel=canonical]'), nc = doc.querySelector('link[rel=canonical]'); if (cn && nc) cn.href = nc.href;
     if (push) history.pushState({ soft: 1 }, '', url);
     var hh = url.indexOf('#') > -1 ? url.slice(url.indexOf('#')) : '';
     var he = hh && document.getElementById(hh.slice(1)); if (he) he.scrollIntoView(); else window.scrollTo(0, 0);
     var m = document.getElementById('main'); m.focus({ preventScroll: true });
-    say('Page loaded: ' + doc.title);
+    say(T('Page loaded: ', 'ページを読み込みました：') + doc.title);
     if (queue[idx]) show(queue[idx]);
     document.dispatchEvent(new CustomEvent('amari:navigated'));
   }
@@ -122,7 +126,7 @@
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || !SOFT.test(a.pathname)) return;
+    if (!a || a.closest('.langsw') || a.target || a.hasAttribute('download') || a.origin !== location.origin || !SOFT.test(a.pathname)) return;
     if (a.hash && a.pathname === location.pathname) return; // same-page anchor: native scroll
     if (audio.paused && !audio.currentTime) return; // nothing to preserve: normal navigation
     e.preventDefault(); go(a.pathname + a.hash, true);
