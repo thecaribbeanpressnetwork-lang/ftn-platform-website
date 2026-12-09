@@ -157,3 +157,8 @@ a.u-realm.u-realm--urban{background:linear-gradient(160deg,#16424f,#0b0b14)}
 .u-marquee--fire::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#e31b23 0 33.3%,#fcd116 33.3% 66.6%,#009b3a 66.6%)}
 .u-marquee--fire h2{background:linear-gradient(180deg,#fff3c4,#fcd116 55%,#e31b23);-webkit-background-clip:text;background-clip:text;color:transparent}
 .u-badge--preview{background:#2a1f10;color:#f3d29a;border:1px solid #876644}
+
+/* Visual correction: phone-width tiles and Japanese tablet nav (no overflow, no clipped badges). */
+@media(max-width:420px){.u-realms,.amari-nocturne .u-realms{grid-template-columns:minmax(0,1fr)}.u-realm{min-height:0}}
+.u-realm .u-badge{white-space:normal;max-width:100%}
+@media(min-width:901px) and (max-width:1220px){:lang(ja) .nav__links{gap:.5rem}:lang(ja) .nav__links a{font-size:.74rem}:lang(ja) .nav__links .btn{padding-inline:.75rem}:lang(ja) .nav__in{gap:.6rem}}

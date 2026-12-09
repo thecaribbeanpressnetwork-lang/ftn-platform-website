@@ -642,8 +642,8 @@
         "sha256": "99a34a887b8c36c21e628dc6911eec0f584dd3d5e4efa846a44994118ce862a7"
       },
       "art": {
-        "large": "/assets/amari-inniss/studio/fire-under-the-skin-1200.webp",
-        "small": "/assets/amari-inniss/studio/fire-under-the-skin-640.webp",
+        "large": "/assets/amari-inniss/studio/fire-under-the-skin-outdoor-ba7dd968-1200.webp",
+        "small": "/assets/amari-inniss/studio/fire-under-the-skin-outdoor-bbe8966f-640.webp",
         "w": 1122,
         "h": 1402,
         "sw": 640,
@@ -668,7 +668,7 @@
         "love"
       ],
       "palette": "reggae",
-      "art": "/assets/amari-inniss/studio/fire-under-the-skin.webp",
+      "art": "/assets/amari-inniss/studio/fire-under-the-skin-outdoor-4eba0cc8.webp",
       "audio": {
         "file": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",
         "durationSec": 303.4,
