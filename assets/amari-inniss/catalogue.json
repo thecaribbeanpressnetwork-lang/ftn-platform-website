@@ -643,7 +643,13 @@
       },
       "art": {
         "large": "/assets/amari-inniss/studio/fire-under-the-skin-1200.webp",
-        "small": "/assets/amari-inniss/studio/fire-under-the-skin-640.webp"
+        "small": "/assets/amari-inniss/studio/fire-under-the-skin-640.webp",
+        "w": 1122,
+        "h": 1402,
+        "sw": 640,
+        "sh": 800,
+        "alt": "Conceptual performance artwork for Fire Under the Skin: Amari Inniss seated on a stool on a runway through an outdoor garden, with a tabla player, steelpan, violinist, electric guitarist, tassa and African drum players behind her and an audience on both sides, under red, gold and green stage lights.",
+        "caption": "Conceptual performance artwork. This is an imagined scene, not a photograph of a live concert."
       },
       "status": "preview",
       "distribution": {
