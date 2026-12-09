@@ -13,8 +13,8 @@
   }
  },
  "featured": [
-  "f5xyxFVXInw",
-  "SxQRqSXqAdg"
+  "SxQRqSXqAdg",
+  "f5xyxFVXInw"
  ],
  "videos": [
   {
@@ -23,22 +23,6 @@
    "kind": "visualizer",
    "song": "elevate",
    "len": "3:32",
-   "channel": "main"
-  },
-  {
-   "id": "P-KlWteXLsI",
-   "title": "2027 Groovy Soca Amari Inniss Right Dey Soca",
-   "kind": "video",
-   "song": "right-dey",
-   "len": "3:21",
-   "channel": "main"
-  },
-  {
-   "id": "AyXmPhiVTtk",
-   "title": "2027 Groovy Soca Amari Inniss No Behavior",
-   "kind": "video",
-   "song": "no-behaviour",
-   "len": "3:46",
    "channel": "main"
   },
   {
@@ -128,22 +112,6 @@
    "song": "de-whole-road",
    "len": "3:17",
    "channel": "main"
-  },
-  {
-   "id": "D1gMZ0aCj-Q",
-   "title": "Is this the biggest Soca track for 2027? Right Dey - Amari Inniss",
-   "kind": "video",
-   "song": "right-dey",
-   "len": "3:23",
-   "channel": "main"
-  },
-  {
-   "id": "24_BeEN1CPk",
-   "title": "Amari Inniss - One for the Road | New Groovy Soca 2027",
-   "kind": "video",
-   "song": "one-for-the-road",
-   "len": "3:28",
-   "channel": "main"
   }
  ],
  "japan": [
@@ -228,232 +196,6 @@
    "channel": "ja"
   }
  ],
- "shorts": [
-  {
-   "id": "epm_UHcix_E",
-   "song": "elevate"
-  },
-  {
-   "id": "GtsGNjWaNVs",
-   "song": "right-dey"
-  },
-  {
-   "id": "uKRIkibuWww",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "JSUXPUihTbo",
-   "song": "no-long-talk"
-  },
-  {
-   "id": "OoI4O9yK6RU",
-   "song": "doh-study-me"
-  },
-  {
-   "id": "_g9Vw9qHLJs",
-   "song": "take-your-time-with-me"
-  },
-  {
-   "id": "MsPKu5NMuLc",
-   "song": "dougla-gyal-sweet-from-both-sides"
-  },
-  {
-   "id": "nlWxitrugUY",
-   "song": "pretty-gyal-smoke-too"
-  },
-  {
-   "id": "O86pBa2Jkh0",
-   "song": "pretty-in-oil"
-  },
-  {
-   "id": "3rTeUAJwUf8",
-   "song": "de-whole-road"
-  },
-  {
-   "id": "FYeXmAZkElk",
-   "song": "no-behaviour"
-  },
-  {
-   "id": "fwfYvn_Muwk",
-   "song": "right-dey"
-  },
-  {
-   "id": "aFeURfyp04g",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "_npYfODmlyA",
-   "song": "pretty-in-oil"
-  },
-  {
-   "id": "5cF_lSVXQMc",
-   "song": "no-long-talk"
-  },
-  {
-   "id": "Cho4VBSGS-s",
-   "song": "no-long-talk"
-  },
-  {
-   "id": "zf0JYjxxnzk",
-   "song": "doh-study-me"
-  },
-  {
-   "id": "G-0DW4fjFH4",
-   "song": "doh-study-me"
-  },
-  {
-   "id": "O_TxwE2jcRQ",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "TssUmIdI1z4",
-   "song": "de-whole-road"
-  },
-  {
-   "id": "Q8vVCUx6QZ4",
-   "song": "no-long-talk"
-  },
-  {
-   "id": "rHGze3X_Tdc",
-   "song": "take-your-time-with-me"
-  },
-  {
-   "id": "5XjL4soqRKo",
-   "song": "doh-study-me"
-  },
-  {
-   "id": "IUPtKf0Y4-w",
-   "song": "dougla-gyal-sweet-from-both-sides"
-  },
-  {
-   "id": "SQprRbOXj2o",
-   "song": "pretty-gyal-smoke-too"
-  },
-  {
-   "id": "nW7L5sV9sDE",
-   "song": "pretty-in-oil"
-  },
-  {
-   "id": "3zmai1GshOQ",
-   "song": "no-behaviour"
-  },
-  {
-   "id": "bRPOczjLLb4",
-   "song": "de-whole-road"
-  },
-  {
-   "id": "jqCpnqcsSfU",
-   "song": "right-dey"
-  },
-  {
-   "id": "t0MWNOpH8Qo",
-   "song": "no-behaviour"
-  },
-  {
-   "id": "87wdFN7PbPE",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "F1R9GSKu0xc",
-   "song": "right-dey"
-  },
-  {
-   "id": "MUFP0ppSPgk",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "iQvVIqLPjO0",
-   "song": "take-your-time-with-me"
-  },
-  {
-   "id": "5sblOeNK2O8",
-   "song": "pretty-gyal-smoke-too"
-  },
-  {
-   "id": "-P9WLCXH9g4",
-   "song": null
-  },
-  {
-   "id": "gDx-gTIUZlk",
-   "song": "dougla-gyal-sweet-from-both-sides"
-  },
-  {
-   "id": "SNELatCNU2Y",
-   "song": "pretty-gyal-smoke-too"
-  },
-  {
-   "id": "Rec0zH-hZNE",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "H8s5XcfuzYA",
-   "song": "dougla-gyal-sweet-from-both-sides"
-  },
-  {
-   "id": "B3dcYL9KAkI",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "EL76PUmgjZk",
-   "song": "no-behaviour"
-  },
-  {
-   "id": "oiTTjNbL75I",
-   "song": "dougla-gyal-sweet-from-both-sides"
-  },
-  {
-   "id": "8IuOXtXw838",
-   "song": null
-  },
-  {
-   "id": "XEhcN860VO8",
-   "song": "right-dey"
-  },
-  {
-   "id": "e_KiA9fd7xw",
-   "song": "de-whole-road"
-  },
-  {
-   "id": "_ILP1El9KDQ",
-   "song": "de-whole-road"
-  },
-  {
-   "id": "2vReet1YKhM",
-   "song": "pretty-in-oil"
-  },
-  {
-   "id": "EFc3w-pZlZw",
-   "song": "de-whole-road"
-  },
-  {
-   "id": "GaStpZOI4vo",
-   "song": "no-behaviour"
-  },
-  {
-   "id": "GF9df0qH6VI",
-   "song": "pretty-in-oil"
-  },
-  {
-   "id": "5hFfoItGdyE",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "0LIFeRJXvCo",
-   "song": "right-dey"
-  },
-  {
-   "id": "xzzBkjoEE6E",
-   "song": "right-dey"
-  },
-  {
-   "id": "FfmrqnLeW0g",
-   "song": "one-for-the-road"
-  },
-  {
-   "id": "pEjvwcOymgg",
-   "song": "one-for-the-road"
-  }
- ],
  "shared": [
   {
    "id": "bjLs4UdFrT4",
@@ -462,7 +204,74 @@
    "song": "right-dey",
    "channel": "third-party",
    "credit": "JulianspromosTV | Soca Music",
-   "note": "Posted by a third-party channel; credited, not hosted by Amari."
+   "note": "Right Dey visualizer posted by JulianspromosTV | Soca Music. Shown with credit; not hosted by Amari."
   }
- ]
+ ],
+ "removed": {
+  "shorts": [
+   "epm_UHcix_E",
+   "GtsGNjWaNVs",
+   "uKRIkibuWww",
+   "JSUXPUihTbo",
+   "OoI4O9yK6RU",
+   "_g9Vw9qHLJs",
+   "MsPKu5NMuLc",
+   "nlWxitrugUY",
+   "O86pBa2Jkh0",
+   "3rTeUAJwUf8",
+   "FYeXmAZkElk",
+   "fwfYvn_Muwk",
+   "aFeURfyp04g",
+   "_npYfODmlyA",
+   "5cF_lSVXQMc",
+   "Cho4VBSGS-s",
+   "zf0JYjxxnzk",
+   "G-0DW4fjFH4",
+   "O_TxwE2jcRQ",
+   "TssUmIdI1z4",
+   "Q8vVCUx6QZ4",
+   "rHGze3X_Tdc",
+   "5XjL4soqRKo",
+   "IUPtKf0Y4-w",
+   "SQprRbOXj2o",
+   "nW7L5sV9sDE",
+   "3zmai1GshOQ",
+   "bRPOczjLLb4",
+   "jqCpnqcsSfU",
+   "t0MWNOpH8Qo",
+   "87wdFN7PbPE",
+   "F1R9GSKu0xc",
+   "MUFP0ppSPgk",
+   "iQvVIqLPjO0",
+   "5sblOeNK2O8",
+   "-P9WLCXH9g4",
+   "gDx-gTIUZlk",
+   "SNELatCNU2Y",
+   "Rec0zH-hZNE",
+   "H8s5XcfuzYA",
+   "B3dcYL9KAkI",
+   "EL76PUmgjZk",
+   "oiTTjNbL75I",
+   "8IuOXtXw838",
+   "XEhcN860VO8",
+   "e_KiA9fd7xw",
+   "_ILP1El9KDQ",
+   "2vReet1YKhM",
+   "EFc3w-pZlZw",
+   "GaStpZOI4vo",
+   "GF9df0qH6VI",
+   "5hFfoItGdyE",
+   "0LIFeRJXvCo",
+   "xzzBkjoEE6E",
+   "FfmrqnLeW0g",
+   "pEjvwcOymgg"
+  ],
+  "duplicates": {
+   "P-KlWteXLsI": "duplicate Right Dey upload (featured official MV kept)",
+   "AyXmPhiVTtk": "duplicate No Behaviour upload (title misspelled \"Behavior\")",
+   "D1gMZ0aCj-Q": "duplicate Right Dey upload with promotional title",
+   "24_BeEN1CPk": "duplicate One for the Road upload"
+  },
+  "reason": "2026-12-09 founder amendment: full-length music content only; Shorts and duplicate uploads removed from the site (still on YouTube)."
+ }
 }

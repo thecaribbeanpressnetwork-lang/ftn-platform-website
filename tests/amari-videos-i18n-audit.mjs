@@ -21,7 +21,7 @@ for (const [n, h] of [['en', home], ['ja', homeJa]]) {
 ok(!/gateSkip|Escape/.test(rd('js/amari-gate.js')), 'gate JS still handles Skip/Escape');
 
 // 2. Video registry
-const ids = [...vids.videos, ...vids.japan, ...vids.shorts, ...vids.shared].map((v) => v.id);
+const ids = [...vids.videos, ...vids.japan, ...vids.shared].map((v) => v.id);
 ok(ids.every((i) => /^[\w-]{11}$/.test(i)), 'a video id is not 11 characters');
 ok(new Set(ids).size === ids.length, 'duplicate video id');
 ok(vids.featured.every((i) => ids.includes(i)), 'featured id not in registry');
@@ -59,3 +59,19 @@ for (const r of cat.realms) ok(existsSync(resolve(root, '.' + r.studioRoom.image
 
 if (fails.length) { console.error(fails.map((f) => ' - ' + f).join('\n')); process.exit(1); }
 console.log(`Amari videos/i18n audit passed: ${enPages.length} EN + ${jaPages.length} JA pages, ${ids.length} video IDs, ${notes.length} notes, ${cat.realms.length} rooms.`);
+
+// Final production amendment (2026-12-09): full-length content only, Right Dey MV first.
+{
+  const bad = [];
+  if (vids.shorts) bad.push('videos.json still has shorts');
+  if (vids.featured[0] !== 'SxQRqSXqAdg') bad.push('Right Dey MV is not the first featured video');
+  if (!vids.shared.some((v) => v.id === 'bjLs4UdFrT4' && /JulianspromosTV/.test(v.credit || ''))) bad.push('JulianspromosTV visualizer/credit missing');
+  for (const f of ['amari-inniss/videos/index.html', 'amari-inniss/ja/videos/index.html']) {
+    const h = readFileSync(resolve(root, f), 'utf8');
+    if (/youtube\.com\/shorts|vid--short|shortsGrid|id="shorts"/i.test(h)) bad.push(`${f} still renders Shorts`);
+    if (!/data-yt="SxQRqSXqAdg"/.test(h)) bad.push(`${f} lacks Right Dey MV`);
+    if (!/data-yt="bjLs4UdFrT4"/.test(h)) bad.push(`${f} lacks JulianspromosTV visualizer`);
+  }
+  if (bad.length) { console.error('Amendment audit failed:\n- ' + bad.join('\n- ')); process.exit(1); }
+  console.log('Amendment audit passed: no Shorts, Right Dey MV featured first, JulianspromosTV credited.');
+}

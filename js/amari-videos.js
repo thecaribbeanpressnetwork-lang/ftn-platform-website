@@ -20,14 +20,4 @@
     const b = e.target.closest && e.target.closest('.vid__play');
     if (b) { e.preventDefault(); play(b); }
   });
-  const more = document.getElementById('shortsMore');
-  const grid = document.getElementById('shortsGrid');
-  if (more && grid) {
-    more.addEventListener('click', () => {
-      const open = grid.classList.toggle('is-open');
-      more.setAttribute('aria-expanded', open ? 'true' : 'false');
-      more.textContent = open ? more.dataset.less || 'Show fewer Shorts' : more.dataset.more || more.textContent;
-    });
-    more.dataset.more = more.textContent;
-  }
 })();

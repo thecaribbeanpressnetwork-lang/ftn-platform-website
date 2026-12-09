@@ -146,15 +146,14 @@ const vids = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/videos.j
 const songName = (id) => { const t = cat.tracks.find((x) => x.id === id) || (cat.featured || []).find((x) => x.id === id); return t ? t.title : ''; };
 const ytWatch = (v) => `https://www.youtube.com/watch?v=${v.id}`;
 const vidCard = (v, o = {}) => {
-  const short = v.kind === 'short';
-  const title = v.title || (short ? `${songName(v.song) || 'Amari Inniss'} (Short)` : songName(v.song));
-  const url = short ? `https://www.youtube.com/shorts/${v.id}` : ytWatch(v);
-  return `<article class="vid${short ? ' vid--short' : ''}"${o.song ? ` id="song-${o.song}" data-song="${o.song}"` : ''}>
-<button type="button" class="vid__play" data-yt="${v.id}" data-short="${short ? 1 : 0}" aria-label="Play: ${esc(title)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="vid__icon" aria-hidden="true"></span></button>
+  const title = v.title || songName(v.song);
+  const url = ytWatch(v);
+  return `<article class="vid"${o.song ? ` id="song-${o.song}" data-song="${o.song}"` : ''}>
+<button type="button" class="vid__play" data-yt="${v.id}" aria-label="Play: ${esc(title)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="vid__icon" aria-hidden="true"></span></button>
 <div class="vid__meta"><h3>${esc(title)}</h3>${v.credit ? `<p class="u-meta">Posted by ${esc(v.credit)}</p>` : ''}${v.len ? `<p class="u-meta">${v.len}</p>` : ''}
 <a class="vid__yt" href="${url}" rel="noopener" data-event="video_open">Watch on YouTube</a></div></article>`;
 };
-const vMain = vids.videos, vJa = vids.japan, vShort = vids.shorts.map((x) => ({ ...x, kind: 'short' }));
+const vMain = vids.videos, vJa = vids.japan;
 const vFeatured = vids.featured.map((id) => vMain.find((v) => v.id === id));
 const vShared = vids.shared;
 // Track pages: permanent URLs, independent of which recording is current
@@ -189,17 +188,13 @@ const songAnchors = new Set();
 const withSong = (v) => { if (v.song && !songAnchors.has(v.song)) { songAnchors.add(v.song); return vidCard(v, { song: v.song }); } return vidCard(v); };
 const musicVideos = vMain.filter((v) => v.kind === 'video');
 const visualizers = [...vMain.filter((v) => v.kind === 'visualizer'), ...vShared];
-page({ path: '/amari-inniss/videos/', title: 'My Videos | Amari Inniss', desc: 'Watch my music videos, visualizers and Shorts, including my Japanese channel. Click to play right here.',
-  body: `<header class="u-hero wrap u-page-art u-page-art--gallery"><p class="kicker">Watch</p><h1>My Videos</h1><p class="lede">Music videos, visualizers and Shorts, all from my official channels. Click any video to play it here.</p>
+page({ path: '/amari-inniss/videos/', title: 'My Videos | Amari Inniss', desc: 'Watch my music videos and visualizers, including my Japanese channel. Click to play right here.',
+  body: `<header class="u-hero wrap u-page-art u-page-art--gallery"><p class="kicker">Watch</p><h1>My Videos</h1><p class="lede">Full-length music videos and visualizers from my official channels. Click any video to play it here.</p>
 <p class="actions"><a class="btn" href="${vids.channels.main.url}?sub_confirmation=1" rel="noopener" data-event="follow_click" data-destination="youtube">Subscribe on YouTube</a><a class="btn btn--ghost" href="${vids.channels.ja.url}" rel="noopener">My Japanese channel</a></p>
-<nav class="vid-jump" aria-label="Video sections"><a href="#featured">Featured</a><a href="#latest">Latest</a><a href="#music-videos">Music Videos</a><a href="#visualizers">Visualizers</a><a href="#shorts">Shorts</a><a href="#japanese">Japanese</a></nav></header>
+<nav class="vid-jump" aria-label="Video sections"><a href="#featured">Featured</a><a href="#music-videos">Music Videos</a><a href="#visualizers">Visualizers</a><a href="#japanese">Japanese</a></nav></header>
 <section class="wrap u-section vid-sec" id="featured" aria-labelledby="featured-h"><h2 class="u-sub" id="featured-h">Featured</h2><div class="vid-grid vid-grid--hero">${vFeatured.map((v) => vidCard(v)).join('')}</div></section>
-${vSection('latest', 'Latest', 'The newest uploads on my main channel.', vMain.slice(0, 4).map((v) => vidCard(v)).join(''))}
 ${vSection('music-videos', 'Music Videos', 'Full-length videos for the songs.', musicVideos.map(withSong).join(''))}
 ${vSection('visualizers', 'Visualizers', '', visualizers.map(withSong).join(''))}
-<section class="wrap u-section vid-sec" id="shorts" aria-labelledby="shorts-h"><h2 class="u-sub" id="shorts-h">Shorts</h2><p class="u-note">${vShort.length} Shorts. Quick looks at the songs and the dances.</p>
-<div class="vid-grid vid-grid--shorts" id="shortsGrid">${vShort.map((v, i) => vidCard(v).replace('class="vid vid--short"', `class="vid vid--short${i >= 12 ? ' is-extra' : ''}"`)).join('')}</div>
-<p class="actions"><button type="button" class="btn btn--ghost" id="shortsMore" data-less="Show fewer Shorts" aria-expanded="false" aria-controls="shortsGrid">Show all ${vShort.length} Shorts</button><a class="btn btn--ghost" href="${vids.channels.main.url}/shorts" rel="noopener">All Shorts on YouTube</a></p></section>
 ${vSection('japanese', 'Japanese channel | 日本語チャンネル', 'My Japanese channel shares these songs with Japanese titles. Some are Japanese versions; others are the English originals.', vJa.map((v) => vidCard(v)).join(''))}
 <section class="wrap u-section"><p class="actions"><a class="btn" href="${vids.channels.main.url}" rel="noopener" data-event="video_open">My YouTube channel</a><a class="btn btn--ghost" href="${vids.channels.ja.url}" rel="noopener">日本語チャンネル</a><a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a></p></section>`,
   ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'My Videos | Amari Inniss', url: 'https://ftnplatform.org/amari-inniss/videos/', hasPart: [...vFeatured, ...musicVideos, ...vJa].map((v) => ({ '@type': 'VideoObject', name: v.title, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, url: ytWatch(v) })) } });

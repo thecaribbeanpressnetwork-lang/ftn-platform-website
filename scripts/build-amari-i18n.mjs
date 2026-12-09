@@ -61,15 +61,12 @@ function translate(html, file) {
     if (dict.has(k)) return dict.get(k);
     let m;
     if ((m = /^Play: (.+)$/.exec(k))) { const r = lookup(m[1]); return r == null ? null : `再生: ${r}`; }
-    if ((m = /^(.+) \(Short\)$/.exec(k))) { const r = lookup(m[1]); return r == null ? null : `${r}（ショート）`; }
     if ((m = /^Cover art for (.+)$/.exec(k))) { const r = lookup(m[1]); return r == null ? null : `${r} のカバーアート`; }
     if ((m = /^Listen to (.+)$/.exec(k))) { const r = lookup(m[1]); return r == null ? null : `${r} を聴く`; }
     if ((m = /^(.+) \| Amari Inniss$/.exec(k))) { const r = lookup(m[1]); return r == null ? null : `${r} | Amari Inniss`; }
     if ((m = /^Track (\d+) of (\d+) on my debut album, Doh Study Me\. Study De Music\.$/.exec(k))) return `デビューアルバム『Doh Study Me. Study De Music.』の${m[1]}曲目（全${m[2]}曲）`;
     if ((m = /^(.+) by Amari Inniss: (.+?)\. (.+)$/.exec(k))) { const g = lookup(m[2]), i = lookup(m[3]); return g == null || i == null ? null : `Amari Inniss「${m[1]}」${g}。${i}`; }
     if ((m = /^Posted by (.+)$/.exec(k))) return `投稿: ${m[1]}`;
-    if ((m = /^(\d+) Shorts\. Quick looks at the songs and the dances\.$/.exec(k))) return `ショート${m[1]}本。曲やダンスをさくっとチェック。`;
-    if ((m = /^Show all (\d+) Shorts$/.exec(k))) return `ショート${m[1]}本をすべて表示`;
     if ((m = /^(.+) ·$/.exec(k))) { const r = lookup(m[1]); return r == null ? null : `${r} ·`; }
     if ((m = /^(: |— )(.+)$/.exec(k))) { const r = lookup(m[2]); return r == null ? null : `${m[1]}${r}`; }
     return null;
