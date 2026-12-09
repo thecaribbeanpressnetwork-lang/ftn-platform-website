@@ -4,7 +4,6 @@
   if (!gate || !root.classList.contains('amari-gate-on')) return;
 
   const enter = document.getElementById('gateEnter');
-  const skip = document.getElementById('gateSkip');
   const main = document.getElementById('main');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const others = [...document.body.children].filter(el => el !== gate && el.tagName !== 'SCRIPT');
@@ -34,7 +33,4 @@
   }
 
   enter.addEventListener('click', () => open());
-  // "Skip" enters instantly, no transition, even with motion enabled.
-  skip.addEventListener('click', () => open(true));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !done) open(true); });
 })();
