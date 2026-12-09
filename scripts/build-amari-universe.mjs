@@ -14,7 +14,7 @@ const album = cat.albums[0];
 const realm = (id) => cat.realms.find((r) => r.id === id);
 const tracksOf = (id) => cat.tracks.filter((t) => t.realms.includes(id));
 const rec = (t) => cat.recordings.find((r) => r.id === t.currentRecording && r.role === 'public-current');
-const badge = (s) => `<span class="u-badge u-badge--${s}">${STATUS[s]}</span>`;
+const badge = (s, label = STATUS[s]) => `<span class="u-badge u-badge--${s}">${label}</span>`;
 
 const studio = cat.studio || [];
 const feat = cat.featured[0];
@@ -83,7 +83,7 @@ const trackCard = (t) => { const r = rec(t); const art = t.art; const sp = t.spo
 const realmArt = (r) => { const t = tracksOf(r.id)[0]; return t ? `<img class="u-realm__art" src="${t.art}" width="355" height="444" loading="lazy" decoding="async" alt="">` : ''; };
 const prevCard = (t, i) => `<article class="u-track u-track--preview" id="studio-${t.id}" data-moods="${t.moods.join(' ')}">
 <img src="${t.art}" width="355" height="444" loading="lazy" decoding="async" alt="Cover art for ${esc(t.title)}">
-<div><h3>${esc(t.title)}</h3><p class="u-meta">${esc(t.style)} · ${badge(t.audio ? 'preview' : 'coming-soon')}</p>
+<div><h3>${esc(t.title)}</h3><p class="u-meta">${esc(t.style)} · ${t.audio ? badge('preview') : badge('coming-soon', 'I’m still in de studio with this one.')}</p>
 ${t.audio ? `<button type="button" class="btn u-play" data-single="true" data-track="${t.id}" data-n="${100 + i}" data-src="${t.audio.url}" data-art="${t.art}" data-w="355" data-h="444" data-title="${esc(t.title)}" data-sub="${esc(t.style)}" data-url="/amari-inniss/worlds/${t.realm}/" data-duration="${t.audio.durationSec}">Play ${esc(t.title)}</button>
 <p class="u-links"><button type="button" class="btn btn--ghost u-share" data-title="${esc(t.title)}" data-url="https://ftnplatform.org/amari-inniss/worlds/${t.realm}/">Use this song on social</button></p>` : ''}</div></article>`;
 const studioOf = (id) => studio.filter((t) => t.realm === id && t.id !== 'fire-under-the-skin');
