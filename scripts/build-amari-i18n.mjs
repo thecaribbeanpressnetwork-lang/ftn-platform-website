@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, relative, join } from 'node:path';
+import { swapMarkers, jaKeep } from './amari-subscribe.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://ftnplatform.org';
 const reg = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/i18n/ja.json'), 'utf8'));
@@ -19,6 +20,7 @@ const skipRe = /^(https?:\/\/|mailto:|[\w.+-]+@[\w.-]+$|[\d\s:.,/|·&;#+%$-]+$)/
 const cat = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/catalogue.json'), 'utf8'));
 const vids = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/videos.json'), 'utf8'));
 for (const t of [...cat.tracks, ...cat.featured, ...cat.studio]) keep.add(norm(esc(t.title)));
+for (const k of jaKeep()) keep.add(norm(k));
 for (const v of [...vids.videos, ...vids.japan, ...vids.shared]) keep.add(norm(esc(v.title)));
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 const missing = new Map();
@@ -102,7 +104,7 @@ function translate(html, file) {
 for (const f of enFiles) {
   const en = common(readFileSync(f, 'utf8'), f, 'en');
   writeFileSync(f, en);
-  let ja = translate(common(en, f, 'ja'), f);
+  let ja = translate(swapMarkers(common(en, f, 'ja'), 'ja'), f);
   // the switch/language links inside the nav must keep both targets as built by sw(); re-apply after link rewrite
   ja = ja.replace(swRe, (m, g) => sw(f, 'ja', !!g));
   const out = resolve(root, '.' + jaUrl(f), 'index.html');
@@ -113,6 +115,10 @@ for (const f of enFiles) {
 const smp = resolve(root, 'sitemap.xml');
 let sm = readFileSync(smp, 'utf8');
 sm = sm.replace(/\s*<!-- amari-ja:start -->[\s\S]*?<!-- amari-ja:end -->/, '');
+// every English Amari page needs its own <loc> (new smart links and videos pages were not listed before)
+sm = sm.replace(/\s*<!-- amari-en:start -->[\s\S]*?<!-- amari-en:end -->/, '');
+const enMissing = enFiles.filter((f) => !sm.includes(`<loc>${SITE}${enUrl(f)}</loc>`));
+if (enMissing.length && sm.includes('</urlset>')) sm = sm.replace('</urlset>', `<!-- amari-en:start -->\n${enMissing.map((f) => `  <url><loc>${SITE}${enUrl(f)}</loc><xhtml:link rel="alternate" hreflang="en" href="${SITE}${enUrl(f)}"/><xhtml:link rel="alternate" hreflang="ja" href="${SITE}${jaUrl(f)}"/></url>`).join('\n')}\n<!-- amari-en:end -->\n</urlset>`);
 const urls = enFiles.map((f) => `  <url><loc>${SITE}${jaUrl(f)}</loc><xhtml:link rel="alternate" hreflang="en" href="${SITE}${enUrl(f)}"/><xhtml:link rel="alternate" hreflang="ja" href="${SITE}${jaUrl(f)}"/></url>`).join('\n');
 if (sm.includes('</urlset>')) {
   if (!/xmlns:xhtml=/.test(sm)) sm = sm.replace('<urlset', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml"');

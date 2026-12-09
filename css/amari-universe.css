@@ -107,3 +107,5 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{line-height:1.4;letter-
 .nav__menu summary{white-space:nowrap}
 @media(max-width:480px){.u-page .nav__in,.nav__in{gap:.4rem}.langsw{margin-right:.1rem}.langsw__a{padding:.5rem .35rem;min-width:40px}.nav .wordmark{font-size:.95rem;letter-spacing:.06em}}
 @media(max-width:340px){.nav .wordmark{font-size:.82rem;letter-spacing:.03em}.langsw__sep{display:none}.langsw__a{padding-inline:.25rem;min-width:36px}.nav__menu summary{padding-inline:.7rem;font-size:.85rem}.u-back{transform:scale(.85)}}
+
+.u-marquee--fire .u-marquee__art{aspect-ratio:1122/1402;object-fit:contain;background:#090909}.u-marquee__cap{margin-top:.8rem;font-style:italic}

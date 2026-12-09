@@ -5,11 +5,19 @@
  "channels": {
   "main": {
    "name": "Amari Inniss",
-   "url": "https://www.youtube.com/@Amari-Inniss"
+   "handle": "@Amari-Inniss",
+   "id": "UCChy7ZcLtsPhjUfJ7wPgPMA",
+   "url": "https://www.youtube.com/channel/UCChy7ZcLtsPhjUfJ7wPgPMA",
+   "subscribeUrl": "https://www.youtube.com/channel/UCChy7ZcLtsPhjUfJ7wPgPMA?sub_confirmation=1",
+   "verified": "2026-12-09: page title Amari Inniss, handle @Amari-Inniss"
   },
   "ja": {
    "name": "Amari Inniss Japan | アマリ・イニス",
-   "url": "https://www.youtube.com/channel/UCHLXv6BQNgSlJnEyj7zkm2w"
+   "handle": "@AmariInnissJapan",
+   "id": "UCHLXv6BQNgSlJnEyj7zkm2w",
+   "url": "https://www.youtube.com/channel/UCHLXv6BQNgSlJnEyj7zkm2w",
+   "subscribeUrl": "https://www.youtube.com/channel/UCHLXv6BQNgSlJnEyj7zkm2w?sub_confirmation=1",
+   "verified": "2026-12-09: page title Amari Inniss Japan | アマリ・イニス, handle @AmariInnissJapan"
   }
  },
  "featured": [
@@ -47,7 +55,8 @@
    "kind": "video",
    "song": "right-dey",
    "len": "3:27",
-   "channel": "main"
+   "channel": "main",
+   "label": "Right Dey — Official Music Video"
   },
   {
    "id": "IMZy4LYGwwo",
@@ -204,7 +213,8 @@
    "song": "right-dey",
    "channel": "third-party",
    "credit": "JulianspromosTV | Soca Music",
-   "note": "Right Dey visualizer posted by JulianspromosTV | Soca Music. Shown with credit; not hosted by Amari."
+   "note": "Right Dey visualizer posted by JulianspromosTV | Soca Music. Shown with credit; not hosted by Amari.",
+   "label": "Right Dey — Visualizer on JulianspromosTV"
   }
  ],
  "removed": {

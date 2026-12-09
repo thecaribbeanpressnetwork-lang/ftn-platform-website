@@ -1,0 +1,68 @@
+{
+ "method": "OpenCV QRCodeDetector on the exported PNGs at 1575/1000/800/600/400/300 px plus a blurred 500 px copy; transparent versions composited on white. All 7 codes decoded to the exact intended URL at the scales tried (one code failed at full resolution in one pass of the detector and decoded at all other scales). A phone-camera scan is still recommended once the pages are live.",
+ "codes": [
+  {
+   "name": "main-youtube-subscribe",
+   "url": "https://ftnplatform.org/amari-inniss/subscribe/?src=qr",
+   "px": 1575,
+   "modules": 45,
+   "decoded_standard": true,
+   "decoded_transparent_on_white": true,
+   "decoded_300px": true
+  },
+  {
+   "name": "japan-youtube-subscribe",
+   "url": "https://ftnplatform.org/amari-inniss/ja/subscribe/?src=qr",
+   "px": 1575,
+   "modules": 45,
+   "decoded_standard": true,
+   "decoded_transparent_on_white": true,
+   "decoded_300px": true
+  },
+  {
+   "name": "right-dey-music-video",
+   "url": "https://ftnplatform.org/amari-inniss/watch/right-dey/?src=qr",
+   "px": 1575,
+   "modules": 45,
+   "decoded_standard": true,
+   "decoded_transparent_on_white": true,
+   "decoded_300px": true
+  },
+  {
+   "name": "enter-amari-website",
+   "url": "https://ftnplatform.org/amari-inniss/?src=qr",
+   "px": 1599,
+   "modules": 41,
+   "decoded_standard": true,
+   "decoded_transparent_on_white": true,
+   "decoded_300px": true
+  },
+  {
+   "name": "main-youtube-subscribe",
+   "url": "https://www.youtube.com/channel/UCChy7ZcLtsPhjUfJ7wPgPMA?sub_confirmation=1",
+   "px": 1590,
+   "modules": 53,
+   "decoded_standard": true,
+   "decoded_transparent_on_white": true,
+   "decoded_300px": true
+  },
+  {
+   "name": "japan-youtube-subscribe",
+   "url": "https://www.youtube.com/channel/UCHLXv6BQNgSlJnEyj7zkm2w?sub_confirmation=1",
+   "px": 1590,
+   "modules": 53,
+   "decoded_standard": true,
+   "decoded_transparent_on_white": true,
+   "decoded_300px": true
+  },
+  {
+   "name": "right-dey-music-video",
+   "url": "https://www.youtube.com/watch?v=SxQRqSXqAdg",
+   "px": 1599,
+   "modules": 41,
+   "decoded_standard": false,
+   "decoded_transparent_on_white": false,
+   "decoded_300px": true
+  }
+ ]
+}

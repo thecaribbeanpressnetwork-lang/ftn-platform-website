@@ -3,8 +3,8 @@
   'use strict';
 
   var WEBSITE_ID = '6b49afbc-3929-4855-bda8-eff8755f685d';
-  var ALLOWED_EVENTS = new Set(['navigation_select', 'product_open', 'source_open', 'amari_enter', 'realm_open', 'track_view', 'album_view', 'streaming_link_click', 'playlist_cta_click', 'mood_select', 'video_open']);
-  var ALLOWED_KEYS = new Set(['pillar', 'product', 'action', 'status', 'realm', 'track', 'mood', 'destination']);
+  var ALLOWED_EVENTS = new Set(['navigation_select', 'product_open', 'source_open', 'amari_enter', 'realm_open', 'track_view', 'album_view', 'streaming_link_click', 'playlist_cta_click', 'mood_select', 'video_open', 'subscribe_click', 'share_click', 'landing_view']);
+  var ALLOWED_KEYS = new Set(['pillar', 'product', 'action', 'status', 'realm', 'track', 'mood', 'destination', 'campaign']);
   var PRIVATE_PATH = /^\/(?:account|god-mode|love|health|mission-control|ibis-ai)(?:\/|$)/;
 
   function safeValue(value) {
