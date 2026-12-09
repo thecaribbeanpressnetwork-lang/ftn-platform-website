@@ -48,18 +48,18 @@ const playerBar = `<aside id="uPlayer" class="u-player" aria-label="Amari player
 const scripts = `<script src="/js/analytics.js?v=${V}" defer></script><script src="/js/amari-universe.js?v=${V}" defer></script><script src="/js/amari-spotify.js?v=${V}" defer></script><script src="/js/amari-universe-player.js?v=${V}" defer></script>`;
 const footer = `<footer class="footer"><div class="wrap footer__in"><div>Amari Inniss · Trinidad &amp; Tobago · © 2026 Boss Entertainment TT / ReggaeAI</div></div></footer>`;
 
-function page({ path, title, desc, body, ld }) {
+function page({ path, title, desc, body, ld, studioImage }) {
   const url = `https://ftnplatform.org${path}`;
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="https://ftnplatform.org/assets/amari-inniss/night/hero.webp">
+<meta property="og:url" content="${url}"><meta property="og:image" content="https://ftnplatform.org${studioImage || '/assets/amari-inniss/night/hero.webp'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="stylesheet" href="/css/amari-inniss.css?v=20261004.7"><link rel="stylesheet" href="/css/amari-universe.css?v=${V}">
-<link rel="stylesheet" href="/css/amari-nocturne.css?v=1">
+<link rel="stylesheet" href="/css/amari-nocturne.css?v=1">${studioImage ? '\n<link rel="stylesheet" href="/css/amari-studio-rooms.css?v=1">' : ''}
 </head><body class="u-page amari-nocturne">
 ${nav}
 <main id="main" tabindex="-1">${body}</main>
@@ -80,7 +80,7 @@ const trackCard = (t) => { const r = rec(t); const art = t.art; const sp = t.spo
 <button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-spotify="${sp}" data-src="${r.file}" data-art="${art}" data-w="355" data-h="444" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">${sp ? `Play on Spotify<span class="sr-only">: ${esc(t.title)}</span>` : `Play ${esc(t.title)}`}</button>
 <p class="u-links"><button type="button" class="btn btn--ghost u-share" data-title="${esc(t.title)}" data-url="${t.spotify.url}">Use this song on social</button><a href="${t.spotify.url}" rel="noopener" data-event="streaming_link_click" data-track="${t.id}" data-destination="spotify">Hear me on Spotify</a></p></div></article>`; };
 
-const realmArt = (r) => { const t = tracksOf(r.id)[0]; return t ? `<img class="u-realm__art" src="${t.art}" width="355" height="444" loading="lazy" decoding="async" alt="">` : ''; };
+const realmArt = (r) => `<img class="u-realm__art" src="${r.studioRoom.image}" width="1120" height="630" loading="lazy" decoding="async" alt="">`;
 const prevCard = (t, i) => `<article class="u-track u-track--preview" id="studio-${t.id}" data-moods="${t.moods.join(' ')}">
 <img src="${t.art}" width="355" height="444" loading="lazy" decoding="async" alt="Cover art for ${esc(t.title)}">
 <div><h3>${esc(t.title)}</h3><p class="u-meta">${esc(t.style)} · ${t.audio ? badge('preview') : badge('in-development')}</p>
@@ -88,25 +88,58 @@ ${t.audio ? `<button type="button" class="btn u-play" data-single="true" data-tr
 <p class="u-links"><button type="button" class="btn btn--ghost u-share" data-title="${esc(t.title)}" data-url="https://ftnplatform.org/amari-inniss/worlds/${t.realm}/">Use this song on social</button></p>` : t.studioNote ? `<p class="u-intro">${esc(t.studioNote)}</p>` : ''}</div></article>`;
 const studioOf = (id) => studio.filter((t) => t.realm === id && t.id !== 'fire-under-the-skin');
 const realmCard = (r) => `<a class="u-realm u-realm--${r.status} u-realm--${r.id}" href="/amari-inniss/worlds/${r.id}/" data-event="realm_open">
-${realmArt(r)}<span class="u-realm__motif" aria-hidden="true"></span><span class="u-realm__name">${esc(r.name)}</span><span class="u-realm__tag">${esc(r.tag)}</span>${badge(r.status)}</a>`;
-const worldCls = (id) => `u-world u-world--${id}`;
+${realmArt(r)}<span class="u-realm__name">${esc(r.name)}</span><span class="u-realm__tag">${esc(r.tag)}</span>${badge(r.status)}</a>`;
 
 // Realm pages
-for (const r of cat.realms) {
-  const ts = tracksOf(r.id);
-  const studioTracks = (r.id === 'reggae-soul' ? [studio[0]] : []).concat(studioOf(r.id));
-  const body = `<header class="u-hero wrap u-page-art u-page-art--worlds ${worldCls(r.id)}"><p class="kicker">My world</p><h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>${badge(r.status)}</header>
+function renderStudioRoom(r, released, inStudio, featured) {
+  const label = r.studioRoom.label;
+  const remaining = inStudio.filter((t) => t !== featured);
+  return `<div class="u-studio-room u-studio-room--${r.id}">
+<header class="u-studio-room__hero">
+<img src="${r.studioRoom.image}" width="1120" height="630" fetchpriority="high" decoding="async" alt="">
+<div class="wrap u-studio-room__hero-copy">
+<p class="kicker">${esc(label)}</p>
+<h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>
+<div class="actions"><a class="btn u-studio-room__action" href="#from-my-studio">From my studio</a>${released.length ? ' <a class="btn btn--ghost" href="#room-music">Play my music</a>' : ''}</div>
+</div>
+</header>
+<article class="wrap u-studio-room__content">
+<section id="from-my-studio" aria-labelledby="studio-heading">
+<h2 id="studio-heading">From my studio</h2>
+<article class="u-studio-room__feature" id="studio-${featured.id}" aria-labelledby="featured-title">
+<img src="${featured.art}" width="480" height="600" loading="lazy" decoding="async" alt="">
+<div class="u-studio-room__feature-copy">
+${badge('in-development')}
+<h3 id="featured-title">${esc(featured.title)}</h3>
+<p class="u-meta">${esc(featured.style)}</p>
+<p>${esc(featured.studioNote)}</p>
+</div>
+</article>
+${remaining.length ? `<div class="u-grid">${remaining.map(prevCard).join('')}</div>` : ''}
+</section>
+${released.length ? `<section id="room-music" aria-labelledby="room-music-heading"><h2 id="room-music-heading">My music in this world</h2><div class="u-grid">${released.map(trackCard).join('')}</div></section>` : ''}
 ${r.id === 'soca-carnival' ? marquee('u-marquee--inline') : ''}${r.id === 'reggae-soul' ? marqueeFire('u-marquee--inline') : ''}
-<section class="wrap u-section" aria-labelledby="rt">
-${ts.length ? `<h2 id="rt">My music in this world</h2><div class="u-grid">${ts.map(trackCard).join('')}</div>` : ''}
-${studioTracks.length ? `<h2 ${ts.length ? 'class="u-sub"' : 'id="rt"'}>From my studio</h2><div class="u-grid">${studioTracks.map(prevCard).join('')}</div>` : ''}
-${!ts.length && !studioTracks.length ? '<h2 id="rt">Nothing released here yet</h2>' : ''}
-${r.note ? `<p class="u-note">${esc(r.note)}</p>` : ''}
+<section class="u-studio-room__other" aria-labelledby="other-worlds-heading">
+<h2 id="other-worlds-heading">My other worlds</h2><div class="u-realms">${cat.realms.filter((x) => x.id !== r.id).map(realmCard).join('')}</div>
 <p class="actions"><a class="btn" href="${album.spotify.url}" rel="noopener" data-event="album_view" data-destination="spotify">Hear my album on Spotify</a><a class="btn btn--ghost" href="/amari-inniss/worlds/">All my worlds</a></p>
-<h2 class="u-sub">My other worlds</h2><div class="u-realms">${cat.realms.filter((x) => x.id !== r.id).map(realmCard).join('')}</div>
-</section>`;
-  page({ path: `/amari-inniss/worlds/${r.id}/`, title: `${r.name} | Amari Inniss`, desc: `${r.name}, one of my six worlds. ${r.voice}`.trim(), body,
-    ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${r.name} | Amari Inniss`, url: `https://ftnplatform.org/amari-inniss/worlds/${r.id}/`, isPartOf: 'https://ftnplatform.org/amari-inniss/' } });
+</section>
+</article>
+</div>`;
+}
+
+for (const r of cat.realms) {
+  const released = tracksOf(r.id);
+  const inStudio = (r.id === 'reggae-soul' ? [studio[0]] : []).concat(studioOf(r.id));
+  const featured = inStudio.find((t) => t.id === r.studioRoom.feature);
+  if (!featured || featured.audio || !featured.studioNote) throw new Error(`Invalid studio feature for ${r.id}`);
+  page({
+    path: `/amari-inniss/worlds/${r.id}/`,
+    title: `${r.name} | Amari Inniss`,
+    desc: r.voice,
+    body: renderStudioRoom(r, released, inStudio, featured),
+    studioImage: r.studioRoom.image,
+    ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${r.name} | Amari Inniss`, url: `https://ftnplatform.org/amari-inniss/worlds/${r.id}/`, isPartOf: 'https://ftnplatform.org/amari-inniss/' }
+  });
 }
 // Track pages: permanent URLs, independent of which recording is current
 for (const t of cat.tracks) {
