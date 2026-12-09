@@ -77,13 +77,13 @@ ${scripts}
 const trackCard = (t) => { const r = rec(t); const art = t.art; const sp = t.spotify && t.spotify.verified ? t.spotify.trackId : ""; return `<article class="u-track" id="track-${t.id}" data-moods="${t.moods.join(' ')}">
 <img src="${art}" width="355" height="444" loading="lazy" decoding="async" alt="Cover art for ${esc(t.title)}">
 <div><h3><a href="/amari-inniss/music/${t.id}/">${esc(t.title)}</a></h3><p class="u-meta">${esc(t.genre)} · ${badge(t.status)}</p><p class="u-intro">${esc(t.intro)}</p>
-<button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-spotify="${sp}" data-src="${r.file}" data-art="${art}" data-w="355" data-h="444" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">Play ${esc(t.title)}</button>
+<button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-spotify="${sp}" data-src="${r.file}" data-art="${art}" data-w="355" data-h="444" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">${sp ? `Play on Spotify<span class="sr-only">: ${esc(t.title)}</span>` : `Play ${esc(t.title)}`}</button>
 <p class="u-links"><button type="button" class="btn btn--ghost u-share" data-title="${esc(t.title)}" data-url="${t.spotify.url}">Use this song on social</button><a href="${t.spotify.url}" rel="noopener" data-event="streaming_link_click" data-track="${t.id}" data-destination="spotify">Hear me on Spotify</a></p></div></article>`; };
 
 const realmArt = (r) => { const t = tracksOf(r.id)[0]; return t ? `<img class="u-realm__art" src="${t.art}" width="355" height="444" loading="lazy" decoding="async" alt="">` : ''; };
 const prevCard = (t, i) => `<article class="u-track u-track--preview" id="studio-${t.id}" data-moods="${t.moods.join(' ')}">
 <img src="${t.art}" width="355" height="444" loading="lazy" decoding="async" alt="Cover art for ${esc(t.title)}">
-<div><h3>${esc(t.title)}</h3><p class="u-meta">${esc(t.style)} · ${badge('preview')}</p>
+<div><h3>${esc(t.title)}</h3><p class="u-meta">${esc(t.style)} · ${badge(t.audio ? 'preview' : 'coming-soon')}</p>
 ${t.audio ? `<button type="button" class="btn u-play" data-single="true" data-track="${t.id}" data-n="${100 + i}" data-src="${t.audio.url}" data-art="${t.art}" data-w="355" data-h="444" data-title="${esc(t.title)}" data-sub="${esc(t.style)}" data-url="/amari-inniss/worlds/${t.realm}/" data-duration="${t.audio.durationSec}">Play ${esc(t.title)}</button>
 <p class="u-links"><button type="button" class="btn btn--ghost u-share" data-title="${esc(t.title)}" data-url="https://ftnplatform.org/amari-inniss/worlds/${t.realm}/">Use this song on social</button></p>` : ''}</div></article>`;
 const studioOf = (id) => studio.filter((t) => t.realm === id && t.id !== 'fire-under-the-skin');
