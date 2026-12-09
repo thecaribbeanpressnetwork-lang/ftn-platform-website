@@ -2,6 +2,8 @@
    Play buttons with data-spotify open the official Spotify embed in one dock, so plays count as Spotify streams.
    Tracks with no verified Spotify ID (ELEVATE) fall through to the on-site player. No autoplay; nothing is stored. */
 (function () {
+  var JA = document.documentElement.lang === 'ja';
+  function T(en, ja) { return JA ? ja : en; }
   'use strict';
   var ALBUM = '7DIbhS2oVbF26JjpXGnHsN';
   var dock = document.getElementById('spDock'), frame = document.getElementById('spFrame');
@@ -26,16 +28,16 @@
   var dlg = document.getElementById('uShare'), cur = { title: '', url: '' };
   function say(t) { var m = document.getElementById('usMsg'); if (m) m.textContent = t; }
   function copy(then) {
-    var done = function () { say('Link copied. ' + (then || '')); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cur.url).then(done, function () { say('Copy this link: ' + cur.url); });
-    else say('Copy this link: ' + cur.url);
+    var done = function () { say(T('Link copied. ', 'リンクをコピーしました。') + (then || '')); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cur.url).then(done, function () { say(T('Copy this link: ', 'このリンクをコピーしてください：') + cur.url); });
+    else say(T('Copy this link: ', 'このリンクをコピーしてください：') + cur.url);
   }
   document.addEventListener('click', function (e) {
     var sb = e.target.closest && e.target.closest('.u-share');
     if (sb && dlg) {
       cur = { title: sb.dataset.title, url: sb.dataset.url };
       document.getElementById('usT').textContent = 'Use "' + cur.title + '" in your post';
-      document.getElementById('usS').textContent = 'The link goes to the song on Spotify, so every play counts.';
+      document.getElementById('usS').textContent = T('The link goes to the song on Spotify, so every play counts.', 'このリンクはSpotifyの曲に移動するので、再生はすべてカウントされます。');
       say(''); var n = dlg.querySelector('[data-share=native]'); if (n) n.hidden = !navigator.share;
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
       track('share_open', { track: cur.title }); return;
@@ -44,8 +46,8 @@
     var k = a.dataset.share; track('share_' + k, { track: cur.title });
     if (k === 'native') navigator.share({ title: cur.title + ' · Amari Inniss', text: cur.title + ' by Amari Inniss', url: cur.url }).catch(function () {});
     else if (k === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(cur.url), '_blank', 'noopener');
-    else if (k === 'tiktok') { copy('Paste it in your TikTok caption.'); window.open('https://www.tiktok.com/upload', '_blank', 'noopener'); }
-    else if (k === 'instagram') { copy('Paste it in your Instagram story link sticker.'); window.open('https://www.instagram.com/', '_blank', 'noopener'); }
+    else if (k === 'tiktok') { copy(T('Paste it in your TikTok caption.', 'TikTokのキャプションに貼り付けてください。')); window.open('https://www.tiktok.com/upload', '_blank', 'noopener'); }
+    else if (k === 'instagram') { copy(T('Paste it in your Instagram story link sticker.', 'Instagramストーリーのリンクスタンプに貼り付けてください。')); window.open('https://www.instagram.com/', '_blank', 'noopener'); }
     else if (k === 'copy') copy();
   });
 

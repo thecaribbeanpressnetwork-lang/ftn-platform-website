@@ -78,3 +78,34 @@ body.has-player .footer{padding-bottom:7rem}.u-play[aria-pressed=true]{backgroun
 .u-world--reggae-soul::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#e31b23 0 33.3%,#fcd116 33.3% 66.6%,#009b3a 66.6%);border-radius:0 0 1.5rem 1.5rem}
 .u-realm[href$="/reggae-soul/"]{background:radial-gradient(70% 90% at 0 0,rgba(0,155,58,.6),transparent 70%),radial-gradient(60% 80% at 100% 0,rgba(227,27,35,.5),transparent 70%),radial-gradient(60% 80% at 50% 100%,rgba(252,209,22,.35),transparent 70%),#0d0f0b;border-color:rgba(252,209,22,.5)}
 .u-track:has(.u-play[data-track]){transition:border-color .2s}
+
+/* My Videos gallery */
+.vid-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0}
+.vid-jump a{color:#e9dfd0;text-decoration:none;border:1px solid rgba(217,172,85,.45);border-radius:999px;padding:.4rem .9rem;font:700 .8rem Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:40px;display:inline-flex;align-items:center}
+.vid-jump a:hover,.vid-jump a:focus-visible{border-color:#ffd678;color:#fff}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
+.vid-grid--hero{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.vid{background:rgba(255,255,255,.04);border:1px solid rgba(217,172,85,.25);border-radius:.8rem;overflow:hidden}
+.vid__play,.vid__frame{display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;position:relative;cursor:pointer}
+.vid__play img{width:100%;height:100%;object-fit:cover;display:block}
+.vid__icon{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #ffd678}
+.vid__icon::after{content:"";position:absolute;left:25px;top:18px;border-left:20px solid #ffd678;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vid__play:hover .vid__icon,.vid__play:focus-visible .vid__icon{background:rgba(0,0,0,.85)}
+.vid__play:focus-visible{outline:2px solid #ffd678;outline-offset:-4px}
+.vid__meta{padding:.7rem .8rem .9rem}.vid__meta h3{margin:0 0 .3rem;font-size:.95rem;line-height:1.3;color:#fff}
+.vid__yt{display:inline-flex;align-items:center;min-height:44px;color:#ffd678;font:700 .85rem Arial,Helvetica,sans-serif}
+
+/* EN | 日本語 switch */
+.langsw{display:inline-flex;align-items:center;gap:.15rem;font:700 .8rem Arial,Helvetica,'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif;letter-spacing:.06em;margin-left:auto;margin-right:.6rem}
+.langsw__a{color:#d8cdbd;text-decoration:none;padding:.5rem .55rem;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:.4rem}
+.langsw__a[aria-current="true"]{color:#ffd678;text-decoration:underline;text-underline-offset:.3em}
+.langsw__a:hover,.langsw__a:focus-visible{color:#fff}.langsw__a:focus-visible{outline:2px solid #ffd678;outline-offset:1px}
+.langsw__sep{color:#8a7f6e}
+html[lang="ja"] body{font-family:Arial,Helvetica,'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP',Meiryo,sans-serif}
+html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{line-height:1.4;letter-spacing:.02em}
+.langsw,.langsw__a{white-space:nowrap;flex:none}
+.nav__menu summary{white-space:nowrap}
+@media(max-width:480px){.u-page .nav__in,.nav__in{gap:.4rem}.langsw{margin-right:.1rem}.langsw__a{padding:.5rem .35rem;min-width:40px}.nav .wordmark{font-size:.95rem;letter-spacing:.06em}}
+@media(max-width:340px){.nav .wordmark{font-size:.82rem;letter-spacing:.03em}.langsw__sep{display:none}.langsw__a{padding-inline:.25rem;min-width:36px}.nav__menu summary{padding-inline:.7rem;font-size:.85rem}.u-back{transform:scale(.85)}}
+
+.u-marquee--fire .u-marquee__art{aspect-ratio:1122/1402;object-fit:contain;background:#090909}.u-marquee__cap{margin-top:.8rem;font-style:italic}

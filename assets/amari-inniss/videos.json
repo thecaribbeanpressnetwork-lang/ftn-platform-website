@@ -1,0 +1,287 @@
+{
+ "schema": 1,
+ "verified": "2026-12-09",
+ "method": "Channel Videos/Shorts tabs read in Chrome; each ID confirmed through YouTube oEmbed (embeddable, title returned).",
+ "channels": {
+  "main": {
+   "name": "Amari Inniss",
+   "handle": "@Amari-Inniss",
+   "id": "UCChy7ZcLtsPhjUfJ7wPgPMA",
+   "url": "https://www.youtube.com/channel/UCChy7ZcLtsPhjUfJ7wPgPMA",
+   "subscribeUrl": "https://www.youtube.com/channel/UCChy7ZcLtsPhjUfJ7wPgPMA?sub_confirmation=1",
+   "verified": "2026-12-09: page title Amari Inniss, handle @Amari-Inniss"
+  },
+  "ja": {
+   "name": "Amari Inniss Japan | アマリ・イニス",
+   "handle": "@AmariInnissJapan",
+   "id": "UCHLXv6BQNgSlJnEyj7zkm2w",
+   "url": "https://www.youtube.com/channel/UCHLXv6BQNgSlJnEyj7zkm2w",
+   "subscribeUrl": "https://www.youtube.com/channel/UCHLXv6BQNgSlJnEyj7zkm2w?sub_confirmation=1",
+   "verified": "2026-12-09: page title Amari Inniss Japan | アマリ・イニス, handle @AmariInnissJapan"
+  }
+ },
+ "featured": [
+  "SxQRqSXqAdg",
+  "f5xyxFVXInw"
+ ],
+ "videos": [
+  {
+   "id": "f5xyxFVXInw",
+   "title": "Amari Inniss – ELEVATE (Full Visualizer)",
+   "kind": "visualizer",
+   "song": "elevate",
+   "len": "3:32",
+   "channel": "main"
+  },
+  {
+   "id": "CxPEIi-IKC4",
+   "title": "2027 Groovy Soca Amari Inniss De Whole Road Visualizer",
+   "kind": "visualizer",
+   "song": "de-whole-road",
+   "len": "3:15",
+   "channel": "main"
+  },
+  {
+   "id": "KvtfVCvrDac",
+   "title": "Amari Inniss - One for the Road | Groovy Soca 2027",
+   "kind": "video",
+   "song": "one-for-the-road",
+   "len": "3:26",
+   "channel": "main"
+  },
+  {
+   "id": "SxQRqSXqAdg",
+   "title": "Amari Inniss - Right Dey | Groovy Soca 2027",
+   "kind": "video",
+   "song": "right-dey",
+   "len": "3:27",
+   "channel": "main",
+   "label": "Right Dey — Official Music Video"
+  },
+  {
+   "id": "IMZy4LYGwwo",
+   "title": "Amari Inniss - NO LONG TALK | Clean Trinibad 2027",
+   "kind": "video",
+   "song": "no-long-talk",
+   "len": "3:24",
+   "channel": "main"
+  },
+  {
+   "id": "Edh7nKNvrAA",
+   "title": "Amari Inniss - No Behaviour | Groovy Soca 2027",
+   "kind": "video",
+   "song": "no-behaviour",
+   "len": "3:46",
+   "channel": "main"
+  },
+  {
+   "id": "lJKNS8u2Rtg",
+   "title": "Amari Inniss - Pretty Gyal Smoke Too | Reggae 2027",
+   "kind": "video",
+   "song": "pretty-gyal-smoke-too",
+   "len": "4:27",
+   "channel": "main"
+  },
+  {
+   "id": "vKuVVHSQjwo",
+   "title": "Amari Inniss - Doh Study Me | Trinidad Hip Hop / Dancehall 2027",
+   "kind": "video",
+   "song": "doh-study-me",
+   "len": "4:01",
+   "channel": "main"
+  },
+  {
+   "id": "csHGnxWEzcg",
+   "title": "Amari Inniss - Take Your Time With Me | Lovers Rock Reggae 2027",
+   "kind": "video",
+   "song": "take-your-time-with-me",
+   "len": "3:15",
+   "channel": "main"
+  },
+  {
+   "id": "VnkCSpX4NSc",
+   "title": "Amari Inniss - Dougla Gyal (Sweet From Both Sides) | Groovy / Chutney Soca 2027",
+   "kind": "video",
+   "song": "dougla-gyal-sweet-from-both-sides",
+   "len": "4:32",
+   "channel": "main"
+  },
+  {
+   "id": "juIfEOE4M2g",
+   "title": "Amari Inniss - Pretty in Oil | New Soca Jab 2027",
+   "kind": "video",
+   "song": "pretty-in-oil",
+   "len": "3:41",
+   "channel": "main"
+  },
+  {
+   "id": "mAArcrVMxG0",
+   "title": "Amari Inniss - De Whole Road | New Power Soca 2027",
+   "kind": "video",
+   "song": "de-whole-road",
+   "len": "3:17",
+   "channel": "main"
+  }
+ ],
+ "japan": [
+  {
+   "id": "-TEb-r-GIzw",
+   "title": "ドー・スタディ・ミー | Doh Study Me（英語オリジナル）",
+   "kind": "visualizer",
+   "song": "doh-study-me",
+   "edition": "en-original",
+   "channel": "ja"
+  },
+  {
+   "id": "WABIfO_rKBM",
+   "title": "ダグラ・ギャル | Dougla Gyal（英語オリジナル）",
+   "kind": "visualizer",
+   "song": "dougla-gyal-sweet-from-both-sides",
+   "edition": "en-original",
+   "channel": "ja"
+  },
+  {
+   "id": "CYfA5BkIJ3g",
+   "title": "ノー・ロング・トーク | NO LONG TALK（英語オリジナル）",
+   "kind": "visualizer",
+   "song": "no-long-talk",
+   "edition": "en-original",
+   "channel": "ja"
+  },
+  {
+   "id": "X5H1TtKmxRs",
+   "title": "道を丸ごと | De Whole Road（日本語版）",
+   "kind": "visualizer",
+   "song": "de-whole-road",
+   "edition": "ja-version",
+   "channel": "ja"
+  },
+  {
+   "id": "-sTuxg9MxV4",
+   "title": "オイルでもきれい | Pretty in Oil（日本語版）",
+   "kind": "visualizer",
+   "song": "pretty-in-oil",
+   "edition": "ja-version",
+   "channel": "ja"
+  },
+  {
+   "id": "QKBkNWMN_xQ",
+   "title": "プリティ・ギャル・スモーク・トゥー | Pretty Gyal Smoke Too（英語オリジナル）",
+   "kind": "visualizer",
+   "song": "pretty-gyal-smoke-too",
+   "edition": "en-original",
+   "channel": "ja"
+  },
+  {
+   "id": "jI_PKmUVl1g",
+   "title": "テイク・ユア・タイム・ウィズ・ミー | Take Your Time With Me（英語オリジナル）",
+   "kind": "visualizer",
+   "song": "take-your-time-with-me",
+   "edition": "en-original",
+   "channel": "ja"
+  },
+  {
+   "id": "xLMLOakxC34",
+   "title": "帰る前にもう一度 | One for the Road（日本語版）",
+   "kind": "visualizer",
+   "song": "one-for-the-road",
+   "edition": "ja-version",
+   "channel": "ja"
+  },
+  {
+   "id": "bSG6FIOmL3k",
+   "title": "おとなしくしない | No Behaviour（日本語版）",
+   "kind": "visualizer",
+   "song": "no-behaviour",
+   "edition": "ja-version",
+   "channel": "ja"
+  },
+  {
+   "id": "SQGOm8C1fag",
+   "title": "そこで | Right Dey（日本語版）",
+   "kind": "visualizer",
+   "song": "right-dey",
+   "edition": "ja-version",
+   "channel": "ja"
+  }
+ ],
+ "shared": [
+  {
+   "id": "bjLs4UdFrT4",
+   "title": "Amari Inniss - Right Dey (Visualizer) | Soca",
+   "kind": "visualizer",
+   "song": "right-dey",
+   "channel": "third-party",
+   "credit": "JulianspromosTV | Soca Music",
+   "note": "Right Dey visualizer posted by JulianspromosTV | Soca Music. Shown with credit; not hosted by Amari.",
+   "label": "Right Dey — Visualizer on JulianspromosTV"
+  }
+ ],
+ "removed": {
+  "shorts": [
+   "epm_UHcix_E",
+   "GtsGNjWaNVs",
+   "uKRIkibuWww",
+   "JSUXPUihTbo",
+   "OoI4O9yK6RU",
+   "_g9Vw9qHLJs",
+   "MsPKu5NMuLc",
+   "nlWxitrugUY",
+   "O86pBa2Jkh0",
+   "3rTeUAJwUf8",
+   "FYeXmAZkElk",
+   "fwfYvn_Muwk",
+   "aFeURfyp04g",
+   "_npYfODmlyA",
+   "5cF_lSVXQMc",
+   "Cho4VBSGS-s",
+   "zf0JYjxxnzk",
+   "G-0DW4fjFH4",
+   "O_TxwE2jcRQ",
+   "TssUmIdI1z4",
+   "Q8vVCUx6QZ4",
+   "rHGze3X_Tdc",
+   "5XjL4soqRKo",
+   "IUPtKf0Y4-w",
+   "SQprRbOXj2o",
+   "nW7L5sV9sDE",
+   "3zmai1GshOQ",
+   "bRPOczjLLb4",
+   "jqCpnqcsSfU",
+   "t0MWNOpH8Qo",
+   "87wdFN7PbPE",
+   "F1R9GSKu0xc",
+   "MUFP0ppSPgk",
+   "iQvVIqLPjO0",
+   "5sblOeNK2O8",
+   "-P9WLCXH9g4",
+   "gDx-gTIUZlk",
+   "SNELatCNU2Y",
+   "Rec0zH-hZNE",
+   "H8s5XcfuzYA",
+   "B3dcYL9KAkI",
+   "EL76PUmgjZk",
+   "oiTTjNbL75I",
+   "8IuOXtXw838",
+   "XEhcN860VO8",
+   "e_KiA9fd7xw",
+   "_ILP1El9KDQ",
+   "2vReet1YKhM",
+   "EFc3w-pZlZw",
+   "GaStpZOI4vo",
+   "GF9df0qH6VI",
+   "5hFfoItGdyE",
+   "0LIFeRJXvCo",
+   "xzzBkjoEE6E",
+   "FfmrqnLeW0g",
+   "pEjvwcOymgg"
+  ],
+  "duplicates": {
+   "P-KlWteXLsI": "duplicate Right Dey upload (featured official MV kept)",
+   "AyXmPhiVTtk": "duplicate No Behaviour upload (title misspelled \"Behavior\")",
+   "D1gMZ0aCj-Q": "duplicate Right Dey upload with promotional title",
+   "24_BeEN1CPk": "duplicate One for the Road upload"
+  },
+  "reason": "2026-12-09 founder amendment: full-length music content only; Shorts and duplicate uploads removed from the site (still on YouTube)."
+ }
+}

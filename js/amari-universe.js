@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', ampFocusHash);
 document.addEventListener('click', function (e) {
   var el = e.target.closest && e.target.closest('[data-event]');
   if (!el || !window.FTN || !FTN.Analytics) return;
-  FTN.Analytics.track(el.getAttribute('data-event'), { track: el.getAttribute('data-track'), destination: el.getAttribute('data-destination') });
+  FTN.Analytics.track(el.getAttribute('data-event'), { track: el.getAttribute('data-track'), destination: el.getAttribute('data-destination'), action: el.getAttribute('data-placement'), campaign: window.AmariSrc });
 });
 
 /* Shared nav menu: open on desktop, collapsible on mobile (same behaviour the legacy home script provided). */

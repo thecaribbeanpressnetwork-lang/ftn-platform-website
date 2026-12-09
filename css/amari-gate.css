@@ -46,11 +46,6 @@
 .gate__note{margin:.4rem 0 0;max-width:34rem;font:600 .78rem/1.5 Arial,Helvetica,sans-serif;color:#c9bfae}
 .gate__hint--touch{display:none}
 @media(hover:none){.gate__hint--mouse{display:none}.gate__hint--touch{display:block}}
-.gate__skip{appearance:none;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;
-  min-height:44px;padding:.6rem 1.1rem;font:800 .8rem Arial,Helvetica,sans-serif;letter-spacing:.06em;cursor:pointer;text-decoration:none;
-  display:inline-flex;align-items:center}
-.gate__skip:hover,.gate__skip:focus-visible{background:rgba(0,0,0,.6);border-color:var(--gold-mid)}
-.gate__skip:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 /* Leaving: short fade + slight push-in. Reduced motion skips all of it. */
 .gate.is-leaving{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
 @media (prefers-reduced-motion:reduce){
@@ -96,6 +91,8 @@
 }
 @media (max-height:780px) and (min-aspect-ratio:1/1){.gate__hint{display:none}.gate__backdrop{height:56vh}.gate__ui{top:56vh}.gate__note{font-size:.7rem;margin:0}}
 @media (max-height:640px) and (min-aspect-ratio:1/1){.gate__tag{display:none}}
-@media (max-height:520px) and (min-aspect-ratio:1/1){.gate__backdrop{height:46vh}.gate__ui{top:46vh}.gate__note,.gate__skip{display:none}.gate__skip{display:inline-flex}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){.gate__backdrop{height:46vh}.gate__ui{top:46vh}.gate__note}
 
 .gate__enter::after{bottom:.05rem}
+/* Language switch on the entrance: quiet, top-right, not a call to action */
+.langsw--gate{position:absolute;top:max(.9rem,env(safe-area-inset-top,0px));right:1rem;z-index:3}

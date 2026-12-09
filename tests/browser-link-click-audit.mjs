@@ -50,6 +50,8 @@ function validProtocol(raw) {
 
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+// Each route is audited independently: clicking the Amari EN|JA switch stores a language preference that would otherwise redirect later EN loads in this shared context.
+await context.addInitScript(() => { try { localStorage.removeItem('amariLang'); } catch (e) {} });
 const failures = [];
 const pages = (await htmlFiles()).map(routeFor).sort();
 const clickTargets = new Map();
