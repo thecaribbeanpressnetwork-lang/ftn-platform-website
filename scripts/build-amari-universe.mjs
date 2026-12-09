@@ -94,12 +94,13 @@ const worldCls = (id) => `u-world u-world--${id}`;
 // Realm pages
 for (const r of cat.realms) {
   const ts = tracksOf(r.id);
+  const studioTracks = (r.id === 'reggae-soul' ? [studio[0]] : []).concat(studioOf(r.id));
   const body = `<header class="u-hero wrap u-page-art u-page-art--worlds ${worldCls(r.id)}"><p class="kicker">My world</p><h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>${badge(r.status)}</header>
 ${r.id === 'soca-carnival' ? marquee('u-marquee--inline') : ''}${r.id === 'reggae-soul' ? marqueeFire('u-marquee--inline') : ''}
 <section class="wrap u-section" aria-labelledby="rt">
-<h2 id="rt">${ts.length ? 'My music in this world' : (studioOf(r.id).length ? 'Released here' : 'Nothing released here yet')}</h2>
-${ts.length ? `<div class="u-grid">${ts.map(trackCard).join('')}</div>` : ''}
-${studioOf(r.id).length || r.id === 'reggae-soul' ? `<h2 class="u-sub">Early listens from the studio</h2><p class="u-note">Songs from my studio. Listen as previews become available.</p><div class="u-grid">${(r.id === 'reggae-soul' ? [studio[0]] : []).concat(studioOf(r.id)).map((t, i) => prevCard(t, i)).join('')}</div>` : ''}
+${ts.length ? `<h2 id="rt">My music in this world</h2><div class="u-grid">${ts.map(trackCard).join('')}</div>` : ''}
+${studioTracks.length ? `<h2 ${ts.length ? 'class="u-sub"' : 'id="rt"'}>From my studio</h2><div class="u-grid">${studioTracks.map(prevCard).join('')}</div>` : ''}
+${!ts.length && !studioTracks.length ? '<h2 id="rt">Nothing released here yet</h2>' : ''}
 ${r.note ? `<p class="u-note">${esc(r.note)}</p>` : ''}
 <p class="actions"><a class="btn" href="${album.spotify.url}" rel="noopener" data-event="album_view" data-destination="spotify">Hear my album on Spotify</a><a class="btn btn--ghost" href="/amari-inniss/worlds/">All my worlds</a></p>
 <h2 class="u-sub">My other worlds</h2><div class="u-realms">${cat.realms.filter((x) => x.id !== r.id).map(realmCard).join('')}</div>
@@ -129,7 +130,7 @@ page({ path: '/amari-inniss/music/', title: 'My Music | Amari Inniss', desc: 'My
 ${marquee()}
 ${marqueeFire()}
 <section class="wrap u-section"><h2 class="u-sub">My debut album</h2><div class="u-grid">${cat.tracks.map(trackCard).join('')}</div></section>
-<section class="wrap u-section" id="studio"><h2 class="u-sub">Early listens from the studio</h2><p class="u-note">Songs from my studio, by world.</p>
+<section class="wrap u-section" id="studio"><h2 class="u-sub">From my studio</h2>
 ${['soca-carnival', 'reggae-soul', 'country', 'urban', 'christmas', 'new-year'].map((id) => { const l = (id === 'reggae-soul' ? studio.filter((t) => t.realm === id) : studioOf(id)); return l.length ? `<h3 class="u-sub"><a href="/amari-inniss/worlds/${id}/">${esc(realm(id).name)}</a></h3><div class="u-grid">${l.map((t) => prevCard(t, studio.indexOf(t))).join('')}</div>` : ''; }).join('')}</section>`,
   ld: { '@context': 'https://schema.org', '@type': 'MusicAlbum', name: album.title, byArtist: { '@type': 'MusicGroup', name: 'Amari Inniss' }, datePublished: album.released, numTracks: cat.tracks.length,
     identifier: { '@type': 'PropertyValue', propertyID: 'UPC', value: album.upc }, track: cat.tracks.map((t) => ({ '@type': 'MusicRecording', name: t.title, genre: t.genre })) } });
