@@ -66,13 +66,13 @@
   playBtn.addEventListener('click', toggle);
   prev.addEventListener('click', function () { if (audio.currentTime > 3) audio.currentTime = 0; else load(idx - 1, true); });
   next.addEventListener('click', function () { load(idx + 1, true); });
-  seek.addEventListener('input', function () { seeking = true; if (audio.duration) time.textContent = fmt(seek.value / 1000 * audio.duration) + ' / ' + fmt(audio.duration); });
+  seek.addEventListener('input', function () { seeking = true; seek.style.setProperty('--p', (seek.value / 10) + '%'); if (audio.duration) time.textContent = fmt(seek.value / 1000 * audio.duration) + ' / ' + fmt(audio.duration); });
   seek.addEventListener('change', function () { if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration; seeking = false; });
   audio.addEventListener('play', function () { playBtn.textContent = T('Pause', '一時停止'); playBtn.setAttribute('aria-label', T('Pause', '一時停止')); if (queue[idx]) { show(queue[idx]); say(T('Playing ', '再生中：') + queue[idx].title); } });
   audio.addEventListener('pause', function () { playBtn.textContent = T('Play', '再生'); playBtn.setAttribute('aria-label', T('Play', '再生')); if (queue[idx]) show(queue[idx]); save(); });
   audio.addEventListener('ended', function () { if (repeat === 2) { audio.currentTime = 0; audio.play(); } else if (idx < queue.length - 1 || repeat === 1) load(idx + 1, true); else say(T('End of list.', 'リストの最後です。')); });
   audio.addEventListener('timeupdate', function () {
-    if (!seeking && audio.duration) { seek.value = Math.round(audio.currentTime / audio.duration * 1000); time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration); }
+    if (!seeking && audio.duration) { seek.value = Math.round(audio.currentTime / audio.duration * 1000); seek.style.setProperty('--p', (seek.value / 10) + '%'); time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration); }
     if (Math.floor(audio.currentTime) % 5 === 0) save();
   });
   audio.addEventListener('error', function () { say(T('This track could not be loaded. Try again later.', 'この曲を読み込めませんでした。後でもう一度お試しください。')); });

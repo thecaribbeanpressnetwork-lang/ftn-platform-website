@@ -52,7 +52,65 @@
       "studioRoom": {
         "label": "The live room",
         "feature": "bat-in-yuh-crease",
-        "image": "/assets/amari-inniss/studio-rooms/soca-carnival.webp"
+        "image": "/assets/amari-inniss/studio-rooms/soca-carnival.webp",
+        "art": {
+          "desktop": {
+            "src": "/assets/amari-inniss/studio-rooms/soca-carnival-8a0aa024-desktop.webp",
+            "w": 1672,
+            "h": 941
+          },
+          "mobile": {
+            "src": "/assets/amari-inniss/studio-rooms/soca-carnival-8a0aa024-mobile.webp",
+            "w": 706,
+            "h": 941
+          },
+          "thumb": {
+            "src": "/assets/amari-inniss/studio-rooms/soca-carnival-8a0aa024-thumb.webp",
+            "w": 1120,
+            "h": 630
+          },
+          "og": {
+            "src": "/assets/amari-inniss/studio-rooms/soca-carnival-8a0aa024-og.jpg",
+            "w": 1200,
+            "h": 630
+          },
+          "alt": "Amari Inniss playing a steelpan in a magenta-lit Trinidadian soca studio, with a drum kit, tassa drums, keyboards and a Trinidad flag behind her.",
+          "focus": [
+            0.45,
+            0.22
+          ],
+          "primary": {
+            "master": "GOVERNANCE/amari-room-masters/primary/soca-carnival.png",
+            "masterSha256": "8a0aa024f389e82166df0f433f6fe77b7eaa414002e19d058f995a343b696e34",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "soca_steelpan_performance_in_magenta_lights.png",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          },
+          "secondary": {
+            "src": "/assets/amari-inniss/studio-rooms/soca-carnival-62e7d89b-sec.webp",
+            "w": 1672,
+            "h": 941,
+            "sm": {
+              "src": "/assets/amari-inniss/studio-rooms/soca-carnival-62e7d89b-sec-sm.webp",
+              "w": 640,
+              "h": 360
+            },
+            "alt": "Amari Inniss seated at a steelpan, smiling at the camera, with tassa drums and a drum kit in the Soca and Carnival live room.",
+            "master": "GOVERNANCE/amari-room-masters/secondary/soca-carnival.png",
+            "masterSha256": "62e7d89b28d313d39f8990044e6836e0ab2e176b46729b2e16bb7aaeb4de91a7",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "from amari-final-studio-artwork.zip (earlier approved package), delivered in Amari-Claude-Artwork.zip",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          }
+        }
       }
     },
     {
@@ -64,7 +122,65 @@
       "studioRoom": {
         "label": "The writing room",
         "feature": "yellow-in-the-window",
-        "image": "/assets/amari-inniss/studio-rooms/country.webp"
+        "image": "/assets/amari-inniss/studio-rooms/country.webp",
+        "art": {
+          "desktop": {
+            "src": "/assets/amari-inniss/studio-rooms/country-bb435da8-desktop.webp",
+            "w": 1672,
+            "h": 941
+          },
+          "mobile": {
+            "src": "/assets/amari-inniss/studio-rooms/country-bb435da8-mobile.webp",
+            "w": 706,
+            "h": 941
+          },
+          "thumb": {
+            "src": "/assets/amari-inniss/studio-rooms/country-bb435da8-thumb.webp",
+            "w": 1120,
+            "h": 630
+          },
+          "og": {
+            "src": "/assets/amari-inniss/studio-rooms/country-bb435da8-og.jpg",
+            "w": 1200,
+            "h": 630
+          },
+          "alt": "Amari Inniss seated on a leather sofa with an acoustic guitar and a songwriting notebook in a warm timber studio, with a pedal steel guitar, fiddle and upright piano behind her.",
+          "focus": [
+            0.55,
+            0.25
+          ],
+          "primary": {
+            "master": "GOVERNANCE/amari-room-masters/primary/country.png",
+            "masterSha256": "bb435da85f9e09070678758223c81b146e088cb6c0ae55f690b183bce815deaa",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "amari_s_warm_songwriter_studio.png",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          },
+          "secondary": {
+            "src": "/assets/amari-inniss/studio-rooms/country-94b39ba5-sec.webp",
+            "w": 1672,
+            "h": 941,
+            "sm": {
+              "src": "/assets/amari-inniss/studio-rooms/country-94b39ba5-sec-sm.webp",
+              "w": 640,
+              "h": 360
+            },
+            "alt": "Amari Inniss with her chin resting on her hand, an acoustic guitar, a notebook and a candle in front of her, in the Songwriter's Room.",
+            "master": "GOVERNANCE/amari-room-masters/secondary/country.png",
+            "masterSha256": "94b39ba5ee121a7e185725640c5ac711eb60de9b57f7828e19ab6761652a5086",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "from amari-final-studio-artwork.zip (earlier approved package), delivered in Amari-Claude-Artwork.zip",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          }
+        }
       }
     },
     {
@@ -76,7 +192,65 @@
       "studioRoom": {
         "label": "The control room",
         "feature": "paid-in-full-minus-you",
-        "image": "/assets/amari-inniss/studio-rooms/urban.webp"
+        "image": "/assets/amari-inniss/studio-rooms/urban.webp",
+        "art": {
+          "desktop": {
+            "src": "/assets/amari-inniss/studio-rooms/urban-f3c4d180-desktop.webp",
+            "w": 1672,
+            "h": 941
+          },
+          "mobile": {
+            "src": "/assets/amari-inniss/studio-rooms/urban-f3c4d180-mobile.webp",
+            "w": 706,
+            "h": 941
+          },
+          "thumb": {
+            "src": "/assets/amari-inniss/studio-rooms/urban-f3c4d180-thumb.webp",
+            "w": 1120,
+            "h": 630
+          },
+          "og": {
+            "src": "/assets/amari-inniss/studio-rooms/urban-f3c4d180-og.jpg",
+            "w": 1200,
+            "h": 630
+          },
+          "alt": "Amari Inniss producing at a keyboard and pad controller in a violet-lit urban control room, with studio monitors, a production screen and a vocal booth.",
+          "focus": [
+            0.55,
+            0.2
+          ],
+          "primary": {
+            "master": "GOVERNANCE/amari-room-masters/primary/urban.png",
+            "masterSha256": "f3c4d1801eccbd0853eb6d9d2af2d2fc694c6516bd56f0d82127906cc3c6aea2",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "cinematic_music_studio_control_room.png",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          },
+          "secondary": {
+            "src": "/assets/amari-inniss/studio-rooms/urban-38231694-sec.webp",
+            "w": 1672,
+            "h": 941,
+            "sm": {
+              "src": "/assets/amari-inniss/studio-rooms/urban-38231694-sec-sm.webp",
+              "w": 640,
+              "h": 360
+            },
+            "alt": "Amari Inniss working at the drum machine and keyboard in the Control Room, with studio monitors and a vocal booth glowing violet behind her.",
+            "master": "GOVERNANCE/amari-room-masters/secondary/urban.png",
+            "masterSha256": "382316942314663a8d0c5b93d3ab5bcc3d111af04a7684505ce33fe21c76ed3b",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "from amari-final-studio-artwork.zip (earlier approved package), delivered in Amari-Claude-Artwork.zip",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          }
+        }
       }
     },
     {
@@ -88,7 +262,65 @@
       "studioRoom": {
         "label": "The dub room",
         "feature": "market-woman",
-        "image": "/assets/amari-inniss/studio-rooms/reggae-soul.webp"
+        "image": "/assets/amari-inniss/studio-rooms/reggae-soul.webp",
+        "art": {
+          "desktop": {
+            "src": "/assets/amari-inniss/studio-rooms/reggae-soul-b2b2393f-desktop.webp",
+            "w": 1672,
+            "h": 941
+          },
+          "mobile": {
+            "src": "/assets/amari-inniss/studio-rooms/reggae-soul-b2b2393f-mobile.webp",
+            "w": 706,
+            "h": 941
+          },
+          "thumb": {
+            "src": "/assets/amari-inniss/studio-rooms/reggae-soul-b2b2393f-thumb.webp",
+            "w": 1120,
+            "h": 630
+          },
+          "og": {
+            "src": "/assets/amari-inniss/studio-rooms/reggae-soul-b2b2393f-og.jpg",
+            "w": 1200,
+            "h": 630
+          },
+          "alt": "Amari Inniss relaxing at an analogue mixing console in a warm dub studio, headphones on, with reel-to-reel tape machines, a Hammond-style organ and kete drums behind her.",
+          "focus": [
+            0.43,
+            0.25
+          ],
+          "primary": {
+            "master": "GOVERNANCE/amari-room-masters/primary/reggae-soul.png",
+            "masterSha256": "b2b2393fcecc48d17abb970d7b8fb886a9ba9eb18552d374d0950ff6fd8f1a86",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "soulful_dub_studio_session.png",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          },
+          "secondary": {
+            "src": "/assets/amari-inniss/studio-rooms/reggae-soul-3b6a5089-sec.webp",
+            "w": 1672,
+            "h": 941,
+            "sm": {
+              "src": "/assets/amari-inniss/studio-rooms/reggae-soul-3b6a5089-sec-sm.webp",
+              "w": 640,
+              "h": 360
+            },
+            "alt": "Amari Inniss resting her hand on the mixing console in the Dub Room, with a bass guitar, kete drums, a reel-to-reel machine and an organ behind her.",
+            "master": "GOVERNANCE/amari-room-masters/secondary/reggae-soul.png",
+            "masterSha256": "3b6a5089dcc7519aeb2710551068610e932033d44557559ed88ac2fa0ee3eb2b",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "from amari-final-studio-artwork.zip (earlier approved package), delivered in Amari-Claude-Artwork.zip",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          }
+        }
       }
     },
     {
@@ -100,7 +332,65 @@
       "studioRoom": {
         "label": "The parang room",
         "feature": "christmas-by-granny",
-        "image": "/assets/amari-inniss/studio-rooms/christmas.webp"
+        "image": "/assets/amari-inniss/studio-rooms/christmas.webp",
+        "art": {
+          "desktop": {
+            "src": "/assets/amari-inniss/studio-rooms/christmas-6a8249b8-desktop.webp",
+            "w": 1672,
+            "h": 941
+          },
+          "mobile": {
+            "src": "/assets/amari-inniss/studio-rooms/christmas-6a8249b8-mobile.webp",
+            "w": 706,
+            "h": 941
+          },
+          "thumb": {
+            "src": "/assets/amari-inniss/studio-rooms/christmas-6a8249b8-thumb.webp",
+            "w": 1120,
+            "h": 630
+          },
+          "og": {
+            "src": "/assets/amari-inniss/studio-rooms/christmas-6a8249b8-og.jpg",
+            "w": 1200,
+            "h": 630
+          },
+          "alt": "Amari Inniss singing and playing a cuatro beside a vocal microphone in a Christmas studio with a decorated tree, garlands, poinsettias and parang instruments.",
+          "focus": [
+            0.36,
+            0.25
+          ],
+          "primary": {
+            "master": "GOVERNANCE/amari-room-masters/primary/christmas.png",
+            "masterSha256": "6a8249b8fa1e8a9fa3cd96454ff952a857a32a9519e5f4ee6f777b58d54c58bb",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "festive_caribbean_christmas_studio_session.png",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          },
+          "secondary": {
+            "src": "/assets/amari-inniss/studio-rooms/christmas-ed7f103b-sec.webp",
+            "w": 1672,
+            "h": 941,
+            "sm": {
+              "src": "/assets/amari-inniss/studio-rooms/christmas-ed7f103b-sec-sm.webp",
+              "w": 640,
+              "h": 360
+            },
+            "alt": "Amari Inniss playing a cuatro in front of a decorated Christmas tree and a Trinidad flag in the Christmas Studio.",
+            "master": "GOVERNANCE/amari-room-masters/secondary/christmas.png",
+            "masterSha256": "ed7f103b2fd1122a4ff76e36f4d7098ff269e5ba16fc0b77a5630cb58fc083c2",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "from amari-final-studio-artwork.zip (earlier approved package), delivered in Amari-Claude-Artwork.zip",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          }
+        }
       }
     },
     {
@@ -112,7 +402,65 @@
       "studioRoom": {
         "label": "The midnight booth",
         "feature": "midnight-auld-lang-syne",
-        "image": "/assets/amari-inniss/studio-rooms/new-year.webp"
+        "image": "/assets/amari-inniss/studio-rooms/new-year.webp",
+        "art": {
+          "desktop": {
+            "src": "/assets/amari-inniss/studio-rooms/new-year-d75bf6d3-desktop.webp",
+            "w": 1672,
+            "h": 941
+          },
+          "mobile": {
+            "src": "/assets/amari-inniss/studio-rooms/new-year-d75bf6d3-mobile.webp",
+            "w": 706,
+            "h": 941
+          },
+          "thumb": {
+            "src": "/assets/amari-inniss/studio-rooms/new-year-d75bf6d3-thumb.webp",
+            "w": 1120,
+            "h": 630
+          },
+          "og": {
+            "src": "/assets/amari-inniss/studio-rooms/new-year-d75bf6d3-og.jpg",
+            "w": 1200,
+            "h": 630
+          },
+          "alt": "Amari Inniss holding a glass of champagne beside a grand piano in a midnight-blue studio, with a city skyline and fireworks beyond the window.",
+          "focus": [
+            0.45,
+            0.25
+          ],
+          "primary": {
+            "master": "GOVERNANCE/amari-room-masters/primary/new-year.png",
+            "masterSha256": "d75bf6d3233294c1f884540b37ec6ac1bac5f8885b6d78a1b4d9ab2f7e57d7c4",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "midnight_gold_piano_session.png",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          },
+          "secondary": {
+            "src": "/assets/amari-inniss/studio-rooms/new-year-ec82ac80-sec.webp",
+            "w": 1672,
+            "h": 941,
+            "sm": {
+              "src": "/assets/amari-inniss/studio-rooms/new-year-ec82ac80-sec-sm.webp",
+              "w": 640,
+              "h": 360
+            },
+            "alt": "Amari Inniss in a sequined gown with her chin on her hand beside the grand piano, a champagne flute and a window view of fireworks in the Midnight Studio.",
+            "master": "GOVERNANCE/amari-room-masters/secondary/new-year.png",
+            "masterSha256": "ec82ac806cf9e164de46fb1dff2fbb56044a2768cd6dec30e53cb7cc126c364e",
+            "masterSize": [
+              1672,
+              941
+            ],
+            "originalName": "from amari-final-studio-artwork.zip (earlier approved package), delivered in Amari-Claude-Artwork.zip",
+            "approval": "founder-approved 2026-12-09",
+            "source": "ChatGPT image generation (founder subscription, US$0), approved by the founder; Amari canonical identity preserved"
+          }
+        }
       }
     }
   ],

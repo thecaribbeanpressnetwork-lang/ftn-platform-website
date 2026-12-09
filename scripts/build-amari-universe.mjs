@@ -53,7 +53,7 @@ const playerBar = `<aside id="uPlayer" class="u-player" aria-label="Amari player
 const scripts = `<script src="/js/analytics.js?v=${V}" defer></script><script src="/js/amari-universe.js?v=${V}" defer></script><script src="/js/amari-videos.js?v=${V}" defer></script><script src="/js/amari-subscribe.js?v=${V}" defer></script><script src="/js/amari-spotify.js?v=${V}" defer></script><script src="/js/amari-universe-player.js?v=${V}" defer></script>`;
 const footer = `<footer class="footer"><div class="wrap footer__in"><div>Amari Inniss · Trinidad &amp; Tobago · © 2026 Boss Entertainment TT / ReggaeAI</div>${sub('footer')}</div></footer>`;
 
-function page({ path, title, desc, body, ld, studioImage, landing }) {
+function page({ path, title, desc, body, ld, studioImage, landing, room }) {
   const url = `https://ftnplatform.org${path}`;
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -64,8 +64,9 @@ function page({ path, title, desc, body, ld, studioImage, landing }) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="stylesheet" href="/css/amari-inniss.css?v=20261004.7"><link rel="stylesheet" href="/css/amari-universe.css?v=${V}"><link rel="stylesheet" href="/css/amari-subscribe.css?v=${V}">
-<link rel="stylesheet" href="/css/amari-nocturne.css?v=2">${studioImage ? '\n<link rel="stylesheet" href="/css/amari-studio-rooms.css?v=2">' : ''}
-</head><body class="u-page amari-nocturne"${landing ? ` data-landing="${landing}"` : ''}>
+<link rel="stylesheet" href="/css/amari-nocturne.css?v=2">${studioImage ? '\n<link rel="stylesheet" href="/css/amari-studio-rooms.css?v=3">' : ''}
+<link rel="stylesheet" href="/css/amari-room-themes.css?v=1">
+</head><body class="u-page amari-nocturne"${landing ? ` data-landing="${landing}"` : ''}${room ? ` data-room="${room}"` : ''}>
 ${nav}
 <main id="main" tabindex="-1">${body}</main>
 ${footer}
@@ -98,9 +99,18 @@ const studioOf = (id) => studio.filter((t) => t.realm === id && t.id !== 'fire-u
 const realmCard = (r) => `<a class="u-realm u-realm--${r.status} u-realm--${r.id}" href="/amari-inniss/worlds/${r.id}/" data-event="realm_open">
 ${realmArt(r)}<span class="u-realm__name">${esc(r.name)}</span><span class="u-realm__tag">${esc(r.tag)}</span>${badge(r.status)}</a>`;
 
+// Secondary approved image: used once per room page, framed in "From my studio".
+function sceneFigure(r) {
+  const sec = roomArt(r).secondary;
+  if (!sec) return '';
+  return `<figure class="u-studio-room__scene"><picture><source media="(max-width: 700px)" srcset="${sec.sm.src}" width="${sec.sm.w}" height="${sec.sm.h}"><img src="${sec.src}" width="${sec.w}" height="${sec.h}" loading="lazy" decoding="async" alt="${esc(sec.alt || '')}"></picture></figure>`;
+}
+const orn = '<div class="u-orn" aria-hidden="true"><i></i><b></b><i></i></div>';
+
 function heroPicture(r) {
   const a = roomArt(r), d = a.desktop, m = a.mobile, alt = esc(a.alt || '');
-  const img = `<img src="${d.src}" width="${d.w}" height="${d.h}" fetchpriority="high" decoding="async" alt="${alt}">`;
+  const f = a.focus || [0.5, 0.4], pos = ` style="--fx:${Math.round(f[0] * 100)}%;--fy:${Math.round(f[1] * 100)}%"`;
+  const img = `<img src="${d.src}" width="${d.w}" height="${d.h}" fetchpriority="high" decoding="async" alt="${alt}"${pos}>`;
   return m ? `<picture><source media="(max-width: 700px)" srcset="${m.src}" width="${m.w}" height="${m.h}">${img}</picture>` : img;
 }
 
@@ -120,6 +130,7 @@ ${heroPicture(r)}
 <article class="wrap u-studio-room__content">
 <section id="from-my-studio" aria-labelledby="studio-heading">
 <h2 id="studio-heading">From my studio</h2>
+${sceneFigure(r)}
 <article class="u-studio-room__feature" id="studio-${featured.id}" aria-labelledby="featured-title">
 <img src="${featured.art}" width="480" height="600" loading="lazy" decoding="async" alt="">
 <div class="u-studio-room__feature-copy">
@@ -131,9 +142,9 @@ ${badge('in-development')}
 </article>
 ${remaining.length ? `<div class="u-grid">${remaining.map(prevCard).join('')}</div>` : ''}
 </section>
-${released.length ? `<section id="room-music" aria-labelledby="room-music-heading"><h2 id="room-music-heading">My music in this world</h2><div class="u-grid">${released.map(trackCard).join('')}</div></section>` : ''}
+${released.length ? `${orn}<section id="room-music" aria-labelledby="room-music-heading"><h2 id="room-music-heading">My music in this world</h2><div class="u-grid">${released.map(trackCard).join('')}</div></section>` : ''}
 ${r.id === 'soca-carnival' ? marquee('u-marquee--inline') : ''}${r.id === 'reggae-soul' ? marqueeFire('u-marquee--inline') : ''}
-<section class="u-studio-room__other" aria-labelledby="other-worlds-heading">
+${orn}<section class="u-studio-room__other" aria-labelledby="other-worlds-heading">
 <h2 id="other-worlds-heading">My other worlds</h2><div class="u-realms">${cat.realms.filter((x) => x.id !== r.id).map(realmCard).join('')}</div>
 <p class="actions"><a class="btn" href="${album.spotify.url}" rel="noopener" data-event="album_view" data-destination="spotify">Hear my album on Spotify</a><a class="btn btn--ghost" href="/amari-inniss/worlds/">All my worlds</a></p>
 </section>
@@ -152,6 +163,7 @@ for (const r of cat.realms) {
     desc: r.voice,
     body: renderStudioRoom(r, released, inStudio, featured),
     studioImage: roomArt(r).og.src,
+    room: r.id,
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${r.name} | Amari Inniss`, url: `https://ftnplatform.org/amari-inniss/worlds/${r.id}/`, isPartOf: 'https://ftnplatform.org/amari-inniss/' }
   });
 }

@@ -3,6 +3,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cat = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/catalogue.json'), 'utf8'));
 const exists = (p) => existsSync(join(root, p.replace(/^\//, '')));
@@ -22,6 +23,34 @@ for (const r of cat.realms) {
     assert(exists(a[k].src), `${r.id}.${k} file missing`);
   }
   assert(a.alt && a.alt.length > 20, `${r.id}: room art needs descriptive alt text`);
+  // Immersive world: approved primary + secondary, masters preserved with checksums, face focal point registered.
+  assert(a.primary && a.secondary, `${r.id}: primary and secondary art must both be registered`);
+  for (const [k, v] of [['primary', a.primary], ['secondary', a.secondary]]) {
+    assert(/^[0-9a-f]{64}$/.test(v.masterSha256), `${r.id}.${k}: master checksum`);
+    assert(existsSync(join(root, v.master)), `${r.id}.${k}: master not preserved at ${v.master}`);
+    assert(createHash('sha256').update(readFileSync(join(root, v.master))).digest('hex') === v.masterSha256, `${r.id}.${k}: master changed since ingest`);
+    assert(/approved/i.test(v.approval), `${r.id}.${k}: approval status`);
+  }
+  assert(/-[0-9a-f]{8}-sec\.webp$/.test(a.secondary.src) && exists(a.secondary.src) && exists(a.secondary.sm.src), `${r.id}: secondary files`);
+  assert(a.secondary.alt && a.secondary.alt.length > 20 && a.secondary.alt !== a.alt, `${r.id}: secondary alt`);
+  assert(Array.isArray(a.focus) && a.focus.every((n) => n > 0 && n < 1), `${r.id}: focal point`);
+}
+// 2b. Room pages: themed body, secondary image once, distinct per-room fonts, fonts and licences shipped, no rejected face-identity batch.
+const fonts = { 'soca-carnival': 'bebas-neue', 'reggae-soul': 'playfair-display', urban: 'space-grotesk', country: 'cormorant-garamond', christmas: 'cinzel-decorative', 'new-year': 'cinzel-' };
+const themes = readFileSync(join(root, 'css/amari-room-themes.css'), 'utf8');
+for (const [room, f] of Object.entries(fonts)) {
+  assert(themes.includes(`body[data-room="${room}"]`), `${room}: theme block`);
+  assert(readdirSync(join(root, 'assets/fonts/amari')).some((n) => n.startsWith(f) && n.endsWith('.woff2')), `${room}: font file`);
+  for (const lang of ['', 'ja/']) {
+    const h = readFileSync(join(root, `amari-inniss/${lang}worlds/${room}/index.html`), 'utf8');
+    assert(h.includes(`data-room="${room}"`) && h.includes('amari-room-themes.css'), `${lang}${room}: data-room / theme css`);
+    const sec = cat.realms.find((x) => x.id === room).studioRoom.art.secondary.src;
+    assert(h.split(sec).length === 2, `${lang}${room}: secondary image must appear exactly once`);
+    assert(!/rejected|face-identity/i.test(h), `${lang}${room}: rejected batch referenced`);
+  }
+}
+for (const n of readdirSync(join(root, 'assets/fonts/amari')).filter((x) => x.endsWith('.woff2'))) {
+  assert(readdirSync(join(root, 'assets/fonts/amari')).some((l) => l.startsWith('LICENSE-') && n.startsWith(l.slice(8).replace('.txt', ''))), `licence for ${n}`);
 }
 // 3. Every local Amari image referenced from generated pages exists; no unhashed Fire file anywhere.
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : []; });
