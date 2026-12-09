@@ -45,7 +45,7 @@ const playerBar = `<aside id="uPlayer" class="u-player" aria-label="Amari player
 <p id="upStatus" class="sr-only" role="status" aria-live="polite"></p></aside><audio id="upAudio" preload="none"></audio>
 <aside id="spDock" class="sp-dock" aria-label="Spotify player" hidden><button type="button" class="sp-dock__x" aria-label="Close player">&times;</button><iframe id="spFrame" title="Spotify player" width="100%" height="152" frameborder="0" allow="encrypted-media; clipboard-write" loading="lazy"></iframe></aside>
 <dialog id="uShare" class="u-share-dlg" aria-labelledby="usT"><form method="dialog"><h2 id="usT">Use this song</h2><p class="u-note" id="usS">Share it or use it in a post.</p><div class="u-share-dlg__btns"><button type="button" class="btn" data-share="native">Share&hellip;</button><button type="button" class="btn btn--ghost" data-share="tiktok">TikTok</button><button type="button" class="btn btn--ghost" data-share="instagram">Instagram</button><button type="button" class="btn btn--ghost" data-share="facebook">Facebook</button><button type="button" class="btn btn--ghost" data-share="copy">Copy link</button></div><p class="u-note" id="usMsg" role="status" aria-live="polite"></p><button class="btn btn--ghost" value="close">Close</button></form></dialog>`;
-const scripts = `<script src="/js/analytics.js?v=${V}" defer></script><script src="/js/amari-universe.js?v=${V}" defer></script><script src="/js/amari-spotify.js?v=${V}" defer></script><script src="/js/amari-universe-player.js?v=${V}" defer></script>`;
+const scripts = `<script src="/js/analytics.js?v=${V}" defer></script><script src="/js/amari-universe.js?v=${V}" defer></script><script src="/js/amari-videos.js?v=${V}" defer></script><script src="/js/amari-spotify.js?v=${V}" defer></script><script src="/js/amari-universe-player.js?v=${V}" defer></script>`;
 const footer = `<footer class="footer"><div class="wrap footer__in"><div>Amari Inniss · Trinidad &amp; Tobago · © 2026 Boss Entertainment TT / ReggaeAI</div></div></footer>`;
 
 function page({ path, title, desc, body, ld, studioImage }) {
@@ -141,6 +141,21 @@ for (const r of cat.realms) {
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${r.name} | Amari Inniss`, url: `https://ftnplatform.org/amari-inniss/worlds/${r.id}/`, isPartOf: 'https://ftnplatform.org/amari-inniss/' }
   });
 }
+const vids = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/videos.json'), 'utf8'));
+const songName = (id) => { const t = cat.tracks.find((x) => x.id === id) || (cat.featured || []).find((x) => x.id === id); return t ? t.title : ''; };
+const ytWatch = (v) => `https://www.youtube.com/watch?v=${v.id}`;
+const vidCard = (v, o = {}) => {
+  const short = v.kind === 'short';
+  const title = v.title || (short ? `${songName(v.song) || 'Amari Inniss'} (Short)` : songName(v.song));
+  const url = short ? `https://www.youtube.com/shorts/${v.id}` : ytWatch(v);
+  return `<article class="vid${short ? ' vid--short' : ''}"${o.song ? ` id="song-${o.song}" data-song="${o.song}"` : ''}>
+<button type="button" class="vid__play" data-yt="${v.id}" data-short="${short ? 1 : 0}" aria-label="Play: ${esc(title)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="vid__icon" aria-hidden="true"></span></button>
+<div class="vid__meta"><h3>${esc(title)}</h3>${v.credit ? `<p class="u-meta">Posted by ${esc(v.credit)}</p>` : ''}${v.len ? `<p class="u-meta">${v.len}</p>` : ''}
+<a class="vid__yt" href="${url}" rel="noopener" data-event="video_open">Watch on YouTube</a></div></article>`;
+};
+const vMain = vids.videos, vJa = vids.japan, vShort = vids.shorts.map((x) => ({ ...x, kind: 'short' }));
+const vFeatured = vids.featured.map((id) => vMain.find((v) => v.id === id));
+const vShared = vids.shared;
 // Track pages: permanent URLs, independent of which recording is current
 for (const t of cat.tracks) {
   const r = rec(t);
@@ -148,7 +163,7 @@ for (const t of cat.tracks) {
     body: `<header class="u-hero wrap"><p class="kicker">${esc(t.genre)}</p><h1>${esc(t.title)}</h1><p class="lede">${esc(t.intro)}</p><p class="u-meta">Track ${t.number} of ${cat.tracks.length} on my debut album, ${esc(album.title)}</p>${badge(t.status)}</header>
 <section class="wrap u-section"><div class="u-grid u-grid--one">${trackCard(t)}</div>
 <p class="u-meta">My world: ${t.realms.map((id) => `<a href="/amari-inniss/worlds/${id}/">${esc(realm(id).name)}</a>`).join(', ')}</p>
-<p class="actions"><a class="btn btn--ghost" href="/amari-inniss/music/">All my music</a></p></section>`,
+<p class="actions">${[...vMain, ...vShared].some((v) => v.song === t.id) ? `<a class="btn" href="/amari-inniss/videos/#song-${t.id}">Watch Video</a>` : ''}<a class="btn btn--ghost" href="/amari-inniss/music/">All my music</a></p></section>`,
     ld: { '@context': 'https://schema.org', '@type': 'MusicRecording', name: t.title, genre: t.genre, byArtist: { '@type': 'MusicGroup', name: 'Amari Inniss' }, inAlbum: { '@type': 'MusicAlbum', name: album.title }, duration: `PT${Math.floor(r.durationSec / 60)}M${Math.round(r.durationSec % 60)}S`, url: `https://ftnplatform.org/amari-inniss/music/${t.id}/` } });
 }
 // Worlds index
@@ -167,12 +182,26 @@ ${marqueeFire()}
 ${['soca-carnival', 'reggae-soul', 'country', 'urban', 'christmas', 'new-year'].map((id) => { const l = (id === 'reggae-soul' ? studio.filter((t) => t.realm === id) : studioOf(id)); return l.length ? `<h3 class="u-sub"><a href="/amari-inniss/worlds/${id}/">${esc(realm(id).name)}</a></h3><div class="u-grid">${l.map((t) => prevCard(t, studio.indexOf(t))).join('')}</div>` : ''; }).join('')}</section>`,
   ld: { '@context': 'https://schema.org', '@type': 'MusicAlbum', name: album.title, byArtist: { '@type': 'MusicGroup', name: 'Amari Inniss' }, datePublished: album.released, numTracks: cat.tracks.length,
     identifier: { '@type': 'PropertyValue', propertyID: 'UPC', value: album.upc }, track: cat.tracks.map((t) => ({ '@type': 'MusicRecording', name: t.title, genre: t.genre })) } });
-// Videos
-page({ path: '/amari-inniss/videos/', title: 'My Videos | Amari Inniss', desc: 'Watch me on YouTube and follow me on Instagram and TikTok.',
-  body: `<header class="u-hero wrap u-page-art u-page-art--gallery"><p class="kicker">Watch</p><h1>My Videos</h1><p class="lede">My videos and short clips live on my official channels. Come find me there.</p></header>
-<section class="wrap u-section"><p class="actions"><a class="btn" href="${cat.artist.social.youtube}" rel="noopener" data-event="video_open">YouTube</a>
-<a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a></p>
-<p class="u-note">I'll add individual videos here once each one has been checked.</p></section>` });
+// Videos: verified YouTube inventory (assets/amari-inniss/videos.json). No IDs are invented; every ID was confirmed via YouTube oEmbed.
+const vSection = (id, h, lede, items, extra = '') => `<section class="wrap u-section vid-sec" id="${id}" aria-labelledby="${id}-h"><h2 class="u-sub" id="${id}-h">${h}</h2>${lede ? `<p class="u-note">${lede}</p>` : ''}<div class="vid-grid${extra}">${items}</div></section>`;
+const songAnchors = new Set();
+const withSong = (v) => { if (v.song && !songAnchors.has(v.song)) { songAnchors.add(v.song); return vidCard(v, { song: v.song }); } return vidCard(v); };
+const musicVideos = vMain.filter((v) => v.kind === 'video');
+const visualizers = [...vMain.filter((v) => v.kind === 'visualizer'), ...vShared];
+page({ path: '/amari-inniss/videos/', title: 'My Videos | Amari Inniss', desc: 'Watch my music videos, visualizers and Shorts, including my Japanese channel. Click to play right here.',
+  body: `<header class="u-hero wrap u-page-art u-page-art--gallery"><p class="kicker">Watch</p><h1>My Videos</h1><p class="lede">Music videos, visualizers and Shorts, all from my official channels. Click any video to play it here.</p>
+<p class="actions"><a class="btn" href="${vids.channels.main.url}?sub_confirmation=1" rel="noopener" data-event="follow_click" data-destination="youtube">Subscribe on YouTube</a><a class="btn btn--ghost" href="${vids.channels.ja.url}" rel="noopener">My Japanese channel</a></p>
+<nav class="vid-jump" aria-label="Video sections"><a href="#featured">Featured</a><a href="#latest">Latest</a><a href="#music-videos">Music Videos</a><a href="#visualizers">Visualizers</a><a href="#shorts">Shorts</a><a href="#japanese">Japanese</a></nav></header>
+<section class="wrap u-section vid-sec" id="featured" aria-labelledby="featured-h"><h2 class="u-sub" id="featured-h">Featured</h2><div class="vid-grid vid-grid--hero">${vFeatured.map((v) => vidCard(v)).join('')}</div></section>
+${vSection('latest', 'Latest', 'The newest uploads on my main channel.', vMain.slice(0, 4).map((v) => vidCard(v)).join(''))}
+${vSection('music-videos', 'Music Videos', 'Full-length videos for the songs.', musicVideos.map(withSong).join(''))}
+${vSection('visualizers', 'Visualizers', '', visualizers.map(withSong).join(''))}
+<section class="wrap u-section vid-sec" id="shorts" aria-labelledby="shorts-h"><h2 class="u-sub" id="shorts-h">Shorts</h2><p class="u-note">${vShort.length} Shorts. Quick looks at the songs and the dances.</p>
+<div class="vid-grid vid-grid--shorts" id="shortsGrid">${vShort.map((v, i) => vidCard(v).replace('class="vid vid--short"', `class="vid vid--short${i >= 12 ? ' is-extra' : ''}"`)).join('')}</div>
+<p class="actions"><button type="button" class="btn btn--ghost" id="shortsMore" aria-expanded="false" aria-controls="shortsGrid">Show all ${vShort.length} Shorts</button><a class="btn btn--ghost" href="${vids.channels.main.url}/shorts" rel="noopener">All Shorts on YouTube</a></p></section>
+${vSection('japanese', 'Japanese channel | 日本語チャンネル', 'My Japanese channel shares these songs with Japanese titles. Some are Japanese versions; others are the English originals.', vJa.map((v) => vidCard(v)).join(''))}
+<section class="wrap u-section"><p class="actions"><a class="btn" href="${vids.channels.main.url}" rel="noopener" data-event="video_open">My YouTube channel</a><a class="btn btn--ghost" href="${vids.channels.ja.url}" rel="noopener">日本語チャンネル</a><a class="btn btn--ghost" href="${cat.artist.social.instagram}" rel="noopener">Instagram</a><a class="btn btn--ghost" href="${cat.artist.social.tiktok}" rel="noopener">TikTok</a></p></section>`,
+  ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'My Videos | Amari Inniss', url: 'https://ftnplatform.org/amari-inniss/videos/', hasPart: [...vFeatured, ...musicVideos, ...vJa].map((v) => ({ '@type': 'VideoObject', name: v.title, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, url: ytWatch(v) })) } });
 // About
 page({ path: '/amari-inniss/about/', title: 'About Me | Amari Inniss', desc: "I'm Amari Inniss from Trinidad & Tobago. Get to know me, find my official channels and reach my team.",
   body: `<header class="u-hero wrap u-page-art u-page-art--about"><p class="kicker">About me</p><h1>About Me</h1><p class="lede">I'm Amari Inniss. Trinidad and Tobago is at the heart of everything we create, but my music has no borders. Soca, reggae, Carnival, Hip Hop and whatever else moves me, from the fete to the road and beyond. Six worlds. One gyal. (She/her.)</p></header>
