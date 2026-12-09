@@ -1,0 +1,220 @@
+/* Amari recording rooms: one shared theme system. Each room sets a few variables on body[data-room]
+   and every surface (page, headings, dividers, cards, song notes, buttons, player) reads them.
+   Fonts are self-hosted OFL files in /assets/fonts/amari/ (see LICENSE-*.txt). Decoration is CSS only: no extra requests. */
+@font-face { font-family: "Bebas Neue"; font-weight: 400; font-display: swap; src: url("/assets/fonts/amari/bebas-neue-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 700; font-display: swap; src: url("/assets/fonts/amari/playfair-display-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("/assets/fonts/amari/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap; src: url("/assets/fonts/amari/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel Decorative"; font-weight: 700; font-display: swap; src: url("/assets/fonts/amari/cinzel-decorative-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 500; font-display: swap; src: url("/assets/fonts/amari/cinzel-latin-500-normal.woff2") format("woff2"); }
+
+/* ---------- Room variables ---------- */
+body[data-room] {
+  --t-accent: #efd3a4; --t-accent2: #b98c4a; --t-ink: #100d0b; --t-panel: #1a1410; --t-panel2: #241a13; --t-line: #5b4630;
+  --t-text: #f6ecdf; --t-note-bg: #1d1611; --t-note-ink: #f1e6d6; --t-glow: #efd3a466;
+  --t-display: Georgia, serif; --t-tr: none; --t-ls: 0; --t-hw: 700;
+  --t-page: var(--t-ink);
+  background: var(--t-page);
+}
+body[data-room="soca-carnival"] {
+  --t-accent: #ff4b3a; --t-accent2: #d7b24f; --t-ink: #0d0708; --t-panel: #1c0b0e; --t-panel2: #2b0f14; --t-line: #7a2230;
+  --t-note-bg: #1c0b0e; --t-glow: #ff2f7a77;
+  --t-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif; --t-tr: uppercase; --t-ls: .035em; --t-hw: 400;
+  --t-page: radial-gradient(900px 420px at 88% 0, #ff2f7a22, transparent 70%), repeating-linear-gradient(115deg, #ffffff07 0 2px, transparent 2px 22px), #0d0708;
+}
+body[data-room="reggae-soul"] {
+  --t-accent: #e5b04b; --t-accent2: #2f7a4a; --t-ink: #0e0f09; --t-panel: #191708; --t-panel2: #241d0d; --t-line: #6a5424;
+  --t-note-bg: #1a1607; --t-glow: #f2a93b66;
+  --t-display: "Playfair Display", Georgia, serif; --t-hw: 700;
+  --t-page: radial-gradient(800px 360px at 10% 0, #2f7a4a24, transparent 70%), repeating-linear-gradient(90deg, #ffffff05 0 1px, transparent 1px 9px, #00000018 9px 10px), #0e0f09;
+}
+body[data-room="urban"] {
+  --t-accent: #8f86ff; --t-accent2: #3fa7ff; --t-ink: #08090f; --t-panel: #12141f; --t-panel2: #1a1d2d; --t-line: #343a63;
+  --t-note-bg: #10121c; --t-glow: #6a63ff77;
+  --t-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --t-ls: -.01em; --t-hw: 700;
+  --t-page: radial-gradient(900px 400px at 85% 0, #3fa7ff1c, transparent 70%), linear-gradient(180deg, #0c0e18, #08090f 60%);
+}
+body[data-room="country"] {
+  --t-accent: #d9a05b; --t-accent2: #b8864b; --t-ink: #130d08; --t-panel: #1f140c; --t-panel2: #2b1c10; --t-line: #6b4a2b;
+  --t-note-bg: #f1e4cc; --t-note-ink: #3a2615; --t-glow: #d9a05b66;
+  --t-display: "Cormorant Garamond", Georgia, serif; --t-hw: 600;
+  --t-page: radial-gradient(800px 380px at 12% 0, #7a4a2330, transparent 70%), repeating-linear-gradient(0deg, #ffffff04 0 2px, transparent 2px 7px), #130d08;
+}
+body[data-room="christmas"] {
+  --t-accent: #e6cd8f; --t-accent2: #9b1f3a; --t-ink: #0b130e; --t-panel: #12261a; --t-panel2: #1b3324; --t-line: #7a6a3c;
+  --t-note-bg: #f6efe0; --t-note-ink: #2a1a1c; --t-glow: #e6cd8f66;
+  --t-display: "Cinzel Decorative", "Cinzel", Georgia, serif; --t-hw: 700; --t-ls: .01em;
+  --t-page: radial-gradient(800px 340px at 50% 0, #9b1f3a30, transparent 70%), radial-gradient(900px 500px at 100% 100%, #1f4a3022, transparent 70%), #0b130e;
+}
+body[data-room="new-year"] {
+  --t-accent: #dcc79b; --t-accent2: #c3ccdd; --t-ink: #070a14; --t-panel: #0f1428; --t-panel2: #161d3a; --t-line: #4a5278;
+  --t-note-bg: #0e1326; --t-glow: #dcc79b66;
+  --t-display: "Cinzel", Georgia, serif; --t-ls: .09em; --t-hw: 500;
+  --t-page: radial-gradient(1px 1px at 18% 12%, #fff9, transparent), radial-gradient(1px 1px at 72% 26%, #fff8, transparent), radial-gradient(1.5px 1.5px at 44% 8%, #dcc79bcc, transparent), radial-gradient(1px 1px at 88% 60%, #fff7, transparent), radial-gradient(900px 400px at 50% 0, #1d275666, transparent 70%), #070a14;
+}
+/* Japanese keeps proper CJK faces and no forced capitals or tracking. */
+body[data-room]:lang(ja), :lang(ja) body[data-room] { --t-tr: none; --t-ls: 0; }
+:lang(ja) body[data-room="soca-carnival"], :lang(ja) body[data-room="urban"], :lang(ja) body[data-room="urban"] { --t-display: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; --t-hw: 800; }
+:lang(ja) body[data-room="reggae-soul"], :lang(ja) body[data-room="country"], :lang(ja) body[data-room="christmas"], :lang(ja) body[data-room="new-year"] { --t-display: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif; --t-hw: 700; }
+html:lang(ja) body[data-room] { --t-tr: none; --t-ls: 0; }
+html:lang(ja) body[data-room="soca-carnival"], html:lang(ja) body[data-room="urban"] { --t-display: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; --t-hw: 800; }
+html:lang(ja) body[data-room="reggae-soul"], html:lang(ja) body[data-room="country"], html:lang(ja) body[data-room="christmas"], html:lang(ja) body[data-room="new-year"] { --t-display: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif; --t-hw: 700; }
+
+/* ---------- Room surface: palette follows the body variables ---------- */
+body[data-room] .u-studio-room {
+  --room-accent: var(--t-accent); --room-ink: var(--t-ink); --room-light: var(--t-panel2);
+  background: transparent; color: var(--t-text);
+}
+body[data-room] .nav { background: color-mix(in srgb, var(--t-ink), #000 25%); border-color: var(--t-line); }
+body[data-room] .footer { background: color-mix(in srgb, var(--t-ink), #000 30%); border-top: 1px solid var(--t-line); }
+body[data-room] .u-studio-room h1, body[data-room] .u-studio-room h2, body[data-room] .u-studio-room h3, body[data-room] .u-studio-room .kicker {
+  font-family: var(--t-display); font-weight: var(--t-hw); text-transform: var(--t-tr); letter-spacing: var(--t-ls);
+}
+body[data-room] .u-studio-room .kicker { color: var(--t-accent); font-weight: 400; letter-spacing: calc(var(--t-ls) + .18em); font-size: .86rem; }
+body[data-room] .u-studio-room h2 { color: var(--t-accent); font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.1; margin: 0 0 1rem; }
+body[data-room] .u-studio-room h3 a { color: inherit; text-decoration: none; }
+body[data-room] .u-studio-room h3 a:hover { text-decoration: underline; text-decoration-color: var(--t-accent); text-underline-offset: .2em; }
+body[data-room="soca-carnival"] .u-studio-room h1 { font-size: clamp(3.2rem, 8vw, 7rem); line-height: .92; }
+body[data-room="soca-carnival"] .u-studio-room h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+body[data-room="christmas"] .u-studio-room h1 { font-size: clamp(2.1rem, 5.2vw, 4.6rem); line-height: 1.05; }
+body[data-room="new-year"] .u-studio-room h1 { font-size: clamp(2.1rem, 5.2vw, 4.6rem); line-height: 1.1; }
+body[data-room] .u-studio-room :lang(ja), :lang(ja) body[data-room] .u-studio-room h1, :lang(ja) body[data-room] .u-studio-room h2, :lang(ja) body[data-room] .u-studio-room h3 { letter-spacing: 0; }
+/* Body copy stays one readable face in every room. */
+body[data-room] .u-studio-room p, body[data-room] .u-studio-room li { font-family: Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; }
+body[data-room="urban"] .u-studio-room p, body[data-room="urban"] .u-studio-room li, body[data-room="soca-carnival"] .u-studio-room p { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif; }
+
+/* ---------- Layout: the face is never covered. Desktop overlaps only the foot of the image; narrow screens put the heading under it. ---------- */
+body[data-room] .nav { position: relative; inset: auto; }
+body[data-room] .u-studio-room__hero { display: block; min-height: 0; overflow: visible; border-bottom: 0; isolation: auto; background: transparent; }
+body[data-room] .u-studio-room__hero::after { display: none; }
+body[data-room] .u-studio-room__hero picture { display: block; }
+body[data-room] .u-studio-room__hero img {
+  position: static; z-index: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: min(78vh, 52rem);
+  object-fit: cover; object-position: var(--fx, 50%) var(--fy, 30%);
+  border-bottom: 2px solid var(--t-accent);
+}
+body[data-room] .u-studio-room__hero-copy {
+  position: relative; z-index: 2; padding-block: 1.6rem 2.4rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--t-ink), transparent 0), var(--t-ink));
+}
+body[data-room] .u-studio-room__hero h1 { max-width: 16ch; color: #fff8ec; text-shadow: none; margin: .1em 0 .2em; }
+body[data-room] .u-studio-room__hero .lede { color: var(--t-text); text-shadow: none; max-width: 52ch; }
+@media (min-width: 1100px) {
+  body[data-room] .u-studio-room__hero-copy {
+    margin-top: calc(-1 * clamp(4.5rem, 8vw, 7.5rem)); padding-top: clamp(1.6rem, 3vw, 2.6rem);
+    background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--t-ink), transparent 18%) 12%, var(--t-ink) 34%);
+  }
+  body[data-room] .u-studio-room__hero img { border-bottom: 0; }
+}
+@media (max-width: 700px) {
+  body[data-room] .u-studio-room__hero img { aspect-ratio: 3 / 4; max-height: 74vh; }
+  body[data-room] .u-studio-room__hero-copy { padding-block: 1.3rem 1.8rem; }
+}
+body[data-room] .u-studio-room__content { padding-block: clamp(1.6rem, 4vw, 3.5rem); }
+
+/* Secondary image: one framed scene in "From my studio". */
+.u-studio-room__scene { margin: 0 0 1.4rem; padding: .55rem; background: var(--t-panel); border: 1px solid var(--t-line); border-radius: .5rem; box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-accent), transparent 72%), 0 18px 40px #0008; }
+.u-studio-room__scene img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .3rem; }
+body[data-room="country"] .u-studio-room__scene { padding: .9rem .9rem 1.4rem; background: #f1e4cc; border-color: #b08a55; border-radius: .15rem; transform: rotate(-.4deg); box-shadow: 0 14px 30px #0009; }
+body[data-room="christmas"] .u-studio-room__scene { border: 3px double var(--t-accent); }
+body[data-room="new-year"] .u-studio-room__scene { border-color: var(--t-accent); background: linear-gradient(135deg, #1b2347, #0b1022); }
+body[data-room="soca-carnival"] .u-studio-room__scene { border-color: var(--t-accent); box-shadow: 8px 8px 0 #ff2f7a55, 0 18px 40px #0008; }
+body[data-room="reggae-soul"] .u-studio-room__scene { border: 3px solid #4b3517; background: #2a1d0e; box-shadow: inset 0 0 0 1px var(--t-accent), 0 18px 40px #0008; }
+body[data-room="urban"] .u-studio-room__scene { border-color: #4b53a0; box-shadow: 0 0 36px #6a63ff33, 0 18px 40px #0008; }
+
+/* ---------- Dividers between sections: a themed ornament, restrained ---------- */
+.u-orn { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: clamp(1.6rem, 4vw, 3rem) 0; color: var(--t-accent); }
+.u-orn i { flex: 1; height: 1px; max-width: 18rem; background: linear-gradient(90deg, transparent, currentColor); opacity: .7; }
+.u-orn i:last-child { background: linear-gradient(270deg, transparent, currentColor); }
+.u-orn b { width: 1.5rem; height: 1.5rem; flex: none; background: currentColor; transform: rotate(45deg) scale(.6); }
+body[data-room="soca-carnival"] .u-orn b { transform: none; border-radius: 50%; background: radial-gradient(circle, #ff2f7a 0 18%, transparent 20% 30%, var(--t-accent) 32% 40%, transparent 42% 52%, #d7b24f 54% 62%, transparent 64%); width: 2.4rem; height: 2.4rem; }
+body[data-room="reggae-soul"] .u-orn b { transform: none; border-radius: 50%; width: 2.2rem; height: 2.2rem; background: radial-gradient(circle, var(--t-accent) 0 22%, #14100a 24% 34%, #2a2214 35% 37%, #14100a 38% 52%, #2a2214 53% 55%, #14100a 56% 70%, #2a2214 71% 72%, transparent 73%); }
+body[data-room="urban"] .u-orn b { transform: none; width: 5.2rem; height: 1.6rem; background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px); clip-path: polygon(0 45%, 8% 30%, 16% 60%, 24% 15%, 34% 75%, 44% 0, 54% 100%, 64% 25%, 74% 70%, 84% 35%, 92% 55%, 100% 45%, 100% 55%, 92% 70%, 84% 90%, 74% 85%, 64% 100%, 54% 100%, 44% 100%, 34% 85%, 24% 100%, 16% 85%, 8% 75%, 0 55%); background-color: transparent; }
+body[data-room="country"] .u-orn i { height: 0; border-top: 2px dashed var(--t-accent2); background: none; opacity: .8; }
+body[data-room="country"] .u-orn b { transform: none; border-radius: 50%; width: .9rem; height: .9rem; background: radial-gradient(circle at 35% 30%, #f3d9a1, #b8864b 60%, #6b4a2b); }
+body[data-room="christmas"] .u-orn i { background: linear-gradient(90deg, transparent, #2f7a4a, var(--t-accent)); height: 3px; border-radius: 2px; }
+body[data-room="christmas"] .u-orn i:last-child { background: linear-gradient(270deg, transparent, #2f7a4a, var(--t-accent)); }
+body[data-room="christmas"] .u-orn b { transform: none; border-radius: 50%; width: 2rem; height: 2rem; background: radial-gradient(circle, #e6cd8f 0 14%, transparent 16%), conic-gradient(from 0deg, #b0243f 0 12.5%, #7d1329 12.5% 25%, #b0243f 25% 37.5%, #7d1329 37.5% 50%, #b0243f 50% 62.5%, #7d1329 62.5% 75%, #b0243f 75% 87.5%, #7d1329 87.5%); clip-path: polygon(50% 0, 62% 30%, 94% 20%, 72% 46%, 100% 62%, 66% 66%, 70% 100%, 50% 76%, 30% 100%, 34% 66%, 0 62%, 28% 46%, 6% 20%, 38% 30%); }
+body[data-room="new-year"] .u-orn i { background: linear-gradient(90deg, transparent, #c3ccdd); height: 1px; }
+body[data-room="new-year"] .u-orn i:last-child { background: linear-gradient(270deg, transparent, #c3ccdd); }
+body[data-room="new-year"] .u-orn b { transform: none; width: 1.6rem; height: 1.6rem; background: radial-gradient(circle, #fff 0 10%, var(--t-accent) 12%, transparent 60%); clip-path: polygon(50% 0, 58% 38%, 100% 50%, 58% 62%, 50% 100%, 42% 62%, 0 50%, 42% 38%); }
+
+/* ---------- Feature, track cards, song notes ---------- */
+body[data-room] .u-studio-room__feature { background: linear-gradient(130deg, var(--t-panel2), var(--t-ink) 88%); border-color: var(--t-line); box-shadow: 0 16px 40px #0007; }
+body[data-room] .u-studio-room__feature h3 { color: #fff8eb; }
+body[data-room] .u-studio-room .u-track { background: linear-gradient(160deg, var(--t-panel2), var(--t-panel)); border: 1px solid var(--t-line); border-radius: .5rem; position: relative; transition: border-color .2s, box-shadow .2s, transform .2s; }
+body[data-room] .u-studio-room .u-track:hover { border-color: var(--t-accent); box-shadow: 0 0 0 1px var(--t-accent), 0 10px 28px var(--t-glow); transform: translateY(-1px); }
+body[data-room] .u-studio-room .u-track img { border: 2px solid color-mix(in srgb, var(--t-accent), transparent 55%); box-shadow: 0 6px 16px #0009; }
+body[data-room] .u-studio-room .u-track h3 { color: #fff4e2; font-size: 1.35rem; margin: 0 0 .15rem; }
+body[data-room] .u-studio-room .u-meta { color: color-mix(in srgb, var(--t-accent), #fff 35%); }
+/* Active track: lit edge and a small level meter beside the title. */
+body[data-room] .u-track:has(.u-play[aria-pressed="true"]) { border-color: var(--t-accent); box-shadow: 0 0 0 1px var(--t-accent), 0 0 30px var(--t-glow); }
+body[data-room] .u-track:has(.u-play[aria-pressed="true"]) h3::after { content: ""; display: inline-block; width: 1.1rem; height: .9rem; margin-left: .55rem; vertical-align: baseline; background: linear-gradient(90deg, var(--t-accent) 0 20%, transparent 20% 40%, var(--t-accent) 40% 60%, transparent 60% 80%, var(--t-accent) 80%); clip-path: polygon(0 60%, 20% 60%, 20% 20%, 40% 20%, 40% 100%, 60% 100%, 60% 0, 80% 0, 80% 70%, 100% 70%, 100% 100%, 0 100%); animation: u-eq 1s steps(5) infinite; }
+@keyframes u-eq { 50% { transform: scaleY(.6); transform-origin: bottom; } }
+/* Song notes: each room has its own paper. */
+body[data-room] .u-studio-room .u-intro { font-style: italic; font-size: 1rem; line-height: 1.6; color: var(--t-note-ink); background: var(--t-note-bg); border-left: 3px solid var(--t-accent); padding: .65rem .85rem; margin: .5rem 0 .8rem; border-radius: 0 .35rem .35rem 0; }
+body[data-room="soca-carnival"] .u-studio-room .u-intro { font-style: normal; font-weight: 600; border-left-width: 6px; background: linear-gradient(90deg, #ff2f7a22, transparent), var(--t-note-bg); }
+body[data-room="reggae-soul"] .u-studio-room .u-intro { font-family: "Playfair Display", Georgia, serif; font-weight: 400; background: repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 6px), var(--t-note-bg); border-left-color: var(--t-accent2); }
+body[data-room="reggae-soul"] .u-studio-room .u-intro::before { content: "LINER NOTES"; display: block; font: 700 .64rem/1 system-ui, sans-serif; letter-spacing: .22em; color: var(--t-accent); margin-bottom: .35rem; }
+body[data-room="urban"] .u-studio-room .u-intro { font-style: normal; font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; border-left: 0; border-top: 2px solid var(--t-accent); border-radius: 0; background: linear-gradient(180deg, #8f86ff14, transparent), var(--t-note-bg); }
+body[data-room="country"] .u-studio-room .u-intro { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.14rem; font-style: normal; font-weight: 600; background: repeating-linear-gradient(0deg, transparent 0 1.5rem, #b08a5544 1.5rem calc(1.5rem + 1px)), var(--t-note-bg); border: 1px solid #b08a55; border-left: 8px double #8a5f33; border-radius: .15rem; }
+body[data-room="christmas"] .u-studio-room .u-intro { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.12rem; font-style: normal; font-weight: 600; text-align: center; border: 1px solid var(--t-accent); border-left-width: 1px; border-radius: .3rem; outline: 1px solid color-mix(in srgb, var(--t-accent), transparent 55%); outline-offset: 3px; }
+body[data-room="new-year"] .u-studio-room .u-intro { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.1rem; text-align: center; letter-spacing: .04em; border-left: 0; border-top: 1px solid var(--t-accent); border-bottom: 1px solid var(--t-accent); border-radius: 0; }
+:lang(ja) body[data-room] .u-studio-room .u-intro, body[data-room]:lang(ja) .u-studio-room .u-intro { font-family: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif; font-style: normal; font-weight: 500; letter-spacing: 0; line-height: 1.85; }
+html:lang(ja) body[data-room="reggae-soul"] .u-studio-room .u-intro::before { content: "ライナーノーツ"; letter-spacing: .1em; }
+body[data-room="country"] .u-studio-room .u-intro, body[data-room="christmas"] .u-studio-room .u-intro { color: var(--t-note-ink); }
+
+/* ---------- Buttons: lit on hover/focus, room coloured ---------- */
+body[data-room] .btn, body[data-room] .u-studio-room .btn { color: #120d09; background: linear-gradient(180deg, color-mix(in srgb, var(--t-accent), #fff 25%), var(--t-accent)); border: 1px solid var(--t-accent); transition: box-shadow .2s, transform .15s, background .2s; font-weight: 800; }
+body[data-room="urban"] .btn, body[data-room="urban"] .u-studio-room .btn { color: #0a0a14; }
+body[data-room="christmas"] .btn, body[data-room="christmas"] .u-studio-room .btn { color: #25100f; }
+body[data-room] .btn:hover, body[data-room] .btn:focus-visible { box-shadow: 0 0 0 1px var(--t-accent), 0 0 22px var(--t-glow); transform: translateY(-1px); background: color-mix(in srgb, var(--t-accent), #fff 30%); }
+body[data-room] .btn--ghost, body[data-room] .u-studio-room .btn--ghost { color: var(--t-text); background: color-mix(in srgb, var(--t-ink), transparent 25%); border: 1px solid var(--t-line); }
+body[data-room] .btn--ghost:hover, body[data-room] .btn--ghost:focus-visible { color: #fff; border-color: var(--t-accent); background: color-mix(in srgb, var(--t-panel2), transparent 10%); }
+body[data-room] .u-play[aria-pressed="true"] { background: #fff4de; color: #120d09; box-shadow: 0 0 0 2px var(--t-accent), 0 0 20px var(--t-glow); }
+body[data-room] .btn:focus-visible, body[data-room] a:focus-visible { outline: 3px solid var(--t-accent); outline-offset: 3px; }
+
+/* ---------- Player bar and progress ---------- */
+body[data-room] .u-player { background: linear-gradient(180deg, color-mix(in srgb, var(--t-panel2), #000 20%), color-mix(in srgb, var(--t-ink), #000 10%)); border-top: 2px solid var(--t-accent); box-shadow: 0 -10px 30px #000a; }
+body[data-room] .u-player button#upPlay { background: var(--t-accent); border-color: var(--t-accent); color: #120d09; }
+body[data-room] .u-player button { border-color: color-mix(in srgb, var(--t-accent), transparent 45%); transition: box-shadow .2s, border-color .2s; }
+body[data-room] .u-player button:hover:not(:disabled) { border-color: var(--t-accent); box-shadow: 0 0 14px var(--t-glow); }
+body[data-room] .u-player img { border: 1px solid var(--t-line); }
+body[data-room] .u-player__seek input[type="range"] { -webkit-appearance: none; appearance: none; height: 44px; background: transparent; accent-color: var(--t-accent); --p: 0%; }
+body[data-room] .u-player__seek input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--t-accent) var(--p), color-mix(in srgb, var(--t-accent), transparent 78%) var(--p)); }
+body[data-room] .u-player__seek input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--t-accent), transparent 78%); }
+body[data-room] .u-player__seek input[type="range"]::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--t-accent); }
+body[data-room] .u-player__seek input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -6px; border-radius: 50%; background: #fff4de; border: 3px solid var(--t-accent); box-shadow: 0 0 12px var(--t-glow); }
+body[data-room] .u-player__seek input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff4de; border: 3px solid var(--t-accent); }
+body[data-room="soca-carnival"] .u-player__seek input[type="range"]::-webkit-slider-runnable-track { background: repeating-linear-gradient(90deg, #ff2f7a 0 6px, transparent 6px 9px) 0 0 / var(--p) 100% no-repeat, color-mix(in srgb, var(--t-accent), transparent 78%); }
+
+/* ---------- Other worlds tiles: each world keeps its own light ---------- */
+body[data-room] .u-studio-room__other { border-top: 0; padding-top: 0; }
+body[data-room] .u-realm { border-color: var(--t-line); }
+body[data-room] .u-realm:hover, body[data-room] .u-realm:focus-visible { border-color: var(--t-accent); box-shadow: 0 0 0 1px var(--t-accent), 0 0 22px var(--t-glow); }
+
+/* ---------- Genre button illumination: world tiles everywhere ---------- */
+.u-realm { transition: box-shadow .25s, border-color .25s, transform .2s; }
+.u-realm--soca-carnival { --g: #ff4b3a; } .u-realm--reggae-soul { --g: #e5b04b; } .u-realm--urban { --g: #8f86ff; }
+.u-realm--country { --g: #d9a05b; } .u-realm--christmas { --g: #e6cd8f; } .u-realm--new-year { --g: #dcc79b; }
+.u-realm:hover, .u-realm:focus-visible { border-color: var(--g, var(--gold)); box-shadow: 0 0 0 1px var(--g, var(--gold)), 0 0 26px color-mix(in srgb, var(--g, #e3ba76), transparent 62%); transform: translateY(-2px); }
+
+/* ---------- Room entrance: a short fade, no snow, no looping scenery ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-room] .u-studio-room__hero img { animation: u-room-in .9s ease-out both; }
+  body[data-room] .u-studio-room__hero-copy > * { animation: u-room-rise .7s ease-out both; }
+  body[data-room] .u-studio-room__hero-copy > *:nth-child(2) { animation-delay: .08s; }
+  body[data-room] .u-studio-room__hero-copy > *:nth-child(3) { animation-delay: .16s; }
+  body[data-room] .u-studio-room__hero-copy > *:nth-child(4) { animation-delay: .24s; }
+}
+@keyframes u-room-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes u-room-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-room] .u-track:has(.u-play[aria-pressed="true"]) h3::after { animation: none; }
+  body[data-room] .btn, body[data-room] .u-track, .u-realm { transition: none; }
+  body[data-room] .btn:hover, body[data-room] .u-track:hover, .u-realm:hover { transform: none; }
+}
+
+/* Spotify dock frame follows the room (the embedded player itself is Spotify's). */
+body[data-room] .sp-dock { background: linear-gradient(180deg, color-mix(in srgb, var(--t-panel2), #000 20%), var(--t-ink)); border-top: 2px solid var(--t-accent); box-shadow: 0 -10px 30px #000a; }
+body[data-room] .sp-dock__x { color: var(--t-accent); border-color: var(--t-line); }
