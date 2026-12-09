@@ -646,6 +646,7 @@
     },
     {
       "id": "one-pocket-reggae",
+      "studioNote": "I’m keeping this one in a single pocket. Just bass, drums and room to breathe.",
       "title": "One-Pocket Reggae",
       "style": "Roots Reggae · Instrumental",
       "realm": "reggae-soul",
@@ -659,6 +660,7 @@
     },
     {
       "id": "market-woman",
+      "studioNote": "I’m working on a song about my grandmother at Central Market, counting change from a coffee tin and knowing everybody by name.",
       "title": "Market Woman",
       "style": "Afro-Soul",
       "realm": "reggae-soul",
@@ -673,6 +675,7 @@
     },
     {
       "id": "my-heart-wears-your-name",
+      "studioNote": "I’m putting this feeling to a slow bolero, for when you stop saying somebody’s name but still carry it with you.",
       "title": "My Heart Wears Your Name",
       "style": "Bolero / Latin Ballroom",
       "realm": "reggae-soul",
@@ -687,6 +690,7 @@
     },
     {
       "id": "black-cake-in-my-carry-on",
+      "studioNote": "I’m working on one for anybody who ever packed a little piece of home in their hand luggage. Mine is black cake.",
       "title": "Black Cake in My Carry-On",
       "style": "Afro-Caribbean Pop",
       "realm": "christmas",
@@ -701,6 +705,7 @@
     },
     {
       "id": "twenty-miles-past-the-turnoff",
+      "studioNote": "I’m writing this for the long drive when you miss your turn and decide to keep going anyway.",
       "title": "Twenty Miles Past the Turnoff",
       "style": "Red Dirt Country",
       "realm": "country",
@@ -714,6 +719,7 @@
     },
     {
       "id": "back-forty-waltz",
+      "studioNote": "I’m taking this waltz out past the house, where there’s enough quiet to hear the steps.",
       "title": "Back Forty Waltz",
       "style": "Country Waltz",
       "realm": "country",
@@ -728,6 +734,7 @@
     },
     {
       "id": "one-more-plate-on-sunday",
+      "studioNote": "I’m working on that Sunday feeling when you still set out a plate for somebody you wish was coming.",
       "title": "One More Plate on Sunday",
       "style": "Country Ballad",
       "realm": "country",
@@ -742,6 +749,7 @@
     },
     {
       "id": "dont-wave-like-were-fine",
+      "studioNote": "I’m writing about that little wave you give somebody in public when there’s plenty left to say in private.",
       "title": "Don't Wave Like We're Fine",
       "style": "Country-Soul",
       "realm": "country",
@@ -756,6 +764,7 @@
     },
     {
       "id": "trouble-dont-start-till-nine",
+      "studioNote": "I’m giving this one a two-step for the night that starts off innocent and gets interesting after nine.",
       "title": "Trouble Don't Start Till Nine",
       "style": "Country Swing / Two-Step",
       "realm": "country",
@@ -770,6 +779,7 @@
     },
     {
       "id": "yellow-in-the-window",
+      "studioNote": "I’m building this ballad around one little light in a window and the feeling that somebody still expects you home.",
       "title": "Yellow in the Window",
       "style": "Country Ballad",
       "realm": "country",
@@ -784,6 +794,7 @@
     },
     {
       "id": "text-the-girls",
+      "studioNote": "I’m making this one for the group chat that turns a quiet night into everybody getting dressed.",
       "title": "Text the Girls",
       "style": "Country-Pop",
       "realm": "country",
@@ -798,6 +809,7 @@
     },
     {
       "id": "fair-warning",
+      "studioNote": "I’m turning up the guitars on this one. It’s for that moment when you’ve said your piece and mean it.",
       "title": "Fair Warning",
       "style": "Country-Rock Crossover",
       "realm": "country",
@@ -812,6 +824,7 @@
     },
     {
       "id": "paid-in-full-minus-you",
+      "studioNote": "I’m working on a hard one about settling the bill and finally deciding who you’re done owing.",
       "title": "Paid in Full, Minus You",
       "style": "Hard Trap Rap",
       "realm": "urban",
@@ -826,6 +839,7 @@
     },
     {
       "id": "cheap-perfume",
+      "studioNote": "I’m putting a soft melody over a drill beat for the kind of night that stays on your clothes after you get home.",
       "title": "Cheap Perfume",
       "style": "R&B / Drill",
       "realm": "urban",
@@ -839,6 +853,7 @@
     },
     {
       "id": "the-other-side-of-your-pillow",
+      "studioNote": "I’m writing this one for the quiet side of the bed, when the person is gone and their place still feels taken.",
       "title": "The Other Side of Your Pillow",
       "style": "Contemporary R&B",
       "realm": "urban",
@@ -853,6 +868,7 @@
     },
     {
       "id": "call-me-when-the-rain-stops",
+      "studioNote": "I’m giving this one room to breathe. It’s about waiting until the noise settles before you try talking again.",
       "title": "Call Me When the Rain Stops",
       "style": "Alt-R&B / Neo-Soul",
       "realm": "urban",
@@ -867,6 +883,7 @@
     },
     {
       "id": "my-boo-rnb",
+      "studioNote": "I’m keeping this take soft. It’s the version for when I can say how I feel without trying to sound cool.",
       "title": "My Boo (R&B)",
       "style": "Contemporary R&B",
       "realm": "urban",
@@ -880,6 +897,7 @@
     },
     {
       "id": "my-boo-rap",
+      "studioNote": "I’m trying the same feeling as a freestyle. This time I’m saying it straight over the beat.",
       "title": "My Boo (Rap)",
       "style": "Freestyle Rap",
       "realm": "urban",
@@ -894,6 +912,7 @@
     },
     {
       "id": "this-trini-gyal",
+      "studioNote": "I’m mixing R&B, hip-hop and a little soca for the feeling of walking in somewhere and still sounding like home.",
       "title": "This Trini Gyal",
       "style": "R&B / Hip-Hop / Soca",
       "realm": "urban",
@@ -908,6 +927,7 @@
     },
     {
       "id": "trini-gyal-ready-for-you",
+      "studioNote": "I’m working on a flirty one for that moment when the looks have gone on long enough and somebody has to make a move.",
       "title": "Trini Gyal Ready For You",
       "style": "R&B-Rap with Soca-Reggae Accents",
       "realm": "urban",
@@ -922,6 +942,7 @@
     },
     {
       "id": "catch-me-outside",
+      "studioNote": "I’m making this one for the night you stop watching everybody else have a time and finally step out.",
       "title": "Catch Me Outside",
       "style": "R&B / Hip-Hop",
       "realm": "urban",
@@ -936,6 +957,7 @@
     },
     {
       "id": "what-a-girl-wants",
+      "studioNote": "I’m writing my own answer over a rap beat. I’ll tell you what I want myself.",
       "title": "What a Girl Wants",
       "style": "Hip-Hop / Rap",
       "realm": "urban",
@@ -950,6 +972,7 @@
     },
     {
       "id": "what-we-want-instrumental",
+      "studioNote": "I’m leaving the mic alone on this one. I want to see how much the beat can say on its own.",
       "title": "What We Want (Instrumental)",
       "style": "Hip-Hop Instrumental",
       "realm": "urban",
@@ -964,6 +987,7 @@
     },
     {
       "id": "main-character",
+      "studioNote": "I’m working on the kind of club beat that makes the walk from the door to the dance floor feel like your own scene.",
       "title": "Main Character",
       "style": "Cinematic Hip-Hop / Club Bounce",
       "realm": "urban",
@@ -978,6 +1002,7 @@
     },
     {
       "id": "1990-we-free",
+      "studioNote": "I’m building a power soca for the road, with a chorus the whole band can answer back.",
       "title": "1990 (We Free)",
       "style": "Hard Power Soca",
       "realm": "soca-carnival",
@@ -992,6 +1017,7 @@
     },
     {
       "id": "bat-in-yuh-crease",
+      "studioNote": "I’m playing with a little cricket talk in this soca. Keep your eye on the ball and your foot in the crease.",
       "title": "Bat in Yuh Crease",
       "style": "Trini Soca",
       "realm": "soca-carnival",
@@ -1006,6 +1032,7 @@
     },
     {
       "id": "christmas-by-granny",
+      "studioNote": "I’m putting the bustle of Christmas by Granny into this one, from the kitchen straight out to the gallery.",
       "title": "Christmas by Granny",
       "style": "Soca / Carnival Christmas",
       "realm": "christmas",
@@ -1020,6 +1047,7 @@
     },
     {
       "id": "sunshine-this-christmas",
+      "studioNote": "I’m working on a warm Christmas tune for the kind of December morning that could only feel like home.",
       "title": "Sunshine This Christmas",
       "style": "Caribbean Soul / Soca",
       "realm": "christmas",
@@ -1034,6 +1062,7 @@
     },
     {
       "id": "christmas-come-home",
+      "studioNote": "I’m writing a soca parang for the person everybody keeps asking about while they’re getting the house ready.",
       "title": "Christmas Come Home",
       "style": "Soca Parang",
       "realm": "christmas",
@@ -1048,6 +1077,7 @@
     },
     {
       "id": "1157-fresh-lyrics",
+      "studioNote": "I’m trying fresh words for those last three minutes of the year, when there’s still time to say what you came to say.",
       "title": "11:57 (Fresh Lyrics)",
       "style": "Trinidadian R&B / Caribbean Soul",
       "realm": "new-year",
@@ -1062,6 +1092,7 @@
     },
     {
       "id": "1157-ballad",
+      "studioNote": "I’m slowing the countdown down on this take, for when the room is loud and you only want one person to hear you.",
       "title": "11:57 (Ballad)",
       "style": "R&B Ballad / Reggae",
       "realm": "new-year",
@@ -1076,6 +1107,7 @@
     },
     {
       "id": "midnight-auld-lang-syne",
+      "studioNote": "I’m giving the old midnight singalong a groovy soca step, so we can remember the old year and still move into the new one.",
       "title": "00:00 (Auld Lang Syne)",
       "style": "Groovy Soca",
       "realm": "new-year",
@@ -1090,6 +1122,7 @@
     },
     {
       "id": "new-year-song",
+      "studioNote": "I’m making this for just after midnight, when the first round of hugs is done and somebody starts the dancing again.",
       "title": "New Year Song",
       "style": "Soca / Folk / Party",
       "realm": "new-year",
