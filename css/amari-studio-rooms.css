@@ -6,51 +6,65 @@
   color: #f8f0e5;
   background: radial-gradient(ellipse at 82% 32%, var(--room-light), transparent 38%), var(--room-ink);
 }
-.u-studio-room--soca-carnival { --room-accent: #ffb3a4; --room-light: #3d1117; --room-ink: #11080a; }
-.u-studio-room--reggae-soul { --room-accent: #e8c78b; --room-light: #23351f; --room-ink: #0b100c; }
-.u-studio-room--country { --room-accent: #f5cb90; --room-light: #453023; --room-ink: #130f0b; }
-.u-studio-room--urban { --room-accent: #a8ece8; --room-light: #183744; --room-ink: #0a0f14; }
-.u-studio-room--christmas { --room-accent: #ffe0a1; --room-light: #382c20; --room-ink: #100c0e; }
-.u-studio-room--new-year { --room-accent: #f6d795; --room-light: #252f59; --room-ink: #0b0d17; }
+/* Genre palettes: Soca red/black/white, Dub amber+gold+green, Urban violet+electric blue, Country timber+amber,
+   Christmas evergreen+burgundy+champagne, New Year midnight+silver+champagne. --room-focus is the image focal point. */
+.u-studio-room--soca-carnival { --room-accent: #ff5640; --room-light: #4a0f16; --room-ink: #0d0708; --room-focus: 50% 42%; }
+.u-studio-room--reggae-soul { --room-accent: #f1b64f; --room-light: #2c2a12; --room-ink: #0d100a; --room-focus: 50% 45%; }
+.u-studio-room--country { --room-accent: #eaa95c; --room-light: #4a3120; --room-ink: #140e09; --room-focus: 50% 45%; }
+.u-studio-room--urban { --room-accent: #a091ff; --room-light: #1a2150; --room-ink: #090a12; --room-focus: 50% 40%; }
+.u-studio-room--christmas { --room-accent: #e8cf94; --room-light: #1a3a29; --room-ink: #120a0c; --room-focus: 50% 50%; }
+.u-studio-room--new-year { --room-accent: #dcc9a3; --room-light: #1d2756; --room-ink: #070a14; --room-focus: 50% 45%; }
 .u-studio-room__hero {
   position: relative;
   display: grid;
   align-items: end;
   isolation: isolate;
   overflow: hidden;
-  min-height: clamp(26rem, 49vw, 40rem);
-  border-bottom: 1px solid color-mix(in srgb, var(--room-accent), transparent 68%);
+  min-height: clamp(27rem, 44vw, 38rem);
+  border-bottom: 2px solid color-mix(in srgb, var(--room-accent), transparent 45%);
   background: var(--room-ink);
 }
-.u-studio-room__hero > img, .u-studio-room__hero::after {
+.u-studio-room__hero picture { display: contents; }
+.u-studio-room__hero img, .u-studio-room__hero::after {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: -1;
 }
-.u-studio-room__hero > img { object-fit: cover; object-position: center 53%; }
+.u-studio-room__hero img { object-fit: cover; object-position: var(--room-focus); }
+/* Controlled scrims: a soft reading gradient behind the copy and a short fade into the page. The room stays visible. */
 .u-studio-room__hero::after {
   content: "";
-  background: linear-gradient(90deg, #08090bf0, #08090b99 39%, transparent 80%),
-              linear-gradient(0deg, var(--room-ink), transparent 52%);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--room-ink), transparent 18%) 0%, color-mix(in srgb, var(--room-ink), transparent 62%) 34%, transparent 58%),
+    linear-gradient(0deg, color-mix(in srgb, var(--room-ink), transparent 8%) 0%, transparent 26%);
 }
-.u-studio-room__hero-copy { padding-block: clamp(3.5rem, 8vw, 7.5rem) clamp(2.25rem, 5vw, 4rem); }
+/* The site nav is absolutely positioned over the hero: copy always clears it. */
+.u-studio-room__hero-copy { padding-block: clamp(6rem, 11vw, 9rem) clamp(2rem, 4.5vw, 3.5rem); }
 .u-studio-room__hero .kicker, .u-studio-room__feature .kicker { color: var(--room-accent); }
 .u-studio-room__hero h1 {
   margin: .18em 0 .24em;
-  max-width: 15ch;
-  font-size: clamp(3.4rem, 7.4vw, 7rem);
-  line-height: .94;
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 6.4vw, 5.8rem);
+  line-height: .98;
   color: #fff6e8;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  text-shadow: 0 2px 18px #0009;
 }
-.u-studio-room__hero .lede { max-width: 44ch; margin-bottom: 1.4rem; color: #f3e8db; }
+.u-studio-room__hero .lede { max-width: 42ch; margin-bottom: 1.25rem; color: #f6ecdf; text-shadow: 0 1px 12px #000a; text-wrap: pretty; }
+.u-studio-room__hero .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .u-studio-room .u-studio-room__action {
   color: #0c0a08;
   background: var(--room-accent);
   border-color: var(--room-accent);
 }
+.u-studio-room__hero .btn--ghost { background: color-mix(in srgb, var(--room-ink), transparent 35%); border-color: color-mix(in srgb, var(--room-accent), transparent 35%); }
+/* Japanese: break at phrase boundaries, never mid-word; headline keeps whole words and scales down. */
+.u-studio-room__hero :lang(ja), :lang(ja) .u-studio-room__hero { line-break: strict; word-break: auto-phrase; }
+:lang(ja) .u-studio-room__hero h1 { word-break: keep-all; max-width: 12em; font-size: clamp(2.1rem, 5.6vw, 4.8rem); line-height: 1.12; }
+:lang(ja) .u-studio-room__hero .lede { max-width: 30em; line-height: 1.75; }
 .u-studio-room__content { padding-block: clamp(2rem, 5vw, 4.5rem); }
 .u-studio-room__content > section + section { margin-top: clamp(1.8rem, 4vw, 3.5rem); }
 .u-studio-room__feature {
@@ -90,12 +104,19 @@
   border-color: color-mix(in srgb, var(--room-accent), transparent 78%);
 }
 .u-studio-room__other { padding-top: 1.8rem; border-top: 1px solid color-mix(in srgb, var(--room-accent), transparent 78%); }
-@media (max-width: 600px) {
-  .u-studio-room__hero { min-height: 29rem; }
+@media (max-width: 700px) {
+  .u-studio-room__hero { min-height: min(34rem, 128vw); }
   .u-studio-room__hero::after {
-    background: linear-gradient(0deg, var(--room-ink) 1%, #08090bda 44%, #08090b38 83%);
+    background:
+      linear-gradient(0deg, color-mix(in srgb, var(--room-ink), transparent 4%) 0%, color-mix(in srgb, var(--room-ink), transparent 22%) 34%, transparent 62%);
   }
-  .u-studio-room__hero h1 { font-size: clamp(2.65rem, 11vw, 4.2rem); }
+  .u-studio-room__hero-copy { padding-block: 7rem 1.75rem; }
+  .u-studio-room__hero h1 { font-size: clamp(2.2rem, 10.5vw, 3.6rem); }
+  :lang(ja) .u-studio-room__hero h1 { font-size: clamp(1.9rem, 8.6vw, 3rem); }
+  .u-studio-room__hero .lede { font-size: 1rem; }
   .u-studio-room__feature { grid-template-columns: 1fr; }
   .u-studio-room__feature img { min-height: 0; max-height: 27rem; aspect-ratio: 4 / 5; }
+}
+@media (max-width: 380px) {
+  .u-studio-room__hero .actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
 }

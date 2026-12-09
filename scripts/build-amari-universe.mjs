@@ -64,7 +64,7 @@ function page({ path, title, desc, body, ld, studioImage, landing }) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="stylesheet" href="/css/amari-inniss.css?v=20261004.7"><link rel="stylesheet" href="/css/amari-universe.css?v=${V}"><link rel="stylesheet" href="/css/amari-subscribe.css?v=${V}">
-<link rel="stylesheet" href="/css/amari-nocturne.css?v=1">${studioImage ? '\n<link rel="stylesheet" href="/css/amari-studio-rooms.css?v=1">' : ''}
+<link rel="stylesheet" href="/css/amari-nocturne.css?v=2">${studioImage ? '\n<link rel="stylesheet" href="/css/amari-studio-rooms.css?v=2">' : ''}
 </head><body class="u-page amari-nocturne"${landing ? ` data-landing="${landing}"` : ''}>
 ${nav}
 <main id="main" tabindex="-1">${body}</main>
@@ -85,7 +85,10 @@ const trackCard = (t) => { const r = rec(t); const art = t.art; const sp = t.spo
 <button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-spotify="${sp}" data-src="${r.file}" data-art="${art}" data-w="355" data-h="444" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">${sp ? `Play on Spotify<span class="sr-only">: ${esc(t.title)}</span>` : `Play ${esc(t.title)}`}</button>
 <p class="u-links"><button type="button" class="btn btn--ghost u-share" data-title="${esc(t.title)}" data-url="${t.spotify.url}">Use this song on social</button><a href="${t.spotify.url}" rel="noopener" data-event="streaming_link_click" data-track="${t.id}" data-destination="spotify">Hear me on Spotify</a></p></div></article>`; };
 
-const realmArt = (r) => `<img class="u-realm__art" src="${r.studioRoom.image}" width="1120" height="630" loading="lazy" decoding="async" alt="">`;
+// One canonical registry: studioRoom.art {desktop,mobile,thumb,og,alt} (content-hashed files made by scripts/ingest-amari-room-art.py).
+// Until a room has approved art, the legacy studioRoom.image is used for every slot.
+const roomArt = (r) => r.studioRoom.art || { thumb: { src: r.studioRoom.image, w: 1120, h: 630 }, desktop: { src: r.studioRoom.image, w: 1120, h: 630 }, mobile: null, og: { src: r.studioRoom.image }, alt: '' };
+const realmArt = (r) => { const a = roomArt(r).thumb; return `<img class="u-realm__art" src="${a.src}" width="${a.w}" height="${a.h}" loading="lazy" decoding="async" alt="">`; };
 const prevCard = (t, i) => `<article class="u-track u-track--preview" id="studio-${t.id}" data-moods="${t.moods.join(' ')}">
 <img src="${t.art}" width="355" height="444" loading="lazy" decoding="async" alt="${esc(t.id === 'fire-under-the-skin' ? 'Conceptual performance artwork for Fire Under the Skin' : 'Cover art for ' + t.title)}">
 <div><h3>${esc(t.title)}</h3><p class="u-meta">${esc(t.style)} · ${t.audio ? badge('preview') : badge('in-development')}</p>
@@ -95,13 +98,19 @@ const studioOf = (id) => studio.filter((t) => t.realm === id && t.id !== 'fire-u
 const realmCard = (r) => `<a class="u-realm u-realm--${r.status} u-realm--${r.id}" href="/amari-inniss/worlds/${r.id}/" data-event="realm_open">
 ${realmArt(r)}<span class="u-realm__name">${esc(r.name)}</span><span class="u-realm__tag">${esc(r.tag)}</span>${badge(r.status)}</a>`;
 
+function heroPicture(r) {
+  const a = roomArt(r), d = a.desktop, m = a.mobile, alt = esc(a.alt || '');
+  const img = `<img src="${d.src}" width="${d.w}" height="${d.h}" fetchpriority="high" decoding="async" alt="${alt}">`;
+  return m ? `<picture><source media="(max-width: 700px)" srcset="${m.src}" width="${m.w}" height="${m.h}">${img}</picture>` : img;
+}
+
 // Realm pages
 function renderStudioRoom(r, released, inStudio, featured) {
   const label = r.studioRoom.label;
   const remaining = inStudio.filter((t) => t !== featured);
   return `<div class="u-studio-room u-studio-room--${r.id}">
 <header class="u-studio-room__hero">
-<img src="${r.studioRoom.image}" width="1120" height="630" fetchpriority="high" decoding="async" alt="">
+${heroPicture(r)}
 <div class="wrap u-studio-room__hero-copy">
 <p class="kicker">${esc(label)}</p>
 <h1>${esc(r.name)}</h1><p class="lede">${esc(r.voice)}</p>
@@ -142,7 +151,7 @@ for (const r of cat.realms) {
     title: `${r.name} | Amari Inniss`,
     desc: r.voice,
     body: renderStudioRoom(r, released, inStudio, featured),
-    studioImage: r.studioRoom.image,
+    studioImage: roomArt(r).og.src,
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${r.name} | Amari Inniss`, url: `https://ftnplatform.org/amari-inniss/worlds/${r.id}/`, isPartOf: 'https://ftnplatform.org/amari-inniss/' }
   });
 }
