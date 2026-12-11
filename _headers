@@ -16,6 +16,9 @@
 /manifest.webmanifest
   Cache-Control: no-cache
 
+/sando/connect/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 # Preserve the Amari HTML as committed, including public contact links.
 /amari-inniss/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
