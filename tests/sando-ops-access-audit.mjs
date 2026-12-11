@@ -9,6 +9,9 @@ const env = {
   SANDO_OPS_EMAILS: email,
   ASSETS: {
     async fetch(url) {
+      if (url.pathname === '/config/public-runtime.json') {
+        return Response.json({ supabase: { url: 'https://project.supabase.co', publishableKey: 'test-key' } });
+      }
       assert(url.pathname.startsWith('/docs/sando-connect/private-dashboard/'));
       return new Response('private dashboard test fixture');
     },

@@ -1,5 +1,3 @@
-import runtime from '../../../config/public-runtime.json' with { type: 'json' };
-
 const origin = 'https://ftnplatform.org';
 const base = '/sando/ops/';
 const source = '/docs/sando-connect/private-dashboard/';
@@ -41,7 +39,23 @@ async function identity(email) {
   return hex(await crypto.subtle.digest('SHA-256', enc.encode(email)));
 }
 
-function signInPage() {
+async function authRuntime(env) {
+  const response = await env.ASSETS.fetch(new URL('/config/public-runtime.json', origin));
+  if (!response.ok) throw new Error('FTN Auth configuration unavailable');
+  const { supabase } = await response.json();
+  if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(supabase?.url) || !supabase?.publishableKey) {
+    throw new Error('FTN Auth configuration invalid');
+  }
+  return supabase;
+}
+
+async function signInPage(env) {
+  let auth;
+  try {
+    auth = await authRuntime(env);
+  } catch {
+    return reply(503);
+  }
   return reply(200, `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mayor's Operations Dashboard | Sign in</title>
@@ -53,15 +67,16 @@ function signInPage() {
 <button id="ops-continue" type="button">Continue to dashboard</button>
 <p id="ops-status" role="status"></p></main></html>`, {
     'Content-Type': 'text/html; charset=utf-8',
-    'Content-Security-Policy': "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' " + runtime.supabase.url + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    'Content-Security-Policy': "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' " + auth.url + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   });
 }
 
-async function createSession(request, permitted, key) {
+async function createSession(request, permitted, key, env) {
   const authorization = request.headers.get('Authorization') || '';
   if (!/^Bearer [A-Za-z0-9._-]{20,8192}$/.test(authorization)) return reply(401);
-  const verified = await fetch(runtime.supabase.url + '/auth/v1/user', {
-    headers: { apikey: runtime.supabase.publishableKey, Authorization: authorization },
+  const auth = await authRuntime(env);
+  const verified = await fetch(auth.url + '/auth/v1/user', {
+    headers: { apikey: auth.publishableKey, Authorization: authorization },
     signal: AbortSignal.timeout(5000),
   });
   if (!verified.ok) return reply(verified.status === 401 || verified.status === 403 ? 401 : 503);
@@ -103,14 +118,14 @@ export async function onRequest({ request, env }) {
     if (request.headers.get('Origin') !== origin) return reply(403);
     if (asset === 'logout') return reply(303, null, { Location: base, ...sessionHeader('', 0) });
     try {
-      return await createSession(request, permitted, await signingKey(secret));
+      return await createSession(request, permitted, await signingKey(secret), env);
     } catch {
       return reply(503);
     }
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') return reply(405);
   if (asset && !assets.has(asset)) return reply(404);
-  if (!await sessionAllowed(request, permitted, await signingKey(secret))) return asset ? reply(404) : signInPage();
+  if (!await sessionAllowed(request, permitted, await signingKey(secret))) return asset ? reply(404) : signInPage(env);
   const upstream = await env.ASSETS.fetch(new URL(source + asset, origin));
   if (!upstream.ok || upstream.redirected) return reply(404);
   const headers = new Headers(upstream.headers);
