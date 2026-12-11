@@ -98,6 +98,12 @@ body.nl-on .offline-status-banner,
 body.nl-on #ftnBottomNav { display: none !important; }
 body.nl-on #homeSection { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 100% !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 body.nl-on #appRoot { padding: 0 !important; max-width: none !important; }
+body.nl-on #homeSection {
+  animation: none !important;
+  transform: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
 body.nl-sheet-open { overflow: hidden; }
 
 .nl-root *, .nl-root *::before, .nl-root *::after { box-sizing: border-box; }
@@ -105,7 +111,7 @@ body.nl-sheet-open { overflow: hidden; }
 .nl-root a:focus-visible, .nl-root button:focus-visible, .nl-root summary:focus-visible, .nl-root [tabindex]:focus-visible {
   outline: 3px solid var(--nl-gold); outline-offset: 2px; border-radius: 8px;
 }
-.nl-root button { font: inherit; color: inherit; cursor: pointer; }
+:where(.nl-root) button { font: inherit; color: inherit; cursor: pointer; }
 .nl-root button:active:not(.nl-report) { transform: translateY(1px); }
 .nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -190,6 +196,7 @@ body.nl-sheet-open { overflow: hidden; }
 /* ---------- Compact nav panel (3 to 4 columns, 44px+ targets) ---------- */
 .nl-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; padding: 8px; }
 .nl-nav__i { min-height: 64px; padding: 8px 2px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 14px; border: 1px solid transparent; background: var(--nl-fill); font-size: 11px; line-height: 1.15; text-align: center; overflow-wrap: break-word; letter-spacing: 0; color: var(--nl-ink-2); }
+.nl-nav__i > span, .nl-dock button > span { max-width: 100%; overflow-wrap: anywhere; }
 .nl-nav__i svg { width: 24px; height: 24px; stroke: var(--nl-accent); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .nl-nav__i:hover { border-color: var(--nl-edge); }
 @media (min-width: 560px) { .nl-nav { grid-template-columns: repeat(4, 1fr); } }
@@ -237,7 +244,7 @@ body.nl-sheet-open { overflow: hidden; }
 .nl-sheet ul.nl-plain { padding-left: 18px; margin: 6px 0; }
 .nl-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
 .nl-tabs button { flex: 0 0 auto; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--nl-edge); background: var(--nl-fill); font-size: 13px; }
-.nl-tabs button[aria-selected="true"], .nl-seg button[aria-pressed="true"] { background: var(--nl-accent); color: var(--nl-on-accent); border-color: var(--nl-accent); font-weight: 700; }
+.nl-tabs button[aria-selected="true"], .nl-tabs button[aria-pressed="true"], .nl-seg button[aria-pressed="true"] { background: var(--nl-accent); color: var(--nl-on-accent); border-color: var(--nl-accent); font-weight: 700; }
 .nl-item { padding: 12px; margin: 8px 0; border-radius: 14px; border: 1px solid var(--nl-edge); background: var(--nl-fill); }
 .nl-item h4 { margin: 0 0 4px; font-size: 15px; }
 .nl-item p { margin: 3px 0; font-size: 13.5px; }

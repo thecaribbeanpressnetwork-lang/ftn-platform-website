@@ -9,6 +9,7 @@
     Vanilla JavaScript only
   -->
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <meta name="msapplication-TileColor" content="#000000" />
@@ -68,7 +69,7 @@
        loading this after the DOM/other scripts is safe. -->
   <link rel="stylesheet" href="assets/brand/mayor-entry.css" />
   <link rel="stylesheet" href="sando-pulse.css?v=pulse-1" />
-  <link rel="stylesheet" href="sando-neural.css?v=nl-2" />
+  <link rel="stylesheet" href="sando-neural.css?v=nl-3" />
 </head>
 
 <body>
@@ -881,9 +882,8 @@
 
           <div class="privacy-note">
             <strong>Your Privacy Matters</strong><br>
-            Personal information is optional. It is only used if follow-up
-            communication is necessary regarding your report, and is never
-            used for public analytics.
+            Personal information is optional. Review reports and any contact
+            details you choose to enter stay on this device.
           </div>
         </section>
 
@@ -1154,10 +1154,8 @@
           </h2>
 
           <p>
-            Seen something newsworthy? Send us your tip to help improve community
-            coverage. Videos are optional. Personal information is optional. This
-            service is not monitored for emergencies -- for anything urgent, please
-            contact emergency services directly.
+            Save a tip on this device to try the newsroom workflow. Photos, video and
+            contact details are optional. For urgent help, contact emergency services.
           </p>
         </div>
         <button type="button" class="secondary small" data-ftn-back>← Back</button>
@@ -1175,7 +1173,7 @@
 
         <section class="form-card">
           <h3>Photos</h3>
-          <p class="helper-text">Photos help our newsroom understand the situation faster. Optional, up to 3.</p>
+          <p class="helper-text">Add up to 3 photos.</p>
 
           <div class="photo-capture-card">
             <div class="photo-action-grid">
@@ -1196,7 +1194,7 @@
 
         <section class="form-card">
           <h3>Video</h3>
-          <p class="helper-text">A short video (up to 30 seconds) helps our newsroom understand the situation faster. Optional.</p>
+          <p class="helper-text">Preview a clip up to 30 seconds. Only its file details are saved.</p>
 
           <div class="photo-capture-card">
             <div class="photo-action-grid">
@@ -1218,7 +1216,7 @@
 
         <section class="form-card">
           <h3>Contact (Optional)</h3>
-          <p class="helper-text">Only if you're open to our newsroom following up with you.</p>
+          <p class="helper-text">Contact details entered here stay on this device.</p>
 
           <label>
             Name
@@ -1232,13 +1230,13 @@
         </section>
 
         <div class="hero-actions">
-          <button id="newsTipSubmitBtn" type="submit" class="primary">Send News Tip</button>
+          <button id="newsTipSubmitBtn" type="submit" class="primary">Save News Tip</button>
         </div>
       </form>
 
       <div id="newsTipSuccess" class="form-card" hidden>
-        <h3>Thank you for helping cover your community.</h3>
-        <p class="helper-text">Let people know you're helping keep Sando Connect informed.</p>
+        <h3>News tip saved on this device.</h3>
+        <p class="helper-text">Share Sando Connect with your community.</p>
         <div class="hero-actions">
           <button id="newsTipShareBtn" type="button" class="secondary" data-share="news-tip">Share</button>
         </div>
@@ -1254,7 +1252,7 @@
       <div>
         <strong>FTN</strong>
         <span>Sando Connect</span>
-        <span>Public reporting is open</span>
+        <span>Review reports stay on this device.</span>
         <span id="appVersionTapTarget" data-app-version-tap>Version 1.0.7</span>
       </div>
 
@@ -1568,7 +1566,7 @@
   <script src="launch.js"></script>
   <script src="preview.js"></script>
   <script src="sando-pulse.js?v=pulse-1"></script>
-  <script src="sando-neural.js?v=nl-2"></script>
+  <script src="sando-neural.js?v=nl-3"></script>
   <script src="home.js"></script>
   <script src="founders.js"></script>
   <script src="certificate.js"></script>

@@ -152,7 +152,6 @@
     description: ["description", "reportDescription"],
     additionalDetails: ["additionalDetails"],
     severity: ["severity", "reportSeverity"],
-    estimatedSize: ["estimatedSize", "reportEstimatedSize"],
     dynamicFields: ["dynamicFields", "reportDynamicFields"],
     photoCamera: ["photo", "cameraPhoto"],
     photoGallery: ["photoGallery", "galleryPhoto"],
@@ -486,6 +485,12 @@
         label: "How Urgent Is This?",
         type: "select",
         options: ["Low", "Medium", "High", "Critical"]
+      },
+      {
+        id: "estimatedSize",
+        label: "How widespread is it? (optional)",
+        type: "select",
+        options: ["Unknown", "Small", "Medium", "Large", "Area-wide"]
       },
       {
         id: "pattern",
@@ -1457,6 +1462,7 @@
     renderDynamicFields();
     updatePublicSafetyNotice();
 
+    setValue(document.getElementById("estimatedSize"), draft.estimatedSize || "Unknown");
     Object.entries(draft.dynamicFields || {}).forEach(([key, value]) => {
       const el = document.querySelector(`[name="${cssEscape(key)}"], #${cssEscape(key)}`);
       if (el) el.value = value;
@@ -1532,6 +1538,7 @@
 
   async function submitReport(event) {
     event?.preventDefault();
+    if (CONFIG.LOCAL_REVIEW && !window.FTNAgreement?.hasCurrent()) return false;
 
     if (STATE.submitting) return false;
 
@@ -1710,6 +1717,7 @@
       reviewRow("Issue Type", report.category),
       reviewRow("Location", [report.community, report.landmark].filter(Boolean).join(" — ")),
       reviewRow("Description", report.description),
+      report.estimatedSize !== "Unknown" ? reviewRow("Estimated extent", report.estimatedSize) : "",
       reviewRow("Evidence", evidenceReviewLine(report)),
       reviewRow("Potentially Relevant Stakeholders", suggestedResponsePartnersText(report.category))
     ].join("");
@@ -2040,7 +2048,7 @@
       // dynamicFieldsFor(). Positive categories (no urgency field shown)
       // default to Medium, same default the old standalone select used.
       severity: document.getElementById("urgency")?.value || "Medium",
-      estimatedSize: getValue(STATE.els.estimatedSize) || "Unknown",
+      estimatedSize: getValue(document.getElementById("estimatedSize")) || "Unknown",
       contactPreference,
       reporterName: wantsContact ? normalizeContactText(getValue(STATE.els.reporterName)) : "",
       reporterContact,
@@ -2198,8 +2206,8 @@
 
   function saveLocal(report) {
     const normalized = normalizeReport(report);
-    STATE.reports = dedupeReports([normalized, ...STATE.reports]);
-    saveLocalAll(STATE.reports);
+    const reports = [normalized, ...STATE.reports];
+    saveLocalAll(reports, { requireStorage: CONFIG.LOCAL_REVIEW });
     return normalized;
   }
 
@@ -2212,6 +2220,7 @@
 
     const current = readModeJson(STORAGE_KEY, CONFIG.LOCAL_REVIEW ? (window.SandoReviewReports || []) : []);
     if (Array.isArray(current)) all.push(...current);
+    if (CONFIG.LOCAL_REVIEW) return dedupeReports(all);
 
     // STORAGE_KEY itself is included here (in its old, un-namespaced form)
     // alongside the real legacy keys -- before namespacedKey() existed,
@@ -2228,10 +2237,12 @@
     return dedupeReports(all);
   }
 
-  function saveLocalAll(reports) {
+  function saveLocalAll(reports, { requireStorage = false } = {}) {
     const limit = Number(CONFIG.PERFORMANCE?.maxLocalReports || 500);
-    STATE.reports = dedupeReports(reports).slice(0, limit);
-    writeModeJson(STORAGE_KEY, STATE.reports);
+    const next = dedupeReports(reports).slice(0, limit);
+    const saved = writeModeJson(STORAGE_KEY, next);
+    if (requireStorage && !saved) throw new Error("Local report storage is unavailable");
+    STATE.reports = next;
     return STATE.reports;
   }
 

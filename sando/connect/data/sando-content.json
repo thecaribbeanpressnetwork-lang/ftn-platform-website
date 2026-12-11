@@ -9,12 +9,101 @@
     "FORECAST",
     "CALCULATED",
     "ESTIMATED",
-    "DEMONSTRATION"
+    "DEMONSTRATION",
+    "PUBLIC LISTING",
+    "REPORTED"
   ],
-  "verifiedOn": "2026-12-07",
+  "verifiedOn": "2026-12-10",
   "events": {
-    "note": "Only publicly advertised activities with a read source. Expired records drop out automatically (end time passed). No San Fernando-specific listing for the current week was found in the sources reviewed, so the lists stay empty rather than guessed.",
+    "note": "Listings use Trinidad and Tobago time. Check the source before leaving for the latest admission and schedule details.",
     "records": [
+      {
+        "id": "ornaments-art-party-20261212",
+        "name": "Paint by the Numbers: Christmas Ornaments Art Party",
+        "start": "2026-12-12T12:00:00-04:00",
+        "venue": "Harewood Doorly Auditorium, St Paul's Parish, Harris Promenade",
+        "category": "Art workshop",
+        "geographicScope": "San Fernando",
+        "source": "Kirina Dowrich, Island E-Tickets",
+        "sourceUrl": "https://islandetickets.com/event/Paint-By-The-Numbers-Ornaments-12",
+        "verifiedOn": "2026-12-10",
+        "status": "Public listing checked",
+        "publicLink": "https://islandetickets.com/event/Paint-By-The-Numbers-Ornaments-12",
+        "classification": "PUBLIC LISTING",
+        "end": "2026-12-12T16:00:00-04:00"
+      },
+      {
+        "id": "shiv-shakti-20261213",
+        "name": "Shiv Shakti Annual Christmas Concert",
+        "start": "2026-12-13T17:00:00-04:00",
+        "venue": "Southern Academy for the Performing Arts",
+        "category": "Dance and music",
+        "geographicScope": "San Fernando",
+        "source": "Shiv Shakti Dance Company listing on StayHappening",
+        "sourceUrl": "https://stayhappening.com/e/the-shiv-shakti-dance-co-annual-christmas-concert-2026-E2IT005OTQO",
+        "verifiedOn": "2026-12-10",
+        "status": "Public listing checked",
+        "publicLink": "https://stayhappening.com/e/the-shiv-shakti-dance-co-annual-christmas-concert-2026-E2IT005OTQO",
+        "classification": "PUBLIC LISTING"
+      },
+      {
+        "id": "all-is-bright-20261213",
+        "name": "All Is Bright",
+        "start": "2026-12-13T18:00:00-04:00",
+        "venue": "Church of the Open Bible, Marabella",
+        "category": "Christmas programme",
+        "geographicScope": "San Fernando",
+        "source": "Bonvi Events listing for Church of the Open Bible, Marabella",
+        "sourceUrl": "https://www.bonvi.events/events/all-is-bright-church-trinidad/",
+        "verifiedOn": "2026-12-10",
+        "status": "Public listing checked",
+        "publicLink": "https://www.bonvi.events/events/all-is-bright-church-trinidad/",
+        "classification": "PUBLIC LISTING"
+      },
+      {
+        "id": "schools-panorama-20270111",
+        "name": "National Schools' Panorama Finals",
+        "start": "2027-01-11T09:00:00-04:00",
+        "venue": "Skinner Park Sporting Facility",
+        "category": "Steelpan",
+        "geographicScope": "San Fernando",
+        "source": "Ministry of Education",
+        "sourceUrl": "https://www.moe.gov.tt/2027-national-schools-carnival-events/",
+        "verifiedOn": "2026-12-10",
+        "status": "Schedule published",
+        "publicLink": "https://www.moe.gov.tt/2027-national-schools-carnival-events/",
+        "classification": "LATEST OFFICIAL"
+      },
+      {
+        "id": "junior-calypso-20270126",
+        "name": "Junior Calypso Monarch Finals",
+        "start": "2027-01-26T09:00:00-04:00",
+        "venue": "Naparima Bowl",
+        "category": "Calypso",
+        "geographicScope": "San Fernando",
+        "source": "Ministry of Education",
+        "sourceUrl": "https://www.moe.gov.tt/2027-national-schools-carnival-events/",
+        "verifiedOn": "2026-12-10",
+        "status": "Schedule published",
+        "publicLink": "https://www.moe.gov.tt/2027-national-schools-carnival-events/",
+        "classification": "LATEST OFFICIAL",
+        "end": "2027-01-26T14:00:00-04:00"
+      },
+      {
+        "id": "junior-soca-20270128",
+        "name": "Junior Soca Competition Finals",
+        "start": "2027-01-28T09:00:00-04:00",
+        "venue": "Naparima Bowl",
+        "category": "Soca",
+        "geographicScope": "San Fernando",
+        "source": "Ministry of Education",
+        "sourceUrl": "https://www.moe.gov.tt/2027-national-schools-carnival-events/",
+        "verifiedOn": "2026-12-10",
+        "status": "Schedule published",
+        "publicLink": "https://www.moe.gov.tt/2027-national-schools-carnival-events/",
+        "classification": "LATEST OFFICIAL",
+        "end": "2027-01-28T14:00:00-04:00"
+      },
       {
         "id": "carnival-2027-national",
         "name": "Trinidad and Tobago Carnival 2027 (Carnival Monday and Tuesday)",
@@ -33,9 +122,9 @@
     ],
     "sources": [
       {
-        "name": "Ministry of Education, National Schools' Panorama schedule",
-        "url": "https://moe.gov.tt/?p=13111",
-        "note": "2026 finals were at Skinner Park, San Fernando (19 January and 9 February 2026). A 2027 schedule had not been published in the sources reviewed."
+        "name": "Ministry of Education, 2027 National Schools’ Carnival Events",
+        "url": "https://www.moe.gov.tt/2027-national-schools-carnival-events/",
+        "note": "Official schedule for school competitions."
       },
       {
         "name": "Pan Trinbago Panorama schedule (Pan On The Net)",
@@ -468,14 +557,14 @@
       "baselineCount": 563,
       "classification": "REPORTED",
       "primarySource": {
-        "name": "TTPS Monthly Performance Report, November 2026",
-        "note": "Primary document not retrieved by FTN; figures taken from a news report of it."
+        "name": "TTPS Weekly Media Briefing, 3 December 2026",
+        "note": "Figures corroborated through coverage quoting the police briefing."
       },
       "reportedBy": {
-        "name": "Caribbean National Weekly",
-        "url": "https://www.caribbeannationalweekly.com/posts/murders-down-nearly-9-in-trinidad-and-tobago-police-report"
+        "name": "TTT News",
+        "url": "https://www.ttt.live/ttps-reports-significant-decline-in-homicides-in-2026/"
       },
-      "retrieved": "2026-12-07",
+      "retrieved": "2026-12-10",
       "limits": "Secondary report. Counts are police-reported murders for the same 1 Jan–30 Nov window in each year. National, not San Fernando."
     }
   }

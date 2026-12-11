@@ -23,7 +23,8 @@ function localHour(ms) { return new Date(ms + AST_OFFSET_MS).getUTCHours(); }
 export function buildForecast(met, nowMs = Date.now()) {
   const series = met && met.properties && met.properties.timeseries;
   if (!Array.isArray(series) || !series.length) throw new Error('no timeseries');
-  const pts = series.map((s) => ({ t: Date.parse(s.time), d: s.data || {} })).filter((p) => isFinite(p.t));
+  const pts = series.map((s) => ({ t: Date.parse(s?.time), d: s?.data || {} })).filter((p) => Number.isFinite(p.t)).sort((a, b) => a.t - b.t);
+  if (!pts.length) throw new Error('no valid forecast times');
   // The point whose hour is nearest to "now" (MET's first point can be an hour or two old).
   let cur = pts[0];
   for (const p of pts) if (Math.abs(p.t - nowMs) < Math.abs(cur.t - nowMs)) cur = p;
@@ -44,7 +45,7 @@ export function buildForecast(met, nowMs = Date.now()) {
     days.set(key, day);
   }
   const today = localDate(nowMs);
-  const daily = [...days.values()].filter((d) => isFinite(d.tmax)).slice(0, 7).map((d) => {
+  const daily = [...days.values()].filter((d) => d.date >= today && isFinite(d.tmax)).slice(0, 10).map((d) => {
     const midday = d.symbols.slice().sort((a, b) => Math.abs(a.h - 13) - Math.abs(b.h - 13))[0];
     return { date: d.date, tmax: Math.round(d.tmax * 10) / 10, tmin: Math.round(d.tmin * 10) / 10, pop: d.pop, symbol: midday ? midday.code : null, partial: d.date === today && d.firstHour > 6 };
   });
@@ -73,20 +74,22 @@ const json = (body, status, seconds) => new Response(JSON.stringify(body), {
 export async function onRequestGet({ request, waitUntil }) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = new Request(new URL('/sando/weather', request.url).toString());
-  const freshKey = new Request(key.url + '?v=fresh'), staleKey = new Request(key.url + '?v=stale');
+  const freshKey = new Request(key.url + '?v=forecast-2'), staleKey = new Request(key.url + '?v=forecast-2-stale');
   if (cache) { const hit = await cache.match(freshKey); if (hit) return hit; }
   try {
     const res = await fetch(UPSTREAM, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' } });
     if (!res.ok) throw new Error('upstream ' + res.status);
     const body = buildForecast(await res.json());
-    const fresh = json(body, 200, FRESH_SECONDS);
+    if (body.current.temp === null || body.daily.length < 2) throw new Error('incomplete forecast');
+    const expiresIn = Math.ceil((Date.parse(res.headers.get('expires')) - Date.now()) / 1000);
+    const fresh = json(body, 200, Math.max(FRESH_SECONDS, expiresIn || 0));
     if (cache) {
-      const put = Promise.all([cache.put(freshKey, fresh.clone()), cache.put(staleKey, json(body, 200, STALE_SECONDS))]);
+      const put = Promise.all([cache.put(freshKey, fresh.clone()), cache.put(staleKey, json({ ...body, stale: true }, 200, STALE_SECONDS))]);
       if (typeof waitUntil === 'function') waitUntil(put);
     }
     return fresh;
   } catch (e) {
-    if (cache) { const old = await cache.match(staleKey); if (old) { const r = new Response(old.body, old); r.headers.set('x-ftn-weather', 'stale'); return r; } }
+    if (cache) { const old = await cache.match(staleKey); if (old) { const r = new Response(old.body, old); r.headers.set('x-ftn-weather', 'stale'); r.headers.set('cache-control', 'no-store'); return r; } }
     return json({ error: 'weather-unavailable' }, 503, 60);
   }
 }

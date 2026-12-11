@@ -181,7 +181,7 @@
         STATE.els.checks.every((input) => input.checked);
 
       if (!allChecked) {
-        if (STATE.els.error) STATE.els.error.hidden = false;
+        showError("Please confirm all five items to continue, or use Agree to all.");
         STATE.els.checks.find((input) => !input.checked)?.focus();
         return;
       }
@@ -206,10 +206,19 @@
       optionalConsents: {} // none offered; nothing optional is ever pre-selected
     };
 
-    writeJson(STORAGE_KEY, record);
+    if (!writeJson(STORAGE_KEY, record)) {
+      showError("This device could not save your agreement. Check your browser storage and try again.");
+      return;
+    }
     settle(true);
 
     document.dispatchEvent(new CustomEvent("agreement:accepted", { detail: record }));
+  }
+
+  function showError(message) {
+    if (!STATE.els.error) return;
+    STATE.els.error.textContent = message;
+    STATE.els.error.hidden = false;
   }
 
   function reset() {

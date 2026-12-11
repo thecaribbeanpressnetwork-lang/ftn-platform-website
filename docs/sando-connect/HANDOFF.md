@@ -1,31 +1,32 @@
-# Sando Connect — engineering handoff (PR #92, 2026-12-07)
+# Sando Connect mayoral review
 
-Branch `sando/connect-pulse`; preview https://sando-connect-pulse.ftn-platform-website.pages.dev/sando/connect/. Do not merge or deploy to production without founder approval. Budget US$0.
+Use [Sando Connect](https://sando-connect-pulse.ftn-platform-website.pages.dev/sando/connect/) on Cloudflare Pages. PR #92 tracks the `sando/connect-pulse` branch. Production deployment requires founder approval.
 
-## Architecture
-- `sando/connect/` is a generated embed of the private Community Connect app (read-only upstream). Our changes live in `scripts/sando-connect-overlay/` and are re-applied by `scripts/embed-sando-connect.mjs`. **After any edit under `sando/connect/`, copy the file into the overlay directory** (`index.html` ↔ `index.html.overlay`).
-- Neural layer: `sando/connect/sando-neural.js` (v1.1.0) + `sando-neural.css`. Public API `SandoNeural`: `mount`, `openSheet(id,{tab})`, `closeSheet`, `_internals`.
-- Editions/themes: `data-edition` civic|neural × `data-theme` day|night × `data-contrast` × `data-fx`. Prefs key `sando_neural_prefs_v1`; weather cache `sando_neural_wx_v2`.
-- Pulse: `sando-pulse.js` shares the single `/sando/weather` fetch (`window.__sandoWxP`).
-- Weather adapter: `functions/sando/weather.js` (Cloudflare Pages Function, runs ahead of static files). Fixed coordinates, no query string, 3h/24h cache.
-- Content: `sando/connect/data/sando-content.json` (events, venues, legends, nationalComparison). Every record needs a source and verification date.
-- Service worker cache `sando-local-v15`; asset query `?v=nl-2`. Bump both when assets change.
+## Review walkthrough
 
-## Run tests (sequentially, never two browser audits at once)
-```
-python3 -m http.server 8099   # from repo root
-node tests/sando-neural-audit.mjs > /tmp/neural.out
+1. Open the citizen app in CIVIC. Use Display and accessibility to select NEURAL and revisit the same controls.
+2. Compare today and tomorrow's San Fernando forecast, then select 5, 7 or 10 days. The weather panel shows the model issue time and identifies a saved forecast when necessary.
+3. Open Happening for local listings, Open City for published budget estimates, and Sando Pulse for dated municipal figures. The same-period homicide comparison is national and cites reporting on the TTPS briefing.
+4. Start a report, review consent, and save an anonymous record. The 48 sample records and anything entered in review are isolated from production. Evidence and contact details stay on the device.
+5. Open the report history, map and snapshot. Use the separate news tip form to verify the local-only newsroom workflow.
+
+The dashboard source is under `docs/sando-connect/private-dashboard/`. Cloudflare blocks that directory and the GitHub Pages build excludes it. Keep dashboard files and derived exports off public deployment paths. Legacy Cloudflare deployment URLs have independent access controls.
+
+## Build and verification
+
+- Re-embed with `node scripts/embed-sando-connect.mjs <approved-stage-dir>`. The script stages Dashboard under the blocked docs path and reapplies the overlay. Keep any changed citizen files and their overlay copies identical.
+- The service-worker cache is `sando-local-v16`. The Neural assets use `?v=nl-3`.
+- The fixed-coordinate MET Norway adapter is `functions/sando/weather.js`. It is read-only and returns up to 10 available days with CC BY 4.0 attribution.
+- The public content registry is `sando/connect/data/sando-content.json`. Check sources and dates before adding events. Keep venue listings distinct from dated activities. Primary municipal homicide counts and current venue hours remain unverified.
+
+Use a local static server on port 8099 with Playwright, Chrome and axe-core. Run the browser suites sequentially. Set `CHROME` if Chrome is outside `/usr/bin/google-chrome`. Set `SANDO_SCREENSHOTS` to keep the audit output separate from checked-in screenshots.
+
+```sh
 node tests/sando-weather-adapter-audit.mjs
+node tests/deployment-artifact-audit.mjs
 node tests/sando-connect-pulse-audit.mjs
+node tests/sando-neural-audit.mjs
+SANDO_REVIEW_ORIGIN=http://127.0.0.1:8099 node tests/sando-review-intake-audit.mjs
 ```
-Chrome at `/usr/bin/google-chrome`; Playwright 1.55 + axe-core. The weather audit step is wired into `.github/workflows/functional-release.yml`.
 
-## Open items
-1. Founder approval of Civic vs Neural (default is Civic).
-2. Approve merge of the new server-side weather adapter.
-3. Primary TTPS source for the murder comparison (currently secondary, labelled REPORTED).
-4. Verified events/venue hours/licensed photos need a data owner at the Corporation.
-5. Untested: re-embed reproducibility, preview `/sando/weather`, real devices. `/ricardogill` overflow unreproduced.
-
-## Rules kept
-No age profiling or tracking; consent only on report/news-tip action; review-mode isolation; no shared schema or other FTN product changed; founder email never sent anywhere.
+For a hosted check, set `SANDO_REVIEW_ORIGIN` to the review origin and compare its `/version.json` to the Git commit. Confirm `/sando/weather` returns forecast JSON and that the dashboard and its assets return 404 without authentication. No production database credentials are needed.

@@ -24,12 +24,13 @@
   const PREF_KEY = "sando_neural_prefs_v1";
   const WX_KEY = "sando_neural_wx_v2";
   const WX_TTL = 30 * 60 * 1000;
+  const WX_MAX_AGE = 24 * 60 * 60 * 1000;
   /* Same-origin adapter for MET Norway Locationforecast (CC BY 4.0). A browser cannot send the User-Agent MET requires, so /sando/weather does. */
   const WX_URL = "/sando/weather";
   const CITY = "https://ftnplatform.org/sando/";
   const S = {
     root: null, host: null, content: null, prefs: null,
-    wx: null, wxState: "idle", wxBusy: false, wxErr: null,
+    wx: null, wxState: "idle", wxBusy: false, wxErr: null, wxDays: 7,
     crime: null, fx: null, natState: "idle",
     tick: null, sheet: null, sheetOpener: null, sheetTimer: null, bound: false
   };
@@ -206,9 +207,10 @@
     return w.__sandoWxP;
   }
   function wxLoad(force) {
-    const cached = readWxCache();
-    if (cached && validWx(cached.data) && !force && Date.now() - cached.at < WX_TTL) {
-      S.wx = cached; S.wxState = "ok"; renderWeather(); return;
+    const saved = readWxCache();
+    const cached = saved && Date.now() - saved.at < WX_MAX_AGE ? saved : null;
+    if (cached && validWx(cached.data) && !force && Date.now() - cached.at < WX_TTL && cached.data.daily.time[0] === ymd(new Date())) {
+      S.wx = cached; S.wxState = cached.stale ? "stale" : "ok"; renderWeather(); return;
     }
     if (S.wxBusy) return;
     if (cached && validWx(cached.data) && !S.wx) { S.wx = cached; S.wxState = "stale"; renderWeather(); }
@@ -218,7 +220,7 @@
       .then((raw) => {
         const j = normalizeMet(raw);
         if (!validWx(j)) throw new Error("unexpected response");
-        S.wx = { at: Date.now(), data: j }; S.wxState = "ok"; S.wxErr = null;
+        S.wx = { at: Date.now(), data: j, stale: raw.stale === true }; S.wxState = S.wx.stale ? "stale" : "ok"; S.wxErr = null;
         try { localStorage.setItem(WX_KEY, JSON.stringify(S.wx)); } catch (e) { /* cache is optional */ }
       })
       .catch((e) => {
@@ -229,8 +231,8 @@
   }
   function wxUpdatedText() {
     if (!S.wx) return "";
-    const mins = Math.max(0, Math.round((Date.now() - S.wx.at) / 60000));
-    return "Updated " + HM.format(new Date(S.wx.at)) + " AST" + (mins > 0 ? " (" + mins + " min ago)" : "");
+    const updated = new Date(S.wx.data.updatedAt || NaN);
+    return Number.isFinite(updated.getTime()) ? "Model issued " + DATE_SHORT.format(updated) + ", " + HM.format(updated) + " AST" : "";
   }
   function weatherMarkup() {
     if (!S.wx) {
@@ -239,10 +241,14 @@
     }
     const j = S.wx.data, c = j.current, d = j.daily;
     const txt = WXT[c.weather_code] || "Conditions";
-    const rain = d.precipitation_probability_max[0] == null ? "" : " &middot; rain " + d.precipitation_probability_max[0] + "%";
-    return '<div class="nl-wxc" data-nl="weather"><button type="button" class="nl-wxbtn" data-nl-open="weather" aria-label="Forecast now ' + Math.round(c.temperature_2m) + ' degrees, ' + esc(txt) + '. Open 7-day forecast">' + wxIcon(c.weather_code, c.is_day) +
+    const now = new Date();
+    const today = d.time.indexOf(ymd(now));
+    const tomorrow = d.time.indexOf(ymd(new Date(now.getTime() + 86400000)));
+    const rain = today < 0 || d.precipitation_probability_max[today] == null ? "" : " &middot; rain " + d.precipitation_probability_max[today] + "%";
+    const outlook = tomorrow < 0 ? '' : ' &middot; Tomorrow ' + Math.round(d.temperature_2m_max[tomorrow]) + '&deg;';
+    return '<div class="nl-wxc" data-nl="weather"><button type="button" class="nl-wxbtn" data-nl-open="weather" aria-label="Forecast ' + Math.round(c.temperature_2m) + ' degrees, ' + esc(txt) + (tomorrow < 0 ? '' : '. Tomorrow high ' + Math.round(d.temperature_2m_max[tomorrow]) + ' degrees') + '. Open forecast">' + wxIcon(c.weather_code, c.is_day) +
       '<span class="nl-wx-temp">' + Math.round(c.temperature_2m) + '°</span><span class="nl-wx-sub">' + esc(txt) + (rain ? "<small>" + rain.replace(" &middot; ", "") + "</small>" : "") + '</span><span class="nl-wx-more" aria-hidden="true">&rsaquo;</span></button>' +
-      '<p class="nl-wxnote">' + chip("FORECAST") + (S.wxState === "stale" ? " saved copy, refresh failed" : " MET Norway model") + '</p></div>';
+      '<p class="nl-wxnote">' + chip("FORECAST") + (S.wxState === "stale" ? " Saved forecast" : " MET Norway") + outlook + '</p></div>';
   }
   function warnRow() {
     const u = (S.content && S.content.official && S.content.official.weatherWarnings) || "https://www.metoffice.gov.tt/warnings";
@@ -258,17 +264,25 @@
   function weatherSheet() {
     if (!S.wx) return '<p>Weather is unavailable right now.</p><button type="button" class="nl-link" data-nl-wx-retry>Try again</button>' + warnRow();
     const j = S.wx.data, d = j.daily;
-    let list = '<ul class="nl-days">';
-    for (let i = 0; i < d.time.length; i++) {
+    const now = new Date();
+    const today = ymd(now);
+    const tomorrow = ymd(new Date(now.getTime() + 86400000));
+    const days = d.time.filter((day) => day >= today).slice(0, S.wxDays);
+    const range = '<div class="nl-tabs" role="group" aria-label="Forecast length">' + [5, 7, 10].map((count) =>
+      '<button type="button" data-nl-wx-days="' + count + '" aria-pressed="' + (S.wxDays === count) + '">' + count + ' days</button>').join("") + '</div>';
+    let list = days.length < S.wxDays ? '<p class="nl-muted">' + days.length + ' forecast days available.</p>' : '';
+    list += '<ul class="nl-days">';
+    for (const day of days) {
+      const i = d.time.indexOf(day);
       const dt = new Date(d.time[i] + "T12:00:00-04:00");
-      const lab = i === 0 ? "Today" : i === 1 ? "Tomorrow" : DAY_NAME.format(dt) + " " + dt.getUTCDate();
+      const lab = day === today ? "Today" : day === tomorrow ? "Tomorrow" : DAY_NAME.format(dt) + " " + dt.getUTCDate();
       list += "<li><span>" + esc(lab) + "</span>" + wxIcon(d.weather_code[i], 1) + "<span>" + esc(WXT[d.weather_code[i]] || "") + " &middot; " + Math.round(d.temperature_2m_max[i]) + "° / " + Math.round(d.temperature_2m_min[i]) + '°</span><span class="p">' + (d.precipitation_probability_max[i] == null ? "" : d.precipitation_probability_max[i] + "% rain") + "</span></li>";
     }
     list += "</ul>";
-    const sn = sunFor(new Date());
-    return '<p class="nl-muted">' + chip("FORECAST") + " model values for now and for each day. " + esc(wxUpdatedText()) + (S.wxState === "stale" ? ". Refresh failed, showing saved data." : ".") + "</p>" + list +
+    const sn = sunFor(now);
+    return '<p class="nl-muted">' + chip("FORECAST") + " " + esc(wxUpdatedText()) + (S.wxState === "stale" ? " &middot; Saved forecast." : "") + "</p>" + range + list +
       (sn ? '<h3>Sun</h3><p>Sunrise ' + HM.format(sn.sunrise) + " &middot; Sunset " + HM.format(sn.sunset) + " " + chip("CALCULATED") + "</p>" : "") + warnRow() +
-      '<h3>Source</h3><p>MET Norway Locationforecast 2.0 for San Fernando (' + LAT + ", " + LON + "), up to 7 days, licensed CC BY 4.0. It is delivered through the FTN weather adapter, which identifies Sando Connect to MET and caches for 3 hours. This is a computer model forecast: not an observation and not an official Trinidad and Tobago Meteorological Service forecast. Today may be a partial day.</p>" +
+      '<h3>Source</h3><p>' + extLink("https://api.met.no/weatherapi/locationforecast/2.0/documentation", "MET Norway Locationforecast 2.0") + ' &middot; ' + extLink("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0") + '. Today may be a partial forecast day.</p>' +
       '<button type="button" class="nl-link" data-nl-wx-retry>Refresh forecast</button>';
   }
 
@@ -290,7 +304,7 @@
     const out = { today: [], tonight: [], tomorrow: [], week: [], upcoming: [], expired: 0 };
     (records || []).forEach((e) => {
       const s = new Date(e.start).getTime(), en = new Date(e.end || e.start).getTime();
-      if (!isFinite(s) || !isFinite(en)) return;
+      if (!isFinite(s) || !isFinite(en) || en < s) return;
       if (en < t) { out.expired++; return; }
       if (s < d0 + D && en >= Math.max(t, d0)) out.today.push(e);
       if (s < d0 + D && en >= d0 + 18 * 3600000 && en >= t) out.tonight.push(e);
@@ -309,7 +323,7 @@
     return DATE_SHORT.format(a) + " to " + DATE_SHORT.format(b);
   }
   function nextText(b) {
-    const n = (b.upcoming[0] || b.week[0]);
+    const n = (b.week[0] || b.upcoming[0]);
     return n ? n.name + " (" + eventWhen(n) + ")" : null;
   }
   function renderNow() {
@@ -366,14 +380,14 @@
   function signed(n, d) { return (n > 0 ? "+" : n < 0 ? "−" : "") + nf1.format(Math.abs(n)).replace(/\.0$/, d === 0 ? "" : ".0"); }
   function nationalMarkup(f, detailed) {
     if (S.natState === "loading" || S.natState === "idle") return '<p class="nl-muted">Loading national figures&hellip;</p>';
-    if (!f.murders && !f.fx) return '<p class="nl-muted">National figures could not be loaded. Try again later.</p>';
+    const nc = S.content?.nationalComparison?.murders;
+    if (!f.murders && !f.fx && !nc) return '<p class="nl-muted">National figures could not be loaded. Try again later.</p>';
     let h = "";
     if (f.murders) {
       const m = f.murders;
       h += '<p class="nl-muted">Reported murders, Trinidad and Tobago (count, not a rate)</p><p class="nl-nat-big">' + nf0.format(m.count) + ' <span class="nl-trend" aria-label="' + (m.diff >= 0 ? "up " : "down ") + Math.abs(m.diff) + ' on ' + m.prevYear + '">' + arrow(m.pct) + " " + signed(m.diff, 0) + " (" + signed(m.pct, 1) + "%)</span></p>" +
         '<p class="nl-muted">Calendar year ' + m.year + " against calendar year " + m.prevYear + " (" + nf0.format(m.prevCount) + "), identical full-year periods, national scope. " + chip("HISTORICAL") + " Latest full year published.</p>";
     }
-    const nc = S.content && S.content.nationalComparison && S.content.nationalComparison.murders;
     if (nc) {
       const df = nc.count - nc.prevCount, pc = (df / nc.prevCount) * 100;
       h += '<p class="nl-muted">Same period, 1 Jan to 30 Nov, national</p><p class="nl-nat-big">' + nf0.format(nc.count) + ' <span class="nl-trend" aria-label="' + (df >= 0 ? "up " : "down ") + Math.abs(df) + ' on ' + nc.prevYear + '">' + arrow(pc) + " " + signed(df, 0) + " (" + signed(pc, 1) + "%)</span></p>" +
@@ -393,7 +407,7 @@
     if (detailed) {
       h += "<h3>Sources and method</h3><ul class=\"nl-plain\">";
       if (f.murders) h += "<li>Murders: " + extLink(f.murders.source.url, f.murders.source.name) + ". Compiled by " + esc(f.murders.source.publisherSource) + ". Retrieved " + esc(f.murders.source.retrieved) + ". Counts are reported murders per calendar year. Change = count minus the earlier year, percentage = change divided by the earlier year.</li>";
-      if (nc) h += "<li>Same-period murders: " + extLink(S.content.nationalComparison.murders.reportedBy.url, nc.reportedBy.name) + " reporting the TTPS November Monthly Performance Report (primary document not retrieved). Retrieved " + esc(nc.retrieved) + ". National scope, not San Fernando.</li>";
+      if (nc) h += "<li>Same-period murders: " + extLink(nc.reportedBy.url, nc.reportedBy.name) + " covering the 3 December TTPS briefing. Checked " + esc(nc.retrieved) + ". National scope.</li>";
       if (f.ytd) h += "<li>Police Service page figure (stale, not shown as current): " + extLink(f.ytd.sourceUrl, f.ytd.sourceName) + ". Stored daily by FTN. Not used for comparison.</li>";
       if (f.fx) h += "<li>Exchange rate: " + extLink(f.fx.source.url, f.fx.source.name) + ". Monthly figure, retrieved " + esc(f.fx.source.retrieved) + ". Not a live market rate.</li>";
       h += "<li>This view is neutral by design. It is not a crime map, a prediction or a ranking.</li></ul>";
@@ -644,7 +658,7 @@
   function reportButton() {
     return '<div data-nl="report"><button type="button" class="nl-report" data-nl-go="report">' +
       '<svg class="nl-report__sym" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 4c-6.6 0-12 5.1-12 11.5C8 23.6 20 36 20 36s12-12.4 12-20.5C32 9.1 26.6 4 20 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 11v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="24" r="1.8" fill="currentColor"/></svg>' +
-      '<span><span class="nl-report__title">REPORT AN ISSUE</span><span class="nl-report__sub">Photo &middot; Location &middot; Track</span></span></button></div>';
+      '<span><span class="nl-report__title">REPORT AN ISSUE</span><span class="nl-report__sub">Review reports stay on this device</span></span></button></div>';
   }
   function dockMarkup() {
     const b = (attrs, icon, label, cls) => '<button type="button" ' + attrs + (cls ? ' class="' + cls + '"' : "") + ">" + icon + "<span>" + label + "</span></button>";
@@ -693,6 +707,13 @@
       if (ext && window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) { e.preventDefault(); openExternal(ext.href); return; }
       if (t.closest("[data-nl-close]")) { closeSheet(); return; }
       if (t.closest("[data-nl-wx-retry]")) { wxLoad(true); return; }
+      const range = t.closest("[data-nl-wx-days]");
+      if (range) {
+        S.wxDays = Number(range.dataset.nlWxDays);
+        fillSheet("weather");
+        $(S.sheet, '[data-nl-wx-days][aria-pressed="true"]')?.focus();
+        return;
+      }
       const tab = t.closest("[data-nl-tab-set]");
       if (tab) { S.sheetTab = tab.getAttribute("data-nl-tab-set"); fillSheet("happening"); const nb = $(S.sheet, '[aria-selected="true"]'); if (nb) nb.focus(); return; }
       const pref = t.closest("[data-nl-pref]");

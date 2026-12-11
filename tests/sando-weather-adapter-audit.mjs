@@ -6,20 +6,20 @@ import { buildForecast, onRequestGet } from '../functions/sando/weather.js';
 let pass = 0, fail = 0;
 async function test(name, fn) { try { await fn(); pass++; console.log('PASS', name); } catch (e) { fail++; console.log('FAIL', name, '\n   ', e.message.split('\n').slice(0, 3).join('\n    ')); } }
 
-// Synthetic MET Locationforecast payload: hourly for 2 days, then 6-hourly to day 8.
+// Synthetic MET Locationforecast payload with enough samples to exercise the horizon cap.
 const T0 = Date.parse('2026-12-07T18:00:00Z'); // 14:00 AST
 function pt(ms, temp, sym, pop) {
   return { time: new Date(ms).toISOString(), data: { instant: { details: { air_temperature: temp, apparent_air_temperature: temp + 3, wind_speed: 4 } }, next_1_hours: { summary: { symbol_code: sym }, details: { precipitation_amount: 0.2 } }, next_6_hours: { summary: { symbol_code: sym }, details: { probability_of_precipitation: pop } } } };
 }
 const series = [];
-for (let h = 0; h < 8 * 24; h += 3) series.push(pt(T0 + h * 3600e3, 24 + ((h / 3) % 8), h % 48 < 24 ? 'partlycloudy_day' : 'rain', (h / 3) % 7 * 10));
+for (let h = 0; h < 12 * 24; h += 3) series.push(pt(T0 + h * 3600e3, 24 + ((h / 3) % 8), h % 48 < 24 ? 'partlycloudy_day' : 'rain', (h / 3) % 7 * 10));
 const MET = { properties: { meta: { updated_at: '2026-12-07T17:40:00Z' }, timeseries: series } };
 
-await test('buildForecast: shape, kind, license, AST day boundaries, max 7 days, partial first day', () => {
+await test('buildForecast: shape, kind, license, AST day boundaries, max 10 days, partial first day', () => {
   const f = buildForecast(MET, T0 + 1000);
   assert.equal(f.kind, 'model-forecast'); assert.equal(f.license, 'CC BY 4.0'); assert.match(f.source, /MET Norway/);
   assert.equal(f.current.temp, 24); assert.equal(f.current.feels, 27);
-  assert(f.daily.length >= 6 && f.daily.length <= 7);
+  assert.equal(f.daily.length, 10);
   assert.equal(f.daily[0].date, '2026-12-07'); assert.equal(f.daily[0].partial, true); // 14:00 AST start is after 06:00
   assert(f.daily.every((d) => d.tmax >= d.tmin && typeof d.symbol === 'string'));
   // 2026-12-08T01:00Z is still 21:00 AST on the 7th: AST (UTC-4) assignment, not UTC.
@@ -40,9 +40,15 @@ function setup({ upstream }) {
   return { store, calls };
 }
 const req = (q = '') => ({ request: new Request('https://ftnplatform.org/sando/weather' + q), waitUntil: () => {} });
+const currentMET = () => ({
+  properties: {
+    meta: { updated_at: new Date().toISOString() },
+    timeseries: series.map((p) => ({ ...p, time: new Date(Date.now() + Date.parse(p.time) - T0).toISOString() })),
+  },
+});
 
 await test('handler: identifies by domain (no email), fixed coordinates ignore query input, caches 3h', async () => {
-  const { calls } = setup({ upstream: async () => new Response(JSON.stringify(MET), { status: 200 }) });
+  const { calls } = setup({ upstream: async () => new Response(JSON.stringify(currentMET()), { status: 200 }) });
   const r1 = await onRequestGet(req('?lat=1&lon=2&url=https://evil.example'));
   assert.equal(r1.status, 200);
   assert.equal(calls.length, 1);
@@ -56,11 +62,12 @@ await test('handler: identifies by domain (no email), fixed coordinates ignore q
 
 await test('handler: upstream failure serves the stale copy flagged, or a clean 503 when none exists', async () => {
   let ok = true;
-  const { store } = setup({ upstream: async () => ok ? new Response(JSON.stringify(MET), { status: 200 }) : new Response('x', { status: 500 }) });
+  const { store } = setup({ upstream: async () => ok ? new Response(JSON.stringify(currentMET()), { status: 200 }) : new Response('x', { status: 500 }) });
   await onRequestGet(req());
-  store.delete('https://ftnplatform.org/sando/weather?v=fresh'); ok = false;
+  store.delete('https://ftnplatform.org/sando/weather?v=forecast-2'); ok = false;
   const stale = await onRequestGet(req());
   assert.equal(stale.status, 200); assert.equal(stale.headers.get('x-ftn-weather'), 'stale');
+  assert.equal((await stale.json()).stale, true);
   store.clear();
   const none = await onRequestGet(req());
   assert.equal(none.status, 503); assert.deepEqual(await none.json(), { error: 'weather-unavailable' });

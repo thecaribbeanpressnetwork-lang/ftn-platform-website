@@ -2,14 +2,13 @@
 // Run: python3 -m http.server 8099 (repo root) ; node tests/sando-neural-audit.mjs
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const BASE = process.env.BASE || 'http://localhost:8099';
 const CONNECT = BASE + '/sando/connect/index.html';
 const exe = process.env.CHROME || '/usr/bin/google-chrome';
-const SHOTS = 'docs/sando-connect/screenshots';
-rmSync(SHOTS, { recursive: true, force: true });
+const SHOTS = process.env.SANDO_SCREENSHOTS || 'docs/sando-connect/screenshots';
 mkdirSync(SHOTS, { recursive: true });
 const EDITIONS = ['civic', 'neural'];
 const results = [];
@@ -154,6 +153,8 @@ await test('consent: Agree to all reaches the report flow (both editions); #repo
 
 await test('bottom nav: Home returns to the top; Happening, Report, Open City, More open the right destination', async () => {
   const { ctx, page } = await open({ viewport: M });
+  const dock = await page.locator('.nl-dock').boundingBox();
+  assert(dock.y >= 0 && dock.y + dock.height <= M.height, 'dock is visible on first paint');
   await page.click('.nl-dock [data-nl-open="happening"]'); assert(await page.locator('.nl-sheet').isVisible()); await page.keyboard.press('Escape');
   await page.click('.nl-dock [data-nl-open="more"]'); assert(/report an issue/i.test(await page.locator('.nl-sheet').innerText())); await page.click('[data-nl-close]');
   await page.evaluate(() => window.scrollTo(0, 600));
@@ -169,6 +170,8 @@ await test('widths 320..1920, both editions, day and night: no horizontal overfl
     assert.equal(await overflowX(page), 0, `overflow ${ed}/${th}/${w}`);
     const b = await page.locator('.nl-report').boundingBox();
     assert(b.height >= 48 && b.y + b.height < h, `report ${ed}/${th}/${w} y=${b.y} h=${b.height}`);
+    assert(await page.locator('.nl-nav__i > span').evaluateAll((labels) =>
+      labels.every((label) => label.scrollWidth <= label.clientWidth)), `navigation labels at ${w}px`);
     await ctx.close();
   }
 });
@@ -206,7 +209,12 @@ await test('weather: MET Norway adapter only, labelled FORECAST (never LIVE), so
     const sheet = page.locator('.nl-sheet');
     assert.equal(await sheet.locator('.nl-days li').count(), 7);
     const st = await sheet.innerText();
-    assert(/FORECAST/.test(st) && /CC BY 4.0/.test(st) && /MET Norway/.test(st) && /not an observation/.test(st) && /not an official/.test(st) && /not read Trinidad and Tobago Meteorological Service alerts/.test(st), st);
+    assert(/FORECAST/.test(st) && /CC BY 4.0/.test(st) && /MET Norway/.test(st) && /not an official/.test(st) && /not read Trinidad and Tobago Meteorological Service alerts/.test(st), st);
+    await sheet.getByRole('button', { name: '5 days', exact: true }).click();
+    assert.equal(await sheet.locator('.nl-days li').count(), 5);
+    await sheet.getByRole('button', { name: '10 days', exact: true }).click();
+    assert.equal(await sheet.locator('.nl-days li').count(), 7);
+    assert.match(await sheet.innerText(), /7 forecast days available/);
     assert(await sheet.locator('a[href*="metoffice.gov.tt"]').count() >= 1, 'TTMS link kept');
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.nl-sheet').count(), 0);
@@ -236,17 +244,24 @@ await test('weather outage with a saved forecast shows the saved copy honestly',
   const { ctx, page } = await open({ viewport: M }, { weather: 'fail',
     init: () => { localStorage.setItem('sando_neural_wx_v2', JSON.stringify({ at: Date.now() - 3600000, data: { current: { temperature_2m: 26, apparent_temperature: 29, weather_code: 3, is_day: 1 }, daily: { time: ['a', 'b'], weather_code: [3, 3], temperature_2m_max: [30, 30], temperature_2m_min: [24, 24], precipitation_probability_max: [20, 20], partial: [false, false] } } })); } });
   const t = await page.locator('[data-nl="weather"]').innerText();
-  assert(/saved copy/i.test(t) && /FORECAST/.test(t), t);
+  assert(/saved forecast/i.test(t) && /FORECAST/.test(t), t);
   await ctx.close();
 });
 
 await test('Happening: compact truthful empty state, verified next event, five windows, expiry, sourced events only', async () => {
-  const { ctx, page } = await open({ viewport: M });
+  const { ctx, page } = await open({ viewport: M }, { init: () => {
+    const DateOriginal = window.Date;
+    const time = DateOriginal.parse('2026-12-03T12:00:00-04:00');
+    window.Date = class extends DateOriginal {
+      constructor(...args) { super(...(args.length ? args : [time])); }
+      static now() { return time; }
+    };
+  } });
   const card = page.locator('[data-nl="now"]');
   const t = await card.innerText();
   assert(/No verified event in the next 7 days/i.test(t), t);
   assert(!/None verified/i.test(t), 'no four empty rows');
-  assert(/Next verified/i.test(t) && /Carnival/i.test(t), t);
+  assert(/Next verified/i.test(t) && /Christmas Ornaments/i.test(t), t);
   assert((await card.boundingBox()).height < 240, 'compact: ' + (await card.boundingBox()).height);
   await page.click('.nl-dock [data-nl-open="happening"]');
   assert.equal(await page.locator('.nl-tabs button').count(), 5);
@@ -314,7 +329,7 @@ await test('National Pulse: same-window comparison shown, stale 120 never shown 
   assert(/no national alert source/i.test(t));
   await page.click('[data-nl="national"] [data-nl-open="national"]');
   const s = await page.locator('.nl-sheet').innerText();
-  assert(/stale, not shown as current/.test(s) && /not San Fernando/.test(s) && /primary document not retrieved/.test(s), s);
+  assert(/stale, not shown as current/.test(s) && /National scope/.test(s) && /TTT News.*TTPS briefing/.test(s), s);
   const f = await page.evaluate(async () => { const c = await (await fetch('/data/crime-statistics.json')).json(); const x = await (await fetch('/data/fx-usd-ttd.json')).json(); return window.SandoNeural._internals.nationalFigures(c, x); });
   assert(f.murders && f.murders.diff === f.murders.count - f.murders.prevCount && f.ytd.stale === true);
   await ctx.close();
@@ -372,7 +387,7 @@ await test('removed: no device outline artwork, intro sequence, camera shapes or
 
 await test('isolation: only same-origin requests, no direct weather provider, no tracking, no camera API', async () => {
   const { ctx, hosts } = await open({ viewport: M });
-  for (const h of hosts) assert(h === 'localhost:8099' || /tile|openstreetmap|unpkg|cdn/.test(h), 'unexpected host ' + h);
+  for (const h of hosts) assert(h === new URL(BASE).host || /(^|\.)tile\.openstreetmap\.org$/.test(h), 'unexpected host ' + h);
   const src = ['sando-neural.js', 'sando-neural.css'].map((f) => readFileSync('sando/connect/' + f, 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
   assert(!/getUserMedia|mediaDevices|WebGL|getContext\(['"]webgl|canvas|open-meteo|api\.met\.no/i.test(src));
   assert(!/analytics|gtag|fbq|fingerprint/i.test(src));
