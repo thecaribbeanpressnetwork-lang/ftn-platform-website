@@ -81,5 +81,5 @@
 /BossConsulting /boss-consulting/ 301
 /BossConsulting/ /boss-consulting/ 301
 
-# Sando: Mayor's Corner moved so /sando/mayor/ can serve the Ops Dashboard.
+# Sando: Preserve the old public Mayor's Corner link.
 /sando/mayor.html /sando/mayors-corner.html 301

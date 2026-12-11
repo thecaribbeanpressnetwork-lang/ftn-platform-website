@@ -1,0 +1,139 @@
+{
+ "at": "2026-12-08T03:27:14.714Z",
+ "pass": 33,
+ "fail": 0,
+ "results": [
+  {
+   "name": "both editions render, no console errors, crest links to City site, edition attribute set",
+   "ok": true
+  },
+  {
+   "name": "default edition is Civic; ?edition= is a one-time override and is not saved; choice persists",
+   "ok": true
+  },
+  {
+   "name": "editions are visibly different but expose identical content and controls",
+   "ok": true
+  },
+  {
+   "name": "no consent gate at load; public information is visible first, in the specified order",
+   "ok": true
+  },
+  {
+   "name": "single navigation system: nav panel and bottom nav share no destination, landmarks are named and distinct",
+   "ok": true
+  },
+  {
+   "name": "touch targets >= 44px for nav, dock, report, weather and settings at 320/360/390",
+   "ok": true
+  },
+  {
+   "name": "consent appears only when a report starts; decline stays on the page and stores nothing (both editions)",
+   "ok": true
+  },
+  {
+   "name": "consent: Agree to all reaches the report flow (both editions); #report deep link asks for consent",
+   "ok": true
+  },
+  {
+   "name": "bottom nav: Home returns to the top; Happening, Report, Open City, More open the right destination",
+   "ok": true
+  },
+  {
+   "name": "widths 320..1920, both editions, day and night: no horizontal overflow; report in the first screen",
+   "ok": true
+  },
+  {
+   "name": "text scaled to 200%: no horizontal overflow, nav labels still inside their tiles",
+   "ok": true
+  },
+  {
+   "name": "clock: America/Port_of_Spain regardless of device timezone; sun times live in the weather sheet",
+   "ok": true
+  },
+  {
+   "name": "weather: MET Norway adapter only, labelled FORECAST (never LIVE), source and CC BY 4.0, TTMS not claimed",
+   "ok": true
+  },
+  {
+   "name": "weather adapter normaliser maps MET symbols and rejects malformed or non-forecast payloads",
+   "ok": true
+  },
+  {
+   "name": "weather outage: graceful message, rest of the page works",
+   "ok": true
+  },
+  {
+   "name": "weather outage with a saved forecast shows the saved copy honestly",
+   "ok": true
+  },
+  {
+   "name": "Happening: compact truthful empty state, verified next event, five windows, expiry, sourced events only",
+   "ok": true
+  },
+  {
+   "name": "verified events, recurring venue activity and recommendations are kept separate and labelled",
+   "ok": true
+  },
+  {
+   "name": "Opportunities, Culture, Legends, Young Sando, Open City, National, TTT, More open as dialogs with sources",
+   "ok": true
+  },
+  {
+   "name": "nav panel items each open their sheet and focus returns to the opener on close",
+   "ok": true
+  },
+  {
+   "name": "Open City: figures match the brief and are not misrepresented",
+   "ok": true
+  },
+  {
+   "name": "National Pulse: same-window comparison shown, stale 120 never shown as current, scope and source stated",
+   "ok": true
+  },
+  {
+   "name": "factoid of the day is stable within a day and sourced",
+   "ok": true
+  },
+  {
+   "name": "display settings: edition, theme, contrast, effects persist; nothing about the device is stored",
+   "ok": true
+  },
+  {
+   "name": "low-power devices default to Reduced effects (no blur); an explicit choice wins; no age or identity inference",
+   "ok": true
+  },
+  {
+   "name": "high contrast removes blur, gradients and glow; Reduced effects keeps full functionality",
+   "ok": true
+  },
+  {
+   "name": "removed: no device outline artwork, intro sequence, camera shapes or match-my-phone control",
+   "ok": true
+  },
+  {
+   "name": "isolation: only same-origin requests, no direct weather provider, no tracking, no camera API",
+   "ok": true
+  },
+  {
+   "name": "offline: app shell still renders and shows the offline chip",
+   "ok": true
+  },
+  {
+   "name": "no unnecessary polling: clock stops while hidden, resumes when visible, weather fetched once",
+   "ok": true
+  },
+  {
+   "name": "accessibility: axe, both editions, day/night/high contrast, mobile and desktop, plus an open sheet",
+   "ok": true
+  },
+  {
+   "name": "keyboard: visible focus ring on nav items, report and dock; Escape closes sheets",
+   "ok": true
+  },
+  {
+   "name": "screenshots: identical viewports, both editions (home day/night, weather, events, report flow)",
+   "ok": true
+  }
+ ]
+}

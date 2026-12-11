@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <!--
+    FTN Platform — Sando Connect
+    index.html v1.0.0 Production Preview Integration
+    Source: final working version before beta testing
+    Vanilla JavaScript only
+  -->
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="msapplication-TileColor" content="#000000" />
+  <meta name="msapplication-TileImage" content="assets/icons/mstile-150x150.png" />
+  <meta name="msapplication-config" content="browserconfig.xml" />
+  <meta
+    name="description"
+    content="Sando Connect, powered by FTN, helps San Fernando residents report local issues, follow updates and show what the city needs. Independent civic technology, not an official City Corporation service."
+  />
+
+  <link rel="canonical" href="https://ftnplatform.org/sando/connect/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sando Connect · Powered by FTN" />
+  <meta property="og:title" content="Sando Connect — Your City. Your Voice. Your Connection." />
+  <meta property="og:description" content="Report local issues in San Fernando, follow progress and help decision-makers see what the city needs. Powered by FTN." />
+  <meta property="og:url" content="https://ftnplatform.org/sando/connect/" />
+  <meta property="og:image" content="https://ftnplatform.org/sando/connect/assets/brand/og-sando-app-review.jpg" />
+  <meta property="og:image:secure_url" content="https://ftnplatform.org/sando/connect/assets/brand/og-sando-app-review.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sando Connect — Your City. Your Voice. Your Connection. Powered by FTN." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sando Connect — Your City. Your Voice. Your Connection." />
+  <meta name="twitter:description" content="Report local issues in San Fernando, follow progress and help decision-makers see what the city needs. Powered by FTN." />
+  <meta name="twitter:image" content="https://ftnplatform.org/sando/connect/assets/brand/og-sando-app-review.jpg" />
+  <meta name="twitter:image:alt" content="Sando Connect — Your City. Your Voice. Your Connection. Powered by FTN." />
+
+  <title>Sando Connect</title>
+
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/sando-crest-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/sando-crest-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/branding.css" />
+  <link rel="stylesheet" href="assets/components.css?v=20260825.2" />
+  <link rel="stylesheet" href="assets/animations.css" />
+  <link rel="stylesheet" href="assets/utilities.css" />
+  <link rel="stylesheet" href="styles.css?v=sando-city-v1" />
+  <link rel="stylesheet" href="assets/brand/sando-emblem.css" />
+
+  <!-- Vendored locally (not a CDN) so the location picker map still loads
+       the Leaflet library itself with no network connection -- only the
+       OpenStreetMap tile imagery requires a connection, same as any
+       online map. -->
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+
+  <!-- defer + a pinned exact version: this was previously a floating @2
+       tag with no defer, blocking the parser in <head> on first launch --
+       on poor/no connectivity that could leave the page blank for the
+       full network timeout, exactly the failure mode the rest of this app
+       (e.g. Leaflet, vendored locally) is deliberately built to avoid.
+       reports.js already checks STATE.supabaseReady before every call, so
+       loading this after the DOM/other scripts is safe. -->
+  <link rel="stylesheet" href="assets/brand/mayor-entry.css" />
+  <link rel="stylesheet" href="sando-pulse.css?v=pulse-1" />
+  <link rel="stylesheet" href="sando-neural.css?v=nl-3" />
+</head>
+
+<body>
+  <!-- ====================================================== -->
+  <!-- FIRST LAUNCH AGREEMENT (blocks interaction until accepted; -->
+  <!-- shown only on first launch or when the agreement changes) -->
+  <!-- ====================================================== -->
+
+  <div id="agreementGate" class="agreement-gate agreement-gate--compact" role="dialog" aria-modal="true" aria-labelledby="agreementTitle" hidden aria-hidden="true">
+    <div class="agreement-gate__panel">
+      <div class="agreement-gate__brand">
+        <img src="assets/brand/san-fernando-crest-clear.png" alt="" width="40" height="40" />
+        <div>
+          <p class="eyebrow">Powered by FTN</p>
+          <h2 id="agreementTitle">Before you report</h2>
+        </div>
+      </div>
+
+      <p class="agreement-gate__intro"><span data-agreement-purpose>Reporting can include a photo and a location.</span> Sando Connect is an independent review version. Nothing optional is switched on for you, and public information never needs this.</p>
+
+      <form id="agreementForm" class="agreement-gate__checks" novalidate>
+        <label class="agreement-check agreement-check--all">
+          <input type="checkbox" id="agreeAll" />
+          <span><strong>Agree to all required items</strong></span>
+        </label>
+
+        <div class="agreement-gate__list" role="group" aria-label="Required agreements">
+          <label class="agreement-check">
+            <input type="checkbox" id="agreeAge" />
+            <span>I am at least 16 years old.</span>
+          </label>
+          <label class="agreement-check">
+            <input type="checkbox" id="agreePrivacy" />
+            <span>I accept the <a href="/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          </label>
+          <label class="agreement-check">
+            <input type="checkbox" id="agreeTerms" />
+            <span>I accept the <a href="/legal/terms-of-service/" target="_blank" rel="noopener">Terms of Use</a>.</span>
+          </label>
+          <label class="agreement-check">
+            <input type="checkbox" id="agreeNotEmergency" />
+            <span>I understand this is <strong>not</strong> an emergency service.</span>
+          </label>
+          <label class="agreement-check">
+            <input type="checkbox" id="agreeHonest" />
+            <span>I will submit information honestly and in good faith.</span>
+          </label>
+        </div>
+
+        <details class="agreement-gate__details">
+          <summary>Key points of the Privacy Policy and Terms</summary>
+          <div class="agreement-gate__policy">
+            <h3>Privacy</h3>
+            <ul>
+              <li>Your reports and any details you enter are stored on this device.</li>
+              <li>Location is used only to place a situation on the map. You choose it yourself and can change it.</li>
+              <li>Sando Connect does not sell your information or use it for advertising.</li>
+              <li>You may use Sando Connect anonymously at any time.</li>
+            </ul>
+            <h3>Terms</h3>
+            <ul>
+              <li>Developed and powered by FTN and maintained by Boss Consulting &amp; Political Strategy Ltd. It is an independent review version: not commissioned or adopted by the City of San Fernando, not an official City Corporation service, and it does not guarantee municipal action.</li>
+              <li>A civic reporting tool, not an emergency service. In an emergency, contact emergency services directly.</li>
+              <li>Please submit only genuine reports made in good faith. False, harmful or abusive submissions are not permitted.</li>
+              <li>Reports are not automatically sent to any organization. Suggested stakeholders are shown for your own awareness.</li>
+            </ul>
+            <p class="agreement-gate__full">Complete documents: <a href="/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> · <a href="/legal/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a></p>
+          </div>
+        </details>
+
+        <p id="agreementError" class="agreement-gate__error" role="alert" hidden>Please confirm all five items to continue, or use Agree to all.</p>
+
+        <div class="agreement-gate__actions">
+          <button id="agreementContinueBtn" type="submit" class="primary">Continue</button>
+          <a id="agreementDeclineBtn" class="agreement-gate__decline" href="#" role="button">Not now, keep browsing</a>
+        </div>
+      </form>
+
+      <button id="agreementCloseBtn" type="button" class="secondary agreement-gate__close" hidden>Close</button>
+    </div>
+  </div>
+
+  <script src="agreement.js"></script>
+  <script src="mode-select.js"></script>
+
+  <a class="skip-link" href="#appRoot">Skip to main content</a>
+
+  <main class="app ftn-platform" id="appRoot" tabindex="-1">
+    <!-- ====================================================== -->
+    <!-- HEADER / PRODUCT BRAND -->
+    <!-- ====================================================== -->
+
+    <header class="broadcast-header beta-header" aria-label="Sando Connect header">
+      <div class="broadcast-header__brand">
+        <button type="button" class="drawer-trigger" data-drawer-open aria-label="Open menu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <div class="cc-app-mark" aria-label="Sando Connect · Powered by FTN">
+          <img class="cc-app-mark__logo" src="assets/brand/san-fernando-crest-clear.png" alt="San Fernando emblem concept" width="80" height="80" />
+        </div>
+
+        <div>
+          <p class="eyebrow">Powered by FTN</p>
+          <h1 class="broadcast-title">Sando Connect</h1>
+          <p class="broadcast-subtitle">Your City. Your Voice. Your Connection.</p>
+        </div>
+      </div>
+
+      <a class="ftn-city-return" href="https://ftnplatform.org/sando/" data-ftn-city>&larr; City Website</a>
+
+      <nav class="broadcast-nav" aria-label="Primary navigation">
+        <a href="#dashboard" data-section-target="dashboard">Snapshot</a>
+        <a href="#report" data-section-target="report">Report</a>
+        <a href="#activity" data-section-target="activity">Activity</a>
+        <a href="#pulse" data-section-target="pulse">Pulse</a>
+      </nav>
+
+      <div class="broadcast-status beta-status" aria-label="Platform status">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span data-preview-mode-label>Local activity</span>
+      </div>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- OFFLINE / PREVIEW STATUS -->
+    <!-- ====================================================== -->
+
+    <section id="offlineStatusBanner" class="offline-status-banner" aria-live="polite">
+      <div>
+        <span id="connectionStatusText">Checking connection status...</span>
+      </div>
+      <span id="offlineQueueCount" class="offline-queue-count">0 queued</span>
+    </section>
+
+
+
+    <!-- ====================================================== -->
+    <!-- PREVIEW / FOUNDING PATRIOT CAMPAIGN -->
+    <!-- ====================================================== -->
+
+
+
+    <!-- ====================================================== -->
+    <!-- MODULE HOSTS / NEW ARCHITECTURE MOUNT POINTS -->
+    <!-- ====================================================== -->
+
+    <section id="homeSection" data-section="home" class="panel hidden" aria-label="Sando Connect home"></section>
+
+    <!-- Sando Pulse: municipal intelligence layer (expanded view). Rendered by sando-pulse.js. -->
+    <section id="pulseSection" data-section="pulse" class="panel hidden" aria-label="Sando Pulse"></section>
+
+    <!-- Static, empty, top-level container for the Founding Membership /
+         launch panel (rendered by launch.js's renderPanel()). Without this,
+         launch.js's ensureTarget() fallback (no static #launchPanel to find)
+         created and prepended the panel INSIDE #dashboardSection instead --
+         so whenever "founders" was the active section, its content was
+         hidden along with its ancestor #dashboardSection, and the Founders
+         tab showed nothing. -->
+    <section id="launchPanel" data-section="founders" class="panel hidden" aria-label="Founding Membership"></section>
+
+    <section id="dashboardV2" class="dashboard-v2-host" aria-label="Executive dashboard"></section>
+
+    <section id="executiveBriefV2" data-executive-brief-v2 class="dashboard-block" aria-label="Executive brief"></section>
+
+    <section id="leaderboardsPanel" data-leaderboards-panel class="dashboard-block" aria-label="Community leaderboards"></section>
+
+    <!-- ====================================================== -->
+    <!-- DASHBOARD -->
+    <!-- ====================================================== -->
+
+    <section id="dashboardSection" data-section="dashboard" class="panel dashboard-panel executive-dashboard" aria-labelledby="dashboardTitle">
+      <div class="panel-head ftn-branded-head dashboard-head">
+        <div>
+          <p class="eyebrow">Community Snapshot</p>
+          <h2 id="dashboardTitle">Community Snapshot</h2>
+          <p class="sub">
+            A live look at what's happening across participating communities —
+            reports, progress, and the trends they reveal together.
+          </p>
+        </div>
+
+        <div class="dashboard-head__version">
+          <span>Sando Connect</span>
+        </div>
+      </div>
+
+      <div class="dashboard-toolbar" aria-label="Dashboard controls">
+        <div class="mode-switch" role="group" aria-label="Data mode selector">
+          <span class="mode-switch__button is-active" aria-label="Live community reports">
+            Live reports
+          </span>
+        </div>
+
+        <label>
+          View Reports
+          <select id="dashboardTimeFilter">
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="this-week">This Week</option>
+            <option value="last-7-days">Last 7 Days</option>
+            <option value="this-month">This Month</option>
+            <option value="last-month">Last Month</option>
+            <option value="this-year">This Year</option>
+            <option value="all-time" selected>All Time</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- ================================================== -->
+      <!-- MAYOR / EXECUTIVE BRIEF -->
+      <!-- ================================================== -->
+
+      <section id="executiveBriefSection" class="dashboard-block executive-brief-section" aria-labelledby="executiveBriefTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Daily Community Brief</p>
+          <h3 id="executiveBriefTitle">Daily Community Brief</h3>
+          <p>
+            A factual summary of patterns, counts, and trends for the selected period --
+            for Mayors, Councillors, Government, community leaders, and citizens alike.
+          </p>
+        </div>
+
+        <article class="executive-brief-card">
+          <div class="brief-card-head">
+            <span class="badge">Daily Brief</span>
+            <strong id="executiveBriefDate">Today</strong>
+          </div>
+
+          <h3 id="executiveBriefGreeting">Good Day</h3>
+
+          <div class="report-type-grid" id="executiveBriefStats">
+            <div>
+              <span>Total Reports</span>
+              <strong id="executiveBriefTotal">0</strong>
+            </div>
+            <div>
+              <span>Open</span>
+              <strong id="executiveBriefOpen">0</strong>
+            </div>
+            <div>
+              <span>Resolved</span>
+              <strong id="executiveBriefResolved">0</strong>
+            </div>
+            <div>
+              <span>Urgent</span>
+              <strong id="executiveBriefUrgent">0</strong>
+            </div>
+          </div>
+
+          <ul id="executiveBriefList">
+            <li>Top priorities will appear here as reports are submitted.</li>
+            <li>Trends will compare activity by week, month, and community.</li>
+            <li>Status will remain a factual summary, not an official assignment.</li>
+          </ul>
+
+          <p id="executiveBriefTrend" class="brief-trend"></p>
+
+          <div class="section-heading">
+            <p class="eyebrow">Talking Points</p>
+          </div>
+          <ul id="executiveBriefTalkingPoints">
+            <li>Talking points will appear here once reports are submitted.</li>
+          </ul>
+
+          <div class="section-heading">
+            <p class="eyebrow">Interesting Observations</p>
+          </div>
+          <ul id="executiveBriefObservations">
+            <li>Observations will appear here once reports are submitted.</li>
+          </ul>
+
+          <div class="section-heading">
+            <p class="eyebrow">Questions Worth Investigating</p>
+          </div>
+          <ul id="executiveBriefQuestions">
+            <li>Open questions will appear here once reports are submitted.</li>
+          </ul>
+
+          <div class="hero-actions">
+            <button id="generateExecutiveBriefBtn" type="button" class="primary">Generate Brief</button>
+            <button id="shareExecutiveBriefBtn" type="button" class="secondary" disabled>Share / Copy Brief</button>
+          </div>
+        </article>
+      </section>
+
+      <div class="dashboard-grid kpi-grid" aria-label="Community report summary">
+        <article class="dashboard-card kpi-card">
+          <span>Reports Submitted</span>
+          <strong id="reportsSubmittedCount">0</strong>
+          <p>Total community reports in the selected window.</p>
+        </article>
+
+        <article class="dashboard-card kpi-card">
+          <span>Open Cases</span>
+          <strong id="openCasesCount">0</strong>
+          <p>Reports still active, assigned, verified, or in progress.</p>
+        </article>
+
+        <article class="dashboard-card kpi-card">
+          <span>Resolved</span>
+          <strong id="resolvedCasesCount">0</strong>
+          <p>Completed reports and resolved community issues.</p>
+        </article>
+
+        <article class="dashboard-card kpi-card">
+          <span>Communities</span>
+          <strong id="communitiesParticipatingCount">0</strong>
+          <p>Unique communities represented by submitted reports.</p>
+        </article>
+
+        <article class="dashboard-card kpi-card">
+          <span>Average Resolution</span>
+          <strong id="averageResolutionTime">N/A</strong>
+          <p>This will show real timing once enough reports have been resolved.</p>
+        </article>
+
+        <article class="dashboard-card kpi-card">
+          <span>Top Issue Type</span>
+          <strong id="topReportType">N/A</strong>
+          <p>Most reported issue category in the selected window.</p>
+        </article>
+      </div>
+
+      <!-- ================================================== -->
+      <!-- COMMUNITY PULSE -->
+      <!-- ================================================== -->
+
+      <section id="communityPulseSection" class="dashboard-block community-pulse-section" aria-labelledby="communityPulseTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Community Pulse</p>
+          <h3 id="communityPulseTitle">Today's Community Pulse</h3>
+          <p>
+            A quick, honest look at what's moving across your community right now.
+          </p>
+        </div>
+
+        <div class="pulse-grid">
+          <article class="pulse-card">
+            <span class="intelligence-tag">Trend</span>
+            <h4>Road Issues</h4>
+            <p id="pulseRoadTrend">Not enough data yet.</p>
+            <strong id="pulseRoadScore">0%</strong>
+          </article>
+
+          <article class="pulse-card">
+            <span class="intelligence-tag">Trend</span>
+            <h4>Water Complaints</h4>
+            <p id="pulseWaterTrend">Not enough data yet.</p>
+            <strong id="pulseWaterScore">0%</strong>
+          </article>
+
+          <article class="pulse-card">
+            <span class="intelligence-tag">Participation</span>
+            <h4>Community Reports</h4>
+            <p id="pulseParticipationTrend">Waiting for reports.</p>
+            <strong id="pulseParticipationScore">0</strong>
+          </article>
+
+          <article class="pulse-card">
+            <span class="intelligence-tag">Evidence</span>
+            <h4>Photo Evidence</h4>
+            <p id="pulsePhotoTrend">No evidence trend yet.</p>
+            <strong id="pulsePhotoScore">0%</strong>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- INTELLIGENCE OVERVIEW -->
+      <!-- ================================================== -->
+
+      <section id="intelligenceOverview" class="dashboard-block intelligence-overview" aria-labelledby="intelligenceOverviewTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Community Updates</p>
+          <h3 id="intelligenceOverviewTitle">What's Happening</h3>
+          <p>
+            See what residents are reporting, where improvements are needed,
+            and how communities are responding.
+          </p>
+        </div>
+
+        <div class="intelligence-grid">
+          <article class="intelligence-card">
+            <span class="intelligence-tag">Report</span>
+            <h4>Community Reports</h4>
+            <p>Reports create a clear local record instead of scattered conversations.</p>
+          </article>
+
+          <article class="intelligence-card">
+            <span class="intelligence-tag">Evidence</span>
+            <h4>Photos & Location</h4>
+            <p>Photos, written locations, and optional GPS help make reports more useful.</p>
+          </article>
+
+          <article class="intelligence-card">
+            <span class="intelligence-tag">Progress</span>
+            <h4>Status Tracking</h4>
+            <p>Reported, verified, assigned, in-progress, and resolved cases support accountability.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- FTN TRENDS -->
+      <!-- ================================================== -->
+
+      <section id="ftnTrendsSection" class="dashboard-block ftn-trends-section" aria-labelledby="ftnTrendsTitle">
+        <div class="section-heading">
+          <p class="eyebrow">FTN Trends</p>
+          <h3 id="ftnTrendsTitle">Talking Points</h3>
+          <p>
+            Shareable civic statistics for WhatsApp, social media, and Face the Nation discussions.
+          </p>
+        </div>
+
+        <div id="ftnTrendsList" class="trends-grid">
+          <article class="trend-card">
+            <span class="intelligence-tag">Coming Online</span>
+            <h4>Road issues ↑ or ↓</h4>
+            <p>Once enough reports come in, this will show movement by week, month, and community.</p>
+          </article>
+
+          <article class="trend-card">
+            <span class="intelligence-tag">Shareable</span>
+            <h4>Water-related reports by community</h4>
+            <p>Example: 15% more reports in one area are water related this month.</p>
+          </article>
+
+          <article class="trend-card">
+            <span class="intelligence-tag">Discussion</span>
+            <h4>Most confirmed issue</h4>
+            <p>Reports with community confirmations become stronger civic evidence.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- COMMUNITY HONORS -->
+      <!-- ================================================== -->
+
+      <section id="communityHonorsSection" class="dashboard-block community-honors-section" aria-labelledby="communityHonorsTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Community Wins</p>
+          <h3 id="communityHonorsTitle">Community Wins</h3>
+          <p>
+            Progress worth celebrating — factual, shareable moments of community pride.
+          </p>
+        </div>
+
+        <div class="honors-grid">
+          <article id="mostImprovedCommunityCard" class="honor-card honor-card--positive">
+            <span class="honor-emoji" aria-hidden="true">🏆</span>
+            <div>
+              <h4>Most Improved Community</h4>
+              <p id="mostImprovedCommunityText">Waiting for enough reports to calculate improvement.</p>
+              <button id="shareMostImprovedBtn" type="button" class="secondary small">Share Honor</button>
+            </div>
+          </article>
+
+          <article id="mostReportedCommunityCard" class="honor-card">
+            <span class="honor-emoji" aria-hidden="true">🚨</span>
+            <div>
+              <h4>Highest Reporting Activity</h4>
+              <p id="mostReportedCommunityText">This highlights participation and attention, not shame.</p>
+              <button id="shareMostReportedBtn" type="button" class="secondary small">Share Activity</button>
+            </div>
+          </article>
+
+          <article id="communityHealthCard" class="honor-card honor-card--score">
+            <span class="honor-emoji" aria-hidden="true">❤️</span>
+            <div>
+              <h4>Community Health Score</h4>
+              <p id="communityHealthText">Health Score will combine resolution, participation, evidence, and appreciation.</p>
+              <strong id="communityHealthScore">0</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================== -->
+      <!-- ISSUE OVERVIEW -->
+      <!-- ================================================== -->
+
+      <section class="dashboard-block" aria-labelledby="topReportTypesTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Issue Overview</p>
+          <h3 id="topReportTypesTitle">Trending Categories</h3>
+        </div>
+
+        <div class="report-type-grid">
+          <div>
+            <span>Road Issues</span>
+            <strong id="roadIssueCount">0</strong>
+          </div>
+
+          <div>
+            <span>Drainage</span>
+            <strong id="drainageIssueCount">0</strong>
+          </div>
+
+          <div>
+            <span>Garbage</span>
+            <strong id="garbageIssueCount">0</strong>
+          </div>
+
+          <div>
+            <span>Noise</span>
+            <strong id="noiseIssueCount">0</strong>
+          </div>
+
+          <div>
+            <span>Streetlights</span>
+            <strong id="streetlightIssueCount">0</strong>
+          </div>
+
+          <div>
+            <span>Public Safety</span>
+            <strong id="publicSafetyIssueCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-block" aria-labelledby="communitySnapshotTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Community Snapshot</p>
+          <h3 id="communitySnapshotTitle">Participating Communities</h3>
+        </div>
+
+        <ul id="communitySnapshot" class="snapshot-list">
+          <li>No reports loaded yet.</li>
+        </ul>
+      </section>
+
+      <section class="dashboard-block analytics-preview">
+        <div class="section-heading">
+          <p class="eyebrow">Future Tools</p>
+          <h2>Community Insights</h2>
+          <p>
+            This area prepares Sando Connect for future maps, charts,
+            progress views, and reporting tools without changing the current app logic.
+          </p>
+        </div>
+
+        <div class="analytics-grid">
+          <article class="analytics-placeholder">
+            <h3>Community Maps</h3>
+            <p>Future map views for reported local issues.</p>
+          </article>
+
+          <article class="analytics-placeholder">
+            <h3>Progress Trends</h3>
+            <p>Weekly, monthly, and yearly community reporting patterns.</p>
+          </article>
+
+          <article class="analytics-placeholder">
+            <h3>Priority Areas</h3>
+            <p>Future views showing where attention may be needed most.</p>
+          </article>
+
+          <article class="analytics-placeholder">
+            <h3>Project Tracking</h3>
+            <p>Prepared for future community improvement and project updates.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="dashboard-actions">
+        <button id="dashboardReportBtn" data-section-target="report" type="button" class="primary">Report a Situation</button>
+        <button id="dashboardActivityBtn" data-section-target="activity" type="button" class="secondary">Community in Action</button>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- REPORTING MODULE -->
+    <!-- ====================================================== -->
+
+    <section id="reportSection" data-section="report" class="panel hidden" aria-labelledby="reportTitle">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Sando Connect</p>
+          <h2 id="reportTitle">Report a Situation</h2>
+          <p>
+            Every report helps build a clearer picture of local issues,
+            community needs, and opportunities for improvement.
+          </p>
+        </div>
+      </div>
+
+      <form id="issueForm" class="form">
+        <section class="form-card">
+          <h3>What's Happening?</h3>
+
+          <label>
+            Issue Title
+            <input
+              id="title"
+              required
+              maxlength="80"
+              placeholder="Short description of the issue"
+            />
+          </label>
+
+          <label>
+            Issue Type
+            <select id="category" required>
+              <option value="" selected disabled>Choose an issue type</option>
+              <option value="Road Issue">Road Issue</option>
+              <option value="Drainage Issue">Drainage Issue</option>
+              <option value="Garbage / Illegal Dumping">Garbage / Illegal Dumping</option>
+              <option value="Streetlight">Streetlight</option>
+              <option value="Water Supply">Water Supply</option>
+              <option value="Public Safety">Public Safety</option>
+              <option value="Community Facility">Community Facility</option>
+              <option value="Noise Complaint">Noise Complaint</option>
+              <option value="Community Suggestion">Community Suggestion</option>
+              <option value="Community Appreciation">Community Appreciation</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <p id="publicSafetyNotice" class="helper-text" hidden>
+            Location helps verify and organize community information. Only submit locations connected to legitimate community concerns. Misuse of this feature to target, threaten, or harm others is prohibited.
+          </p>
+
+          <div id="dynamicFields"></div>
+        </section>
+
+        <section class="form-card">
+          <h3>Evidence</h3>
+
+          <div class="photo-capture-card" aria-label="Evidence options">
+            <p class="helper-text">
+              Evidence helps, but it's optional — add a photo or video now, or continue without it.
+            </p>
+
+            <div class="photo-action-grid">
+              <label class="photo-action-button primary">
+                📷 Take Photo
+                <input
+                  id="photo"
+                  name="photo"
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                />
+              </label>
+
+              <label class="photo-action-button secondary">
+                🎥 Record Video
+                <input
+                  id="reportVideo"
+                  name="reportVideo"
+                  type="file"
+                  accept="video/*"
+                  capture="environment"
+                />
+              </label>
+
+              <label class="photo-action-button secondary">
+                🖼 Upload From Gallery
+                <input
+                  id="photoGallery"
+                  name="photoGallery"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                />
+              </label>
+
+              <button id="continueWithoutEvidenceBtn" type="button" class="photo-action-button secondary photo-action-button--skip">
+                ➜ Continue Without Evidence
+              </button>
+            </div>
+          </div>
+
+          <div id="photoCounter" class="helper-text">
+            No photos selected.
+          </div>
+
+          <div id="videoPreview" class="video-preview"></div>
+
+          <div id="photoPreview" class="photo-preview"></div>
+        </section>
+
+        <section class="form-card">
+          <h3>Where Is the Issue?</h3>
+
+          <div class="location-mode-grid" role="group" aria-label="Choose how to set the location">
+            <button id="locationHereBtn" type="button" class="secondary location-mode-button">
+              <span class="location-mode-button__title">📍 I'm Here Now</span>
+              <span class="location-mode-button__desc">Use current position to place this report.</span>
+            </button>
+            <button id="locationMapBtn" type="button" class="secondary location-mode-button">
+              <span class="location-mode-button__title">🗺 Choose Location on Map</span>
+              <span class="location-mode-button__desc">Drop a pin where the issue happened.</span>
+            </button>
+            <button id="locationManualBtn" type="button" class="secondary location-mode-button">
+              <span class="location-mode-button__title">✏ Enter Location</span>
+              <span class="location-mode-button__desc">Add location details manually.</span>
+            </button>
+          </div>
+
+          <div class="location-card">
+            <div>
+              <strong>Report Location</strong>
+              <p id="locationText">Location not set yet.</p>
+              <small>
+                Adding location details helps route your report to the right place.
+              </small>
+            </div>
+          </div>
+
+          <div id="locationPreviewMap" class="location-preview-map" hidden aria-label="Selected location preview"></div>
+
+          <label>
+            Community
+            <input
+              id="community"
+              required
+              maxlength="120"
+              placeholder="Select your location or type your community"
+            />
+          </label>
+
+          <label>
+            Any landmark or extra detail? (optional)
+            <input
+              id="landmark"
+              maxlength="160"
+              placeholder="Street, corner, intersection, business name, or a description of the spot"
+            />
+          </label>
+        </section>
+
+        <section class="form-card">
+          <h3>Description</h3>
+
+          <label>
+            What would you like us to know?
+            <textarea
+              id="description"
+              required
+              maxlength="900"
+              placeholder="Describe what you observed and what someone should look for."
+            ></textarea>
+          </label>
+
+          <label>
+            Anything else that can help? (optional)
+            <textarea
+              id="additionalDetails"
+              maxlength="400"
+              placeholder="Any other detail that could help someone understand the situation."
+            ></textarea>
+          </label>
+        </section>
+
+        <section class="form-card">
+          <h3>Reporter Information</h3>
+
+          <div class="contact-preference-card">
+            <strong>How would you like to submit this report?</strong>
+            <p class="helper-text">
+              Your contact information is never used for public analytics and is
+              never shown to other citizens.
+            </p>
+
+            <label class="inline-option">
+              <input id="contactAnonymous" name="contactPreference" type="radio" value="anonymous" checked />
+              Anonymous — no contact information is collected
+            </label>
+
+            <label class="inline-option">
+              <input id="contactMe" name="contactPreference" type="radio" value="contact" />
+              Private Contributor — share contact info for follow-up only, never shown publicly
+            </label>
+          </div>
+
+          <div id="contactDetailsGroup" hidden>
+            <label>
+              Name (optional)
+              <input
+                id="reporterName"
+                maxlength="120"
+                placeholder="Your name"
+              />
+            </label>
+
+            <label>
+              Phone / WhatsApp (optional)
+              <input
+                id="reporterPhone"
+                maxlength="120"
+                placeholder="Phone or WhatsApp number"
+              />
+            </label>
+
+            <label>
+              Email (optional)
+              <input
+                id="reporterEmail"
+                maxlength="120"
+                placeholder="Email address"
+              />
+            </label>
+          </div>
+
+          <div class="privacy-note">
+            <strong>Your Privacy Matters</strong><br>
+            Personal information is optional. Review reports and any contact
+            details you choose to enter stay on this device.
+          </div>
+        </section>
+
+        <div class="hero-actions">
+          <button id="submitBtn" class="primary" type="submit">
+            Submit Report
+          </button>
+
+          <button
+            id="cancelReportBtn"
+            class="secondary"
+            type="button">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- COMMUNITY APPRECIATION -->
+    <!-- ====================================================== -->
+
+    <section id="communityAppreciationSection" data-section="appreciation" class="panel hidden" aria-labelledby="communityAppreciationTitle">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Love My Community</p>
+          <h2 id="communityAppreciationTitle">Share Something Positive</h2>
+          <p>
+            Sando Connect isn't only for problems. Use this space to celebrate
+            something you like, appreciate, or want your community to see.
+          </p>
+        </div>
+      </div>
+
+      <form id="appreciationForm" class="form">
+        <section class="form-card">
+          <h3>Community Appreciation</h3>
+
+          <label>
+            What do you appreciate?
+            <input
+              id="appreciationTitle"
+              maxlength="100"
+              placeholder="Example: helpful neighbour, clean park, new mural, community cleanup"
+            />
+          </label>
+
+          <label>
+            Community / Location
+            <input
+              id="appreciationCommunity"
+              maxlength="120"
+              placeholder="Where is this happening?"
+            />
+          </label>
+
+          <label>
+            Tell the story
+            <textarea
+              id="appreciationMessage"
+              maxlength="900"
+              placeholder="Share what makes this positive for the community."
+            ></textarea>
+          </label>
+
+          <div class="hero-actions">
+            <button id="shareAppreciationBtn" type="button" class="primary">Share Appreciation</button>
+            <button id="copyAppreciationBtn" type="button" class="secondary">Copy Text</button>
+          </div>
+        </section>
+      </form>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SUCCESS -->
+    <!-- ====================================================== -->
+
+    <section
+      id="successSection"
+      data-section="success"
+      class="panel success-panel hidden"
+      aria-labelledby="successTitle">
+
+      <span class="badge">Thank You</span>
+
+      <h2 id="successTitle">
+        Thank You
+      </h2>
+
+      <p>
+        Your report has been received. Every report helps identify community patterns
+        and supports better decision-making.
+      </p>
+
+      <p class="case-number-message">Case Number: <span id="caseNumber"></span></p>
+      <p class="case-number-hint">Save this number -- it's how you track this report's progress in My Reports and reference it if you follow up.</p>
+
+      <div class="success-next-steps">
+        <h3>What Happens Next</h3>
+        <ul>
+          <li>Your report is saved safely on this device.</li>
+          <li id="successSyncStatus">It will sync automatically the next time you're online.</li>
+          <li>You can share your report or submit another whenever you're ready.</li>
+        </ul>
+      </div>
+
+      <div id="successResponsePartners" class="success-response-partners" hidden>
+        <h3>Potentially Relevant Stakeholders</h3>
+        <p class="helper-text">
+          Sando Connect does not send reports to any organization automatically.
+          These are the kinds of stakeholders a report like this is typically relevant to.
+        </p>
+        <p id="successResponsePartnersList"></p>
+      </div>
+
+      <div id="successRewardsContainer" class="success-rewards"></div>
+
+      <div class="hero-actions">
+        <button
+          id="returnHomeBtn" data-section-target="home"
+          class="primary"
+          type="button">
+          Return Home
+        </button>
+
+        <button
+          id="returnDashboardBtn" data-section-target="dashboard"
+          class="secondary"
+          type="button">
+          View Community Snapshot
+        </button>
+
+        <button
+          id="submitAnotherBtn" data-section-target="report"
+          class="secondary"
+          type="button">
+          Report Another Situation
+        </button>
+
+        <button
+          id="shareLastReportBtn"
+          class="secondary small"
+          type="button">
+          Share This Report
+        </button>
+
+        <button
+          id="followLastReportBtn"
+          class="secondary small"
+          type="button">
+          Follow This Report
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- COMMUNITY ACTIVITY -->
+    <!-- ====================================================== -->
+
+    <section
+      id="feedSection"
+      data-section="activity"
+      class="panel hidden"
+      aria-labelledby="activityTitle">
+
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Community Reports</p>
+
+          <h2 id="activityTitle">
+            Community Reports
+          </h2>
+
+          <p>
+            See what neighbors are reporting, confirm what you've noticed too,
+            and follow along as things move forward.
+          </p>
+        </div>
+      </div>
+
+      <div class="activity-toolbar">
+        <label>
+          Search Reports
+          <input id="citizenSearchInput" placeholder="Community, street, landmark, or category" />
+        </label>
+
+        <div class="activity-quick-filters">
+          <button id="recentReportsBtn" type="button" class="secondary small is-active" data-quick-filter="recent">Recent Reports</button>
+          <button id="viewReportHistoryBtn" data-section-target="history" type="button" class="secondary small">My Reports</button>
+        </div>
+
+        <details class="advanced-search">
+          <summary>Advanced Search</summary>
+          <label>
+            Search by Case Number
+            <input id="issueSearchInput" placeholder="Example: FTN-20260703-ABCD" />
+          </label>
+          <button id="issueSearchBtn" type="button" class="secondary small">Look Up Case Number</button>
+        </details>
+
+        <div class="activity-view-toggle" role="group" aria-label="Choose view">
+          <button id="reportsViewListBtn" type="button" class="secondary small is-active" data-reports-view="list">☰ List</button>
+          <button id="reportsViewMapBtn" type="button" class="secondary small" data-reports-view="map">🗺️ Map</button>
+        </div>
+      </div>
+
+      <div id="reportsMapWrap" class="reports-map-wrap" hidden>
+        <div id="reportsMap" class="reports-map"></div>
+        <div id="reportsMapLegend" class="reports-map-legend"></div>
+        <p id="reportsMapEmpty" class="empty-state" hidden>None of the reports in this view have a location on the map yet.</p>
+      </div>
+
+      <div id="reportsList" class="reports">
+        <div class="empty-state">
+          No reports available yet.
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- REPORT HISTORY -->
+    <!-- ====================================================== -->
+
+    <section
+      id="reportHistorySection"
+      data-section="history"
+      class="panel hidden"
+      aria-labelledby="reportHistoryTitle">
+
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">My Device</p>
+          <h2 id="reportHistoryTitle">My Reports</h2>
+          <p>
+            Every report you've submitted from this device, in one place. No account needed.
+          </p>
+        </div>
+        <button type="button" class="secondary small" data-ftn-back>← Back</button>
+      </div>
+
+      <div id="reportHistoryList" class="reports">
+        <div class="empty-state">
+          No report history on this device yet.
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- FTN LABS -->
+    <!-- ====================================================== -->
+
+    <!-- ====================================================== -->
+    <!-- FTN NEWS TIP (separate from civic reports) -->
+    <!-- ====================================================== -->
+
+    <section
+      id="newsTipSection"
+      data-section="newstip"
+      class="panel hidden"
+      aria-labelledby="newsTipTitle">
+
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">FTN News</p>
+
+          <h2 id="newsTipTitle">
+            Send a News Tip
+          </h2>
+
+          <p>
+            Save a tip on this device to try the newsroom workflow. Photos, video and
+            contact details are optional. For urgent help, contact emergency services.
+          </p>
+        </div>
+        <button type="button" class="secondary small" data-ftn-back>← Back</button>
+      </div>
+
+      <form id="newsTipForm" class="form" novalidate>
+        <section class="form-card">
+          <h3>What did you see?</h3>
+
+          <label>
+            Description (Optional)
+            <textarea id="newsTipDescription" name="description" rows="4" placeholder="Tell us briefly what happened and where."></textarea>
+          </label>
+        </section>
+
+        <section class="form-card">
+          <h3>Photos</h3>
+          <p class="helper-text">Add up to 3 photos.</p>
+
+          <div class="photo-capture-card">
+            <div class="photo-action-grid">
+              <label class="photo-action-button primary">
+                📷 Take Photo
+                <input id="newsTipPhotoCamera" name="newsTipPhotoCamera" type="file" accept="image/*" capture="environment" />
+              </label>
+
+              <label class="photo-action-button secondary">
+                🖼 Upload From Gallery
+                <input id="newsTipPhotoGallery" name="newsTipPhotoGallery" type="file" accept="image/*" multiple />
+              </label>
+            </div>
+            <div id="newsTipPhotoCounter" class="helper-text">No photos selected.</div>
+            <div id="newsTipPhotoPreview" class="photo-preview"></div>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <h3>Video</h3>
+          <p class="helper-text">Preview a clip up to 30 seconds. Only its file details are saved.</p>
+
+          <div class="photo-capture-card">
+            <div class="photo-action-grid">
+              <label class="photo-action-button primary">
+                🎥 Add Video
+                <input id="newsTipVideo" name="newsTipVideo" type="file" accept="video/*" />
+              </label>
+            </div>
+            <p id="newsTipVideoStatus" class="helper-text">No video selected.</p>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <h3>Location</h3>
+          <p class="helper-text">Optional. Helps us understand where this is happening.</p>
+          <button id="newsTipLocationBtn" type="button" class="secondary">📍 Add Approximate Location</button>
+          <p id="newsTipLocationText">Location not added.</p>
+        </section>
+
+        <section class="form-card">
+          <h3>Contact (Optional)</h3>
+          <p class="helper-text">Contact details entered here stay on this device.</p>
+
+          <label>
+            Name
+            <input id="newsTipName" name="newsTipName" type="text" autocomplete="name" />
+          </label>
+
+          <label>
+            Phone or Email
+            <input id="newsTipContact" name="newsTipContact" type="text" autocomplete="tel" />
+          </label>
+        </section>
+
+        <div class="hero-actions">
+          <button id="newsTipSubmitBtn" type="submit" class="primary">Save News Tip</button>
+        </div>
+      </form>
+
+      <div id="newsTipSuccess" class="form-card" hidden>
+        <h3>News tip saved on this device.</h3>
+        <p class="helper-text">Share Sando Connect with your community.</p>
+        <div class="hero-actions">
+          <button id="newsTipShareBtn" type="button" class="secondary" data-share="news-tip">Share</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- FOOTER -->
+    <!-- ====================================================== -->
+
+    <footer class="platform-footer">
+
+      <div>
+        <strong>FTN</strong>
+        <span>Sando Connect</span>
+        <span>Review reports stay on this device.</span>
+        <span id="appVersionTapTarget" data-app-version-tap>Version 1.0.7</span>
+      </div>
+
+      <div class="footer-trust-note">
+        <p>
+          Personal information is always optional. GPS helps improve report accuracy.
+          Sando Connect is not monitored for emergency response — please contact
+          emergency services directly when immediate assistance is required.
+        </p>
+      </div>
+
+      <div>
+        <span>© 2026 FTN</span>
+        <span>Developed and powered by FTN.</span>
+        <span>Maintained by Boss Consulting &amp; Political Strategy Ltd.</span>
+        <span>Independent review version, not an official City service.</span>
+        <button id="footerNewsTipBtn" data-section-target="newstip" type="button" class="secondary small">Send a News Tip</button>
+        <button id="betaFeedbackBtn" type="button" class="secondary small">Help Us Improve Sando Connect</button>
+      </div>
+
+    </footer>
+
+    <!-- ====================================================== -->
+    <!-- LOCATION MAP PICKER (replaces manual latitude/longitude entry --
+         nobody should have to understand coordinates. GPS is attempted
+         first; the pin is always draggable/tappable as a fallback.) -->
+    <!-- ====================================================== -->
+
+    <div id="locationMapModal" class="location-map-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="locationMapTitle">
+      <div class="location-map-modal__inner">
+        <div class="location-map-modal__head">
+          <h2 id="locationMapTitle">Choose Location</h2>
+          <button id="closeLocationMapBtn" type="button" class="secondary small" aria-label="Close map">Close</button>
+        </div>
+
+        <p id="locationMapHelp" class="helper-text">📍 Finding issue location...</p>
+
+        <div id="locationMapContainer" class="location-map-container" role="application" aria-label="Map for choosing the report location. Drag the pin or tap the map to move it."></div>
+
+        <p class="helper-text">Drag the pin, or tap anywhere on the map, to set the exact spot.</p>
+
+        <div class="location-map-modal__actions">
+          <button id="confirmLocationMapBtn" type="button" class="primary">Confirm Location</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- FOUNDING MEMBER REGISTRATION -->
+    <!-- Markup for preview.js's existing openFounderRegistration()/
+         registerFounderFromForm() logic (SELECTORS.registrationModal etc.,
+         preview.js). That JS already handled a real modal correctly; it
+         only ever fell back to raw prompt() dialogs because this modal
+         didn't exist yet, which made the CTA look like a dead button when
+         a citizen dismissed/cancelled a prompt. -->
+    <!-- ====================================================== -->
+
+    <div id="founderModal" class="location-map-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="founderModalTitle">
+      <div class="location-map-modal__inner">
+        <div class="location-map-modal__head">
+          <h2 id="founderModalTitle">Become a Founding Member</h2>
+          <button type="button" class="secondary small" data-founder-close aria-label="Close">Close</button>
+        </div>
+
+        <p class="helper-text">Help shape community reporting in San Fernando.</p>
+
+        <form data-founder-form>
+          <label>
+            Full Name
+            <input type="text" data-founder-first-name required maxlength="80" autocomplete="name" />
+          </label>
+
+          <label>
+            Community
+            <input type="text" data-founder-community-input required maxlength="60" placeholder="e.g. San Fernando" autocomplete="address-level2" />
+          </label>
+
+          <label>
+            Email Address
+            <input type="email" data-founder-email required maxlength="120" autocomplete="email" />
+          </label>
+
+          <label>
+            Mobile Number
+            <input type="tel" data-founder-phone required maxlength="20" autocomplete="tel" />
+          </label>
+
+          <p class="helper-text">Your certificate is generated instantly and stored on this device. It will sync automatically once your Founding Member profile connects to the Sando Connect server.</p>
+
+          <div class="location-map-modal__actions">
+            <button type="submit" class="primary">Join as a Founding Member</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- FOUNDING MEMBER CERTIFICATE -->
+    <!-- Rendered by certificate.js on the "founder:registered" event
+         (same DOM-CustomEvent pattern rewards.js already uses for
+         "report:created" -- this file has no direct knowledge of
+         preview.js and vice versa). -->
+    <!-- ====================================================== -->
+
+    <div id="founderCertificateModal" class="location-map-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="founderCertificateTitle">
+      <div class="location-map-modal__inner founder-certificate-modal__inner">
+        <div class="location-map-modal__head">
+          <h2 id="founderCertificateTitle">Your Founding Member Certificate</h2>
+          <button type="button" class="secondary small" data-certificate-close aria-label="Close">Close</button>
+        </div>
+
+        <div id="founderCertificateContent"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- PRE-SUBMIT REVIEW -->
+    <!-- ====================================================== -->
+
+    <div id="reviewModal" class="location-map-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="reviewModalTitle">
+      <div class="location-map-modal__inner">
+        <div class="location-map-modal__head">
+          <h2 id="reviewModalTitle">Review Your Report</h2>
+          <button id="closeReviewModalBtn" type="button" class="secondary small" aria-label="Close review">Close</button>
+        </div>
+
+        <p class="helper-text">Check the details below, then confirm to send your report.</p>
+
+        <div class="review-community-summary">
+          <strong>Your Community Report</strong>
+          <p id="reviewCommunitySummary"></p>
+        </div>
+
+        <dl id="reviewSummaryList" class="review-summary-list"></dl>
+
+        <div class="location-map-modal__actions review-modal__actions">
+          <button id="editReportBtn" type="button" class="secondary">Edit</button>
+          <button id="confirmSubmitBtn" type="button" class="primary">Confirm &amp; Submit Report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- SIMILAR ISSUE FOUND (duplicate detection -- reuses the existing,
+         already-tuned findPossibleDuplicate() logic in reports.js. This is
+         an async modal, not a blocking window.confirm() -- a prior blocking
+         dialog here caused ~17s hangs on Android and was deliberately
+         removed; never reintroduce a synchronous prompt in this flow. -->
+    <!-- ====================================================== -->
+
+    <div id="duplicateFoundModal" class="location-map-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="duplicateFoundTitle">
+      <div class="location-map-modal__inner">
+        <div class="location-map-modal__head">
+          <h2 id="duplicateFoundTitle">Similar Issue Found Nearby</h2>
+          <button id="closeDuplicateFoundBtn" type="button" class="secondary small" aria-label="Close">Close</button>
+        </div>
+
+        <p class="helper-text">A similar report already exists nearby. You can confirm the existing report instead, or still submit this as a new report.</p>
+
+        <dl id="duplicateFoundSummary" class="review-summary-list"></dl>
+
+        <div class="location-map-modal__actions">
+          <button id="confirmExistingIssueBtn" type="button" class="secondary">I See This Too</button>
+          <button id="submitNewReportBtn" type="button" class="primary">Submit New Report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- COMMUNITY VERIFICATION ("Is this issue still present?") -->
+    <!-- ====================================================== -->
+
+    <div id="verificationModal" class="location-map-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="verificationModalTitle">
+      <div class="location-map-modal__inner">
+        <div class="location-map-modal__head">
+          <h2 id="verificationModalTitle">Is This Issue Still Present?</h2>
+          <button id="closeVerificationModalBtn" type="button" class="secondary small" aria-label="Close">Close</button>
+        </div>
+
+        <p class="helper-text">Your observation is added as evidence to this report's timeline. This is not an official resolution.</p>
+
+        <div class="location-map-modal__actions verification-modal__actions">
+          <button type="button" class="secondary" data-verification-response="still-exists">Still Exists</button>
+          <button type="button" class="secondary" data-verification-response="appears-fixed">Appears Fixed</button>
+          <button type="button" class="secondary" data-verification-response="cannot-confirm">Cannot Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="feedbackModal" class="location-map-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="feedbackModalTitle">
+      <div class="location-map-modal__inner">
+        <div class="location-map-modal__head">
+          <h2 id="feedbackModalTitle">Help Us Improve Sando Connect</h2>
+          <button id="closeFeedbackModalBtn" type="button" class="secondary small" aria-label="Close">Close</button>
+        </div>
+
+        <p class="helper-text">Share your ideas, report a problem, or tell us what would make this app more useful to you. This is saved on your device for now -- it is not sent anywhere automatically.</p>
+
+        <form id="feedbackForm">
+          <textarea id="feedbackText" rows="5" maxlength="1000" placeholder="Your feedback..." required></textarea>
+          <div class="location-map-modal__actions">
+            <button id="feedbackSubmitBtn" type="submit" class="primary">Save Feedback</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- DEVELOPER MODE (hidden -- reached via 7 taps on the version number) -->
+    <!-- ====================================================== -->
+
+    <div id="devModePanel" class="dev-mode-panel" hidden aria-hidden="true" role="dialog" aria-labelledby="devModeTitle">
+      <div class="dev-mode-panel__inner">
+        <div class="dev-mode-panel__head">
+          <h2 id="devModeTitle">Developer Tools</h2>
+          <button id="devModeCloseBtn" type="button" class="secondary small">Close</button>
+        </div>
+        <p class="helper-text">Sando Connect -- powered by FTN.</p>
+
+        <section class="dev-mode-section">
+          <h3>System Health</h3>
+          <ul id="devHealthList" class="dev-health-list"></ul>
+        </section>
+
+        <section class="dev-mode-section">
+          <h3>Details</h3>
+          <dl id="devDetailsList" class="dev-details-list"></dl>
+        </section>
+
+        <div class="dev-mode-actions">
+          <button id="devExportLogsBtn" type="button" class="secondary small">Export Logs</button>
+          <button id="devForceRefreshBtn" type="button" class="secondary small">Force Refresh</button>
+          <button id="devClearCacheBtn" type="button" class="secondary small">Clear Cached Data</button>
+          <button id="devRebuildCacheBtn" type="button" class="secondary small">Rebuild Local Cache</button>
+        </div>
+        <p class="helper-text">Clearing cached data never erases your saved or queued reports.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======================================================
+       REPORT TEMPLATE
+  ======================================================= -->
+
+  <template id="reportTemplate">
+
+    <article class="report-card">
+
+      <div class="report-top">
+
+        <div>
+
+          <h3 class="report-title"></h3>
+
+          <div class="report-meta">
+
+            <span class="category-badge report-category"></span>
+
+            <span class="status report-status"></span>
+
+          </div>
+
+        </div>
+
+        <div class="date report-date"></div>
+
+      </div>
+
+      <p class="report-description"></p>
+
+      <div class="report-gallery"></div>
+
+      <div class="report-footer"></div>
+
+    </article>
+
+  </template>
+
+  <!-- ======================================================
+       SHARE / ACTION TEMPLATE
+       app.js may use this later. Safe if unused.
+  ======================================================= -->
+
+  <template id="reportActionTemplate">
+    <div class="report-action-row">
+      <button type="button" class="secondary small confirm-report-btn">I see this too</button>
+      <button type="button" class="secondary small follow-report-btn">Follow</button>
+      <button type="button" class="secondary small share-report-btn">Share</button>
+    </div>
+  </template>
+
+  <!-- ======================================================
+       FTN MODULE LOAD ORDER
+       app.js must remain last because it bootstraps the platform.
+  ======================================================= -->
+
+  <script src="local-review.js"></script>
+  <script src="config.js"></script>
+
+  <script src="assets/vendor/qrcode/qrcode.js"></script>
+  <script src="civic-media.js"></script>
+
+  <script src="kernel.js"></script>
+  <script src="platform.js"></script>
+
+  <script src="themes.js"></script>
+  <script src="animations.js"></script>
+  <script src="notifications.js"></script>
+
+  <script src="launch.js"></script>
+  <script src="preview.js"></script>
+  <script src="sando-pulse.js?v=pulse-1"></script>
+  <script src="sando-neural.js?v=nl-3"></script>
+  <script src="home.js"></script>
+  <script src="founders.js"></script>
+  <script src="certificate.js"></script>
+
+  <script src="demo-engine.js"></script>
+  <script src="local-reports.js"></script>
+  <script src="scenarios.js"></script>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="reports.js"></script>
+  <script src="rewards.js"></script>
+  <script src="news-tips.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="dashboard-v2.js"></script>
+  <script src="explore-map.js"></script>
+
+  <script src="executive-brief.js"></script>
+  <script src="leaderboards.js"></script>
+  <script src="newswire.js"></script>
+
+  <script src="widgets.js"></script>
+  <script src="charts.js"></script>
+  <script src="share.js"></script>
+
+  <script src="ui.js"></script>
+  <script src="dev-mode.js"></script>
+  <script src="integration.js"></script>
+
+  <!-- ======================================================
+       INDEX COMPATIBILITY BRIDGE
+       Keeps the existing UI buttons working with the new modules.
+  ======================================================= -->
+  <script src="app-index-bridge.js"></script>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

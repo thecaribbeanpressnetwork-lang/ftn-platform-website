@@ -53,10 +53,15 @@ function isBlocked(pathname) {
 
 export async function onRequest(context) {
   const pathname = normalizedPathname(context.request.url);
-  if (isBlocked(pathname)) {
+  const retiredSandoDashboard = pathname === '/sando/mayor' || pathname.startsWith('/sando/mayor/');
+  if (retiredSandoDashboard || isBlocked(pathname)) {
     return new Response('Not Found', {
       status: 404,
-      headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' },
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+        'x-robots-tag': 'noindex',
+        'cache-control': 'no-store',
+      },
     });
   }
   return context.next();

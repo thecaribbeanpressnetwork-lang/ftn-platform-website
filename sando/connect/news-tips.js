@@ -326,6 +326,7 @@
 
   function submitTip(event) {
     event?.preventDefault();
+    if (!window.FTNAgreement?.hasCurrent()) return;
 
     const description = collapseSpaces(STATE.els.description?.value || "");
     const name = collapseSpaces(STATE.els.name?.value || "");
@@ -337,9 +338,12 @@
     }
 
     const tip = buildTipRecord({ description, name, contact });
-    enqueueTip(tip);
+    if (!enqueueTip(tip)) {
+      notify("This device could not save the tip. Try again with fewer attachments.", "error");
+      return;
+    }
 
-    notify("News tip sent. Thank you for helping improve community coverage.", "success");
+    notify("News tip saved on this device.", "success");
     resetForm();
     if (STATE.els.success) STATE.els.success.hidden = false;
 
@@ -370,7 +374,7 @@
       // blobs belong in IndexedDB/backend upload, not localStorage), flip
       // uploadStatus to "synced", and hand off to a newsroom queue.
       uploadStatus: "queued_local",
-      deviceMetadata: collectDeviceMetadata()
+      ...(CONFIG.LOCAL_REVIEW ? {} : { deviceMetadata: collectDeviceMetadata() })
     };
   }
 
@@ -406,8 +410,7 @@
   function enqueueTip(tip) {
     const queue = getQueue();
     queue.push(tip);
-    writeJson(queueKey(), queue);
-    return queue;
+    return writeJson(queueKey(), queue);
   }
 
   function getQueue() {

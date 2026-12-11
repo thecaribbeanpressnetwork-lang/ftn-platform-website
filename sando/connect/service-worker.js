@@ -30,7 +30,7 @@ const CACHE_PREFIX = "ftn-community-connect";
 // next install/activate, which only fires when this file's own bytes
 // change) to evict the old cache outright, so the first load after a
 // release is guaranteed fresh instead of one load behind.
-const CACHE_VERSION = "sando-local-v12";
+const CACHE_VERSION = "sando-local-v16";
 const APP_CACHE = `${CACHE_PREFIX}-app-${CACHE_VERSION}`;
 const STATIC_CACHE = `${CACHE_PREFIX}-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}-runtime-${CACHE_VERSION}`;
@@ -53,6 +53,16 @@ const APP_SHELL = [
   "./assets/icons/sando-crest-16.png",
   "./assets/icons/sando-crest-32.png",
   "./agreement.js",
+  "./sando-pulse.js",
+  "./sando-pulse.js?v=pulse-1",
+  "./sando-pulse.css",
+  "./sando-pulse.css?v=pulse-1",
+  "./sando-neural.js",
+  "./sando-neural.js?v=nl-3",
+  "./sando-neural.css",
+  "./sando-neural.css?v=nl-3",
+  "./data/sando-content.json",
+  "./data/municipal-stats.json",
   "./app.js",
   "./kernel.js",
   "./platform.js",
