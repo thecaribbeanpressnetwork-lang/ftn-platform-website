@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action https://ftnplatform.org/sando/ops/logout; base-uri 'none'" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#000000" />
   <title>Sando Connect - Mayor Parris’ Ops Dashboard</title>
@@ -36,6 +36,7 @@
     </div>
     <div class="top-actions">
       <a class="btn ghost" href="/sando/connect/">Citizen app</a>
+      <form action="/sando/ops/logout" method="post"><button class="btn ghost" type="submit">End dashboard session</button></form>
       <button id="tourBtn" class="btn ghost" type="button" aria-expanded="false" aria-controls="tour">5-minute tour</button>
       <button id="resetBtn" class="btn ghost" type="button">Reset activity</button>
     </div>

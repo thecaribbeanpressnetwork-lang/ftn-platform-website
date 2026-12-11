@@ -1,0 +1,119 @@
+import runtime from '../../../config/public-runtime.json' with { type: 'json' };
+
+const origin = 'https://ftnplatform.org';
+const base = '/sando/ops/';
+const source = '/docs/sando-connect/private-dashboard/';
+const sessionCookie = '__Secure-sando-ops';
+const duration = 15 * 60;
+const enc = new TextEncoder();
+const assets = new Set([
+  'sando-actions.js', 'sando-demo-core.js', 'sando-demo.css', 'sando-demo.js',
+  'sando-representatives.js', 'sando-scenarios.js',
+  'assets/brand/san-fernando-crest-clear.png', 'assets/brand/sando-emblem.css',
+  'assets/icons/apple-touch-icon.png', 'assets/icons/sando-crest-16.png',
+  'assets/icons/sando-crest-32.png',
+]);
+const privateHeaders = {
+  'Cache-Control': 'private, no-store, no-transform',
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'X-Frame-Options': 'DENY',
+};
+
+function reply(status, body = null, headers = {}) {
+  return new Response(body, { status, headers: { ...privateHeaders, ...headers } });
+}
+
+function sessionHeader(value, age) {
+  return { 'Set-Cookie': `${sessionCookie}=${value}; Path=${base}; Max-Age=${age}; Secure; HttpOnly; SameSite=Strict` };
+}
+
+function hex(bytes) {
+  return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function signingKey(secret) {
+  return crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+
+async function identity(email) {
+  return hex(await crypto.subtle.digest('SHA-256', enc.encode(email)));
+}
+
+function signInPage() {
+  return reply(200, `<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mayor's Operations Dashboard | Sign in</title>
+<link rel="stylesheet" href="/sando/ops-signin.css">
+<script defer src="/js/ftn-auth.js"></script><script defer src="/sando/ops-signin.js"></script>
+<main><img src="/sando/connect/assets/brand/san-fernando-crest-clear.png" width="64" height="64" alt="San Fernando crest">
+<h1>Mayor's Operations Dashboard</h1><p>Sign in with your authorized FTN Account email.</p>
+<a href="/account/?return=%2Fsando%2Fops%2F">Sign in or switch account</a>
+<button id="ops-continue" type="button">Continue to dashboard</button>
+<p id="ops-status" role="status"></p></main></html>`, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Security-Policy': "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' " + runtime.supabase.url + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+  });
+}
+
+async function createSession(request, permitted, key) {
+  const authorization = request.headers.get('Authorization') || '';
+  if (!/^Bearer [A-Za-z0-9._-]{20,8192}$/.test(authorization)) return reply(401);
+  const verified = await fetch(runtime.supabase.url + '/auth/v1/user', {
+    headers: { apikey: runtime.supabase.publishableKey, Authorization: authorization },
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!verified.ok) return reply(verified.status === 401 || verified.status === 403 ? 401 : 503);
+  const user = await verified.json();
+  const email = typeof user.email === 'string' ? user.email.trim().toLowerCase() : '';
+  if (!user.id || !user.email_confirmed_at || user.is_anonymous || !permitted.has(email)) return reply(403);
+  const id = await identity(email);
+  const expiry = Math.floor(Date.now() / 1000) + duration;
+  const value = `${id}.${expiry}`;
+  const signature = hex(await crypto.subtle.sign('HMAC', key, enc.encode(value)));
+  return reply(204, null, sessionHeader(`${value}.${signature}`, duration));
+}
+
+async function sessionAllowed(request, permitted, key) {
+  const cookies = (request.headers.get('Cookie') || '').split(';').map((cookie) => cookie.trim());
+  const cookie = cookies.filter((item) => item.startsWith(sessionCookie + '='));
+  if (cookie.length !== 1) return false;
+  const value = cookie[0].slice(sessionCookie.length + 1);
+  const match = /^([0-9a-f]{64})\.(\d{10})\.([0-9a-f]{64})$/.exec(value);
+  if (!match) return false;
+  const [, id, expiry, signature] = match;
+  const now = Math.floor(Date.now() / 1000);
+  if (Number(expiry) <= now || Number(expiry) > now + duration) return false;
+  const signatureBytes = Uint8Array.from(signature.match(/../g), (pair) => Number.parseInt(pair, 16));
+  if (!await crypto.subtle.verify('HMAC', key, signatureBytes, enc.encode(`${id}.${expiry}`))) return false;
+  const identities = await Promise.all([...permitted].map(identity));
+  return identities.includes(id);
+}
+
+export async function onRequest({ request, env }) {
+  const url = new URL(request.url);
+  const secret = env.SANDO_OPS_SESSION_KEY || '';
+  const permitted = new Set((env.SANDO_OPS_EMAILS || '').split(',').map((email) => email.trim().toLowerCase()).filter(Boolean));
+  if (url.origin !== origin || !/^[0-9a-f]{64}$/.test(secret) || !permitted.size) return reply(404);
+  if (url.pathname === base.slice(0, -1) && request.method === 'GET') return reply(308, null, { Location: base });
+  if (!url.pathname.startsWith(base)) return reply(404);
+  const asset = url.pathname.slice(base.length);
+  if (request.method === 'POST' && (asset === 'session' || asset === 'logout')) {
+    if (request.headers.get('Origin') !== origin) return reply(403);
+    if (asset === 'logout') return reply(303, null, { Location: base, ...sessionHeader('', 0) });
+    try {
+      return await createSession(request, permitted, await signingKey(secret));
+    } catch {
+      return reply(503);
+    }
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') return reply(405);
+  if (asset && !assets.has(asset)) return reply(404);
+  if (!await sessionAllowed(request, permitted, await signingKey(secret))) return asset ? reply(404) : signInPage();
+  const upstream = await env.ASSETS.fetch(new URL(source + asset, origin));
+  if (!upstream.ok || upstream.redirected) return reply(404);
+  const headers = new Headers(upstream.headers);
+  for (const [name, value] of Object.entries(privateHeaders)) headers.set(name, value);
+  return new Response(request.method === 'HEAD' ? null : upstream.body, { headers });
+}
