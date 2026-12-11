@@ -1,6 +1,6 @@
 /* Sando Connect, home and sheets (v1.1.0)
-   Two editions share every component. Only the tokens below differ.
-     CIVIC  (default)  graphite and charcoal, smoked glass, restrained emerald, champagne gold
+   Two editions share the citizen features and interaction routes.
+     CIVIC  (default)  monochrome executive briefing and Trinidad-red accents
      NEURAL            near-black, transparent floating glass, layered shadows, emerald/cyan edge light
    Cost rules: no continuous animation, no full-screen filters, one small backdrop blur on cards
    (none at all in Reduced effects or High contrast). Tokens first so the edition is a data attribute. */
@@ -28,29 +28,26 @@
 
 /* ---------- CIVIC ---------- */
 .nl-root[data-edition="civic"] {
-  --nl-bg: linear-gradient(180deg, #1b1f23 0%, #121517 100%);
-  --nl-glass: rgba(38, 43, 48, 0.82);
-  --nl-glass-2: rgba(30, 34, 38, 0.94);
-  --nl-fill: rgba(255, 255, 255, 0.045);
-  --nl-edge: rgba(214, 196, 150, 0.26);
-  --nl-edge-hi: rgba(236, 222, 184, 0.5);
-  --nl-accent: #4fc9a0;
-  --nl-link: #8fdcc3;
-  --nl-gold: #dcc383;
-  --nl-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --nl-rep-bg: linear-gradient(180deg, rgba(70, 78, 84, 0.78), rgba(34, 38, 42, 0.9));
-  --nl-rep-edge: rgba(220, 195, 131, 0.55);
-  --nl-rep-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
-  --nl-rep-mark: #dcc383;
-  --nl-on-accent: #0c1512;
-  --nl-sheet: rgba(24, 28, 32, 0.985);
-}
-.nl-root[data-edition="civic"][data-theme="day"] {
-  --nl-bg: linear-gradient(180deg, #343a40 0%, #22272b 100%);
-  --nl-glass: rgba(24, 28, 32, 0.84);
-  --nl-glass-2: rgba(22, 26, 30, 0.95);
-  --nl-edge: rgba(232, 214, 168, 0.4);
-  --nl-muted: #b5c0be;
+  --nl-ink: #f5f1ea;
+  --nl-ink-2: #d9d4cd;
+  --nl-muted: #b8b2a9;
+  --nl-bg: linear-gradient(#100f10, #090909 52%);
+  --nl-glass: #111112;
+  --nl-glass-2: #121113;
+  --nl-fill: #1b191b;
+  --nl-edge: #3b383b;
+  --nl-edge-hi: #767074;
+  --nl-accent: #f5f1ea;
+  --nl-link: #f5f1ea;
+  --nl-gold: #ff8192;
+  --nl-rep-bg: linear-gradient(#f9f6ef, #f0ebe3);
+  --nl-rep-edge: #fffaf0;
+  --nl-rep-mark: #f5f1ea;
+  --nl-rep-shadow: 0 6px 18px #0006;
+  --nl-sheet: #151315;
+  --nl-blur: blur(6px);
+  --nl-shadow: none;
+  --nl-carmine: #e7324c;
 }
 
 /* ---------- NEURAL ---------- */
@@ -84,13 +81,13 @@
 /* ---------- Accessibility and low-cost modes ---------- */
 .nl-root[data-fx="reduced"] { --nl-blur: none; --nl-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); --nl-rep-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
 .nl-root[data-fx="reduced"]:not([data-contrast="high"]) { --nl-glass: rgba(20, 28, 34, 0.94); --nl-glass-2: rgba(16, 22, 28, 0.97); }
-.nl-root[data-edition="civic"][data-fx="reduced"]:not([data-contrast="high"]) { --nl-glass: rgba(34, 38, 43, 0.96); --nl-glass-2: rgba(28, 32, 36, 0.98); }
+.nl-root[data-edition="civic"][data-fx="reduced"]:not([data-contrast="high"]) { --nl-glass: #111112; --nl-glass-2: #121113; }
 .nl-root[data-contrast="high"] {
   --nl-bg: #000; --nl-glass: #000; --nl-glass-2: #000; --nl-fill: #000;
   --nl-edge: #fff; --nl-edge-hi: #fff; --nl-ink: #fff; --nl-ink-2: #fff; --nl-muted: #eef2f2;
   --nl-link: #8ff0ff; --nl-accent: #fff; --nl-gold: #ffe08a; --nl-on-accent: #000;
   --nl-sheet: #000; --nl-rep-bg: #000; --nl-rep-edge: #fff; --nl-rep-shadow: none; --nl-rep-mark: #fff;
-  --nl-blur: none; --nl-shadow: none;
+  --nl-blur: none; --nl-shadow: none; --nl-carmine: currentColor;
 }
 
 body.nl-on .broadcast-header,
@@ -258,3 +255,147 @@ body.nl-sheet-open { overflow: hidden; }
 @media print { .nl-dock { display: none !important; } }
 body.nl-on { overflow-x: clip; }
 html:has(body.nl-on), html:has(body.nl-sheet-open) { overflow-x: clip; }
+
+/* CIVIC briefing and NEURAL optical treatments share the same app controls. */
+.nl-briefing, .nl-promenade, .nl-hardware, .nl-report__arrow,
+.nl-quick-report[hidden] { display: none; }
+.nl-weather-summary { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+.nl-weather-summary svg { width: 32px; height: 32px; flex: none; }
+.nl-weather-summary strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.nl-report__copy { min-width: 0; }
+.nl-top { position: sticky; top: 0; z-index: 42; }
+.nl-top.is-compact { background: var(--nl-sheet); border-bottom: 1px solid var(--nl-edge); }
+.nl-quick-report { border: 1px solid var(--nl-edge); background: var(--nl-glass); padding: 0 8px; min-height: 44px; border-radius: 6px; }
+.nl-top .nl-offline.is-on { position: absolute; top: 100%; right: 0; z-index: 1; background: var(--nl-sheet); }
+.nl-root[data-fx="full"] .nl-top.is-compact { backdrop-filter: var(--nl-blur); }
+
+.nl-root[data-edition="civic"]:not([data-contrast="high"]) .nl-top.is-compact {
+  background: rgba(15, 14, 15, .94);
+}
+.nl-root[data-edition="civic"][data-fx="reduced"] .nl-top.is-compact { background: var(--nl-sheet); backdrop-filter: none; }
+[data-edition="civic"] .nl-title b { text-transform: none; letter-spacing: -.025em; font-size: clamp(17px, 5vw, 23px); }
+[data-edition="civic"] .nl-crest { padding: 3px; background: #080809; box-shadow: inset 0 0 0 1px #ffffff24; }
+[data-edition="civic"] .nl-crest img { width: 33px; height: 33px; }
+[data-edition="civic"] .nl-status {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .93fr);
+  grid-template-rows: auto auto auto;
+  gap: 5px 14px;
+  padding: 13px 0 10px;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--nl-edge);
+  border-radius: 0;
+  background: var(--nl-briefing-bg, transparent);
+  backdrop-filter: none;
+}
+[data-contrast="high"] { --nl-briefing-bg: #000; }
+[data-edition="civic"] .nl-status::before { display: none; }
+[data-edition="civic"] .nl-briefing { display: block; grid-area: 1 / 1; position: relative; padding: 2px 0 8px 12px; }
+[data-edition="civic"] .nl-briefing::before { content: ""; position: absolute; left: 0; top: 8px; width: 2px; height: 15px; background: var(--nl-carmine, currentColor); }
+.nl-briefing h1 { font: 500 clamp(29px, 8.8vw, 54px)/.93 Georgia, "Times New Roman", serif; letter-spacing: -.045em; margin: 0; }
+.nl-briefing em { font-style: normal; display: block; }
+[data-edition="civic"] .nl-promenade { display: flex; flex-direction: column; grid-area: 1 / 2 / 4; align-self: start; margin: 0; min-width: 0; position: relative; border-left: 1px solid var(--nl-edge); padding-left: 9px; }
+.nl-promenade img { display: block; height: clamp(150px, 46vw, 245px); width: 100%; object-fit: cover; object-position: 52% 51%; filter: grayscale(1) brightness(.8) contrast(1.12); }
+[data-theme="day"] .nl-promenade img { filter: grayscale(1) contrast(1.05); }
+.nl-promenade::after { content: ""; position: absolute; inset: 0 0 auto 9px; height: clamp(150px, 46vw, 245px); background: radial-gradient(ellipse at 100% 100%, #a1163b78, transparent 53%); box-shadow: inset 0 1px #ffffff4a, inset 0 -8px 14px #0005; pointer-events: none; }
+.nl-promenade figcaption { margin-top: 4px; font-size: .7rem; color: var(--nl-muted); }
+[data-edition="civic"] .nl-clock { grid-area: 2 / 1; }
+[data-edition="civic"] .nl-time { font-size: clamp(23px, 6.4vw, 42px); letter-spacing: -.035em; }
+[data-edition="civic"] .nl-wxc { grid-area: 3 / 1; display: block; min-width: 0; }
+[data-edition="civic"] .nl-wxbtn { gap: 5px; padding: 4px 0; border: 0; background: none; }
+[data-edition="civic"] .nl-wxbtn svg { width: 23px; height: 23px; }
+[data-edition="civic"] .nl-wx-temp { font-size: clamp(17px, 5vw, 24px); white-space: nowrap; }
+[data-edition="civic"] .nl-wx-sub { overflow-wrap: anywhere; }
+[data-edition="civic"] .nl-wxnote { line-height: 1.45; }
+[data-edition="civic"] .nl-report { min-height: 54px; gap: 8px; padding: 8px 12px; border-radius: 7px; backdrop-filter: none; }
+[data-edition="civic"]:not([data-contrast="high"]) .nl-report { color: #171317; }
+[data-edition="civic"]:not([data-contrast="high"]) .nl-report__sub { color: #50464b; }
+[data-edition="civic"] .nl-report::after, [data-edition="civic"] .nl-report__sym { display: none; }
+[data-edition="civic"] .nl-report__title { letter-spacing: -.015em; }
+.nl-report__sub { letter-spacing: 0; }
+[data-edition="civic"] .nl-report__arrow { display: block; margin-left: auto; font-size: 22px; }
+[data-edition="civic"] .nl-report:active .nl-report__arrow { transform: translateX(2px); }
+[data-edition="civic"] .nl-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 2px 0; gap: 0 12px; background: none; border: 0; backdrop-filter: none; }
+[data-edition="civic"] .nl-nav::before { display: none; }
+[data-edition="civic"] .nl-nav__i { flex-direction: row; justify-content: flex-start; gap: 6px; min-height: 44px; text-align: left; border: 0; border-bottom: 1px solid var(--nl-edge); border-radius: 0; background: transparent; padding: 4px 2px; font-size: .8rem; }
+[data-edition="civic"] .nl-nav__i svg { width: 17px; height: 17px; flex: none; }
+[data-edition="civic"] [data-nl="perf"] { border-radius: 4px; }
+[data-edition="civic"] .sp-ticker { border-inline-start: 2px solid var(--nl-carmine); }
+[data-edition="civic"] .nl-dock { border-radius: 8px; }
+.nl-root .nl-iconbtn > svg { inline-size: 22px; block-size: 22px; max-inline-size: none; flex: none; }
+.nl-top .nl-edition-btn { width: auto; min-width: 57px; grid-template-rows: 17px auto; gap: 1px; padding: 4px 5px; border-radius: 7px; color: var(--nl-ink); font-size: .7rem; }
+.nl-root .nl-edition-btn > svg { inline-size: 17px; block-size: 17px; }
+.nl-top.is-compact .nl-title > span { display: none; }
+[data-edition="civic"] .nl-dock button[aria-current="page"] span::after { content: ""; display: block; margin: 3px auto 0; width: 15px; height: 2px; background: var(--nl-carmine, currentColor); }
+[data-edition="civic"][data-fx="full"] .nl-sheet[data-nl-sheet="weather"] .nl-sheet__head { border-left: 2px solid var(--nl-carmine, currentColor); padding-left: 10px; }
+@media (min-width: 900px) {
+  [data-edition="civic"] .nl-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+  .nl-top { gap: 6px; }
+  .nl-chips { gap: 3px; }
+  .nl-quick-report { padding-inline: 5px; font-size: .8rem; }
+  [data-edition="civic"] .nl-status { gap: 4px 8px; }
+  [data-edition="civic"] .nl-wxbtn svg { width: 18px; height: 18px; }
+}
+
+/* Original CSS-only equipment illustration behind the glass. */
+.nl-root[data-edition="neural"][data-contrast="standard"][data-fx="full"] .nl-hardware {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 62px;
+  left: 50%;
+  width: min(calc(100% - 20px), 920px);
+  height: min(710px, 158vw);
+  transform: translateX(-50%);
+  opacity: .82;
+  background: linear-gradient(180deg, #12232920 20%, #05090d 98%),
+    repeating-linear-gradient(90deg, #061416 0 12px, #122b2e 13px, #0b1f21 14px 18px);
+  border: 1px solid #426665;
+  border-radius: 24px 24px 10px 10px;
+  box-shadow: inset 0 0 18px #020707, 0 12px 40px #000b;
+}
+.nl-hardware i { display: block; position: absolute; }
+.nl-hardware i:nth-child(1) {
+  inset: 8% 15% 10% 12%;
+  border: 1px solid #49746a;
+  border-radius: 12px;
+  background: repeating-linear-gradient(135deg, transparent 0 5px, #98c9b018 5px 6px), linear-gradient(145deg, #1e3939, #111e20 75%);
+  box-shadow: 0 0 0 3px #101c1d, inset 0 2px 3px #a1d8cb35, 0 9px 19px #000;
+}
+.nl-hardware i:nth-child(2) {
+  width: 46%; aspect-ratio: 1; right: 10%; top: 22%;
+  border: 1px solid #436754;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a3030 0 17%, #111c20 18% 21%, transparent 22%),
+    repeating-radial-gradient(circle, #1f3838 0 3px, #66866a 4px, #1a2c2f 5px 8px);
+  box-shadow: inset 0 0 24px #030a0c, 0 0 0 4px #142927, 0 5px 11px #020505;
+}
+.nl-hardware i:nth-child(3) {
+  width: 26%; height: 62%; left: 4%; top: 15%;
+  border: 1px solid #365257;
+  border-radius: 6px;
+  background: repeating-linear-gradient(0deg, #122226 0 15px, #476e68 16px, #233b3c 17px 23px);
+  box-shadow: inset 0 0 0 4px #0d1a1d, 0 6px 18px #020505;
+}
+[data-edition="neural"][data-fx="full"][data-contrast="standard"] .nl-nav {
+  background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; gap: 8px;
+}
+[data-edition="neural"][data-fx="full"][data-contrast="standard"] .nl-nav::before { display: none; }
+[data-edition="neural"][data-fx="full"][data-contrast="standard"] .nl-nav__i {
+  background: linear-gradient(150deg, #31525191, #06171bdc 60%); border-color: #8edbc64a;
+  box-shadow: inset 0 1px #c9ffec36, 0 6px 10px #020607ad;
+}
+[data-edition="neural"][data-fx="full"][data-contrast="standard"] .nl-nav__i:active,
+[data-edition="neural"][data-fx="full"][data-contrast="standard"] .nl-wxbtn:active {
+  border-color: var(--nl-edge-hi); box-shadow: inset 0 1px #dcffffc2, 0 3px 8px #020607ad;
+}
+[data-edition="neural"][data-fx="full"][data-contrast="standard"] .nl-wxbtn { background: #06191c92; }
+[data-edition="neural"][data-fx="full"][data-contrast="standard"] .nl-report { backdrop-filter: blur(3px); }
+[data-contrast="high"] .nl-promenade::after,
+[data-fx="reduced"] .nl-promenade::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nl-root button:active, [data-edition="civic"] .nl-report:active .nl-report__arrow { transform: none !important; }
+}

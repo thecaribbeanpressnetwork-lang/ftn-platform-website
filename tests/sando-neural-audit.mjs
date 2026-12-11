@@ -70,9 +70,9 @@ await test('default edition is Civic; ?edition= is a one-time override and is no
 await test('editions are visibly different but expose identical content and controls', async () => {
   const snap = {};
   for (const ed of EDITIONS) {
-    const { ctx, page } = await open({ viewport: M }, { prefs: { edition: ed, theme: 'night' } });
+    const { ctx, page } = await open({ viewport: M }, { prefs: { edition: ed, theme: 'night', fx: 'full' }, reduced: false });
     snap[ed] = await page.evaluate(() => {
-      const root = document.querySelector('.nl-root'), rep = document.querySelector('.nl-report'), card = document.querySelector('.nl-card');
+      const root = document.querySelector('.nl-root'), rep = document.querySelector('.nl-report'), card = document.querySelector('[data-nl="perf"]');
       return { bg: getComputedStyle(root).backgroundImage, rep: getComputedStyle(rep).backgroundImage, card: getComputedStyle(card).backgroundColor,
         ids: [...document.querySelectorAll('[data-nl-open],[data-nl-go]')].map((e) => (e.getAttribute('data-nl-open') || '') + '/' + (e.getAttribute('data-nl-go') || '')).sort().join(',') };
     });
@@ -82,6 +82,25 @@ await test('editions are visibly different but expose identical content and cont
   assert.equal(snap.civic.ids, snap.neural.ids, 'same destinations in both editions');
   const a = (s) => +(/rgba?\([^)]*?,\s*([\d.]+)\)$/.exec(s) || [0, 1])[1];
   assert(a(snap.neural.card) < a(snap.civic.card), 'Neural glass is more transparent than Civic');
+});
+
+await test('Civic photo and Neural equipment are edition-specific and respect reduced effects', async () => {
+  const { ctx, page } = await open({ viewport: M }, { prefs: { edition: 'civic', fx: 'full' }, reduced: false });
+  const photo = page.locator('.nl-promenade img');
+  assert(await photo.isVisible());
+  assert(await photo.evaluate((img) => img.naturalWidth > 0));
+  assert(await page.locator('.nl-hardware').isHidden());
+  await page.evaluate(() => window.scrollTo(0, 650));
+  await page.locator('.nl-quick-report').waitFor({ state: 'visible' });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator('.nl-quick-report').waitFor({ state: 'hidden' });
+  await page.click('[data-nl-open="display"]');
+  await page.click('[data-nl-pref="edition"][data-nl-val="neural"]');
+  assert(await photo.isHidden());
+  assert(await page.locator('.nl-hardware').isVisible());
+  await page.click('[data-nl-pref="fx"][data-nl-val="reduced"]');
+  assert(await page.locator('.nl-hardware').isHidden());
+  await ctx.close();
 });
 
 await test('no consent gate at load; public information is visible first, in the specified order', async () => {
@@ -115,7 +134,7 @@ await test('touch targets >= 44px for nav, dock, report, weather and settings at
     const small = await page.evaluate(() => [...document.querySelectorAll('.nl-nav__i, .nl-dock button, .nl-report, .nl-wxbtn, .nl-iconbtn')].map((e) => { const b = e.getBoundingClientRect(); return { t: e.innerText.trim() || e.className, w: Math.round(b.width), h: Math.round(b.height) }; }).filter((x) => x.w < 44 || x.h < 44));
     assert.deepEqual(small, [], 'width ' + w);
     const cols = await page.evaluate(() => getComputedStyle(document.querySelector('.nl-nav')).gridTemplateColumns.split(' ').length);
-    assert(cols === 3 || cols === 4, 'nav columns ' + cols + ' at ' + w);
+    assert.equal(cols, 2, 'Civic shortcut rows at ' + w);
     await ctx.close();
   }
 });

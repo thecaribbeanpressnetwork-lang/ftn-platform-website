@@ -116,6 +116,7 @@
     S.root.dataset.contrast = S.prefs.contrast;
     S.root.dataset.phase = phaseFor(now);
     S.root.dataset.edition = S.prefs.edition;
+    $(S.root, "[data-nl-edition-label]").textContent = S.prefs.edition === "civic" ? "Civic" : "Neural";
   }
 
   /* ---------------- clock + sun ---------------- */
@@ -123,10 +124,14 @@
   function sunFor(date) {
     try { return window.SandoPulse && window.SandoPulse._internals ? window.SandoPulse._internals.sunTimes(date) : null; } catch (e) { return null; }
   }
+  function civicBriefing() {
+    return '<div class="nl-briefing"><h1>San Fernando <em>today</em></h1></div>' +
+      '<figure class="nl-promenade"><img src="../assets/ed-hero-promenade-600.webp" alt="Harris Promenade with San Fernando Hill beyond" width="600" height="970" decoding="async"><figcaption>Harris Promenade</figcaption></figure>';
+  }
   function clockMarkup(now) {
     const p = parts(now);
     const hh = String(p.hour).padStart(2, "0"), mm = String(p.minute).padStart(2, "0");
-    return '<section class="nl-card nl-status" aria-label="San Fernando time and weather"><div class="nl-clock" data-nl="clock">' +
+    return '<section class="nl-card nl-status" aria-label="San Fernando time and weather">' + civicBriefing() + '<div class="nl-clock" data-nl="clock">' +
       '<p class="nl-time" aria-hidden="true"><span data-nl-hm>' + hh + ":" + mm + "</span><small>AST</small></p>" +
       '<p class="nl-sr" data-nl-sr-time>San Fernando time ' + hh + ":" + mm + ", Atlantic Standard Time.</p>" +
       '<p class="nl-date" data-nl-date>' + esc(DATE_SHORT.format(now)) + "</p></div>" + weatherMarkup() + "</section>";
@@ -246,7 +251,7 @@
     const tomorrow = d.time.indexOf(ymd(new Date(now.getTime() + 86400000)));
     const rain = today < 0 || d.precipitation_probability_max[today] == null ? "" : " &middot; rain " + d.precipitation_probability_max[today] + "%";
     const outlook = tomorrow < 0 ? '' : ' &middot; Tomorrow ' + Math.round(d.temperature_2m_max[tomorrow]) + '&deg;';
-    return '<div class="nl-wxc" data-nl="weather"><button type="button" class="nl-wxbtn" data-nl-open="weather" aria-label="Forecast ' + Math.round(c.temperature_2m) + ' degrees, ' + esc(txt) + (tomorrow < 0 ? '' : '. Tomorrow high ' + Math.round(d.temperature_2m_max[tomorrow]) + ' degrees') + '. Open forecast">' + wxIcon(c.weather_code, c.is_day) +
+    return '<div class="nl-wxc" data-nl="weather"><button type="button" class="nl-wxbtn" data-nl-open="weather" aria-haspopup="dialog" aria-label="Forecast ' + Math.round(c.temperature_2m) + ' degrees, ' + esc(txt) + (tomorrow < 0 ? '' : '. Tomorrow high ' + Math.round(d.temperature_2m_max[tomorrow]) + ' degrees') + '. Open forecast">' + wxIcon(c.weather_code, c.is_day) +
       '<span class="nl-wx-temp">' + Math.round(c.temperature_2m) + '°</span><span class="nl-wx-sub">' + esc(txt) + (rain ? "<small>" + rain.replace(" &middot; ", "") + "</small>" : "") + '</span><span class="nl-wx-more" aria-hidden="true">&rsaquo;</span></button>' +
       '<p class="nl-wxnote">' + chip("FORECAST") + (S.wxState === "stale" ? " Saved forecast" : " MET Norway") + outlook + '</p></div>';
   }
@@ -259,7 +264,13 @@
     if (!old) return;
     const tmp = document.createElement("div");
     tmp.innerHTML = weatherMarkup();
-    old.replaceWith(tmp.firstElementChild);
+    const replacement = tmp.firstElementChild;
+    const active = old.contains(document.activeElement);
+    const wasOpener = old.contains(S.sheetOpener);
+    old.replaceWith(replacement);
+    const trigger = $(replacement, ".nl-wxbtn, [data-nl-wx-retry]");
+    if (wasOpener) S.sheetOpener = trigger;
+    if (active) trigger?.focus();
   }
   function weatherSheet() {
     if (!S.wx) return '<p>Weather is unavailable right now.</p><button type="button" class="nl-link" data-nl-wx-retry>Try again</button>' + warnRow();
@@ -280,7 +291,10 @@
     }
     list += "</ul>";
     const sn = sunFor(now);
-    return '<p class="nl-muted">' + chip("FORECAST") + " " + esc(wxUpdatedText()) + (S.wxState === "stale" ? " &middot; Saved forecast." : "") + "</p>" + range + list +
+    const current = j.current;
+    const summary = '<div class="nl-weather-summary">' + wxIcon(current.weather_code, current.is_day) +
+      '<strong>' + Math.round(current.temperature_2m) + '&deg;</strong><span>' + esc(WXT[current.weather_code] || "Conditions") + '</span></div>';
+    return summary + '<p class="nl-muted">' + chip("FORECAST") + " " + esc(wxUpdatedText()) + (S.wxState === "stale" ? " &middot; Saved forecast." : "") + "</p>" + range + list +
       (sn ? '<h3>Sun</h3><p>Sunrise ' + HM.format(sn.sunrise) + " &middot; Sunset " + HM.format(sn.sunset) + " " + chip("CALCULATED") + "</p>" : "") + warnRow() +
       '<h3>Source</h3><p>' + extLink("https://api.met.no/weatherapi/locationforecast/2.0/documentation", "MET Norway Locationforecast 2.0") + ' &middot; ' + extLink("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0") + '. Today may be a partial forecast day.</p>' +
       '<button type="button" class="nl-link" data-nl-wx-retry>Refresh forecast</button>';
@@ -544,7 +558,7 @@
   function displaySheet() {
     const p = S.prefs;
     const seg = (key, opts) => '<div class="nl-seg" role="group" aria-label="' + key + '">' + opts.map((o) => '<button type="button" aria-pressed="' + (p[key] === o[0]) + '" data-nl-pref="' + key + '" data-nl-val="' + o[0] + '">' + o[1] + "</button>").join("") + "</div>";
-    return '<h3>Edition</h3>' + seg("edition", [["civic", "Civic"], ["neural", "Neural"]]) + '<p class="nl-muted">Same content and features in both. Civic is a graphite executive look. Neural is darker with floating glass. Your choice is remembered on this device only.</p>' +
+    return '<h3>Edition</h3>' + seg("edition", [["civic", "Civic"], ["neural", "Neural"]]) + '<p class="nl-muted">Same content and features in both. Civic uses monochrome city photography and Trinidad-red accents. Neural suspends translucent controls over a hardware-inspired backdrop. Your choice is remembered on this device only.</p>' +
       '<h3>Theme</h3>' + seg("theme", [["auto", "Auto (day/night)"], ["day", "Day"], ["night", "Night"]]) +
       "<h3>Contrast</h3>" + seg("contrast", [["standard", "Standard"], ["high", "High contrast"]]) +
       "<h3>Effects</h3>" + seg("fx", [["full", "Full"], ["reduced", "Reduced effects"]]) + '<p class="nl-muted">Reduced effects removes blur and transitions. It is also applied automatically if your device asks for reduced motion or has limited capability.</p>';
@@ -614,11 +628,12 @@
   function openSheet(id, opts) {
     if (!S.root || !SHEET_TITLES[id]) return;
     closeSheet(true);
-    S.sheetOpener = document.activeElement;
+    S.sheetOpener = opts?.opener || document.activeElement;
     S.sheetTab = opts && opts.tab ? opts.tab : null;
     S.sheetId = id;
     const el = document.createElement("div");
     el.className = "nl-sheet";
+    el.dataset.nlSheet = id;
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-labelledby", "nlSheetTitle");
@@ -629,9 +644,26 @@
     fillSheet(id);
     const first = $(el, "[data-nl-close]");
     if (first) first.focus();
-    if (id === "weather") wxLoad(false);
+    if (id === "weather") {
+      animateForecast(el, S.sheetOpener);
+      wxLoad(false);
+    }
     if (id === "national") natLoad();
     if (id === "opencity") fillOpenCity();
+  }
+  function animateForecast(sheet, opener) {
+    if (!opener?.matches(".nl-wxbtn") || S.prefs.fx !== "full" ||
+        S.prefs.contrast === "high" || reduceMotion()) return;
+    const panel = $(sheet, "[data-nl-panel]");
+    if (!panel?.animate) return;
+    const origin = opener.getBoundingClientRect();
+    const bounds = panel.getBoundingClientRect();
+    const offset = origin.top + origin.height / 2 - bounds.top;
+    const center = origin.left + origin.width / 2 - bounds.left;
+    panel.animate([
+      { opacity: 0, transform: "translateY(" + Math.max(-28, Math.min(28, offset)) + "px) scale(.96)", transformOrigin: center + "px top" },
+      { opacity: 1, transform: "none", transformOrigin: center + "px top" }
+    ], { duration: 205, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
   function fillSheet(id) {
     const body = $(S.sheet, "[data-nl-body]");
@@ -658,12 +690,12 @@
   function reportButton() {
     return '<div data-nl="report"><button type="button" class="nl-report" data-nl-go="report">' +
       '<svg class="nl-report__sym" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 4c-6.6 0-12 5.1-12 11.5C8 23.6 20 36 20 36s12-12.4 12-20.5C32 9.1 26.6 4 20 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 11v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="24" r="1.8" fill="currentColor"/></svg>' +
-      '<span><span class="nl-report__title">REPORT AN ISSUE</span><span class="nl-report__sub">Review reports stay on this device</span></span></button></div>';
+      '<span class="nl-report__copy"><span class="nl-report__title">Report an issue</span><span class="nl-report__sub">Review reports stay on this device</span></span><span class="nl-report__arrow" aria-hidden="true">&rarr;</span></button></div>';
   }
   function dockMarkup() {
     const b = (attrs, icon, label, cls) => '<button type="button" ' + attrs + (cls ? ' class="' + cls + '"' : "") + ">" + icon + "<span>" + label + "</span></button>";
     return '<nav class="nl-dock" aria-label="Main">' +
-      b('data-nl-home', ICON.city, "Home") + b('data-nl-open="happening"', ICON.cal, "Happening") + b('data-nl-go="report"', ICON.pin, "Report", "is-report") + b('data-nl-open="opencity"', ICON.coin, "Open City") + b('data-nl-open="more"', ICON.more, "More") + "</nav>";
+      b('data-nl-home aria-current="page"', ICON.city, "Home") + b('data-nl-open="happening"', ICON.cal, "Happening") + b('data-nl-go="report"', ICON.pin, "Report", "is-report") + b('data-nl-open="opencity"', ICON.coin, "Open City") + b('data-nl-open="more"', ICON.more, "More") + "</nav>";
   }
   function navPanel() {
     const t = (attrs, icon, label) => '<button type="button" class="nl-nav__i" ' + attrs + ">" + icon + "<span>" + label + "</span></button>";
@@ -675,9 +707,10 @@
     const now = new Date();
     S.host.innerHTML =
       '<div class="nl-root" data-nl-root>' +
+      '<div class="nl-hardware" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<div class="nl-wrap"><header class="nl-top"><a class="nl-crest" href="' + CITY + '" data-ftn-city aria-label="San Fernando City website"><img src="assets/brand/san-fernando-crest-clear.png" alt="San Fernando crest" width="40" height="40"></a>' +
-      '<div class="nl-title"><b>Sando Connect</b><span>See it. Report it. Improve it.</span></div>' +
-      '<div class="nl-chips"><span class="nl-offline" data-nl-offline role="status">Offline</span><button type="button" class="nl-iconbtn" data-nl-open="display" aria-label="Display and accessibility">' + ICON.set + "</button></div></header>" +
+      '<div class="nl-title"><b>Sando Connect</b><span>City of San Fernando</span></div>' +
+      '<div class="nl-chips"><span class="nl-offline" data-nl-offline role="status">Offline</span><button type="button" class="nl-quick-report" data-nl-go="report" hidden>Report</button><button type="button" class="nl-iconbtn nl-edition-btn" data-nl-open="display" aria-haspopup="dialog" aria-label="Display and accessibility">' + ICON.set + '<span aria-hidden="true" data-nl-edition-label></span></button></div></header>' +
       '<main class="nl-stack" id="nlMain">' +
       clockMarkup(now) + reportButton() + navPanel() +
       '<section class="nl-card" data-nl="perf" aria-labelledby="nlPerfT"><div class="nl-card__head"><h2 id="nlPerfT">How San Fernando is performing</h2></div><div data-nl-pulse></div></section>' +
@@ -694,11 +727,22 @@
 
   function bind() {
     const root = S.root;
+    if ("IntersectionObserver" in window) {
+      const quickReport = $(root, ".nl-quick-report");
+      const report = $(root, '[data-nl="report"]');
+      const top = $(root, ".nl-top");
+      const observer = new IntersectionObserver(([entry]) => {
+        const compact = !entry.isIntersecting && entry.boundingClientRect.bottom < top.getBoundingClientRect().bottom;
+        top.classList.toggle("is-compact", compact);
+        quickReport.hidden = !compact;
+      }, { rootMargin: "-64px 0px 0px 0px" });
+      observer.observe(report);
+    }
     root.addEventListener("click", (e) => {
       const t = e.target;
       if (t.closest("[data-nl-home]")) { e.preventDefault(); go("home"); window.scrollTo({ top: 0, behavior: "instant" }); return; }
       const open = t.closest("[data-nl-open]");
-      if (open) { e.preventDefault(); openSheet(open.getAttribute("data-nl-open"), { tab: open.getAttribute("data-nl-tab") }); return; }
+      if (open) { e.preventDefault(); openSheet(open.getAttribute("data-nl-open"), { tab: open.getAttribute("data-nl-tab"), opener: open }); return; }
       const g = t.closest("[data-nl-go]");
       if (g) { e.preventDefault(); go(g.getAttribute("data-nl-go")); return; }
       const ex = t.closest("[data-nl-ext-url]");
@@ -721,6 +765,7 @@
         S.prefs[pref.getAttribute("data-nl-pref")] = pref.getAttribute("data-nl-val");
         savePrefs(); applyPrefs();
         fillSheet("display");
+        $(S.sheet, '[data-nl-pref="' + pref.dataset.nlPref + '"][aria-pressed="true"]')?.focus();
         return;
       }
       if (S.sheet && t === S.sheet) closeSheet();

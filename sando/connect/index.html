@@ -69,7 +69,7 @@
        loading this after the DOM/other scripts is safe. -->
   <link rel="stylesheet" href="assets/brand/mayor-entry.css" />
   <link rel="stylesheet" href="sando-pulse.css?v=pulse-1" />
-  <link rel="stylesheet" href="sando-neural.css?v=nl-3" />
+  <link rel="stylesheet" href="sando-neural.css?v=nl-4" />
 </head>
 
 <body>
@@ -967,26 +967,21 @@
       class="panel success-panel hidden"
       aria-labelledby="successTitle">
 
-      <span class="badge">Thank You</span>
-
-      <h2 id="successTitle">
-        Thank You
-      </h2>
-
-      <p>
-        Your report has been received. Every report helps identify community patterns
-        and supports better decision-making.
-      </p>
+      <h2 id="successTitle">Report saved</h2>
 
       <p class="case-number-message">Case Number: <span id="caseNumber"></span></p>
-      <p class="case-number-hint">Save this number -- it's how you track this report's progress in My Reports and reference it if you follow up.</p>
+      <p class="case-number-hint" id="successSavedAt" hidden></p>
+      <div class="hero-actions">
+        <button id="copyLastCaseBtn" class="secondary small" type="button">Copy reference</button>
+        <button data-section-target="history" class="secondary small" type="button">My reports</button>
+      </div>
+      <p id="successCopyStatus" class="case-number-hint" role="status"></p>
 
       <div class="success-next-steps">
         <h3>What Happens Next</h3>
         <ul>
-          <li>Your report is saved safely on this device.</li>
-          <li id="successSyncStatus">It will sync automatically the next time you're online.</li>
-          <li>You can share your report or submit another whenever you're ready.</li>
+          <li id="successSyncStatus">Your report stays on this device.</li>
+          <li>Find the report in My reports using the reference above.</li>
         </ul>
       </div>
 
@@ -1566,7 +1561,7 @@
   <script src="launch.js"></script>
   <script src="preview.js"></script>
   <script src="sando-pulse.js?v=pulse-1"></script>
-  <script src="sando-neural.js?v=nl-3"></script>
+  <script src="sando-neural.js?v=nl-4"></script>
   <script src="home.js"></script>
   <script src="founders.js"></script>
   <script src="certificate.js"></script>

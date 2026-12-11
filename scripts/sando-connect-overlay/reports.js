@@ -2088,6 +2088,28 @@
     showSuccessSection();
 
     if (STATE.els.caseNumber) STATE.els.caseNumber.textContent = report.caseNumber;
+    const savedAt = document.getElementById("successSavedAt");
+    const copied = document.getElementById("successCopyStatus");
+    if (savedAt) {
+      const date = new Date(report.created_at);
+      const hasDate = Number.isFinite(date.getTime());
+      savedAt.hidden = !hasDate;
+      savedAt.textContent = hasDate ? new Intl.DateTimeFormat("en-TT", {
+        dateStyle: "medium", timeStyle: "short", timeZone: "America/Port_of_Spain"
+      }).format(date) + " AST" : "";
+    }
+    if (copied) copied.textContent = "";
+    const copyButton = document.getElementById("copyLastCaseBtn");
+    if (copyButton) {
+      copyButton.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(report.caseNumber);
+          if (copied) copied.textContent = "Reference copied.";
+        } catch {
+          if (copied) copied.textContent = "Copy the case number shown above.";
+        }
+      };
+    }
     renderSuccessResponsePartners(report);
     renderSuccessSyncStatus();
   }

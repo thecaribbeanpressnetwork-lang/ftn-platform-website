@@ -9,6 +9,7 @@ try {
   for (const [edition, width] of [['civic', 390], ['neural', 360], ['civic', 1280]]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
     const page = await context.newPage();
+    await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (value) => { window.copiedReference = value; } } }));
     const errors = [];
     const unexpected = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -43,6 +44,13 @@ try {
     await page.locator('#reviewSummaryList').getByText('Large', { exact: true }).waitFor();
     await page.locator('#confirmSubmitBtn').click();
     await page.getByText('Your report is saved on this device.', { exact: true }).waitFor();
+    const reference = await page.locator('#caseNumber').innerText();
+    assert(reference);
+    assert.match(await page.locator('#successSavedAt').innerText(), /AST$/);
+    await page.getByRole('button', { name: 'Copy reference' }).click();
+    assert.equal(await page.evaluate(() => window.copiedReference), reference);
+    await page.locator('#successSection').getByRole('button', { name: 'My reports' }).click();
+    assert(await page.locator('#reportHistorySection').isVisible());
     await page.reload();
     await page.waitForFunction((value) => window.FTNReports?.getReports().some((report) => report.title === value), title);
     const report = await page.evaluate((value) => window.FTNReports.getReports().find((report) => report.title === value), title);
