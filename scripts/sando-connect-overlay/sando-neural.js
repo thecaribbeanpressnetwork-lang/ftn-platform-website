@@ -696,7 +696,7 @@
     const root = S.root;
     root.addEventListener("click", (e) => {
       const t = e.target;
-      if (t.closest("[data-nl-home]")) { e.preventDefault(); closeSheet(true); go("home"); window.scrollTo(0, 0); return; }
+      if (t.closest("[data-nl-home]")) { e.preventDefault(); go("home"); window.scrollTo({ top: 0, behavior: "instant" }); return; }
       const open = t.closest("[data-nl-open]");
       if (open) { e.preventDefault(); openSheet(open.getAttribute("data-nl-open"), { tab: open.getAttribute("data-nl-tab") }); return; }
       const g = t.closest("[data-nl-go]");

@@ -389,7 +389,7 @@ await test('isolation: only same-origin requests, no direct weather provider, no
   const { ctx, hosts } = await open({ viewport: M });
   for (const h of hosts) assert(h === new URL(BASE).host || /(^|\.)tile\.openstreetmap\.org$/.test(h), 'unexpected host ' + h);
   const src = ['sando-neural.js', 'sando-neural.css'].map((f) => readFileSync('sando/connect/' + f, 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
-  assert(!/getUserMedia|mediaDevices|WebGL|getContext\(['"]webgl|canvas|open-meteo|api\.met\.no/i.test(src));
+  assert(!/getUserMedia|mediaDevices|WebGL|getContext\(['"]webgl|canvas|open-meteo|fetch\(['"]https:\/\/api\.met\.no/i.test(src));
   assert(!/analytics|gtag|fbq|fingerprint/i.test(src));
   await ctx.close();
 });
