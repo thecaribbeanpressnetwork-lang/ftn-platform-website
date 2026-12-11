@@ -8,3 +8,4 @@ button { border: 1px solid #d9bd7c; background: #d9bd7c; color: #15191a; cursor:
 button:disabled { opacity: .65; cursor: wait; }
 :focus-visible { outline: 3px solid #aaf0d5; outline-offset: 3px; }
 #ops-status:empty { display: none; }
+#ops-mayor-preview[hidden] { display: none; }
