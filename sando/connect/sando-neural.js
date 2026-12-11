@@ -587,6 +587,26 @@
     if (!c) return noContent();
     return '<div data-nl-oc><p class="nl-muted">Loading verified figures&hellip;</p></div>';
   }
+  function debtEstimate(debt, now) {
+    const time = (date) => Date.parse(date + "T00:00:00-04:00");
+    const start = time(debt.latest.date);
+    const elapsed = now - start;
+    if (elapsed < 0 || now >= time(debt.projectUntil)) return null;
+    const rate = (debt.latest.ttd - debt.previous.ttd) / (start - time(debt.previous.date));
+    return Math.round((debt.latest.ttd + elapsed * rate) * debt.cityCensusPopulation / debt.nationalCensusPopulation / 10) * 10;
+  }
+
+  function debtMarkup(debt) {
+    const share = debt.cityCensusPopulation / debt.nationalCensusPopulation;
+    const estimate = debtEstimate(debt, Date.now());
+    return '<article class="nl-item"><h4>National debt &middot; San Fernando population equivalent ' + chip("CALCULATED") + '</h4>' +
+      '<p><b class="nl-debt-value" data-nl-debt>' + (estimate === null ? 'Awaiting updated figures' : esc(ttd(estimate))) + '</b></p>' +
+      '<p class="nl-muted">Illustrative estimate, not a live balance, City Corporation debt, or an amount residents owe.</p>' +
+      '<p class="nl-muted">Central Bank adjusted general government debt: <b>' + esc(ttd(debt.latest.ttd)) + '</b> as of ' + esc(DATE_SHORT.format(new Date(debt.latest.date + "T12:00:00-04:00"))) + '. ' +
+      'The estimate extends the change from the previous fiscal year and applies San Fernando&rsquo;s 2011 population share of ' + (share * 100).toFixed(2) + '%. The projection stops at the end of December 2026.</p>' +
+      '<p class="nl-muted">' + extLink(debt.debtSource, "Central Bank debt series") + ' &middot; ' + extLink(debt.populationSource, "CSO census, Table 1b") + '</p></article>';
+  }
+
   function fillOpenCity() {
     const host = $(S.sheet, "[data-nl-oc]");
     if (!host || !window.SandoPulse) return;
@@ -598,6 +618,11 @@
       const b = I.computeBudget(new Date());
       if (b) {
         h += '<article class="nl-item"><h4>Municipal Budget Clock ' + chip("CALCULATED") + '</h4><p><b data-nl-accrued style="font-size:26px">' + esc(ttd(b.accrued, 2)) + '</b></p><p class="nl-muted">Illustrative allocation pace of the FY2027 recurrent estimate at an even daily rate. It is not spending, not cash received and not debt. Day ' + b.dayNumber + " of " + b.days + " (" + (b.fraction * 100).toFixed(1) + "% of the fiscal year, 1 Oct 2026 to 30 Sep 2027).</p><p class=\"nl-muted\">Per day " + esc(ttd(b.daily)) + " &middot; per second " + esc(ttd(b.perSecond, 2)) + ".</p></article>";
+      }
+      const debt = c.openCity.nationalDebt;
+      if (debt) {
+        h += debtMarkup(debt);
+        h += '<p class="nl-muted">The population and household figures are from the last census in 2011. ' + extLink(debt.censusUpdateSource, "The CSO is preparing the 2027 census") + '.</p>';
       }
       h += "<h3>Transparency</h3>";
       c.openCity.rows.forEach((r) => {
@@ -618,8 +643,19 @@
       h += "<h3>Links</h3><ul class=\"nl-plain\">" + c.openCity.links.map((l) => "<li>" + extLink(l.url, l.name) + "</li>").join("") + "</ul>";
       host.innerHTML = h;
       const acc = $(host, "[data-nl-accrued]");
-      if (acc && S.prefs.fx === "full" && !reduceMotion()) {
-        S.sheetTimer = setInterval(() => { if (!visible() || !acc.isConnected) return; const x = I.computeBudget(new Date()); if (x) acc.textContent = ttd(x.accrued, 2); }, 1000);
+      const debtValue = $(host, "[data-nl-debt]");
+      if (S.sheetTimer) clearInterval(S.sheetTimer);
+      if ((acc || debtValue) && S.prefs.fx === "full" && !reduceMotion()) {
+        S.sheetTimer = setInterval(() => {
+          if (!visible() || !host.isConnected) return;
+          const now = new Date();
+          const budget = acc && I.computeBudget(now);
+          if (budget) acc.textContent = ttd(budget.accrued, 2);
+          if (debtValue) {
+            const value = debtEstimate(debt, now.getTime());
+            debtValue.textContent = value === null ? "Awaiting updated figures" : ttd(value);
+          }
+        }, 1000);
       }
     });
   }

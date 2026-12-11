@@ -276,7 +276,7 @@
    "notes": "The guide does not say in words whether the figure is the full corporation allocation or only its recurrent part, and it gives no development-programme figure for the corporation. Treat it as the FY2027 recurrent estimate.",
    "rotate": true,
    "short": "FY2027 recurrent estimate (TT$)",
-   "order": 12,
+   "order": 0,
    "display": "currency",
    "verification": "Official document read via the Parliament guide; primary Ministry of Finance PDF not opened"
   },

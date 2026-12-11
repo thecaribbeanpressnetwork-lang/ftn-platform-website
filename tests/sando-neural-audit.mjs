@@ -331,6 +331,22 @@ await test('nav panel items each open their sheet and focus returns to the opene
   await ctx.close();
 });
 
+await test('Open City debt estimate moves only within its dated model window', async () => {
+  const { ctx, page } = await open({ viewport: M }, { prefs: { fx: 'full' }, reduced: false });
+  await page.clock.install({ time: new Date('2026-12-11T12:00:00-04:00') });
+  await page.click('.nl-dock [data-nl-open="opencity"]');
+  const debt = page.locator('[data-nl-debt]');
+  await debt.waitFor();
+  const initial = await debt.innerText();
+  assert.match(initial, /^TT\$5,[0-9,]+$/);
+  await page.clock.runFor(15000);
+  assert.notEqual(await debt.innerText(), initial);
+  await page.clock.setSystemTime(new Date('2027-01-01T00:00:01-04:00'));
+  await page.clock.runFor(1000);
+  assert.equal(await debt.innerText(), 'Awaiting updated figures');
+  await ctx.close();
+});
+
 await test('Open City: figures match the brief and are not misrepresented', async () => {
   const { ctx, page } = await open({ viewport: M });
   await page.evaluate(() => window.SandoNeural.openSheet('opencity'));

@@ -1,5 +1,6 @@
 // Browser verification against an HTTP-served checkout or Cloudflare review URL.
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const origin = new URL(process.env.SANDO_REVIEW_ORIGIN || 'http://127.0.0.1:18799');
@@ -49,6 +50,22 @@ try {
     assert.match(await page.locator('#successSavedAt').innerText(), /AST$/);
     await page.getByRole('button', { name: 'Copy reference' }).click();
     assert.equal(await page.evaluate(() => window.copiedReference), reference);
+    const saveReceipt = page.getByRole('button', { name: 'Save receipt to gallery' });
+    if (edition === 'civic') {
+      await page.evaluate(() => Object.defineProperty(navigator, 'canShare', { value: () => false, configurable: true }));
+      const [download] = await Promise.all([page.waitForEvent('download'), saveReceipt.click()]);
+      const image = await readFile(await download.path());
+      assert.equal(download.suggestedFilename(), 'sando-connect-' + reference + '.png');
+      assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+      assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [960, 640]);
+    } else {
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'canShare', {value: ({files}) => files[0].type === 'image/png'});
+        Object.defineProperty(navigator, 'share', {value: async ({files}) => { window.sharedReceipt = {name: files[0].name, type: files[0].type}; }});
+      });
+      await saveReceipt.click();
+      assert.deepEqual(await page.evaluate(() => window.sharedReceipt), {name:'sando-connect-' + reference + '.png', type:'image/png'});
+    }
     await page.locator('#successSection').getByRole('button', { name: 'My reports' }).click();
     assert(await page.locator('#reportHistorySection').isVisible());
     await page.reload();

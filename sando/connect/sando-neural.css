@@ -399,3 +399,5 @@ html:has(body.nl-on), html:has(body.nl-sheet-open) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .nl-root button:active, [data-edition="civic"] .nl-report:active .nl-report__arrow { transform: none !important; }
 }
+
+.nl-debt-value { font-size: clamp(1.2rem, 6vw, 1.65rem); font-variant-numeric: tabular-nums; }

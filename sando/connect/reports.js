@@ -2089,7 +2089,7 @@
 
     if (STATE.els.caseNumber) STATE.els.caseNumber.textContent = report.caseNumber;
     const savedAt = document.getElementById("successSavedAt");
-    const copied = document.getElementById("successCopyStatus");
+    const copied = document.getElementById("successReceiptStatus");
     if (savedAt) {
       const date = new Date(report.created_at);
       const hasDate = Number.isFinite(date.getTime());
@@ -2110,8 +2110,79 @@
         }
       };
     }
+    const saveReceipt = document.getElementById("saveReportReceiptBtn");
+    if (saveReceipt) {
+      saveReceipt.onclick = () => saveReceiptImage(report.caseNumber, savedAt?.textContent, CONFIG.LOCAL_REVIEW, copied);
+    }
     renderSuccessResponsePartners(report);
     renderSuccessSyncStatus();
+  }
+
+  function receiptImage(reference, date, review) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 960;
+    canvas.height = 640;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Image export is unavailable");
+    ctx.fillStyle = "#111112";
+    ctx.fillRect(0, 0, 960, 640);
+    ctx.fillStyle = "#e7324c";
+    ctx.fillRect(60, 61, 5, 58);
+    ctx.fillStyle = "#f5f1ea";
+    ctx.font = "600 42px system-ui, sans-serif";
+    ctx.fillText("Sando Connect", 85, 107, 790);
+    ctx.font = "52px Georgia, serif";
+    ctx.fillText("Report receipt", 60, 216, 840);
+    ctx.strokeStyle = "#676268";
+    ctx.beginPath();
+    ctx.moveTo(60, 252);
+    ctx.lineTo(900, 252);
+    ctx.stroke();
+    ctx.fillStyle = "#d2cbcc";
+    ctx.font = "25px system-ui, sans-serif";
+    ctx.fillText("Case reference", 60, 319, 840);
+    ctx.fillStyle = "#f5f1ea";
+    ctx.font = "600 56px system-ui, sans-serif";
+    ctx.fillText(reference, 60, 393, 840);
+    ctx.fillStyle = "#d2cbcc";
+    ctx.font = "28px system-ui, sans-serif";
+    if (date) ctx.fillText(date, 60, 457, 840);
+    ctx.fillText(review ? "Review report saved on this device." : "Find your report in My Reports.", 60, 556, 840);
+    const bytes = Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), (char) => char.charCodeAt(0));
+    const name = "sando-connect-" + reference.replace(/[^a-z0-9-]/gi, "-") + ".png";
+    return new File([bytes], name, { type: "image/png" });
+  }
+
+  async function saveReceiptImage(reference, date, review, status) {
+    const announce = (message) => { if (status) status.textContent = message; };
+    try {
+      const file = receiptImage(reference, date, review);
+      const share = { files: [file] };
+      if (navigator.share && navigator.canShare?.(share)) {
+        announce("Choose Save Image or a photo app when offered by your device.");
+        try {
+          await navigator.share(share);
+          return;
+        } catch (error) {
+          if (error?.name === "AbortError") {
+            announce("");
+            return;
+          }
+        }
+      }
+
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      announce("Receipt downloaded as a PNG. Open it from Downloads and save it to Photos or Gallery.");
+    } catch {
+      announce("This browser could not save the image. You can still copy the reference.");
+    }
   }
 
   // The success screen's "next steps" text previously said the same thing

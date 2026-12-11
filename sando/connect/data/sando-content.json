@@ -461,6 +461,23 @@
     ]
   },
   "openCity": {
+    "nationalDebt": {
+      "previous": {
+        "date": "2025-09-30",
+        "ttd": 146638500000
+      },
+      "latest": {
+        "date": "2026-09-30",
+        "ttd": 149546200000
+      },
+      "projectUntil": "2027-01-01",
+      "cityCensusPopulation": 48838,
+      "nationalCensusPopulation": 1328019,
+      "censusYear": 2011,
+      "debtSource": "https://www.central-bank.org.tt/debt-general-government-fiscal-year/",
+      "populationSource": "https://cso.gov.tt/wp-content/uploads/2020/01/2011-Demographic-Report.pdf#page=84",
+      "censusUpdateSource": "https://www.planning.gov.tt/newsite/statistical-office-prepares-for-census-with-greater-inclusion-of-persons-with-disabilities-and-migrant-communities/"
+    },
     "note": "The FY2027 recurrent estimate is one part of the municipal budget. It is not the entire budget, and the Budget Clock shows an even allocation pace, not spending. Showing these headings does not mean the Mayor or the Corporation has agreed to publish more.",
     "rows": [
       {
