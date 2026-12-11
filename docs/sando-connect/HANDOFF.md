@@ -15,7 +15,7 @@ The dashboard source is under `docs/sando-connect/private-dashboard/`. Cloudflar
 ## Build and verification
 
 - Re-embed with `node scripts/embed-sando-connect.mjs <approved-stage-dir>`. The script stages Dashboard under the blocked docs path and reapplies the overlay. Keep any changed citizen files and their overlay copies identical.
-- The service-worker cache is `sando-local-v16`. The Neural assets use `?v=nl-3`.
+- The service-worker cache is `sando-local-v18`. The Neural assets use `?v=nl-5`.
 - The fixed-coordinate MET Norway adapter is `functions/sando/weather.js`. It is read-only and returns up to 10 available days with CC BY 4.0 attribution.
 - The public content registry is `sando/connect/data/sando-content.json`. Check sources and dates before adding events. Keep venue listings distinct from dated activities. Primary municipal homicide counts and current venue hours remain unverified.
 

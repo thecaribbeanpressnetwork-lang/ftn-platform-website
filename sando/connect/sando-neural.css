@@ -82,7 +82,7 @@
 .nl-root[data-fx="reduced"] { --nl-blur: none; --nl-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); --nl-rep-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
 .nl-root[data-fx="reduced"]:not([data-contrast="high"]) { --nl-glass: rgba(20, 28, 34, 0.94); --nl-glass-2: rgba(16, 22, 28, 0.97); }
 .nl-root[data-edition="civic"][data-fx="reduced"]:not([data-contrast="high"]) { --nl-glass: #111112; --nl-glass-2: #121113; }
-.nl-root[data-contrast="high"] {
+.nl-root[data-edition][data-contrast="high"] {
   --nl-bg: #000; --nl-glass: #000; --nl-glass-2: #000; --nl-fill: #000;
   --nl-edge: #fff; --nl-edge-hi: #fff; --nl-ink: #fff; --nl-ink-2: #fff; --nl-muted: #eef2f2;
   --nl-link: #8ff0ff; --nl-accent: #fff; --nl-gold: #ffe08a; --nl-on-accent: #000;

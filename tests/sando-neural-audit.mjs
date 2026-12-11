@@ -390,7 +390,7 @@ await test('low-power devices default to Reduced effects (no blur); an explicit 
 
 await test('high contrast removes blur, gradients and glow; Reduced effects keeps full functionality', async () => {
   for (const ed of EDITIONS) {
-    const { ctx, page } = await open({ viewport: M }, { prefs: { edition: ed, contrast: 'high' } });
+    const { ctx, page } = await open({ viewport: M }, { prefs: { edition: ed, theme: 'day', contrast: 'high' } });
     const s = await page.evaluate(() => { const c = getComputedStyle(document.querySelector('.nl-card')), r = getComputedStyle(document.querySelector('.nl-report')); return { bf: c.backdropFilter, bg: c.backgroundColor, rep: r.backgroundImage, sh: r.boxShadow }; });
     assert.equal(s.bf, 'none'); assert.equal(s.bg, 'rgb(0, 0, 0)'); assert.equal(s.rep, 'none'); assert.equal(s.sh, 'none');
     await ctx.close();
