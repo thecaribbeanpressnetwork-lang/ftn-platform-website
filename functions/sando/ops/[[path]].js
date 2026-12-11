@@ -35,20 +35,8 @@ async function signingKey(secret) {
   return crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 }
 
-async function identity(value) {
-  return hex(await crypto.subtle.digest('SHA-256', enc.encode(value)));
-}
-
-function previewConfig(env, now) {
-  const match = /^(\d{10})\.([0-9a-f]{64})$/.exec(env.SANDO_OPS_MAYOR_PREVIEW || '');
-  if (!match || Number(match[1]) <= now) return null;
-  return { expiry: Number(match[1]), hash: match[2] };
-}
-
-async function issueSession(id, age, key, now) {
-  const value = `${id}.${now + age}`;
-  const signature = hex(await crypto.subtle.sign('HMAC', key, enc.encode(value)));
-  return reply(204, null, sessionHeader(`${value}.${signature}`, age));
+async function identity(email) {
+  return hex(await crypto.subtle.digest('SHA-256', enc.encode(email)));
 }
 
 async function authRuntime(env) {
@@ -71,20 +59,19 @@ async function signInPage(env) {
   return reply(200, `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mayor's Operations Dashboard | Sign in</title>
-<link rel="stylesheet" href="/sando/ops-signin.css?v=mayor-preview-1">
-<script defer src="/js/ftn-auth.js"></script><script defer src="/sando/ops-signin.js?v=mayor-preview-1"></script>
+<link rel="stylesheet" href="/sando/ops-signin.css">
+<script defer src="/js/ftn-auth.js"></script><script defer src="/sando/ops-signin.js"></script>
 <main><img src="/sando/connect/assets/brand/san-fernando-crest-clear.png" width="64" height="64" alt="San Fernando crest">
 <h1>Mayor's Operations Dashboard</h1><p>Sign in with your authorized FTN Account email.</p>
 <a href="/account/?return=%2Fsando%2Fops%2F">Sign in or switch account</a>
 <button id="ops-continue" type="button">Continue to dashboard</button>
-<button id="ops-mayor-preview" type="button" hidden>Mayor’s Test Access</button>
 <p id="ops-status" role="status"></p></main></html>`, {
     'Content-Type': 'text/html; charset=utf-8',
     'Content-Security-Policy': "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' " + auth.url + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   });
 }
 
-async function createSession(request, permitted, key, env, now) {
+async function createSession(request, permitted, key, env) {
   const authorization = request.headers.get('Authorization') || '';
   if (!/^Bearer [A-Za-z0-9._-]{20,8192}$/.test(authorization)) return reply(401);
   const auth = await authRuntime(env);
@@ -96,17 +83,14 @@ async function createSession(request, permitted, key, env, now) {
   const user = await verified.json();
   const email = typeof user.email === 'string' ? user.email.trim().toLowerCase() : '';
   if (!user.id || !user.email_confirmed_at || user.is_anonymous || !permitted.has(email)) return reply(403);
-  return issueSession(await identity(email), duration, key, now);
+  const id = await identity(email);
+  const expiry = Math.floor(Date.now() / 1000) + duration;
+  const value = `${id}.${expiry}`;
+  const signature = hex(await crypto.subtle.sign('HMAC', key, enc.encode(value)));
+  return reply(204, null, sessionHeader(`${value}.${signature}`, duration));
 }
 
-async function createPreviewSession(request, preview, key, now) {
-  const match = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get('Authorization') || '');
-  if (!preview || !match || await identity(match[1]) !== preview.hash) return reply(403);
-  const id = await identity('mayor-preview:' + preview.hash);
-  return issueSession(id, Math.min(duration, preview.expiry - now), key, now);
-}
-
-async function sessionAllowed(request, permitted, preview, key, now) {
+async function sessionAllowed(request, permitted, key) {
   const cookies = (request.headers.get('Cookie') || '').split(';').map((cookie) => cookie.trim());
   const cookie = cookies.filter((item) => item.startsWith(sessionCookie + '='));
   if (cookie.length !== 1) return false;
@@ -114,10 +98,10 @@ async function sessionAllowed(request, permitted, preview, key, now) {
   const match = /^([0-9a-f]{64})\.(\d{10})\.([0-9a-f]{64})$/.exec(value);
   if (!match) return false;
   const [, id, expiry, signature] = match;
+  const now = Math.floor(Date.now() / 1000);
   if (Number(expiry) <= now || Number(expiry) > now + duration) return false;
   const signatureBytes = Uint8Array.from(signature.match(/../g), (pair) => Number.parseInt(pair, 16));
   if (!await crypto.subtle.verify('HMAC', key, signatureBytes, enc.encode(`${id}.${expiry}`))) return false;
-  if (preview && Number(expiry) <= preview.expiry && await identity('mayor-preview:' + preview.hash) === id) return true;
   const identities = await Promise.all([...permitted].map(identity));
   return identities.includes(id);
 }
@@ -130,22 +114,18 @@ export async function onRequest({ request, env }) {
   if (url.pathname === base.slice(0, -1) && request.method === 'GET') return reply(308, null, { Location: base });
   if (!url.pathname.startsWith(base)) return reply(404);
   const asset = url.pathname.slice(base.length);
-  const now = Math.floor(Date.now() / 1000);
-  const preview = previewConfig(env, now);
-  if (request.method === 'POST' && (asset === 'session' || asset === 'logout' || asset === 'mayor-preview')) {
+  if (request.method === 'POST' && (asset === 'session' || asset === 'logout')) {
     if (request.headers.get('Origin') !== origin) return reply(403);
     if (asset === 'logout') return reply(303, null, { Location: base, ...sessionHeader('', 0) });
     try {
-      const key = await signingKey(secret);
-      if (asset === 'mayor-preview') return await createPreviewSession(request, preview, key, now);
-      return await createSession(request, permitted, key, env, now);
+      return await createSession(request, permitted, await signingKey(secret), env);
     } catch {
       return reply(503);
     }
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') return reply(405);
   if (asset && !assets.has(asset)) return reply(404);
-  if (!await sessionAllowed(request, permitted, preview, await signingKey(secret), now)) return asset ? reply(404) : signInPage(env);
+  if (!await sessionAllowed(request, permitted, await signingKey(secret))) return asset ? reply(404) : signInPage(env);
   const upstream = await env.ASSETS.fetch(new URL(source + asset, origin));
   if (!upstream.ok || upstream.redirected) return reply(404);
   const headers = new Headers(upstream.headers);
