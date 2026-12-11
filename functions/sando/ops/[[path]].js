@@ -115,5 +115,6 @@ export async function onRequest({ request, env }) {
   if (!upstream.ok || upstream.redirected) return reply(404);
   const headers = new Headers(upstream.headers);
   for (const [name, value] of Object.entries(privateHeaders)) headers.set(name, value);
+  headers.set('Vary', '*');
   return new Response(request.method === 'HEAD' ? null : upstream.body, { headers });
 }

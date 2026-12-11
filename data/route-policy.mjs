@@ -30,6 +30,7 @@ export const ACCOUNT_AUTH_ROUTES = [
 ];
 
 export const ADMIN_ROUTES = [
+  { path: '/sando/ops', match: 'prefix', reason: 'Private Sando council dashboard and account session routes.' },
   { path: '/god-mode', match: 'prefix', reason: 'Founder-only operational console. Deliberately absent from the Product Registry (not a public product with a primaryJourney/dataSources/etc) -- excluded here instead of forcing a registry entry that would misrepresent it as a public product.' },
 ];
 
