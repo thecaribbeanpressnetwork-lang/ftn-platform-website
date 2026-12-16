@@ -134,10 +134,11 @@ ${sceneFigure(r)}
 <article class="u-studio-room__feature" id="studio-${featured.id}" aria-labelledby="featured-title">
 <img src="${featured.art}" width="480" height="600" loading="lazy" decoding="async" alt="">
 <div class="u-studio-room__feature-copy">
-${badge('in-development')}
+${badge(featured.audio ? 'preview' : 'in-development')}
 <h3 id="featured-title">${esc(featured.title)}</h3>
 <p class="u-meta">${esc(featured.style)}</p>
 <p>${esc(featured.studioNote)}</p>
+${featured.audio ? `<button type="button" class="btn u-play" data-single="true" data-track="${featured.id}" data-n="99" data-src="${featured.audio.url}" data-art="${featured.art}" data-w="355" data-h="444" data-title="${esc(featured.title)}" data-sub="${esc(featured.style)}" data-url="/amari-inniss/worlds/${featured.realm}/" data-duration="${featured.audio.durationSec}">Play ${esc(featured.title)}</button>` : ''}
 </div>
 </article>
 ${remaining.length ? `<div class="u-grid">${remaining.map(prevCard).join('')}</div>` : ''}
@@ -156,7 +157,7 @@ for (const r of cat.realms) {
   const released = tracksOf(r.id);
   const inStudio = (r.id === 'reggae-soul' ? [studio[0]] : []).concat(studioOf(r.id));
   const featured = inStudio.find((t) => t.id === r.studioRoom.feature);
-  if (!featured || featured.audio || !featured.studioNote) throw new Error(`Invalid studio feature for ${r.id}`);
+  if (!featured || !featured.studioNote) throw new Error(`Invalid studio feature for ${r.id}`);
   page({
     path: `/amari-inniss/worlds/${r.id}/`,
     title: `${r.name} | Amari Inniss`,
