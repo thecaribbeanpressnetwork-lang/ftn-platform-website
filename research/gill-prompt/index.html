@@ -27,10 +27,4 @@ EVIDENCE (optional): [Paste only the material you're authorized to share.]</text
 <section class="panel"><h2>Try it with a real decision</h2><p><strong>Planning:</strong> “We want 20 verifiable preorders before committing to production. Work backward to the decisions that would make that possible.”</p><p><strong>Reconstruction:</strong> “At 10:00, why did we think delivery had stopped? A system entry dated 09:47 only became available at 10:04.”</p><p>It is a reasoning aid, not a model upgrade or an automatic instruction from a website. The page does not accept task inputs or ask for an account.</p>
 <p class="versions"><a href="https://ftnplatform.org/research/evidence-bounded-retrodiction/">EBR research overview</a> · <a href="https://doi.org/10.5281/zenodo.22681856">Cite the paper</a> · <a href="https://github.com/thecaribbeanpressnetwork-lang/gill-protocol-claude">GILL Protocol project</a></p></section></main>
 <footer>FTN Platform · Boss Consulting · GILL + EBR public starter</footer>
-<script>
-const trigger=document.getElementById('copy'), field=document.getElementById('prompt'), status=document.getElementById('status');
-trigger.addEventListener('click',async()=>{
- try {if(!navigator.clipboard?.writeText)throw new Error();await navigator.clipboard.writeText(field.value);status.textContent='Copied. Paste it into your AI chat.';}
- catch {field.focus();field.select();field.setSelectionRange(0,field.value.length);status.textContent='Prompt selected. Use your device’s Copy command.';}
-});
-</script></body></html>
+<script src="copy-prompt.js" defer></script></body></html>
