@@ -13,7 +13,7 @@
   var rep = $('upRepeat'), shr = $('upShare'), art = $('upArt'), title = $('upTitle'), sub = $('upSub'), playBtn = $('upPlay'), prev = $('upPrev'), next = $('upNext'), seek = $('upSeek'), time = $('upTime'), status = $('upStatus');
   var queue = [], idx = -1, seeking = false, repeat = 1; // repeat: 0 off, 1 all, 2 one
   var KEY = 'amariRibbonShorts1';
-  var whole = false, pairs = {"elevate":["/assets/amari-inniss/studio/elevate-short.mp3","/assets/amari-inniss/elevate/elevate-site.mp3",66.5],"fire-under-the-skin":["/assets/amari-inniss/studio/fire-under-the-skin-short.mp3","/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",82.25],"one-for-the-road":["/assets/amari-inniss/studio/one-for-the-road-short.mp3","/assets/amari-inniss/audio/01-one-for-the-road.mp3",68.5],"right-dey":["/assets/amari-inniss/studio/right-dey-short.mp3","/assets/amari-inniss/audio/02-right-dey.mp3",58.75],"no-behaviour":["/assets/amari-inniss/studio/no-behaviour-short.mp3","/assets/amari-inniss/audio/03-no-behaviour.mp3",45.25],"de-whole-road":["/assets/amari-inniss/studio/de-whole-road-short.mp3","/assets/amari-inniss/audio/04-de-whole-road.mp3",84.75],"pretty-in-oil":["/assets/amari-inniss/studio/pretty-in-oil-short.mp3","/assets/amari-inniss/audio/05-pretty-in-oil.mp3",43],"pretty-gyal-smoke-too":["/assets/amari-inniss/studio/pretty-gyal-smoke-too-short.mp3","/assets/amari-inniss/audio/06-pretty-gyal-smoke-too.mp3",55.25],"dougla-gyal-sweet-from-both-sides":["/assets/amari-inniss/studio/dougla-gyal-sweet-from-both-sides-short.mp3","/assets/amari-inniss/audio/07-dougla-gyal.mp3",74.75],"take-your-time-with-me":["/assets/amari-inniss/studio/take-your-time-with-me-short.mp3","/assets/amari-inniss/audio/08-take-your-time-with-me.mp3",74.75],"doh-study-me":["/assets/amari-inniss/studio/doh-study-me-short.mp3","/assets/amari-inniss/audio/09-doh-study-me.mp3",70.75],"no-long-talk":["/assets/amari-inniss/studio/no-long-talk-short.mp3","/assets/amari-inniss/audio/10-no-long-talk.mp3",80.25],"one-pocket-reggae":["/assets/amari-inniss/studio/one-pocket-reggae-preview-v1.mp3","/assets/amari-inniss/studio/one-pocket-reggae-full.mp3",75.75],"market-woman":["/assets/amari-inniss/studio/market-woman-preview-v1.mp3","/assets/amari-inniss/studio/market-woman-full.mp3",64.25],"my-heart-wears-your-name":["/assets/amari-inniss/studio/my-heart-wears-your-name-preview-v1.mp3","/assets/amari-inniss/studio/my-heart-wears-your-name-full.mp3",66],"black-cake-in-my-carry-on":["/assets/amari-inniss/studio/black-cake-in-my-carry-on-preview-v1.mp3","/assets/amari-inniss/studio/black-cake-in-my-carry-on-full.mp3",98.75],"twenty-miles-past-the-turnoff":["/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-preview-v1.mp3","/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-full.mp3",90.75],"back-forty-waltz":["/assets/amari-inniss/studio/back-forty-waltz-preview-v1.mp3","/assets/amari-inniss/studio/back-forty-waltz-full.mp3",53.25],"one-more-plate-on-sunday":["/assets/amari-inniss/studio/one-more-plate-on-sunday-preview-v1.mp3","/assets/amari-inniss/studio/one-more-plate-on-sunday-full.mp3",49.75],"dont-wave-like-were-fine":["/assets/amari-inniss/studio/dont-wave-like-were-fine-preview-v1.mp3","/assets/amari-inniss/studio/dont-wave-like-were-fine-full.mp3",62.25],"trouble-dont-start-till-nine":["/assets/amari-inniss/studio/trouble-dont-start-till-nine-preview-v1.mp3","/assets/amari-inniss/studio/trouble-dont-start-till-nine-full.mp3",38.5],"yellow-in-the-window":["/assets/amari-inniss/studio/yellow-in-the-window-preview-v1.mp3","/assets/amari-inniss/studio/yellow-in-the-window-full.mp3",60.5],"text-the-girls":["/assets/amari-inniss/studio/text-the-girls-preview-v1.mp3","/assets/amari-inniss/studio/text-the-girls-full.mp3",43.25],"fair-warning":["/assets/amari-inniss/studio/fair-warning-preview-v1.mp3","/assets/amari-inniss/studio/fair-warning-full.mp3",95.25],"paid-in-full-minus-you":["/assets/amari-inniss/studio/paid-in-full-minus-you-preview-v1.mp3","/assets/amari-inniss/studio/paid-in-full-minus-you-full.mp3",47],"cheap-perfume":["/assets/amari-inniss/studio/cheap-perfume-preview-v1.mp3","/assets/amari-inniss/studio/cheap-perfume-full.mp3",41.25],"the-other-side-of-your-pillow":["/assets/amari-inniss/studio/the-other-side-of-your-pillow-preview-v1.mp3","/assets/amari-inniss/studio/the-other-side-of-your-pillow-full.mp3",49.25],"call-me-when-the-rain-stops":["/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3","/assets/amari-inniss/studio/call-me-when-the-rain-stops-full.mp3",46.12],"my-boo-rnb":["/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3","/assets/amari-inniss/studio/my-boo-rnb-full.mp3",44.47],"my-boo-rap":["/assets/amari-inniss/studio/my-boo-rap-preview-v1.mp3","/assets/amari-inniss/studio/my-boo-rap-full.mp3",42.5],"this-trini-gyal":["/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3","/assets/amari-inniss/studio/this-trini-gyal-full.mp3",37.27],"trini-gyal-ready-for-you":["/assets/amari-inniss/studio/trini-gyal-ready-for-you-preview-v1.mp3","/assets/amari-inniss/studio/trini-gyal-ready-for-you-full.mp3",63.25],"catch-me-outside":["/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3","/assets/amari-inniss/studio/catch-me-outside-full.mp3",48.65],"what-a-girl-wants":["/assets/amari-inniss/studio/what-a-girl-wants-preview-v1.mp3","/assets/amari-inniss/studio/what-a-girl-wants-full.mp3",44],"what-we-want-instrumental":["/assets/amari-inniss/studio/what-we-want-instrumental-preview-v1.mp3","/assets/amari-inniss/studio/what-we-want-instrumental-full.mp3",81.75],"main-character":["/assets/amari-inniss/studio/main-character-preview-v1.mp3","/assets/amari-inniss/studio/main-character-full.mp3",45.25],"1990-we-free":["/assets/amari-inniss/studio/1990-we-free-preview-v1.mp3","/assets/amari-inniss/studio/1990-we-free-full.mp3",78.5],"bat-in-yuh-crease":["/assets/amari-inniss/studio/bat-in-yuh-crease-preview-v1.mp3","/assets/amari-inniss/studio/bat-in-yuh-crease-full.mp3",47.75],"christmas-by-granny":["/assets/amari-inniss/studio/christmas-by-granny-preview-v1.mp3","/assets/amari-inniss/studio/christmas-by-granny-full.mp3",55.25],"sunshine-this-christmas":["/assets/amari-inniss/studio/sunshine-this-christmas-preview-v1.mp3","/assets/amari-inniss/studio/sunshine-this-christmas-full.mp3",62],"christmas-come-home":["/assets/amari-inniss/studio/christmas-come-home-preview-v1.mp3","/assets/amari-inniss/studio/christmas-come-home-full.mp3",42.25],"1157-fresh-lyrics":["/assets/amari-inniss/studio/1157-fresh-lyrics-preview-v1.mp3","/assets/amari-inniss/studio/1157-fresh-lyrics-full.mp3",80.75],"1157-ballad":["/assets/amari-inniss/studio/1157-ballad-preview-v1.mp3","/assets/amari-inniss/studio/1157-ballad-full.mp3",73.25],"midnight-auld-lang-syne":["/assets/amari-inniss/studio/midnight-auld-lang-syne-preview-v1.mp3","/assets/amari-inniss/studio/midnight-auld-lang-syne-full.mp3",68],"new-year-song":["/assets/amari-inniss/studio/new-year-song-preview-v1.mp3","/assets/amari-inniss/studio/new-year-song-full.mp3",76]};
+  var lengths={"cheap-perfume": 149.64, "the-other-side-of-your-pillow": 218.93, "trini-gyal-ready-for-you": 126.12, "my-heart-wears-your-name": 254.04, "market-woman": 196.13, "what-a-girl-wants": 159.05, "what-we-want-instrumental": 152.5, "main-character": 245.06, "1990-we-free": 206.02, "one-pocket-reggae": 227.76, "black-cake-in-my-carry-on": 208.7, "bat-in-yuh-crease": 161.18, "1157-fresh-lyrics": 154.03, "1157-ballad": 179.21, "my-boo-rap": 118.1, "paid-in-full-minus-you": 165.65, "christmas-by-granny": 134.4, "sunshine-this-christmas": 149.28, "christmas-come-home": 135.34, "twenty-miles-past-the-turnoff": 213.29, "back-forty-waltz": 226.87, "one-more-plate-on-sunday": 247.92, "dont-wave-like-were-fine": 229.97, "trouble-dont-start-till-nine": 166.51, "yellow-in-the-window": 265.39, "text-the-girls": 175.32, "fair-warning": 228.14, "midnight-auld-lang-syne": 170.88, "new-year-song": 180.12, "catch-me-outside": 148.63, "this-trini-gyal": 152.45, "my-boo-rnb": 168.65, "call-me-when-the-rain-stops": 220.94}, whole = false, pairs = {"elevate":["/assets/amari-inniss/studio/elevate-short.mp3","/assets/amari-inniss/elevate/elevate-site.mp3",66.5],"fire-under-the-skin":["/assets/amari-inniss/studio/fire-under-the-skin-short.mp3","/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",82.25],"one-for-the-road":["/assets/amari-inniss/studio/one-for-the-road-short.mp3","/assets/amari-inniss/audio/01-one-for-the-road.mp3",68.5],"right-dey":["/assets/amari-inniss/studio/right-dey-short.mp3","/assets/amari-inniss/audio/02-right-dey.mp3",58.75],"no-behaviour":["/assets/amari-inniss/studio/no-behaviour-short.mp3","/assets/amari-inniss/audio/03-no-behaviour.mp3",45.25],"de-whole-road":["/assets/amari-inniss/studio/de-whole-road-short.mp3","/assets/amari-inniss/audio/04-de-whole-road.mp3",84.75],"pretty-in-oil":["/assets/amari-inniss/studio/pretty-in-oil-short.mp3","/assets/amari-inniss/audio/05-pretty-in-oil.mp3",43],"pretty-gyal-smoke-too":["/assets/amari-inniss/studio/pretty-gyal-smoke-too-short.mp3","/assets/amari-inniss/audio/06-pretty-gyal-smoke-too.mp3",55.25],"dougla-gyal-sweet-from-both-sides":["/assets/amari-inniss/studio/dougla-gyal-sweet-from-both-sides-short.mp3","/assets/amari-inniss/audio/07-dougla-gyal.mp3",74.75],"take-your-time-with-me":["/assets/amari-inniss/studio/take-your-time-with-me-short.mp3","/assets/amari-inniss/audio/08-take-your-time-with-me.mp3",74.75],"doh-study-me":["/assets/amari-inniss/studio/doh-study-me-short.mp3","/assets/amari-inniss/audio/09-doh-study-me.mp3",70.75],"no-long-talk":["/assets/amari-inniss/studio/no-long-talk-short.mp3","/assets/amari-inniss/audio/10-no-long-talk.mp3",80.25],"one-pocket-reggae":["/assets/amari-inniss/studio/one-pocket-reggae-preview-v1.mp3","/assets/amari-inniss/studio/one-pocket-reggae-full.mp3",75.75],"market-woman":["/assets/amari-inniss/studio/market-woman-preview-v1.mp3","/assets/amari-inniss/studio/market-woman-full.mp3",64.25],"my-heart-wears-your-name":["/assets/amari-inniss/studio/my-heart-wears-your-name-preview-v1.mp3","/assets/amari-inniss/studio/my-heart-wears-your-name-full.mp3",66],"black-cake-in-my-carry-on":["/assets/amari-inniss/studio/black-cake-in-my-carry-on-preview-v1.mp3","/assets/amari-inniss/studio/black-cake-in-my-carry-on-full.mp3",98.75],"twenty-miles-past-the-turnoff":["/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-preview-v1.mp3","/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-full.mp3",90.75],"back-forty-waltz":["/assets/amari-inniss/studio/back-forty-waltz-preview-v1.mp3","/assets/amari-inniss/studio/back-forty-waltz-full.mp3",53.25],"one-more-plate-on-sunday":["/assets/amari-inniss/studio/one-more-plate-on-sunday-preview-v1.mp3","/assets/amari-inniss/studio/one-more-plate-on-sunday-full.mp3",49.75],"dont-wave-like-were-fine":["/assets/amari-inniss/studio/dont-wave-like-were-fine-preview-v1.mp3","/assets/amari-inniss/studio/dont-wave-like-were-fine-full.mp3",62.25],"trouble-dont-start-till-nine":["/assets/amari-inniss/studio/trouble-dont-start-till-nine-preview-v1.mp3","/assets/amari-inniss/studio/trouble-dont-start-till-nine-full.mp3",38.5],"yellow-in-the-window":["/assets/amari-inniss/studio/yellow-in-the-window-preview-v1.mp3","/assets/amari-inniss/studio/yellow-in-the-window-full.mp3",60.5],"text-the-girls":["/assets/amari-inniss/studio/text-the-girls-preview-v1.mp3","/assets/amari-inniss/studio/text-the-girls-full.mp3",43.25],"fair-warning":["/assets/amari-inniss/studio/fair-warning-preview-v1.mp3","/assets/amari-inniss/studio/fair-warning-full.mp3",95.25],"paid-in-full-minus-you":["/assets/amari-inniss/studio/paid-in-full-minus-you-preview-v1.mp3","/assets/amari-inniss/studio/paid-in-full-minus-you-full.mp3",47],"cheap-perfume":["/assets/amari-inniss/studio/cheap-perfume-preview-v1.mp3","/assets/amari-inniss/studio/cheap-perfume-full.mp3",41.25],"the-other-side-of-your-pillow":["/assets/amari-inniss/studio/the-other-side-of-your-pillow-preview-v1.mp3","/assets/amari-inniss/studio/the-other-side-of-your-pillow-full.mp3",49.25],"call-me-when-the-rain-stops":["/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3","/assets/amari-inniss/studio/call-me-when-the-rain-stops-full.mp3",46.12],"my-boo-rnb":["/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3","/assets/amari-inniss/studio/my-boo-rnb-full.mp3",44.47],"my-boo-rap":["/assets/amari-inniss/studio/my-boo-rap-preview-v1.mp3","/assets/amari-inniss/studio/my-boo-rap-full.mp3",42.5],"this-trini-gyal":["/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3","/assets/amari-inniss/studio/this-trini-gyal-full.mp3",37.27],"trini-gyal-ready-for-you":["/assets/amari-inniss/studio/trini-gyal-ready-for-you-preview-v1.mp3","/assets/amari-inniss/studio/trini-gyal-ready-for-you-full.mp3",63.25],"catch-me-outside":["/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3","/assets/amari-inniss/studio/catch-me-outside-full.mp3",48.65],"what-a-girl-wants":["/assets/amari-inniss/studio/what-a-girl-wants-preview-v1.mp3","/assets/amari-inniss/studio/what-a-girl-wants-full.mp3",44],"what-we-want-instrumental":["/assets/amari-inniss/studio/what-we-want-instrumental-preview-v1.mp3","/assets/amari-inniss/studio/what-we-want-instrumental-full.mp3",81.75],"main-character":["/assets/amari-inniss/studio/main-character-preview-v1.mp3","/assets/amari-inniss/studio/main-character-full.mp3",45.25],"1990-we-free":["/assets/amari-inniss/studio/1990-we-free-preview-v1.mp3","/assets/amari-inniss/studio/1990-we-free-full.mp3",78.5],"bat-in-yuh-crease":["/assets/amari-inniss/studio/bat-in-yuh-crease-preview-v1.mp3","/assets/amari-inniss/studio/bat-in-yuh-crease-full.mp3",47.75],"christmas-by-granny":["/assets/amari-inniss/studio/christmas-by-granny-preview-v1.mp3","/assets/amari-inniss/studio/christmas-by-granny-full.mp3",55.25],"sunshine-this-christmas":["/assets/amari-inniss/studio/sunshine-this-christmas-preview-v1.mp3","/assets/amari-inniss/studio/sunshine-this-christmas-full.mp3",62],"christmas-come-home":["/assets/amari-inniss/studio/christmas-come-home-preview-v1.mp3","/assets/amari-inniss/studio/christmas-come-home-full.mp3",42.25],"1157-fresh-lyrics":["/assets/amari-inniss/studio/1157-fresh-lyrics-preview-v1.mp3","/assets/amari-inniss/studio/1157-fresh-lyrics-full.mp3",80.75],"1157-ballad":["/assets/amari-inniss/studio/1157-ballad-preview-v1.mp3","/assets/amari-inniss/studio/1157-ballad-full.mp3",73.25],"midnight-auld-lang-syne":["/assets/amari-inniss/studio/midnight-auld-lang-syne-preview-v1.mp3","/assets/amari-inniss/studio/midnight-auld-lang-syne-full.mp3",68],"new-year-song":["/assets/amari-inniss/studio/new-year-song-preview-v1.mp3","/assets/amari-inniss/studio/new-year-song-full.mp3",76]};
   function sourceFor(c) { var pair = pairs[c.id]; return pair ? pair[whole ? 1 : 0] : c.src; }
 
   function fmt(s) { if (!isFinite(s)) s = 0; var m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + (r < 10 ? '0' : '') + r; }
@@ -90,7 +90,7 @@
   rep.addEventListener('click', function () { repeat = (repeat + 1) % 3; rep.setAttribute('aria-pressed', repeat ? 'true' : 'false'); rep.setAttribute('aria-label', T('Repeat: ', 'リピート：') + RL[repeat]); rep.textContent = repeat === 2 ? T('Repeat 1', 'リピート1曲') : T('Repeat', 'リピート'); if (queue[idx]) show(queue[idx]); say(T('Repeat ', 'リピート：') + RL[repeat]); });
   shr.addEventListener('click', function () {
     var c = queue[idx]; if (!c) return;
-    var u = location.origin + c.url, t = c.title + ' \u2014 Amari Inniss';
+    var u = location.origin + '/amari-inniss/' + (JA?'ja/':'') + '#ribbon/' + encodeURIComponent(c.id), t = c.title + ' \u2014 Amari Inniss';
     var fb = function () { if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { say(T('Link copied.', 'リンクをコピーしました。')); }, function () { say(T('Copy this link: ', 'このリンクをコピーしてください：') + u); }); else say(T('Copy this link: ', 'このリンクをコピーしてください：') + u); };
     if (navigator.share) navigator.share({ title: t, url: u }).catch(function (e) { if (e && e.name !== 'AbortError') fb(); }); else fb();
   });
@@ -141,7 +141,7 @@
     if (audio.paused && !audio.currentTime) return; // nothing to preserve: normal navigation
     e.preventDefault(); go(a.pathname + a.hash, true);
   });
-  window.addEventListener('popstate', function () { if (!audio.paused || audio.currentTime) go(location.pathname + location.hash, false); else location.reload(); });
+  window.addEventListener('popstate', function () { if (location.hash.startsWith('#ribbon')) return; if (!audio.paused || audio.currentTime) go(location.pathname + location.hash, false); else location.reload(); });
 
   // Infinity Ribbon shares the persistent audio element and the current page catalogue.
   function installRibbon(){
@@ -155,11 +155,11 @@
 #aiRibbon section{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:1vh;padding: max(10px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom))}
 #aiRibbon nav{display:flex;justify-content:space-evenly;align-items:center;width:min(100%,510px);margin:0 auto}
 #aiRibbon button{background:none;border:0;min-width:44px;min-height:44px;font:inherit;color:#ffdfa1;cursor:pointer;padding:5px}
-#aiRibbon button:focus-visible{outline:2px solid white}
+#aiRibbon button svg{display:block;margin:auto}#aiRibbon button:focus-visible{outline:1px solid #ffdfad;border-radius:40px}#aiRibbon button:focus:not(:focus-visible){outline:none}
 #aiRibbon header{letter-spacing:.32em;font-size:12px;color:#ffe1ac;background:none;position:static}
-#aiRibbon .stage{position:relative;height:clamp(200px,33dvh,480px);overflow:hidden;touch-action:none;user-select:none}
-#aiRibbon .tile{position:absolute;top:50%;left:50%;width:var(--size);height:var(--size);padding:0;border:1px solid #eeb377;border-radius:3px;background:#23121e center/cover;box-shadow:0 0 12px #ff993548;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,#0004)}
-#aiRibbon .hero{box-shadow:0 0 22px #ffab5299;border-color:#fff3bc}
+#aiRibbon .stage{position:relative;height:clamp(200px,38dvh,480px);overflow:hidden;touch-action:none;user-select:none}
+#aiRibbon .tile{position:absolute;top:58%;left:50%;transform-origin:0 0;width:var(--size);height:var(--size);padding:0;border:1px solid #eeb377;border-radius:3px;background:#23121e center/cover;box-shadow:0 0 12px #ff993548;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,#0004)}
+#aiRibbon .featured-cover{box-shadow:0 0 22px #ffab5299;border-color:#fff3bc}
 #aiRibbon .start{background:linear-gradient(145deg,#fff2cf,#dea048);color:#210e18;border-radius:50%;width:68px;height:68px;font-size:24px}
 #aiRibbon strong{font-size:clamp(20px,4vh,35px);font-weight:400}
 #aiRibbon small{color:#ecd2bb}
@@ -186,25 +186,42 @@
     document.body.append(d);
     const [close,zoom,back,ahead,dice,left,start,right,loop,home,share]=d.querySelectorAll('button');
     const stage=d.querySelector('.stage'),pick=d.querySelector('select'),range=d.querySelector('input[type=range]');
+    function icon(b,path,fill=false){
+      if(b.dataset.icon===path)return;
+      b.dataset.icon=path;
+      b.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="'+(fill?'currentColor':'none')+'"><path d="'+path+'"/></svg>';
+    }
+    icon(left,'M18 5L8 12L18 19ZM5 5V19',true);
+    icon(right,'M6 5L16 12L6 19ZM19 5V19',true);
+    icon(close,'M5 9L12 16L19 9');icon(zoom,'M4 10V4H10M14 20H20V14M4 4L10 10M14 14L20 20');
+    icon(dice,'M3 6H6C12 6 12 18 18 18H21M18 15L21 18L18 21M3 18H6Q8 18 10 15M14 9Q16 6 18 6H21M18 3L21 6L18 9');
     let list=[],pos=0,scale=1,frame,active;
     const wrap=i=>(i%list.length+list.length)%list.length;
     const current=()=>list.findIndex(t=>t.id===audio.dataset.id);
     function draw(){
-      const size=Math.min(stage.clientWidth*.45,stage.clientHeight*.64)*scale;
+      const size=Math.min(stage.clientWidth*.45,stage.clientHeight*.555)*scale;
       stage.style.setProperty('--size',size+'px');
       const n=list.length;
       [...stage.children].forEach((el,i)=>{
         const x=wrap(i-pos+n/2)-n/2,a=Math.abs(x),s=Math.sign(x);
         el.hidden=a>7;
         if(el.hidden)return;
-        const k=1/(1+.19*a+.075*a*a);
-        const dx=s*(a<1?a*.78:.78+.36*Math.sin((a-1)*1.14)+.045*(a-1));
-        el.style.transform='translate(-50%,-50%) translate('+dx*size+'px,'+(-Math.min(a,6)*size*.091)+'px) perspective('+size*2+'px) rotateY('+(-s*Math.min(54,a*48)*Math.cos((a-1)*.96))+'deg) scale('+k+')';
+        // Project adjacent edges onto the same two vertical lines.
+        const edge=u=>{
+          const v=Math.abs(u),t=Math.max(0,v-.5);
+          const h=1/(1+.36*t+.045*t*t);
+          const bend=t<2 ? .62*t-.128*t*t:.728-.64*Math.sin((t-2)*.81);
+          return [Math.sign(u)*(Math.min(.5,v)+bend),-.125*t,h];
+        };
+        const [l,y,h]=edge(x-.5),[r,z,j]=edge(x+.5),w=h/j;
+        const matrix=[r*w-l,(z-j/2)*w-y+h/2,0,(w-1)/size,0,h,0,0,0,0,1,0,l*size,(y-h/2)*size,0,1];
+        el.style.transform='matrix3d('+matrix.join(',')+')';
         el.style.zIndex=1000-Math.round(a*100);
         el.style.filter='brightness('+Math.max(.38,1-a*.13)+')';
-        el.classList.toggle('hero',a<.5);
+        el.classList.toggle('featured-cover',a<.5);
       });
       pick.value=wrap(Math.round(pos));
+      choose.hidden=+pick.value===current();d.querySelector('strong').hidden=!choose.hidden;
     }
     function glide(target){
       cancelAnimationFrame(frame);
@@ -221,12 +238,12 @@
       if(!d.open)return;
       if(active!==audio.dataset.id){active=audio.dataset.id;focusTrack(current())}
       d.querySelector('strong').textContent=title.textContent;
-      start.textContent=audio.paused?'▶':'Ⅱ';
+      icon(start,audio.paused?'M8 5L19 12L8 19Z':'M8 5V19M16 5V19',audio.paused);
       start.ariaLabel=audio.paused?T('Play','再生'):T('Pause','一時停止');
       loop.textContent=['↻','↻ ∞','↻ 1'][repeat];loop.ariaLabel=rep.getAttribute('aria-label');
       home.textContent=T('◎ Now playing','◎ 再生中');
       range.value=audio.duration?audio.currentTime/audio.duration*1000:0;
-      d.querySelector('.clock').textContent=audio.error?T('Audio unavailable','再生できません'):fmt(audio.currentTime)+' / '+fmt(audio.duration);
+      d.querySelector('.clock').textContent=audio.error?T('Audio unavailable','再生できません'):fmt(audio.currentTime)+' / '+fmt(audio.duration || (whole ? (lengths[queue[idx].id]||queue[idx].dur) : Math.min(16,queue[idx].dur||16)));
     }
     d.querySelector('.modes').onchange=e=>{
       const c=queue[idx], pair=c&&pairs[c.id], nextWhole=e.target.value==='full';
@@ -242,13 +259,15 @@
     };
     function play(i){
       i=wrap(i);
-      if(i===current()){if(audio.paused)toggle()}
+      if(i===current()){queue=list.slice();idx=i;if(audio.paused)toggle()}
       else {queue=list.slice();load(i,true)}
       focusTrack(i);sync();
     }
     function open(){
       document.querySelector('#spDock:not([hidden]) .sp-dock__x')?.click();
-      list=queue.length ? queue.slice() : collect().filter(t=>t.src&&t.art);
+      list=queue.slice();
+      const seenIds=new Set(list.map(t=>t.id));
+      for(const item of collect())if(!seenIds.has(item.id))list.push(item);
       if(!list.length)list=queue.slice();
       if(current()<0&&queue[idx]) list.unshift(queue[idx]);
       if(!list.length||current()<0)return;
@@ -263,7 +282,7 @@
         b.onclick=e=>{if(!moved||!e.detail)play(i)};
         stage.append(b);
       });
-      d.showModal();draw();sync();
+      if(!d.open)d.showModal();draw();sync();
     }
     const fingers=new Map();
     let moved=false,last,velocity,dist,base;
@@ -288,7 +307,7 @@
       if(!fingers.size&&moved)glide(Math.round(pos+(e.timeStamp-last<90?Math.max(-4,Math.min(4,velocity*115)):0)));
     };
     pick.onchange=()=>focusTrack(+pick.value);
-    const choose=document.createElement('button');choose.textContent=T('Play selection','選択を再生');pick.parentElement.after(choose);choose.onclick=()=>play(+pick.value);
+    const choose=document.createElement('button');choose.textContent=T('Play selection','選択を再生');choose.style.background="#240f18";choose.style.padding="6px 16px";choose.style.borderRadius="22px";d.querySelector("strong").after(choose);choose.onclick=()=>play(+pick.value);
     close.onclick=()=>d.close();zoom.onclick=()=>{scale=scale>.8?.59:1;draw()};
     home.onclick=()=>focusTrack(current());
     left.onclick=()=>play(current()-1);right.onclick=()=>play(current()+1);
@@ -327,8 +346,15 @@
     controls();
     document.addEventListener('amari:navigated',controls);
     window.amariRibbonReady=true;
-    if(location.hash==='#ribbon')launch();
-    window.addEventListener('hashchange',()=>{if(location.hash==='#ribbon'&&!d.open)launch()});
+    function linked(){
+      if(!/^#ribbon(?:\/|$)/.test(location.hash))return;
+      const tracks=collect(), i=tracks.findIndex(t=>t.id===location.hash.slice(8));
+      if(i>=0){
+        audio.pause();queue=tracks;load(i,false);audio.currentTime=0;
+      }
+      launch();
+    }
+    linked();window.addEventListener('hashchange',linked);
     art.onclick=open;art.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();open()}};
     document.addEventListener('click',e=>{if(e.target.closest('#main .u-play,#main .u-play-album'))open()});
   }
@@ -336,7 +362,7 @@
   /* Restore last track (paused) after a full page load */
   try {
     var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (saved && saved.t && pairs[saved.t.id]) {
+    if (!location.hash.startsWith("#ribbon/") && saved && saved.t && pairs[saved.t.id]) {
       queue=collect();
       var restored=queue.findIndex(t=>t.id===saved.t.id);
       if(restored>=0)load(restored,false,saved.whole?0:saved.at);
