@@ -133,6 +133,147 @@
   });
   window.addEventListener('popstate', function () { if (!audio.paused || audio.currentTime) go(location.pathname + location.hash, false); else location.reload(); });
 
+  // Infinity Ribbon shares the persistent audio element and the current page catalogue.
+  function installRibbon(){
+    if(!window.HTMLDialogElement) return;
+    const d=document.createElement('dialog');
+    d.id='aiRibbon';
+    d.setAttribute('aria-label','Amari Inniss');
+    d.innerHTML=`<style>
+#aiRibbon{margin:auto;width:min(100vw,920px);height:min(100dvh,960px);max-height:100%;max-width:100%;padding:0;border:0;color:#fff;background:radial-gradient(ellipse at 50% 33%,#70213f,#210d19 48%,#080509 82%);font:16px system-ui;text-align:center;color-scheme:dark}
+#aiRibbon::backdrop{background:#070309ed}
+#aiRibbon section{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:1vh;padding: max(10px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom))}
+#aiRibbon nav{display:flex;justify-content:space-evenly;align-items:center;width:min(100%,510px);margin:0 auto}
+#aiRibbon button{background:none;border:0;min-width:44px;min-height:44px;font:inherit;color:#ffdfa1;cursor:pointer;padding:5px}
+#aiRibbon button:focus-visible{outline:2px solid white}
+#aiRibbon header{letter-spacing:.32em;font-size:12px;color:#ffe1ac;background:none;position:static}
+#aiRibbon .stage{position:relative;height:clamp(200px,40dvh,480px);overflow:hidden;touch-action:none;user-select:none}
+#aiRibbon .tile{position:absolute;top:50%;left:50%;width:var(--size);height:var(--size);padding:0;border:1px solid #eeb377;border-radius:3px;background:#23121e center/cover;box-shadow:0 0 12px #ff993548;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,#0004)}
+#aiRibbon .hero{box-shadow:0 0 22px #ffab5299;border-color:#fff3bc}
+#aiRibbon .start{background:linear-gradient(145deg,#fff2cf,#dea048);color:#210e18;border-radius:50%;width:68px;height:68px;font-size:24px}
+#aiRibbon strong{font-size:clamp(20px,4vh,35px);font-weight:400}
+#aiRibbon small{color:#ecd2bb}
+#aiRibbon input{width:76%;margin:auto;accent-color:#ffce81;display:block;height:30px}
+#aiRibbon select{max-width:65%;background:#210e18;color:white;border:1px solid #815c47;border-radius:24px;padding:10px}
+</style><section>
+<nav><button aria-label="${T('Minimize','閉じる')}">⌄</button><header>AMARI INNISS</header><button aria-label="${T('Zoom','ズーム')}">⤢</button></nav>
+<div class="stage"></div>
+<small>${T('Swipe to browse · Tap a cover to play','スワイプで選択・タップで再生')}</small>
+<strong aria-live="polite"></strong>
+<nav><button>−10s</button><select aria-label="${T('Browse','曲を選択')}"></select><button>+10s</button></nav>
+<div><input type="range" min="0" max="1000" value="0" aria-label="${T('Seek','再生位置')}"><small class="clock"></small></div>
+<nav><button aria-label="${T('Random track','ランダム')}">⤨</button><button aria-label="${T('Previous','前へ')}">❮</button><button class="start"></button><button aria-label="${T('Next','次へ')}">❯</button><button>↻</button></nav>
+<nav><button class="home"></button><button>${T('Share','共有')}</button></nav></section>`;
+    document.body.append(d);
+    const [close,zoom,back,ahead,dice,left,start,right,loop,home,share]=d.querySelectorAll('button');
+    const stage=d.querySelector('.stage'),pick=d.querySelector('select'),range=d.querySelector('input');
+    let list=[],pos=0,scale=1,frame,active;
+    const wrap=i=>(i%list.length+list.length)%list.length;
+    const current=()=>list.findIndex(t=>t.id===audio.dataset.id);
+    function draw(){
+      const size=Math.min(stage.clientWidth*.45,stage.clientHeight*.64)*scale;
+      stage.style.setProperty('--size',size+'px');
+      const n=list.length;
+      [...stage.children].forEach((el,i)=>{
+        const x=wrap(i-pos+n/2)-n/2,a=Math.abs(x),s=Math.sign(x);
+        const k=1/(1+.19*a+.075*a*a);
+        const dx=s*(a<1?a*.78:.78+.36*Math.sin((a-1)*1.14)+.045*(a-1));
+        el.style.transform='translate(-50%,-50%) translate('+dx*size+'px,'+(-Math.min(a,6)*size*.091)+'px) perspective('+size*2+'px) rotateY('+(-s*Math.min(54,a*48)*Math.cos((a-1)*.96))+'deg) scale('+k+')';
+        el.style.zIndex=1000-Math.round(a*100);
+        el.style.filter='brightness('+Math.max(.38,1-a*.13)+')';
+        el.classList.toggle('hero',a<.5);
+      });
+      pick.value=wrap(Math.round(pos));
+    }
+    function glide(target){
+      cancelAnimationFrame(frame);
+      const from=pos,ts=performance.now();
+      function step(t){
+        const f=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,Math.max(0,(t-ts)/340));
+        pos=from+(target-from)*(1-(1-f)**3);draw();
+        if(f<1)frame=requestAnimationFrame(step);
+      }
+      frame=requestAnimationFrame(step);
+    }
+    function focusTrack(i){glide(pos+wrap(i-pos+list.length/2)-list.length/2)}
+    function sync(){
+      if(!d.open)return;
+      if(active!==audio.dataset.id){active=audio.dataset.id;focusTrack(current())}
+      d.querySelector('strong').textContent=title.textContent;
+      start.textContent=audio.paused?'▶':'Ⅱ';
+      start.ariaLabel=audio.paused?T('Play','再生'):T('Pause','一時停止');
+      loop.textContent=['↻','↻ ∞','↻ 1'][repeat];loop.ariaLabel=rep.getAttribute('aria-label');
+      home.textContent=T('◎ Now playing','◎ 再生中');
+      range.value=audio.duration?audio.currentTime/audio.duration*1000:0;
+      d.querySelector('.clock').textContent=audio.error?T('Audio unavailable','再生できません'):fmt(audio.currentTime)+' / '+fmt(audio.duration);
+    }
+    function play(i){
+      i=wrap(i);
+      if(i===current()){if(audio.paused)toggle()}
+      else {queue=list.slice();load(i,true)}
+      focusTrack(i);sync();
+    }
+    function open(){
+      list=collect().filter(t=>t.src&&t.art);
+      if(!list.length)list=queue.slice();
+      if(current()<0&&queue[idx]) list.unshift(queue[idx]);
+      if(!list.length||current()<0)return;
+      moved=false;fingers.clear();cancelAnimationFrame(frame);
+      pos=current();active=audio.dataset.id;
+      stage.replaceChildren();pick.replaceChildren();
+      list.forEach((t,i)=>{
+        pick.add(new Option(t.title,i));
+        const b=document.createElement('button');
+        b.className='tile';b.ariaLabel=t.title;b.tabIndex=-1;
+        b.style.backgroundImage='url('+JSON.stringify(t.art)+')';
+        b.onclick=e=>{if(!moved||!e.detail)play(i)};
+        stage.append(b);
+      });
+      d.showModal();draw();sync();
+    }
+    const fingers=new Map();
+    let moved=false,last,velocity,dist,base;
+    const span=()=>Math.abs([...fingers.values()][0]-[...fingers.values()][1]);
+    stage.onpointerdown=e=>{
+      cancelAnimationFrame(frame);e.target.setPointerCapture(e.pointerId);
+      fingers.set(e.pointerId,e.clientX);last=e.timeStamp;velocity=0;
+      moved=fingers.size>1;
+      if(moved){dist=Math.max(1,span());base=scale}
+    };
+    stage.onpointermove=e=>{
+      if(!fingers.has(e.pointerId))return;
+      const dx=fingers.get(e.pointerId)-e.clientX;
+      if(!moved&&Math.abs(dx)<5)return;
+      fingers.set(e.pointerId,e.clientX);moved=true;
+      if(fingers.size>1)scale=Math.max(.55,Math.min(1.2,base*span()/dist));
+      else{const delta=dx/(stage.clientWidth*.33*scale);pos+=delta;velocity=delta/Math.max(10,e.timeStamp-last);last=e.timeStamp}
+      draw();
+    };
+    stage.onpointerup=stage.onpointercancel=e=>{
+      fingers.delete(e.pointerId);
+      if(!fingers.size&&moved)glide(Math.round(pos+(e.timeStamp-last<90?Math.max(-4,Math.min(4,velocity*115)):0)));
+    };
+    pick.onchange=()=>focusTrack(+pick.value);
+    const choose=document.createElement('button');choose.textContent=T('Play selection','選択を再生');pick.parentElement.after(choose);choose.onclick=()=>play(+pick.value);
+    close.onclick=()=>d.close();zoom.onclick=()=>{scale=scale>.8?.59:1;draw()};
+    home.onclick=()=>focusTrack(current());
+    left.onclick=()=>play(current()-1);right.onclick=()=>play(current()+1);
+    dice.onclick=()=>play(current()+1+Math.floor(Math.random()*(list.length-1)));
+    start.onclick=toggle;loop.onclick=()=>{rep.click();sync()};share.onclick=()=>shr.click();
+    back.onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-10);
+    ahead.onclick=()=>audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10);
+    range.oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*range.value/1000};
+    d.onkeydown=e=>{
+      if(e.target.matches('input,select'))return;
+      if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();glide(Math.round(pos)+(e.key==='ArrowLeft'?-1:1))}
+    };
+    ['timeupdate','play','pause','error','loadedmetadata'].forEach(ev=>audio.addEventListener(ev,sync));
+    new ResizeObserver(()=>{if(d.open)draw()}).observe(stage);
+    art.style.cursor='pointer';art.tabIndex=0;art.setAttribute('role','button');art.ariaLabel=T('Open ribbon','リボンを開く');
+    art.onclick=open;art.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();open()}};
+    document.addEventListener('click',e=>{if(e.target.closest('#main .u-play,#main .u-play-album'))open()});
+  }
+  try { installRibbon(); } catch (err) { console.warn('Ribbon unavailable',err); }
   /* Restore last track (paused) after a full page load */
   try {
     var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
