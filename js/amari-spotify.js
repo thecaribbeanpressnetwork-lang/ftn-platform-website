@@ -1,4 +1,4 @@
-/* Spotify-first playback + "use this song" share box.
+/* Optional Spotify playback + "use this song" share box.
    Play buttons with data-spotify open the official Spotify embed in one dock, so plays count as Spotify streams.
    Tracks with no verified Spotify ID (ELEVATE) fall through to the on-site player. No autoplay; nothing is stored. */
 (function () {
@@ -18,7 +18,8 @@
   document.addEventListener('click', function (e) {
     var x = e.target.closest && e.target.closest('.sp-dock__x');
     if (x) { frame.src = 'about:blank'; dock.hidden = true; document.body.classList.remove('has-sp-dock'); return; }
-    var alb = e.target.closest && e.target.closest('.u-play-album');
+    if(window.amariRibbonReady && !e.target.closest('[data-open-spotify]')) return;
+    var alb = e.target.closest && e.target.closest('.u-play-album,[data-open-spotify]');
     if (alb && open('album', ALBUM)) { e.preventDefault(); e.stopImmediatePropagation(); track('spotify_embed_open', { target: 'album' }); return; }
     var b = e.target.closest && e.target.closest('.u-play[data-spotify]');
     if (b && b.dataset.spotify && open('track', b.dataset.spotify)) { e.preventDefault(); e.stopImmediatePropagation(); track('spotify_embed_open', { track: b.dataset.track }); }

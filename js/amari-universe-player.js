@@ -46,6 +46,7 @@
     show(c);
     if (resume) { audio.addEventListener('loadedmetadata', function f() { audio.removeEventListener('loadedmetadata', f); try { audio.currentTime = resume; } catch (e) {} }); audio.load(); }
     if (start) {
+      document.querySelector('#spDock:not([hidden]) .sp-dock__x')?.click();
       var p = audio.play();
       if (p && p.catch) p.catch(function () { say(T('Playback was blocked. Press Play.', '再生がブロックされました。再生ボタンを押してください。')); });
       track('track_view', { track: c.id });
@@ -214,6 +215,7 @@
       focusTrack(i);sync();
     }
     function open(){
+      document.querySelector('#spDock:not([hidden]) .sp-dock__x')?.click();
       list=collect().filter(t=>t.src&&t.art);
       if(!list.length)list=queue.slice();
       if(current()<0&&queue[idx]) list.unshift(queue[idx]);
@@ -270,6 +272,31 @@
     ['timeupdate','play','pause','error','loadedmetadata'].forEach(ev=>audio.addEventListener(ev,sync));
     new ResizeObserver(()=>{if(d.open)draw()}).observe(stage);
     art.style.cursor='pointer';art.tabIndex=0;art.setAttribute('role','button');art.ariaLabel=T('Open ribbon','リボンを開く');
+    function launch(){
+      if(!audio.dataset.id){
+        queue=collect().filter(t=>t.src&&t.art);
+        if(!queue.length)return;
+        load(Math.max(0,queue.findIndex(t=>t.id==='elevate')),false);
+      }
+      open();
+    }
+    function controls(){
+      const main=$('main');
+      if(!main||!main.querySelector('.u-play[data-src]')||main.querySelector('.ribbon-launch'))return;
+      const anchor=main.querySelector('.hero__copy h1, h1')||main.querySelector('.u-play');
+      const box=document.createElement('div');
+      box.className='actions ribbon-launch';
+      box.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center';
+      box.innerHTML='<button type="button" class="btn" style="background:linear-gradient(110deg,#fff0bd,#eeb35e);color:#210912;border-radius:32px;min-height:48px;padding:10px 19px">♫ '+T('Open Infinity Ribbon','Infinity Ribbon を開く')+'</button>';
+      box.firstChild.onclick=launch;
+      if(main.querySelector('[data-spotify]')&&$('spDock'))box.insertAdjacentHTML('beforeend','<button type="button" class="btn btn--ghost" data-open-spotify>Spotify</button>');
+      anchor.after(box);
+    }
+    controls();
+    document.addEventListener('amari:navigated',controls);
+    window.amariRibbonReady=true;
+    if(location.hash==='#ribbon')launch();
+    window.addEventListener('hashchange',()=>{if(location.hash==='#ribbon'&&!d.open)launch()});
     art.onclick=open;art.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();open()}};
     document.addEventListener('click',e=>{if(e.target.closest('#main .u-play,#main .u-play-album'))open()});
   }

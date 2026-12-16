@@ -1259,8 +1259,13 @@
       ],
       "palette": "rose",
       "art": "/assets/amari-inniss/studio-covers/call-me-when-the-rain-stops.webp",
-      "audio": null,
-      "status": "coming-soon"
+      "audio": {
+        "file": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3",
+        "durationSec": 14.9,
+        "sha256": "b23196318d1bd852b8c3aae5abf6e82f9489f538b4a49153964f33f630d428d6",
+        "url": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3"
+      },
+      "status": "preview"
     },
     {
       "id": "my-boo-rnb",
@@ -1273,8 +1278,13 @@
       ],
       "palette": "rose",
       "art": "/assets/amari-inniss/studio-covers/my-boo-rnb.webp",
-      "audio": null,
-      "status": "coming-soon"
+      "audio": {
+        "file": "/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3",
+        "durationSec": 16.3,
+        "sha256": "db06f025f51ce33cca6cb3c322168088122e76aafeb90bc9c3b396d560891d02",
+        "url": "/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3"
+      },
+      "status": "preview"
     },
     {
       "id": "my-boo-rap",
@@ -1303,8 +1313,13 @@
       ],
       "palette": "soca",
       "art": "/assets/amari-inniss/studio-covers/this-trini-gyal.webp",
-      "audio": null,
-      "status": "coming-soon"
+      "audio": {
+        "file": "/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3",
+        "durationSec": 14.0,
+        "sha256": "b6419b88b0132e0f3c567b8e8c1a4256643ff68fb3d2decce0d175491e8fb484",
+        "url": "/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3"
+      },
+      "status": "preview"
     },
     {
       "id": "trini-gyal-ready-for-you",
@@ -1333,8 +1348,13 @@
       ],
       "palette": "urban",
       "art": "/assets/amari-inniss/studio-covers/catch-me-outside.webp",
-      "audio": null,
-      "status": "coming-soon"
+      "audio": {
+        "file": "/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3",
+        "durationSec": 15.6,
+        "sha256": "21a2c3af23dab75959c65532e4f473c9834029e88905afd2cfe204123893d6b8",
+        "url": "/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3"
+      },
+      "status": "preview"
     },
     {
       "id": "what-a-girl-wants",
