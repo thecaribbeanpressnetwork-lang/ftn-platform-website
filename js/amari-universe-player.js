@@ -11,25 +11,27 @@
   if (!audio || !bar) return;
   var $ = function (id) { return document.getElementById(id); };
   var rep = $('upRepeat'), shr = $('upShare'), art = $('upArt'), title = $('upTitle'), sub = $('upSub'), playBtn = $('upPlay'), prev = $('upPrev'), next = $('upNext'), seek = $('upSeek'), time = $('upTime'), status = $('upStatus');
-  var queue = [], idx = -1, seeking = false, repeat = 0; // repeat: 0 off, 1 all, 2 one
-  var KEY = 'amariPlayer';
+  var queue = [], idx = -1, seeking = false, repeat = 1; // repeat: 0 off, 1 all, 2 one
+  var KEY = 'amariRibbonShorts1';
+  var whole = false, pairs = {"elevate":["/assets/amari-inniss/studio/elevate-short.mp3","/assets/amari-inniss/elevate/elevate-site.mp3",66.5],"fire-under-the-skin":["/assets/amari-inniss/studio/fire-under-the-skin-short.mp3","/assets/amari-inniss/studio/fire-under-the-skin-site.mp3",82.25],"one-for-the-road":["/assets/amari-inniss/studio/one-for-the-road-short.mp3","/assets/amari-inniss/audio/01-one-for-the-road.mp3",68.5],"right-dey":["/assets/amari-inniss/studio/right-dey-short.mp3","/assets/amari-inniss/audio/02-right-dey.mp3",58.75],"no-behaviour":["/assets/amari-inniss/studio/no-behaviour-short.mp3","/assets/amari-inniss/audio/03-no-behaviour.mp3",45.25],"de-whole-road":["/assets/amari-inniss/studio/de-whole-road-short.mp3","/assets/amari-inniss/audio/04-de-whole-road.mp3",84.75],"pretty-in-oil":["/assets/amari-inniss/studio/pretty-in-oil-short.mp3","/assets/amari-inniss/audio/05-pretty-in-oil.mp3",43],"pretty-gyal-smoke-too":["/assets/amari-inniss/studio/pretty-gyal-smoke-too-short.mp3","/assets/amari-inniss/audio/06-pretty-gyal-smoke-too.mp3",55.25],"dougla-gyal-sweet-from-both-sides":["/assets/amari-inniss/studio/dougla-gyal-sweet-from-both-sides-short.mp3","/assets/amari-inniss/audio/07-dougla-gyal.mp3",74.75],"take-your-time-with-me":["/assets/amari-inniss/studio/take-your-time-with-me-short.mp3","/assets/amari-inniss/audio/08-take-your-time-with-me.mp3",74.75],"doh-study-me":["/assets/amari-inniss/studio/doh-study-me-short.mp3","/assets/amari-inniss/audio/09-doh-study-me.mp3",70.75],"no-long-talk":["/assets/amari-inniss/studio/no-long-talk-short.mp3","/assets/amari-inniss/audio/10-no-long-talk.mp3",80.25],"one-pocket-reggae":["/assets/amari-inniss/studio/one-pocket-reggae-preview-v1.mp3","/assets/amari-inniss/studio/one-pocket-reggae-full.mp3",75.75],"market-woman":["/assets/amari-inniss/studio/market-woman-preview-v1.mp3","/assets/amari-inniss/studio/market-woman-full.mp3",64.25],"my-heart-wears-your-name":["/assets/amari-inniss/studio/my-heart-wears-your-name-preview-v1.mp3","/assets/amari-inniss/studio/my-heart-wears-your-name-full.mp3",66],"black-cake-in-my-carry-on":["/assets/amari-inniss/studio/black-cake-in-my-carry-on-preview-v1.mp3","/assets/amari-inniss/studio/black-cake-in-my-carry-on-full.mp3",98.75],"twenty-miles-past-the-turnoff":["/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-preview-v1.mp3","/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-full.mp3",90.75],"back-forty-waltz":["/assets/amari-inniss/studio/back-forty-waltz-preview-v1.mp3","/assets/amari-inniss/studio/back-forty-waltz-full.mp3",53.25],"one-more-plate-on-sunday":["/assets/amari-inniss/studio/one-more-plate-on-sunday-preview-v1.mp3","/assets/amari-inniss/studio/one-more-plate-on-sunday-full.mp3",49.75],"dont-wave-like-were-fine":["/assets/amari-inniss/studio/dont-wave-like-were-fine-preview-v1.mp3","/assets/amari-inniss/studio/dont-wave-like-were-fine-full.mp3",62.25],"trouble-dont-start-till-nine":["/assets/amari-inniss/studio/trouble-dont-start-till-nine-preview-v1.mp3","/assets/amari-inniss/studio/trouble-dont-start-till-nine-full.mp3",38.5],"yellow-in-the-window":["/assets/amari-inniss/studio/yellow-in-the-window-preview-v1.mp3","/assets/amari-inniss/studio/yellow-in-the-window-full.mp3",60.5],"text-the-girls":["/assets/amari-inniss/studio/text-the-girls-preview-v1.mp3","/assets/amari-inniss/studio/text-the-girls-full.mp3",43.25],"fair-warning":["/assets/amari-inniss/studio/fair-warning-preview-v1.mp3","/assets/amari-inniss/studio/fair-warning-full.mp3",95.25],"paid-in-full-minus-you":["/assets/amari-inniss/studio/paid-in-full-minus-you-preview-v1.mp3","/assets/amari-inniss/studio/paid-in-full-minus-you-full.mp3",47],"cheap-perfume":["/assets/amari-inniss/studio/cheap-perfume-preview-v1.mp3","/assets/amari-inniss/studio/cheap-perfume-full.mp3",41.25],"the-other-side-of-your-pillow":["/assets/amari-inniss/studio/the-other-side-of-your-pillow-preview-v1.mp3","/assets/amari-inniss/studio/the-other-side-of-your-pillow-full.mp3",49.25],"call-me-when-the-rain-stops":["/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3","/assets/amari-inniss/studio/call-me-when-the-rain-stops-full.mp3",46.12],"my-boo-rnb":["/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3","/assets/amari-inniss/studio/my-boo-rnb-full.mp3",44.47],"my-boo-rap":["/assets/amari-inniss/studio/my-boo-rap-preview-v1.mp3","/assets/amari-inniss/studio/my-boo-rap-full.mp3",42.5],"this-trini-gyal":["/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3","/assets/amari-inniss/studio/this-trini-gyal-full.mp3",37.27],"trini-gyal-ready-for-you":["/assets/amari-inniss/studio/trini-gyal-ready-for-you-preview-v1.mp3","/assets/amari-inniss/studio/trini-gyal-ready-for-you-full.mp3",63.25],"catch-me-outside":["/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3","/assets/amari-inniss/studio/catch-me-outside-full.mp3",48.65],"what-a-girl-wants":["/assets/amari-inniss/studio/what-a-girl-wants-preview-v1.mp3","/assets/amari-inniss/studio/what-a-girl-wants-full.mp3",44],"what-we-want-instrumental":["/assets/amari-inniss/studio/what-we-want-instrumental-preview-v1.mp3","/assets/amari-inniss/studio/what-we-want-instrumental-full.mp3",81.75],"main-character":["/assets/amari-inniss/studio/main-character-preview-v1.mp3","/assets/amari-inniss/studio/main-character-full.mp3",45.25],"1990-we-free":["/assets/amari-inniss/studio/1990-we-free-preview-v1.mp3","/assets/amari-inniss/studio/1990-we-free-full.mp3",78.5],"bat-in-yuh-crease":["/assets/amari-inniss/studio/bat-in-yuh-crease-preview-v1.mp3","/assets/amari-inniss/studio/bat-in-yuh-crease-full.mp3",47.75],"christmas-by-granny":["/assets/amari-inniss/studio/christmas-by-granny-preview-v1.mp3","/assets/amari-inniss/studio/christmas-by-granny-full.mp3",55.25],"sunshine-this-christmas":["/assets/amari-inniss/studio/sunshine-this-christmas-preview-v1.mp3","/assets/amari-inniss/studio/sunshine-this-christmas-full.mp3",62],"christmas-come-home":["/assets/amari-inniss/studio/christmas-come-home-preview-v1.mp3","/assets/amari-inniss/studio/christmas-come-home-full.mp3",42.25],"1157-fresh-lyrics":["/assets/amari-inniss/studio/1157-fresh-lyrics-preview-v1.mp3","/assets/amari-inniss/studio/1157-fresh-lyrics-full.mp3",80.75],"1157-ballad":["/assets/amari-inniss/studio/1157-ballad-preview-v1.mp3","/assets/amari-inniss/studio/1157-ballad-full.mp3",73.25],"midnight-auld-lang-syne":["/assets/amari-inniss/studio/midnight-auld-lang-syne-preview-v1.mp3","/assets/amari-inniss/studio/midnight-auld-lang-syne-full.mp3",68],"new-year-song":["/assets/amari-inniss/studio/new-year-song-preview-v1.mp3","/assets/amari-inniss/studio/new-year-song-full.mp3",76]};
+  function sourceFor(c) { var pair = pairs[c.id]; return pair ? pair[whole ? 1 : 0] : c.src; }
 
   function fmt(s) { if (!isFinite(s)) s = 0; var m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + (r < 10 ? '0' : '') + r; }
   function say(t) { status.textContent = t; }
-  function save() { try { var c = queue[idx]; if (c) sessionStorage.setItem(KEY, JSON.stringify({ t: c, at: audio.currentTime || 0 })); } catch (e) {} }
+  function save() { try { var c = queue[idx]; if (c) sessionStorage.setItem(KEY, JSON.stringify({ t: c, whole: whole, at: audio.currentTime || 0 })); } catch (e) {} }
   function track(name, d) { try { if (window.FTN && FTN.Analytics) FTN.Analytics.track(name, d); } catch (e) {} }
 
   function collect() {
     var seen = {}, out = [];
     Array.prototype.forEach.call(document.querySelectorAll('#main .u-play[data-track]'), function (b) {
       if (seen[b.dataset.track]) return; seen[b.dataset.track] = 1;
-      out.push({ id: b.dataset.track, n: parseInt(b.dataset.n, 10) || 999, single: b.dataset.single === 'true', src: b.dataset.src, art: b.dataset.art, w: b.dataset.w, h: b.dataset.h, title: b.dataset.title, sub: b.dataset.sub, url: b.dataset.url, dur: parseFloat(b.dataset.duration) || 0 });
+      out.push({ id: b.dataset.track, n: b.dataset.n === '0' ? 0 : parseInt(b.dataset.n, 10) || 999, single: b.dataset.single === 'true', src: b.dataset.src, art: b.dataset.art, w: b.dataset.w, h: b.dataset.h, title: b.dataset.title, sub: b.dataset.sub, url: b.dataset.url, dur: parseFloat(b.dataset.duration) || 0 });
     });
     return out.sort(function (x, y) { return x.n - y.n; });
   }
   function show(c) {
     bar.hidden = false; art.src = c.art; art.width = c.w || 40; art.height = c.h || 50;
-    art.alt = T('Cover art for ', '') + c.title + T('', ' のカバーアート'); title.textContent = c.title; sub.textContent = c.sub;
+    art.alt = T('Cover art for ', '') + c.title + T('', ' のカバーアート'); title.textContent = c.title; sub.textContent = pairs[c.id] ? (whole ? T('Full song','フル再生') : T('Snippet','試聴')) : c.sub;
     prev.disabled = queue.length < 2 && !repeat; next.disabled = queue.length < 2 && !repeat;
     document.body.classList.add('has-player');
     document.querySelectorAll('.u-play').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.track === c.id && !audio.paused ? 'true' : 'false'); });
@@ -42,9 +44,13 @@
     if (i < 0) i = repeat ? queue.length - 1 : 0;
     if (i >= queue.length) { if (!repeat) return; i = 0; }
     idx = i; var c = queue[i];
-    if (audio.getAttribute('data-id') !== c.id) { audio.src = c.src; audio.setAttribute('data-id', c.id); }
+    const src = sourceFor(c);
+    if (audio.getAttribute('src') !== src) {
+      audio.src = src;
+      audio.setAttribute('data-id', c.id);
+    } else if (audio.ended) audio.currentTime = 0;
     show(c);
-    if (resume) { audio.addEventListener('loadedmetadata', function f() { audio.removeEventListener('loadedmetadata', f); try { audio.currentTime = resume; } catch (e) {} }); audio.load(); }
+    if (resume > 0) audio.currentTime = resume;
     if (start) {
       document.querySelector('#spDock:not([hidden]) .sp-dock__x')?.click();
       var p = audio.play();
@@ -56,10 +62,10 @@
 
   document.addEventListener('click', function (e) {
     var al = e.target.closest && e.target.closest('.u-play-album');
-    if (al) { var aq = collect().filter(function (t) { return !t.single; }); if (aq.length) { queue = aq; load(0, true); } return; }
+    if (al) { var aq = collect(), first = aq.findIndex(t=>!t.single); if (first>=0) { queue = aq; load(first, true); } return; }
     var b = e.target.closest && e.target.closest('.u-play');
     if (!b) return;
-    var q = collect().filter(function (t) { return b.dataset.single === 'true' ? t.id === b.dataset.track : !t.single; }); if (!q.length) return;
+    var q = collect(); if (!q.length) return;
     var i = q.map(function (x) { return x.id; }).indexOf(b.dataset.track);
     if (audio.getAttribute('data-id') === b.dataset.track) { toggle(); return; }
     queue = q; load(i, true);
@@ -78,6 +84,9 @@
   });
   audio.addEventListener('error', function () { say(T('This track could not be loaded. Try again later.', 'この曲を読み込めませんでした。後でもう一度お試しください。')); });
   var RL = JA ? ['オフ', 'すべて', '1曲'] : ['off', 'all', 'one'];
+  rep.setAttribute('aria-pressed','true');
+  rep.setAttribute('aria-label',T('Repeat: ','リピート：') + RL[1]);
+  rep.textContent=T('Repeat all','全曲リピート');
   rep.addEventListener('click', function () { repeat = (repeat + 1) % 3; rep.setAttribute('aria-pressed', repeat ? 'true' : 'false'); rep.setAttribute('aria-label', T('Repeat: ', 'リピート：') + RL[repeat]); rep.textContent = repeat === 2 ? T('Repeat 1', 'リピート1曲') : T('Repeat', 'リピート'); if (queue[idx]) show(queue[idx]); say(T('Repeat ', 'リピート：') + RL[repeat]); });
   shr.addEventListener('click', function () {
     var c = queue[idx]; if (!c) return;
@@ -148,7 +157,7 @@
 #aiRibbon button{background:none;border:0;min-width:44px;min-height:44px;font:inherit;color:#ffdfa1;cursor:pointer;padding:5px}
 #aiRibbon button:focus-visible{outline:2px solid white}
 #aiRibbon header{letter-spacing:.32em;font-size:12px;color:#ffe1ac;background:none;position:static}
-#aiRibbon .stage{position:relative;height:clamp(200px,40dvh,480px);overflow:hidden;touch-action:none;user-select:none}
+#aiRibbon .stage{position:relative;height:clamp(200px,33dvh,480px);overflow:hidden;touch-action:none;user-select:none}
 #aiRibbon .tile{position:absolute;top:50%;left:50%;width:var(--size);height:var(--size);padding:0;border:1px solid #eeb377;border-radius:3px;background:#23121e center/cover;box-shadow:0 0 12px #ff993548;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,#0004)}
 #aiRibbon .hero{box-shadow:0 0 22px #ffab5299;border-color:#fff3bc}
 #aiRibbon .start{background:linear-gradient(145deg,#fff2cf,#dea048);color:#210e18;border-radius:50%;width:68px;height:68px;font-size:24px}
@@ -156,9 +165,18 @@
 #aiRibbon small{color:#ecd2bb}
 #aiRibbon input{width:76%;margin:auto;accent-color:#ffce81;display:block;height:30px}
 #aiRibbon select{max-width:65%;background:#210e18;color:white;border:1px solid #815c47;border-radius:24px;padding:10px}
+#aiRibbon .modes{display:flex;align-self:center;border:1px solid #dcac6766;border-radius:32px;background:#11090cc9;padding:3px}
+#aiRibbon .modes label{position:relative;cursor:pointer;margin:0}
+#aiRibbon .modes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+#aiRibbon .modes span{display:block;min-width:110px;border-radius:30px;color:#ffdfa1;font:600 14px/42px system-ui;letter-spacing:0}
+#aiRibbon .modes input:checked+span{background:linear-gradient(135deg,#ffe8ae,#dfa04a);color:#250f17}
+#aiRibbon .modes input:focus-visible+span{outline:2px solid white}
 </style><section>
 <nav><button aria-label="${T('Minimize','閉じる')}">⌄</button><header>AMARI INNISS</header><button aria-label="${T('Zoom','ズーム')}">⤢</button></nav>
 <div class="stage"></div>
+<div class="modes" role="group" aria-label="${T('Playback length','再生モード')}">
+<label><input type="radio" name="amariLength" value="short" checked><span>${T('Snippets','試聴')}</span></label>
+<label><input type="radio" name="amariLength" value="full"><span>${T('Full songs','フル再生')}</span></label></div>
 <small>${T('Swipe to browse · Tap a cover to play','スワイプで選択・タップで再生')}</small>
 <strong aria-live="polite"></strong>
 <nav><button>−10s</button><select aria-label="${T('Browse','曲を選択')}"></select><button>+10s</button></nav>
@@ -167,7 +185,7 @@
 <nav><button class="home"></button><button>${T('Share','共有')}</button></nav></section>`;
     document.body.append(d);
     const [close,zoom,back,ahead,dice,left,start,right,loop,home,share]=d.querySelectorAll('button');
-    const stage=d.querySelector('.stage'),pick=d.querySelector('select'),range=d.querySelector('input');
+    const stage=d.querySelector('.stage'),pick=d.querySelector('select'),range=d.querySelector('input[type=range]');
     let list=[],pos=0,scale=1,frame,active;
     const wrap=i=>(i%list.length+list.length)%list.length;
     const current=()=>list.findIndex(t=>t.id===audio.dataset.id);
@@ -177,6 +195,8 @@
       const n=list.length;
       [...stage.children].forEach((el,i)=>{
         const x=wrap(i-pos+n/2)-n/2,a=Math.abs(x),s=Math.sign(x);
+        el.hidden=a>7;
+        if(el.hidden)return;
         const k=1/(1+.19*a+.075*a*a);
         const dx=s*(a<1?a*.78:.78+.36*Math.sin((a-1)*1.14)+.045*(a-1));
         el.style.transform='translate(-50%,-50%) translate('+dx*size+'px,'+(-Math.min(a,6)*size*.091)+'px) perspective('+size*2+'px) rotateY('+(-s*Math.min(54,a*48)*Math.cos((a-1)*.96))+'deg) scale('+k+')';
@@ -208,6 +228,18 @@
       range.value=audio.duration?audio.currentTime/audio.duration*1000:0;
       d.querySelector('.clock').textContent=audio.error?T('Audio unavailable','再生できません'):fmt(audio.currentTime)+' / '+fmt(audio.duration);
     }
+    d.querySelector('.modes').onchange=e=>{
+      const c=queue[idx], pair=c&&pairs[c.id], nextWhole=e.target.value==='full';
+      if(nextWhole===whole)return;
+      const running=!audio.paused, now=audio.currentTime;
+      whole=nextWhole;
+      if(pair){
+        const offset=pair[2], relative=now-offset;
+        const at=whole ? (now>0&&!audio.ended?offset+now:0) : (relative>=0&&relative<13?relative:0);
+        load(idx,running,at);
+        save();sync();
+      }
+    };
     function play(i){
       i=wrap(i);
       if(i===current()){if(audio.paused)toggle()}
@@ -216,7 +248,7 @@
     }
     function open(){
       document.querySelector('#spDock:not([hidden]) .sp-dock__x')?.click();
-      list=collect().filter(t=>t.src&&t.art);
+      list=queue.length ? queue.slice() : collect().filter(t=>t.src&&t.art);
       if(!list.length)list=queue.slice();
       if(current()<0&&queue[idx]) list.unshift(queue[idx]);
       if(!list.length||current()<0)return;
@@ -304,6 +336,10 @@
   /* Restore last track (paused) after a full page load */
   try {
     var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (saved && saved.t) { queue = [saved.t]; load(0, false, saved.at); }
+    if (saved && saved.t && pairs[saved.t.id]) {
+      queue=collect();
+      var restored=queue.findIndex(t=>t.id===saved.t.id);
+      if(restored>=0)load(restored,false,saved.whole?0:saved.at);
+    }
   } catch (e) {}
 })();
