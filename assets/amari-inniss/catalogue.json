@@ -1037,12 +1037,19 @@
       "palette": "reggae",
       "art": "/assets/amari-inniss/studio-covers/one-pocket-reggae.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/one-pocket-reggae-full.mp3",
+        "url": "/assets/amari-inniss/studio/one-pocket-reggae-full.mp3",
+        "durationSec": 227.76,
+        "gitBlobSha": "31c96e7b0184ecd3e0f3927d537818030afa54ba",
+        "bytes": 4555724
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/one-pocket-reggae-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "7576f4b94f0f05dd6dd7a9f8ac64ae1e79b009653e0e1bca58cbfc5294e934d6",
         "url": "/assets/amari-inniss/studio/one-pocket-reggae-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "market-woman",
@@ -1057,12 +1064,19 @@
       "palette": "reggae",
       "art": "/assets/amari-inniss/studio-covers/market-woman.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/market-woman-full.mp3",
+        "url": "/assets/amari-inniss/studio/market-woman-full.mp3",
+        "durationSec": 196.13,
+        "gitBlobSha": "1a59e45b0647ffb501b60565b8c12fbf374db6ac",
+        "bytes": 3923084
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/market-woman-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "3c22d3afb8eb43800f81436f5b2fdd30827edf7c182ab0f9932306b299d97357",
         "url": "/assets/amari-inniss/studio/market-woman-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "my-heart-wears-your-name",
@@ -1077,12 +1091,19 @@
       "palette": "rose",
       "art": "/assets/amari-inniss/studio-covers/my-heart-wears-your-name.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/my-heart-wears-your-name-full.mp3",
+        "url": "/assets/amari-inniss/studio/my-heart-wears-your-name-full.mp3",
+        "durationSec": 254.04,
+        "gitBlobSha": "e2a2960b5fe9869311e5f16bd2c385ef6b4a602c",
+        "bytes": 5081324
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/my-heart-wears-your-name-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "5531d23674190da5edfca9ddbed2660ecf1c4aeda1f954b4b7c07e38190c2619",
         "url": "/assets/amari-inniss/studio/my-heart-wears-your-name-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "black-cake-in-my-carry-on",
@@ -1097,12 +1118,19 @@
       "palette": "christmas",
       "art": "/assets/amari-inniss/studio-covers/black-cake-in-my-carry-on.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/black-cake-in-my-carry-on-full.mp3",
+        "url": "/assets/amari-inniss/studio/black-cake-in-my-carry-on-full.mp3",
+        "durationSec": 208.7,
+        "gitBlobSha": "23c366f62494458d393cef6c348ae15c6ff3bfd4",
+        "bytes": 4174604
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/black-cake-in-my-carry-on-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "3fc9d06dcded4e512ece7e83cdc70af5b025cc17c5a5bf9bdee205beb128d220",
         "url": "/assets/amari-inniss/studio/black-cake-in-my-carry-on-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "twenty-miles-past-the-turnoff",
@@ -1116,12 +1144,19 @@
       "palette": "country",
       "art": "/assets/amari-inniss/studio-covers/twenty-miles-past-the-turnoff.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-full.mp3",
+        "url": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-full.mp3",
+        "durationSec": 213.29,
+        "gitBlobSha": "fa1e8bfdf9455155c26a4968172d6691fb16fe9d",
+        "bytes": 4266284
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "d0d51e2d0e23334ccedc736e16bbcbd17cfe709776416868eb42d564c0d4c53b",
         "url": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "back-forty-waltz",
@@ -1136,12 +1171,19 @@
       "palette": "country",
       "art": "/assets/amari-inniss/studio-covers/back-forty-waltz.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/back-forty-waltz-full.mp3",
+        "url": "/assets/amari-inniss/studio/back-forty-waltz-full.mp3",
+        "durationSec": 226.87,
+        "gitBlobSha": "9352d38662ac9fe8c683fc6e38f121f9fe6c4aba",
+        "bytes": 4537964
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/back-forty-waltz-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "ae95e7d01f83289212df48f81fc3b8151a85a872c3892af275047a9af06f0977",
         "url": "/assets/amari-inniss/studio/back-forty-waltz-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "one-more-plate-on-sunday",
@@ -1156,12 +1198,19 @@
       "palette": "country",
       "art": "/assets/amari-inniss/studio-covers/one-more-plate-on-sunday.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/one-more-plate-on-sunday-full.mp3",
+        "url": "/assets/amari-inniss/studio/one-more-plate-on-sunday-full.mp3",
+        "durationSec": 247.92,
+        "gitBlobSha": "2f248ac0d824552c36ff1e784eefc578fcc39bee",
+        "bytes": 4958924
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/one-more-plate-on-sunday-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "82b38dc4b799121cb6db2f7e12bc2cc5d0c4c5377389b0faffcc4eb9f54b253f",
         "url": "/assets/amari-inniss/studio/one-more-plate-on-sunday-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "dont-wave-like-were-fine",
@@ -1176,12 +1225,19 @@
       "palette": "country",
       "art": "/assets/amari-inniss/studio-covers/dont-wave-like-were-fine.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/dont-wave-like-were-fine-full.mp3",
+        "url": "/assets/amari-inniss/studio/dont-wave-like-were-fine-full.mp3",
+        "durationSec": 229.97,
+        "gitBlobSha": "5ecc84f1638223ad92b8889baf990b8a081b9e02",
+        "bytes": 4599884
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/dont-wave-like-were-fine-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "17f7a9dd2fb0ebd5292faaf8168dba7807d4dc873896e2aa53a5432c73cfb0ad",
         "url": "/assets/amari-inniss/studio/dont-wave-like-were-fine-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "trouble-dont-start-till-nine",
@@ -1196,12 +1252,19 @@
       "palette": "country",
       "art": "/assets/amari-inniss/studio-covers/trouble-dont-start-till-nine.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/trouble-dont-start-till-nine-full.mp3",
+        "url": "/assets/amari-inniss/studio/trouble-dont-start-till-nine-full.mp3",
+        "durationSec": 166.51,
+        "gitBlobSha": "b62377eebea49e67475962852df952768dc9f77d",
+        "bytes": 3330764
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/trouble-dont-start-till-nine-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "6870223be09027d32a00c39cac2906828148e858f840fdd95e3b78f152b6633c",
         "url": "/assets/amari-inniss/studio/trouble-dont-start-till-nine-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "yellow-in-the-window",
@@ -1216,12 +1279,19 @@
       "palette": "country",
       "art": "/assets/amari-inniss/studio-covers/yellow-in-the-window.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/yellow-in-the-window-full.mp3",
+        "url": "/assets/amari-inniss/studio/yellow-in-the-window-full.mp3",
+        "durationSec": 265.39,
+        "gitBlobSha": "e91cf1734ca1cc3f4ea8b32b855b3fd52b175109",
+        "bytes": 5308364
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/yellow-in-the-window-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "37b2fc2d0567e09c1870947d712fc868c1bed9dc8fe19565b57b3edf40673bcc",
         "url": "/assets/amari-inniss/studio/yellow-in-the-window-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "text-the-girls",
@@ -1236,12 +1306,19 @@
       "palette": "country",
       "art": "/assets/amari-inniss/studio-covers/text-the-girls.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/text-the-girls-full.mp3",
+        "url": "/assets/amari-inniss/studio/text-the-girls-full.mp3",
+        "durationSec": 175.32,
+        "gitBlobSha": "d0b21d4ff03db0ef73b7c3b1f5c5db94758042dc",
+        "bytes": 3506924
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/text-the-girls-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "93be8ea49fb3ba8d2e2c441fb760952bc804770f88bcfe22e6622fc75e458669",
         "url": "/assets/amari-inniss/studio/text-the-girls-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "fair-warning",
@@ -1256,12 +1333,19 @@
       "palette": "country",
       "art": "/assets/amari-inniss/studio-covers/fair-warning.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/fair-warning-full.mp3",
+        "url": "/assets/amari-inniss/studio/fair-warning-full.mp3",
+        "durationSec": 228.14,
+        "gitBlobSha": "c5abaa81a669120544727516dcd0c4c80730a9e3",
+        "bytes": 4563404
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/fair-warning-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "488b5383fe357cca8e4ec4b18b0ce15069c5d4fac201a02f5bea6a1c2ff43288",
         "url": "/assets/amari-inniss/studio/fair-warning-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "paid-in-full-minus-you",
@@ -1276,12 +1360,19 @@
       "palette": "urban",
       "art": "/assets/amari-inniss/studio-covers/paid-in-full-minus-you.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/paid-in-full-minus-you-full.mp3",
+        "url": "/assets/amari-inniss/studio/paid-in-full-minus-you-full.mp3",
+        "durationSec": 165.65,
+        "gitBlobSha": "eff64341be111a5f7362879272bc9ae62dbcb507",
+        "bytes": 3313484
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/paid-in-full-minus-you-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "92d26dd8a9c56f1e2bf684b0e3e8fc09d1916b0bc9d1f0508b2bcc60c732cb79",
         "url": "/assets/amari-inniss/studio/paid-in-full-minus-you-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "cheap-perfume",
@@ -1295,12 +1386,19 @@
       "palette": "urban",
       "art": "/assets/amari-inniss/studio-covers/cheap-perfume.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/cheap-perfume-full.mp3",
+        "url": "/assets/amari-inniss/studio/cheap-perfume-full.mp3",
+        "durationSec": 149.64,
+        "gitBlobSha": "0187dee3209e57eccf5c618b7ea298374e70bb5b",
+        "bytes": 2993324
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/cheap-perfume-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "ee34d09c3bba2d195443791d52506f2eba9b3ba18526df1c952346ebca0a8535",
         "url": "/assets/amari-inniss/studio/cheap-perfume-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "the-other-side-of-your-pillow",
@@ -1315,12 +1413,19 @@
       "palette": "rose",
       "art": "/assets/amari-inniss/studio-covers/the-other-side-of-your-pillow.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/the-other-side-of-your-pillow-full.mp3",
+        "url": "/assets/amari-inniss/studio/the-other-side-of-your-pillow-full.mp3",
+        "durationSec": 218.93,
+        "gitBlobSha": "18f6b50de2974d6c276b953f9b448f259e04e292",
+        "bytes": 4379084
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/the-other-side-of-your-pillow-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "abd8226ab4fd6685f1a9616de8adfacd0a8c84554698833b98d7ed4a6f7ecce7",
         "url": "/assets/amari-inniss/studio/the-other-side-of-your-pillow-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "call-me-when-the-rain-stops",
@@ -1335,12 +1440,19 @@
       "palette": "rose",
       "art": "/assets/amari-inniss/studio-covers/call-me-when-the-rain-stops.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-full.mp3",
+        "url": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-full.mp3",
+        "durationSec": 220.94,
+        "gitBlobSha": "ce369c1af9925336e578caa7cb9b56288a4cb3c9",
+        "bytes": 4419404
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3",
         "durationSec": 14.9,
         "sha256": "b23196318d1bd852b8c3aae5abf6e82f9489f538b4a49153964f33f630d428d6",
         "url": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "my-boo-rnb",
@@ -1354,12 +1466,19 @@
       "palette": "rose",
       "art": "/assets/amari-inniss/studio-covers/my-boo-rnb.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/my-boo-rnb-full.mp3",
+        "url": "/assets/amari-inniss/studio/my-boo-rnb-full.mp3",
+        "durationSec": 168.65,
+        "gitBlobSha": "41d1a20fe163086da13d4743c137764a6a811537",
+        "bytes": 3373484
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3",
         "durationSec": 16.3,
         "sha256": "db06f025f51ce33cca6cb3c322168088122e76aafeb90bc9c3b396d560891d02",
         "url": "/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "my-boo-rap",
@@ -1374,12 +1493,19 @@
       "palette": "urban",
       "art": "/assets/amari-inniss/studio-covers/my-boo-rap.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/my-boo-rap-full.mp3",
+        "url": "/assets/amari-inniss/studio/my-boo-rap-full.mp3",
+        "durationSec": 118.1,
+        "gitBlobSha": "97722f02022b6b3e62bcd9023fc5529814e570a4",
+        "bytes": 2362604
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/my-boo-rap-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "e98bb750e61305d8b62af2f8790c35a6a6657bded61d65840a8ef25e3f8a38c7",
         "url": "/assets/amari-inniss/studio/my-boo-rap-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "this-trini-gyal",
@@ -1394,12 +1520,19 @@
       "palette": "soca",
       "art": "/assets/amari-inniss/studio-covers/this-trini-gyal.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/this-trini-gyal-full.mp3",
+        "url": "/assets/amari-inniss/studio/this-trini-gyal-full.mp3",
+        "durationSec": 152.45,
+        "gitBlobSha": "d73c05ba267ebe17e2aadf81d959510ed4ce31e3",
+        "bytes": 3049484
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3",
-        "durationSec": 14.0,
+        "durationSec": 14,
         "sha256": "b6419b88b0132e0f3c567b8e8c1a4256643ff68fb3d2decce0d175491e8fb484",
         "url": "/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "trini-gyal-ready-for-you",
@@ -1414,12 +1547,19 @@
       "palette": "soca",
       "art": "/assets/amari-inniss/studio-covers/trini-gyal-ready-for-you.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/trini-gyal-ready-for-you-full.mp3",
+        "url": "/assets/amari-inniss/studio/trini-gyal-ready-for-you-full.mp3",
+        "durationSec": 126.12,
+        "gitBlobSha": "0c925490d63999207acb63f63dc07b3d85f5025a",
+        "bytes": 2522924
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/trini-gyal-ready-for-you-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "baac16258a2676e108e2a2a6f52df9e6386e57c63c044bd75a086c3e9ee9b494",
         "url": "/assets/amari-inniss/studio/trini-gyal-ready-for-you-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "catch-me-outside",
@@ -1434,12 +1574,19 @@
       "palette": "urban",
       "art": "/assets/amari-inniss/studio-covers/catch-me-outside.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/catch-me-outside-full.mp3",
+        "url": "/assets/amari-inniss/studio/catch-me-outside-full.mp3",
+        "durationSec": 148.63,
+        "gitBlobSha": "f346605a96037ccbc33b6bdeeb43a3de64d4efc0",
+        "bytes": 2973164
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3",
         "durationSec": 15.6,
         "sha256": "21a2c3af23dab75959c65532e4f473c9834029e88905afd2cfe204123893d6b8",
         "url": "/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "what-a-girl-wants",
@@ -1454,12 +1601,19 @@
       "palette": "urban",
       "art": "/assets/amari-inniss/studio-covers/what-a-girl-wants.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/what-a-girl-wants-full.mp3",
+        "url": "/assets/amari-inniss/studio/what-a-girl-wants-full.mp3",
+        "durationSec": 159.05,
+        "gitBlobSha": "1a74883305ce91c5877a61d84eb5bc3d5bcea904",
+        "bytes": 3181484
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/what-a-girl-wants-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "a7951d3391e785177072925bf939f04a8f60f53afbe4f658dabaffe149e0ede1",
         "url": "/assets/amari-inniss/studio/what-a-girl-wants-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "what-we-want-instrumental",
@@ -1474,12 +1628,19 @@
       "palette": "urban",
       "art": "/assets/amari-inniss/studio-covers/what-we-want-instrumental.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/what-we-want-instrumental-full.mp3",
+        "url": "/assets/amari-inniss/studio/what-we-want-instrumental-full.mp3",
+        "durationSec": 152.5,
+        "gitBlobSha": "4b41eeb2d2b8adeae82f5f1f2522c856887ea736",
+        "bytes": 3050444
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/what-we-want-instrumental-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "9d1970a786abfd28d32f1577449c0c13fa8cbe070c2eda1ccfbc5d5ed6516795",
         "url": "/assets/amari-inniss/studio/what-we-want-instrumental-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "main-character",
@@ -1494,12 +1655,19 @@
       "palette": "urban",
       "art": "/assets/amari-inniss/studio-covers/main-character.webp",
       "audio": {
+        "file": "/assets/amari-inniss/studio/main-character-full.mp3",
+        "url": "/assets/amari-inniss/studio/main-character-full.mp3",
+        "durationSec": 245.06,
+        "gitBlobSha": "e20d1d2014a9800c3d93dfc96fbb14f80ed8d8f3",
+        "bytes": 4901804
+      },
+      "status": "preview",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/main-character-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "5438c7b2e05f9b99034e63755051e0be56e48ad803c8846ecf717b7b81dfc111",
         "url": "/assets/amari-inniss/studio/main-character-preview-v1.mp3"
-      },
-      "status": "preview"
+      }
     },
     {
       "id": "1990-we-free",
@@ -1513,13 +1681,20 @@
       ],
       "palette": "soca",
       "audio": {
+        "file": "/assets/amari-inniss/studio/1990-we-free-full.mp3",
+        "url": "/assets/amari-inniss/studio/1990-we-free-full.mp3",
+        "durationSec": 206.02,
+        "gitBlobSha": "fbf1e6c59940a15359b4871cbe261bb3e0bb311c",
+        "bytes": 4120844
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/1990-we-free.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/1990-we-free-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "b437d8684a013ff53101194d0cf341b12fa37a2a504479eb9747f8ee66f2c722",
         "url": "/assets/amari-inniss/studio/1990-we-free-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/1990-we-free.webp"
+      }
     },
     {
       "id": "bat-in-yuh-crease",
@@ -1533,13 +1708,20 @@
       ],
       "palette": "soca",
       "audio": {
+        "file": "/assets/amari-inniss/studio/bat-in-yuh-crease-full.mp3",
+        "url": "/assets/amari-inniss/studio/bat-in-yuh-crease-full.mp3",
+        "durationSec": 161.18,
+        "gitBlobSha": "b868ddaa7117da4472a3b1ca57a687a38c8e8e6d",
+        "bytes": 3224204
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/bat-in-yuh-crease.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/bat-in-yuh-crease-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "be92b0927b64df933a369487bbbf36cca6f0facd1c958bf8d05679d33a9544f4",
         "url": "/assets/amari-inniss/studio/bat-in-yuh-crease-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/bat-in-yuh-crease.webp"
+      }
     },
     {
       "id": "christmas-by-granny",
@@ -1553,13 +1735,20 @@
       ],
       "palette": "christmas",
       "audio": {
+        "file": "/assets/amari-inniss/studio/christmas-by-granny-full.mp3",
+        "url": "/assets/amari-inniss/studio/christmas-by-granny-full.mp3",
+        "durationSec": 134.4,
+        "gitBlobSha": "87e5ba9a4c59b90512cd31eaf984f62feb8f1186",
+        "bytes": 2688524
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/christmas-by-granny.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/christmas-by-granny-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "3d89cfadaf85be1a9636da01be22030fab98ea9aa3e3ebcaa9912e4f2964d915",
         "url": "/assets/amari-inniss/studio/christmas-by-granny-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/christmas-by-granny.webp"
+      }
     },
     {
       "id": "sunshine-this-christmas",
@@ -1573,13 +1762,20 @@
       ],
       "palette": "christmas",
       "audio": {
+        "file": "/assets/amari-inniss/studio/sunshine-this-christmas-full.mp3",
+        "url": "/assets/amari-inniss/studio/sunshine-this-christmas-full.mp3",
+        "durationSec": 149.28,
+        "gitBlobSha": "7ad035636d03ee4f99872383aff2661b85b9788e",
+        "bytes": 2986124
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/sunshine-this-christmas.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/sunshine-this-christmas-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "605595c915065398c8fa1c7844b8afd7c164aee4671e346a10b1c2bceae6cb54",
         "url": "/assets/amari-inniss/studio/sunshine-this-christmas-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/sunshine-this-christmas.webp"
+      }
     },
     {
       "id": "christmas-come-home",
@@ -1593,13 +1789,20 @@
       ],
       "palette": "christmas",
       "audio": {
+        "file": "/assets/amari-inniss/studio/christmas-come-home-full.mp3",
+        "url": "/assets/amari-inniss/studio/christmas-come-home-full.mp3",
+        "durationSec": 135.34,
+        "gitBlobSha": "c149809b83a51b012c86b8aa06aaec31c7f3cbde",
+        "bytes": 2707244
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/christmas-come-home.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/christmas-come-home-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "a99433bc6f09bec4e4fbf1924b76df74843253a4935d897ca3a3315f0f55120b",
         "url": "/assets/amari-inniss/studio/christmas-come-home-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/christmas-come-home.webp"
+      }
     },
     {
       "id": "1157-fresh-lyrics",
@@ -1613,13 +1816,20 @@
       ],
       "palette": "newyear",
       "audio": {
+        "file": "/assets/amari-inniss/studio/1157-fresh-lyrics-full.mp3",
+        "url": "/assets/amari-inniss/studio/1157-fresh-lyrics-full.mp3",
+        "durationSec": 154.03,
+        "gitBlobSha": "4c23a9155a91edc3e3a82742b70c6bff5658beb0",
+        "bytes": 3081164
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/1157-fresh-lyrics.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/1157-fresh-lyrics-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "a458dabc8a2fce71e8aaffdc3d93854e4bf9cf13444fc91c8b0ea1ec0232fae3",
         "url": "/assets/amari-inniss/studio/1157-fresh-lyrics-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/1157-fresh-lyrics.webp"
+      }
     },
     {
       "id": "1157-ballad",
@@ -1633,13 +1843,20 @@
       ],
       "palette": "newyear",
       "audio": {
+        "file": "/assets/amari-inniss/studio/1157-ballad-full.mp3",
+        "url": "/assets/amari-inniss/studio/1157-ballad-full.mp3",
+        "durationSec": 179.21,
+        "gitBlobSha": "26dbd03fe205f6e29e1442b337c749f0fd758912",
+        "bytes": 3584684
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/1157-ballad.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/1157-ballad-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "be2238a155c9dc4b67f3fe22f06be5512498551c81afc29f4e40d390a8abc51f",
         "url": "/assets/amari-inniss/studio/1157-ballad-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/1157-ballad.webp"
+      }
     },
     {
       "id": "midnight-auld-lang-syne",
@@ -1653,13 +1870,20 @@
       ],
       "palette": "newyear",
       "audio": {
+        "file": "/assets/amari-inniss/studio/midnight-auld-lang-syne-full.mp3",
+        "url": "/assets/amari-inniss/studio/midnight-auld-lang-syne-full.mp3",
+        "durationSec": 170.88,
+        "gitBlobSha": "9476f501429503160711c0f5037f3e7ccaca29b4",
+        "bytes": 3418124
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/midnight-auld-lang-syne.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/midnight-auld-lang-syne-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "e33d60cd4d8987c2ae0bb324f66a2f09166f1c665cfa5458c8153d26be65c4c0",
         "url": "/assets/amari-inniss/studio/midnight-auld-lang-syne-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/midnight-auld-lang-syne.webp"
+      }
     },
     {
       "id": "new-year-song",
@@ -1673,13 +1897,20 @@
       ],
       "palette": "newyear",
       "audio": {
+        "file": "/assets/amari-inniss/studio/new-year-song-full.mp3",
+        "url": "/assets/amari-inniss/studio/new-year-song-full.mp3",
+        "durationSec": 180.12,
+        "gitBlobSha": "0fb83860cae27f202a0bd66bff685f8d82864dfe",
+        "bytes": 3602924
+      },
+      "status": "preview",
+      "art": "/assets/amari-inniss/studio-covers/new-year-song.webp",
+      "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/new-year-song-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "ee0e1566e62ba416ebbe103b207e0e99f045c19ee194f4ae6f45abd83b5bd7ee",
         "url": "/assets/amari-inniss/studio/new-year-song-preview-v1.mp3"
-      },
-      "status": "preview",
-      "art": "/assets/amari-inniss/studio-covers/new-year-song.webp"
+      }
     }
   ]
 }
