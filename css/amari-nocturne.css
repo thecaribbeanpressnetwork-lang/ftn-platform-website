@@ -26,8 +26,8 @@ body.amari-nocturne {
 .amari-nocturne .btn:hover { background: #f3d29a; color: #110c08; }
 .amari-nocturne .hero { position: relative; display: grid; min-height: clamp(34rem, 65vw, 43rem); isolation: isolate; grid-template-columns: minmax(0, 1fr); background: #0b0807; }
 .amari-nocturne .hero__media, .amari-nocturne .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
-.amari-nocturne .hero__media { z-index: -1; }
-.amari-nocturne .hero__media img { object-fit: cover; object-position: 63% 42%; }
+.amari-nocturne .hero__media { z-index: -1; top: 4.75rem; height: auto; }
+.amari-nocturne .hero__media img { object-fit: cover; object-position: 63% 0%; }
 .amari-nocturne .hero__media::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg,#0b0807 0%,#0b0807e8 24%,#0b08075c 56%,transparent 76%),linear-gradient(0deg,#0b0807 0%,transparent 29%);
@@ -77,7 +77,7 @@ body.amari-nocturne {
 @media (max-width: 740px) {
   .amari-nocturne .hero { min-height: 38rem; }
   .amari-nocturne .hero__media { top: 3.25rem; height: 24rem; bottom: auto; }
-  .amari-nocturne .hero__media img { object-position: 78% 23%; }
+  .amari-nocturne .hero__media img { object-position: 50% 0%; }
   .amari-nocturne .hero__media::after { background: linear-gradient(0deg,#0b0807 0%,#0b0807b3 20%,transparent 58%); }
   .amari-nocturne .hero__copy { align-self: end; padding: 0 0 1.5rem; margin-top: 18rem; }
   .amari-nocturne .hero h1 { font-size: clamp(3.7rem,16vw,6rem); }
