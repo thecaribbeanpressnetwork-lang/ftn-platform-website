@@ -107,6 +107,8 @@ for (const f of enFiles) {
   let ja = translate(swapMarkers(common(en, f, 'ja'), 'ja'), f);
   // the switch/language links inside the nav must keep both targets as built by sw(); re-apply after link rewrite
   ja = ja.replace(swRe, (m, g) => sw(f, 'ja', !!g));
+  // The Japanese home page has its own hero portrait (same Amari, Japan setting).
+  ja = ja.replace(/<picture><source [^>]*night\/hero-[^>]*><img [^>]*><\/picture>/, '<picture><source media="(max-width:740px)" srcset="/assets/amari-inniss/night/hero-ja-haori-20261221-mobile.webp" width="941" height="941"><img src="/assets/amari-inniss/night/hero-ja-haori-20261221.webp" width="1920" height="1080" fetchpriority="high" decoding="async" alt="夜、障子の灯るオフィスで黒い羽織風ジャケット姿で座るAmari Inniss"></picture>');
   const out = resolve(root, '.' + jaUrl(f), 'index.html');
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, ja);
