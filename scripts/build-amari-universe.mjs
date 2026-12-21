@@ -60,7 +60,7 @@ function page({ path, title, desc, body, ld, studioImage, landing, room }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="https://ftnplatform.org${studioImage || '/assets/amari-inniss/night/hero.webp'}">
+<meta property="og:url" content="${url}"><meta property="og:image" content="https://ftnplatform.org${studioImage || '/assets/amari-inniss/night/hero-20261221.webp'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="stylesheet" href="/css/amari-inniss.css?v=20261004.7"><link rel="stylesheet" href="/css/amari-universe.css?v=${V}"><link rel="stylesheet" href="/css/amari-subscribe.css?v=${V}">
