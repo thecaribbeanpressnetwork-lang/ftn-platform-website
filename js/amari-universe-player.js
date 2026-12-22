@@ -163,6 +163,10 @@
 #aiRibbon .start{background:linear-gradient(145deg,#fff2cf,#dea048);color:#210e18;border-radius:50%;width:68px;height:68px;font-size:24px}
 #aiRibbon strong{font-size:clamp(20px,4vh,35px);font-weight:400}
 #aiRibbon small{color:#ecd2bb}
+@media(max-height:700px){#aiRibbon .stage{height:clamp(170px,31dvh,480px)}}
+#aiRibbon .lyrics{position:absolute;inset:0;z-index:2000;display:flex;flex-direction:column;background:#160a12fa;padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));box-sizing:border-box}
+#aiRibbon .lyrics[hidden]{display:none}
+#aiRibbon .lyrics div{flex:1;overflow:auto;white-space:pre-wrap;line-height:1.7;font-size:17px;padding:8px 0;overscroll-behavior:contain}
 #aiRibbon input{width:76%;margin:auto;accent-color:#ffce81;display:block;height:30px}
 #aiRibbon select{max-width:65%;background:#210e18;color:white;border:1px solid #815c47;border-radius:24px;padding:10px}
 </style><section>
@@ -173,9 +177,26 @@
 <nav><button>−10s</button><select aria-label="${T('Browse','曲を選択')}"></select><button>+10s</button></nav>
 <div><input type="range" min="0" max="1000" value="0" aria-label="${T('Seek','再生位置')}"><small class="clock"></small></div>
 <nav><button aria-label="${T('Random track','ランダム')}">⤨</button><button aria-label="${T('Previous','前へ')}">❮</button><button class="start"></button><button aria-label="${T('Next','次へ')}">❯</button><button>↻</button></nav>
-<nav><button class="home"></button><button>${T('Share','共有')}</button></nav></section>`;
+<nav><button class="home"></button><button>${T('Lyrics','歌詞')}</button></nav>
+<nav><button>${T('Share song','曲を共有')}</button><button>${T('Share ribbon','リボンを共有')}</button></nav>
+<small class="note" role="status"></small></section>
+<aside class="lyrics" hidden aria-label="${T('Lyrics','歌詞')}"><nav><strong></strong><button>${T('Close','閉じる')}</button></nav><div tabindex="0"></div></aside>`;
     document.body.append(d);
-    const [close,zoom,back,ahead,dice,left,start,right,loop,home,share]=d.querySelectorAll('button');
+    const [close,zoom,back,ahead,dice,left,start,right,loop,home,words,share,shareRibbon,shut]=d.querySelectorAll('button');
+    const sheet=d.querySelector('.lyrics'),note=d.querySelector('.note');
+    let shown;
+    function lyrics(){
+      const c=queue[idx]; if(!c||sheet.hidden||shown===c.id)return;
+      shown=c.id;
+      const head=sheet.querySelector('strong'),text=sheet.querySelector('div');
+      head.textContent=c.title;text.textContent=T('Loading…','読み込み中…');text.scrollTop=0;
+      fetch('/assets/amari-inniss/lyrics/'+encodeURIComponent(c.id)+'.txt').then(r=>{
+        // A missing file can come back as an HTML page, so only plain text counts.
+        if(!r.ok||!/^text\/plain/.test(r.headers.get('content-type')||''))throw 0;
+        return r.text();
+      }).then(t=>{if(shown===c.id)text.textContent=t.replace(/\\!/g,'!')})
+      .catch(()=>{if(shown===c.id){text.textContent=T('Lyrics for this song are coming soon.','この曲の歌詞は近日公開です。');shown=null}});
+    }
     const stage=d.querySelector('.stage'),pick=d.querySelector('select'),range=d.querySelector('input[type=range]');
     function icon(b,path,fill=false){
       if(b.dataset.icon===path)return;
@@ -229,6 +250,7 @@
       if(!d.open)return;
       if(active!==audio.dataset.id){active=audio.dataset.id;focusTrack(current())}
       d.querySelector('strong').textContent=title.textContent;
+      lyrics();
       icon(start,audio.paused?'M8 5L19 12L8 19Z':'M8 5V19M16 5V19',audio.paused);
       start.ariaLabel=audio.paused?T('Play','再生'):T('Pause','一時停止');
       loop.textContent=['↻','↻ ∞','↻ 1'][repeat];loop.ariaLabel=rep.getAttribute('aria-label');
@@ -253,6 +275,7 @@
       moved=false;fingers.clear();cancelAnimationFrame(frame);
       pos=current();active=audio.dataset.id;
       stage.replaceChildren();pick.replaceChildren();
+      sheet.hidden=true;
       list.forEach((t,i)=>{
         pick.add(new Option(t.title,i));
         const b=document.createElement('button');
@@ -291,12 +314,27 @@
     home.onclick=()=>focusTrack(current());
     left.onclick=()=>play(current()-1);right.onclick=()=>play(current()+1);
     dice.onclick=()=>play(current()+1+Math.floor(Math.random()*(list.length-1)));
-    start.onclick=toggle;loop.onclick=()=>{rep.click();sync()};share.onclick=()=>shr.click();
+    start.onclick=toggle;loop.onclick=()=>{rep.click();sync()};
+    function sendLink(u,t){
+      const copy=()=>{
+        const fail=()=>{note.textContent=T('Copy this link: ','このリンクをコピーしてください：')+u};
+        if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{note.textContent=T('Link copied.','リンクをコピーしました。')},fail);else fail();
+      };
+      note.textContent='';
+      if(navigator.share)navigator.share({title:t,url:u}).catch(e=>{if(e&&e.name!=='AbortError')copy()});else copy();
+    }
+    const ribbonUrl=()=>location.origin+'/amari-inniss/'+(JA?'ja/':'')+'#ribbon';
+    share.onclick=()=>{const c=queue[idx];if(c)sendLink(ribbonUrl()+'/'+encodeURIComponent(c.id),c.title+' \u2014 Amari Inniss')};
+    shareRibbon.onclick=()=>sendLink(ribbonUrl(),'Amari Inniss \u2014 Infinity Ribbon');
+    words.onclick=()=>{shown=null;sheet.hidden=false;lyrics();shut.focus()};
+    shut.onclick=()=>{sheet.hidden=true;words.focus()};
+    d.addEventListener('cancel',e=>{if(!sheet.hidden){e.preventDefault();shut.click()}});
+    d.addEventListener('close',()=>{sheet.hidden=true;note.textContent=''});
     back.onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-10);
     ahead.onclick=()=>audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10);
     range.oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*range.value/1000};
     d.onkeydown=e=>{
-      if(e.target.matches('input,select'))return;
+      if(e.target.matches('input,select')||!sheet.hidden)return;
       if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();glide(Math.round(pos)+(e.key==='ArrowLeft'?-1:1))}
     };
     ['timeupdate','play','pause','error','loadedmetadata'].forEach(ev=>audio.addEventListener(ev,sync));
