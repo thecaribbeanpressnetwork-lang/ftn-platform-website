@@ -13,7 +13,7 @@
     });
     box.hidden = false;
     if (window.FTN && FTN.Analytics) FTN.Analytics.track('mood_select', { mood: m });
-    if (status) status.textContent = n + (n === 1 ? ' track' : ' tracks') + ' for ' + b.textContent + '.';
+    if (status) status.textContent = document.documentElement.lang === 'ja' ? b.textContent + '：' + n + '曲' : n + (n === 1 ? ' track' : ' tracks') + ' for ' + b.textContent + '.';
   });
 })();
 
