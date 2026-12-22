@@ -117,7 +117,7 @@
       "id": "country",
       "name": "Country",
       "tag": "Acoustic strings and stories from the long way home.",
-      "status": "in-development",
+      "status": "available",
       "voice": "This is where I sit with a guitar and a story. A long drive, a Sunday plate, a light somebody leaves on for you.",
       "studioRoom": {
         "label": "The writing room",
@@ -187,7 +187,7 @@
       "id": "urban",
       "name": "Urban",
       "tag": "Sharp verses and late-night bass.",
-      "status": "in-development",
+      "status": "available",
       "voice": "I keep the console lit after dark. This is where my Trinibad, hip-hop and R&B records take shape.",
       "studioRoom": {
         "label": "The control room",
@@ -327,7 +327,7 @@
       "id": "christmas",
       "name": "Christmas",
       "tag": "Parang, family and December at home.",
-      "status": "in-development",
+      "status": "available",
       "voice": "Pull up a chair. I bring the cuatro, the kitchen and a little Trinidad Christmas into this room.",
       "studioRoom": {
         "label": "The parang room",
@@ -397,7 +397,7 @@
       "id": "new-year",
       "name": "New Year",
       "tag": "The last minutes of the year, on tape.",
-      "status": "in-development",
+      "status": "available",
       "voice": "I’m keeping the mic on through midnight, for the last thing you say before the year turns and the first dance after.",
       "studioRoom": {
         "label": "The midnight booth",
