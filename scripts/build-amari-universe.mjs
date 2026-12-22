@@ -63,7 +63,7 @@ function page({ path, title, desc, body, ld, studioImage, landing, room }) {
 <meta property="og:url" content="${url}"><meta property="og:image" content="https://ftnplatform.org${studioImage || '/assets/amari-inniss/night/hero-20261221.webp'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
-<link rel="stylesheet" href="/css/amari-inniss.css?v=20261004.7"><link rel="stylesheet" href="/css/amari-universe.css?v=${V}"><link rel="stylesheet" href="/css/amari-subscribe.css?v=${V}">
+<link rel="stylesheet" href="/css/amari-inniss.css?v=20261004.7"><link rel="stylesheet" href="/css/amari-universe.css?v=20261221.3"><link rel="stylesheet" href="/css/amari-subscribe.css?v=${V}">
 <link rel="stylesheet" href="/css/amari-nocturne.css?v=2">${studioImage ? '\n<link rel="stylesheet" href="/css/amari-studio-rooms.css?v=3">' : ''}
 <link rel="stylesheet" href="/css/amari-room-themes.css?v=1">
 </head><body class="u-page amari-nocturne"${landing ? ` data-landing="${landing}"` : ''}${room ? ` data-room="${room}"` : ''}>
@@ -83,7 +83,7 @@ ${scripts}
 const trackCard = (t) => { const r = rec(t); const art = t.art; const sp = t.spotify && t.spotify.verified ? t.spotify.trackId : ""; return `<article class="u-track" id="track-${t.id}" data-moods="${t.moods.join(' ')}">
 <img src="${art}" width="355" height="444" loading="lazy" decoding="async" alt="Cover art for ${esc(t.title)}">
 <div><h3><a href="/amari-inniss/music/${t.id}/">${esc(t.title)}</a></h3><p class="u-meta">${esc(t.genre)} · ${badge(t.status)}</p><p class="u-intro">${esc(t.intro)}</p>
-<button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-spotify="${sp}" data-src="${r.file}" data-art="${art}" data-w="355" data-h="444" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">${sp ? `Play on Spotify<span class="sr-only">: ${esc(t.title)}</span>` : `Play ${esc(t.title)}`}</button>
+<button type="button" class="btn u-play" data-track="${t.id}" data-n="${t.number}" data-spotify="${sp}" data-src="${r.file}" data-art="${art}" data-w="${t.id === 'fire-under-the-skin' ? 444 : 355}" data-h="${t.id === 'fire-under-the-skin' ? 250 : 444}" data-title="${esc(t.title)}" data-sub="${esc(t.genre)}" data-url="/amari-inniss/music/${t.id}/" data-duration="${r.durationSec}">${sp ? `Play on Spotify<span class="sr-only">: ${esc(t.title)}</span>` : `Play ${esc(t.title)}`}</button>
 <p class="u-links"><button type="button" class="btn btn--ghost u-share" data-title="${esc(t.title)}" data-url="${t.spotify.url}">Use this song on social</button><a href="${t.spotify.url}" rel="noopener" data-event="streaming_link_click" data-track="${t.id}" data-destination="spotify">Hear me on Spotify</a></p></div></article>`; };
 
 // One canonical registry: studioRoom.art {desktop,mobile,thumb,og,alt} (content-hashed files made by scripts/ingest-amari-room-art.py).
@@ -91,9 +91,9 @@ const trackCard = (t) => { const r = rec(t); const art = t.art; const sp = t.spo
 const roomArt = (r) => r.studioRoom.art || { thumb: { src: r.studioRoom.image, w: 1120, h: 630 }, desktop: { src: r.studioRoom.image, w: 1120, h: 630 }, mobile: null, og: { src: r.studioRoom.image }, alt: '' };
 const realmArt = (r) => { const a = roomArt(r).thumb; return `<img class="u-realm__art" src="${a.src}" width="${a.w}" height="${a.h}" loading="lazy" decoding="async" alt="">`; };
 const prevCard = (t, i) => `<article class="u-track u-track--preview" id="studio-${t.id}" data-moods="${t.moods.join(' ')}">
-<img src="${t.art}" width="355" height="444" loading="lazy" decoding="async" alt="${esc(t.id === 'fire-under-the-skin' ? 'Conceptual performance artwork for Fire Under the Skin' : 'Cover art for ' + t.title)}">
+<img src="${t.art}" ${t.id === 'fire-under-the-skin' ? 'width="444" height="250"' : 'width="355" height="444"'} loading="lazy" decoding="async" alt="${esc(t.id === 'fire-under-the-skin' ? 'Conceptual artwork for Fire Under the Skin: close-up of hands playing a steelpan on a beach at sunset, with drummers, friends and a bonfire behind.' : 'Cover art for ' + t.title)}">
 <div><h3>${esc(t.title)}</h3><p class="u-meta">${esc(t.style)} · ${t.audio ? badge('preview') : badge('in-development')}</p>
-${t.audio ? `<button type="button" class="btn u-play" data-single="true" data-track="${t.id}" data-n="${100 + i}" data-src="${t.audio.url}" data-art="${t.art}" data-w="355" data-h="444" data-title="${esc(t.title)}" data-sub="${esc(t.style)}" data-url="/amari-inniss/worlds/${t.realm}/" data-duration="${t.audio.durationSec}">Play ${esc(t.title)}</button>
+${t.audio ? `<button type="button" class="btn u-play" data-single="true" data-track="${t.id}" data-n="${100 + i}" data-src="${t.audio.url}" data-art="${t.art}" data-w="${t.id === 'fire-under-the-skin' ? 444 : 355}" data-h="${t.id === 'fire-under-the-skin' ? 250 : 444}" data-title="${esc(t.title)}" data-sub="${esc(t.style)}" data-url="/amari-inniss/worlds/${t.realm}/" data-duration="${t.audio.durationSec}">Play ${esc(t.title)}</button>
 <p class="u-links"><button type="button" class="btn btn--ghost u-share" data-title="${esc(t.title)}" data-url="https://ftnplatform.org/amari-inniss/worlds/${t.realm}/">Use this song on social</button></p>` : t.studioNote ? `<p class="u-intro">${esc(t.studioNote)}</p>` : ''}</div></article>`;
 const studioOf = (id) => studio.filter((t) => t.realm === id && t.id !== 'fire-under-the-skin');
 const realmCard = (r) => `<a class="u-realm u-realm--${r.status} u-realm--${r.id}" href="/amari-inniss/worlds/${r.id}/" data-event="realm_open">
@@ -138,7 +138,7 @@ ${badge(featured.audio ? 'preview' : 'in-development')}
 <h3 id="featured-title">${esc(featured.title)}</h3>
 <p class="u-meta">${esc(featured.style)}</p>
 <p>${esc(featured.studioNote)}</p>
-${featured.audio ? `<button type="button" class="btn u-play" data-single="true" data-track="${featured.id}" data-n="99" data-src="${featured.audio.url}" data-art="${featured.art}" data-w="355" data-h="444" data-title="${esc(featured.title)}" data-sub="${esc(featured.style)}" data-url="/amari-inniss/worlds/${featured.realm}/" data-duration="${featured.audio.durationSec}">Play ${esc(featured.title)}</button>` : ''}
+${featured.audio ? `<button type="button" class="btn u-play" data-single="true" data-track="${featured.id}" data-n="99" data-src="${featured.audio.url}" data-art="${featured.art}" data-w="${t.id === 'fire-under-the-skin' ? 444 : 355}" data-h="${t.id === 'fire-under-the-skin' ? 250 : 444}" data-title="${esc(featured.title)}" data-sub="${esc(featured.style)}" data-url="/amari-inniss/worlds/${featured.realm}/" data-duration="${featured.audio.durationSec}">Play ${esc(featured.title)}</button>` : ''}
 </div>
 </article>
 ${remaining.length ? `<div class="u-grid">${remaining.map(prevCard).join('')}</div>` : ''}
@@ -300,7 +300,7 @@ let h = readFileSync(hp, 'utf8');
 if (h.includes('<!-- universe:start -->')) h = h.replace(/<!-- universe:start -->[\s\S]*?<!-- universe:end -->/, home);
 else h = h.replace('<main id="main" tabindex="-1">\n', `<main id="main" tabindex="-1">\n${home}\n`);
 if (!h.includes('amari-subscribe.css')) h = h.replace('</head>', `  <link rel="stylesheet" href="/css/amari-subscribe.css?v=${V}">\n</head>`);
-if (!h.includes('amari-universe.css')) h = h.replace('</head>', `  <link rel="stylesheet" href="/css/amari-universe.css?v=${V}">\n</head>`);
+if (!h.includes('amari-universe.css')) h = h.replace('</head>', `  <link rel="stylesheet" href="/css/amari-universe.css?v=20261221.3">\n</head>`);
 const inj = (name, body) => { const re = new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`); if (!re.test(h)) throw new Error('missing marker ' + name); h = h.replace(re, `<!-- ${name}:start -->\n${body}\n<!-- ${name}:end -->`); };
 inj('unav', nav);
 inj('uplayer', playerBar);
