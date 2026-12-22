@@ -37,7 +37,7 @@ for r in cat['realms']:
         sv = art['secondary']
         add(r['id'], 'secondary', 'secondary', sv, sv, r['name']); add(r['id'], 'secondary', 'sm', sv['sm'], sv, r['name'])
         lib.append(f"| {r['name']} | Secondary: scene in From my studio | `{sv['master']}` | `{sv['masterSha256'][:16]}…` | {sv['approval']} | `{os.path.basename(sv['src'])}`, `{os.path.basename(sv['sm']['src'])}` |")
-lib += ['', '## Song art', '', 'Fire Under the Skin canonical cover: `assets/amari-inniss/studio/fire-under-the-skin-outdoor-4eba0cc8.webp` (founder-approved outdoor performance image). Master: `GOVERNANCE/amari-room-masters/track-covers/fire-under-the-skin.png`.', '',
+lib += ['', '## Song art', '', 'Fire Under the Skin canonical cover: `assets/amari-inniss/studio/fire-under-the-skin-outdoor-b2a6a5a6.webp` (founder-approved steelpan-on-the-beach image, 2026-12-21). Master: `GOVERNANCE/amari-room-masters/track-covers/fire-under-the-skin-steelpan-20261221.png`.', '',
         '## Fonts (SIL OFL, self-hosted in `assets/fonts/amari/`, licences alongside)', '', '| Room | Display face |', '|---|---|', '| Soca & Carnival | Bebas Neue |', '| Reggae & Soul | Playfair Display Bold |', '| Urban | Space Grotesk Bold |', '| Country | Cormorant Garamond SemiBold |', '| Christmas | Cinzel Decorative Bold |', '| New Year | Cinzel Medium |', '',
         'Body text stays Georgia (or the system sans in Soca and Urban) in every room. Japanese uses Hiragino/Noto/Yu faces with no forced capitals or letter-spacing.', '',
         '## Rule', '', 'The rejected face-identity batch is never used. Amari Inniss is the only current artist; Kaia Jade identifiers survive only as provenance.']
