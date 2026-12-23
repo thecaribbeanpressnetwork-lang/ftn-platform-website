@@ -9,6 +9,7 @@ assert.ok(Object.keys(config.products).length >= 11);
 for (const item of Object.values(config.products)) {
   assert.equal(item.provider, 'payhip');
   assert.equal(item.currency, 'USD');
+  assert.equal(item.priceCents, 69);
   if (item.enabled) assert.match(item.productKey, /^[A-Za-z0-9]{3,32}$/);
 }
 async function run(manifest, lang = 'en', ok = true) {
@@ -31,14 +32,14 @@ async function run(manifest, lang = 'en', ok = true) {
   listen['amari:navigated']();
   return {nodes, attrs};
 }
-const fixture = {enabled:true,provider:'payhip',productKey:'Test123',currency:'USD',priceCents:129};
+const fixture = {enabled:true,provider:'payhip',productKey:'Test123',currency:'USD',priceCents:69};
 const good = await run({schema:1,products:{elevate:fixture}});
 assert.equal(good.nodes.length, 1, 'duplicate protection after navigation');
 assert.equal(good.nodes[0].href,'https://payhip.com/buy?link=Test123');
-assert.equal(good.nodes[0].textContent,'Buy MP3 · US$1.29');
+assert.equal(good.nodes[0].textContent,'Buy MP3 · US$0.69');
 assert.equal(good.nodes[0].rel,'noopener noreferrer');
 assert.equal(good.attrs['data-event'],'music_checkout_click');
-assert.equal((await run({schema:1,products:{elevate:fixture}}, 'ja')).nodes[0].textContent,'MP3を購入 · US$1.29');
+assert.equal((await run({schema:1,products:{elevate:fixture}}, 'ja')).nodes[0].textContent,'MP3を購入 · US$0.69');
 for (const item of [{...fixture,enabled:false},{...fixture,productKey:'https://evil.test'},{...fixture,priceCents:-1},{...fixture,currency:'TTD'},{...fixture,provider:'other'}]) {
   assert.equal((await run({schema:1,products:{elevate:item}})).nodes.length,0);
 }
