@@ -53,3 +53,44 @@ document.addEventListener('click', function (e) {
   if (mq.addEventListener) mq.addEventListener('change', sync);
   menu.addEventListener('click', function (e) { if (mq.matches && e.target.closest('a')) menu.removeAttribute('open'); });
 })();
+
+
+/* Buy MP3: hosted checkout is enabled per release only after its paid download is verified.
+   Public listening remains unchanged; never substitute a public audio URL for a paid master. */
+(function () {
+  'use strict';
+  var manifest;
+  function render() {
+    if (!manifest) return;
+    var ja = document.documentElement.lang === 'ja';
+    document.querySelectorAll('main .u-play[data-track]').forEach(function (play) {
+      var id = play.getAttribute('data-track');
+      var entry = Object.prototype.hasOwnProperty.call(manifest, id) ? manifest[id] : null;
+      if (!entry || entry.enabled !== true || entry.provider !== 'payhip' ||
+          typeof entry.productKey !== 'string' || !/^[A-Za-z0-9]{3,32}$/.test(entry.productKey) ||
+          !Number.isSafeInteger(entry.priceCents) || entry.priceCents < 1 || entry.currency !== 'USD') return;
+      if (play.nextElementSibling && play.nextElementSibling.classList.contains('amari-buy-mp3')) return;
+      var price = 'US$' + (entry.priceCents / 100).toFixed(2);
+      var link = document.createElement('a');
+      link.className = 'btn btn--ghost amari-buy-mp3';
+      link.href = 'https://payhip.com/buy?link=' + encodeURIComponent(entry.productKey);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = (ja ? 'MP3を購入' : 'Buy MP3') + ' · ' + price;
+      var title = play.getAttribute('data-title') || id;
+      link.setAttribute('aria-label', (ja ? 'MP3を購入: ' : 'Buy MP3: ') + title + ' · ' + price + (ja ? '（新しいタブ）' : ' (opens checkout in a new tab)'));
+      link.setAttribute('data-event', 'music_checkout_click');
+      link.setAttribute('data-track', id);
+      link.setAttribute('data-destination', 'payhip');
+      play.insertAdjacentElement('afterend', link);
+    });
+  }
+  fetch('/amari-inniss/music-sales.json', {cache: 'no-store', credentials: 'same-origin'})
+    .then(function (r) { if (!r.ok) throw new Error('Unavailable'); return r.json(); })
+    .then(function (data) {
+      if (data && data.schema === 1 && data.products && typeof data.products === 'object' && !Array.isArray(data.products)) {
+        manifest = data.products; render();
+      }
+    }).catch(function () { /* Fail closed: no checkout controls if configuration is unavailable. */ });
+  document.addEventListener('amari:navigated', render);
+})();
