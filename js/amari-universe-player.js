@@ -21,14 +21,36 @@
   function save() { try { var c = queue[idx]; if (c) sessionStorage.setItem(KEY, JSON.stringify({ t: c, at: audio.currentTime || 0 })); } catch (e) {} }
   function track(name, d) { try { if (window.FTN && FTN.Analytics) FTN.Analytics.track(name, d); } catch (e) {} }
 
-  function collect() {
+  function collect(root = document) {
     var seen = {}, out = [];
-    Array.prototype.forEach.call(document.querySelectorAll('#main .u-play[data-track]'), function (b) {
+    Array.prototype.forEach.call(root.querySelectorAll('#main .u-play[data-track]'), function (b) {
       if (seen[b.dataset.track]) return; seen[b.dataset.track] = 1;
       out.push({ id: b.dataset.track, n: b.dataset.n === '0' ? 0 : parseInt(b.dataset.n, 10) || 999, single: b.dataset.single === 'true', src: b.dataset.src, art: b.dataset.art, w: b.dataset.w, h: b.dataset.h, title: b.dataset.title, sub: b.dataset.sub, url: b.dataset.url, dur: parseFloat(b.dataset.duration) || 0 });
     });
     return out.sort(function (x, y) { return x.n - y.n; });
   }
+  // The Infinity Ribbon is a catalogue-wide view, even on an individual song or realm page.
+  const homePath = '/amari-inniss/' + (JA?'ja/':'');
+  const rapFallback = {id:'my-boo-rap',n:118,single:true,src:fullSources['my-boo-rap'],art:'/assets/amari-inniss/studio-covers/my-boo-rap.webp',w:960,h:960,title:'My Boo (Rap)',sub:T('Freestyle Rap','フリースタイル・ラップ'),url:homePath+'music/my-boo-rap/',dur:lengths['my-boo-rap']};
+  let libraryPromise;
+  function libraryTracks(){
+    if(location.pathname===homePath) return Promise.resolve(collect());
+    if(!libraryPromise) libraryPromise=fetch(homePath,{credentials:'same-origin'}).then(r=>{
+      if(!r.ok)throw new Error('Catalogue unavailable'); return r.text();
+    }).then(html=>collect(new DOMParser().parseFromString(html,'text/html'))).catch(()=>{libraryPromise=null;return []});
+    return libraryPromise;
+  }
+  function mergeRibbonTracks(...sets){
+    const found=new Map();
+    for(const items of sets)for(const c of items)if(c.src&&c.art&&c.id!=='1157-ballad'&&!found.has(c.id))found.set(c.id,c);
+    if(!found.has(rapFallback.id))found.set(rapFallback.id,rapFallback);
+    return [...found.values()].sort((a,b)=>a.n-b.n);
+  }
+  // Existing preview illustrations without release typography are not official release artwork.
+  // Keep the artwork intact and render a labelled studio-cover treatment in the ribbon.
+  const previewArtIds = new Set(['fire-under-the-skin','one-pocket-reggae','market-woman','my-heart-wears-your-name','black-cake-in-my-carry-on','the-other-side-of-your-pillow','what-a-girl-wants','what-we-want-instrumental','main-character','1990-we-free','bat-in-yuh-crease','christmas-by-granny','sunshine-this-christmas','christmas-come-home','1157-fresh-lyrics','midnight-auld-lang-syne','new-year-song']);
+  function publicTrackId(id){return id==='what-we-want-instrumental'?'what-we-want':id}
+  function internalTrackId(id){return id==='what-we-want'?'what-we-want-instrumental':id}
   function show(c) {
     bar.hidden = false; art.src = c.art; art.width = c.w || 40; art.height = c.h || 50;
     art.alt = T('Cover art for ', '') + c.title + T('', ' のカバーアート'); title.textContent = c.title; sub.textContent = fullSources[c.id] ? T('Full song','フル再生') : c.sub;
@@ -90,7 +112,7 @@
   rep.addEventListener('click', function () { repeat = (repeat + 1) % 3; rep.setAttribute('aria-pressed', repeat ? 'true' : 'false'); rep.setAttribute('aria-label', T('Repeat: ', 'リピート：') + RL[repeat]); rep.textContent = repeat === 2 ? T('Repeat 1', 'リピート1曲') : T('Repeat', 'リピート'); if (queue[idx]) show(queue[idx]); say(T('Repeat ', 'リピート：') + RL[repeat]); });
   shr.addEventListener('click', function () {
     var c = queue[idx]; if (!c) return;
-    var u = location.origin + '/amari-inniss/' + (JA?'ja/':'') + '#ribbon/' + encodeURIComponent(c.id), t = c.title + ' \u2014 Amari Inniss';
+    var u = location.origin + '/amari-inniss/' + (JA?'ja/':'') + '#ribbon/' + encodeURIComponent(publicTrackId(c.id)), t = c.title + ' \u2014 Amari Inniss';
     var fb = function () { if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { say(T('Link copied.', 'リンクをコピーしました。')); }, function () { say(T('Copy this link: ', 'このリンクをコピーしてください：') + u); }); else say(T('Copy this link: ', 'このリンクをコピーしてください：') + u); };
     if (navigator.share) navigator.share({ title: t, url: u }).catch(function (e) { if (e && e.name !== 'AbortError') fb(); }); else fb();
   });
@@ -158,7 +180,12 @@
 #aiRibbon button svg{display:block;margin:auto}#aiRibbon button:focus-visible{outline:1px solid #ffdfad;border-radius:40px}#aiRibbon button:focus:not(:focus-visible){outline:none}
 #aiRibbon header{letter-spacing:.32em;font-size:12px;color:#ffe1ac;background:none;position:static}
 #aiRibbon .stage{position:relative;height:clamp(200px,38dvh,480px);overflow:hidden;touch-action:none;user-select:none}
-#aiRibbon .tile{position:absolute;top:58%;left:50%;transform-origin:0 0;width:var(--size);height:var(--size);padding:0;border:1px solid #eeb377;border-radius:3px;background:#23121e center/cover;box-shadow:0 0 12px #ff993548;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,#0004)}
+#aiRibbon .tile{position:absolute;top:58%;left:50%;transform-origin:0 0;width:var(--size);height:var(--size);padding:0;border:1px solid #eeb377;border-radius:3px;background:#23121e center/contain no-repeat;overflow:hidden;box-shadow:0 0 12px #ff993548;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,#0004)}
+#aiRibbon .tile--studio{background-size:cover}
+#aiRibbon .tile--studio .cover-copy{position:absolute;inset:auto 0 0;display:block;padding:8% 5% 7%;background:linear-gradient(transparent,#10070aeb 30%);color:#fff2db;text-align:center;text-shadow:0 1px 3px #000;line-height:1.1;pointer-events:none;overflow-wrap:anywhere}
+#aiRibbon .cover-copy .cover-artist{display:block;font:600 clamp(8px,1.2vw,15px) system-ui;letter-spacing:.14em;margin-bottom:4%}
+#aiRibbon .cover-copy .cover-title{display:block;font:700 clamp(12px,2.1vw,24px) Georgia,serif;text-transform:uppercase}
+#aiRibbon .cover-copy .cover-status{display:block;font:600 clamp(7px,.9vw,11px) system-ui;letter-spacing:.12em;margin-top:5%;color:#f8c997}
 #aiRibbon .featured-cover{box-shadow:0 0 22px #ffab5299;border-color:#fff3bc}
 #aiRibbon .start{background:linear-gradient(145deg,#fff2cf,#dea048);color:#210e18;border-radius:50%;width:68px;height:68px;font-size:24px}
 #aiRibbon strong{font-size:clamp(20px,4vh,35px);font-weight:400}
@@ -264,14 +291,13 @@
       else {queue=list.slice();load(i,true)}
       focusTrack(i);sync();
     }
-    function open(){
+    async function open(){
       document.querySelector('#spDock:not([hidden]) .sp-dock__x')?.click();
-      list=queue.slice();
-      const seenIds=new Set(list.map(t=>t.id));
-      for(const item of collect())if(!seenIds.has(item.id))list.push(item);
-      if(!list.length)list=queue.slice();
+      const all=await libraryTracks();
+      list=mergeRibbonTracks(all,collect(),queue);
       if(current()<0&&queue[idx]) list.unshift(queue[idx]);
       if(!list.length||current()<0)return;
+      queue=list.slice();idx=current();
       moved=false;fingers.clear();cancelAnimationFrame(frame);
       pos=current();active=audio.dataset.id;
       stage.replaceChildren();pick.replaceChildren();
@@ -281,6 +307,14 @@
         const b=document.createElement('button');
         b.className='tile';b.ariaLabel=t.title;b.tabIndex=-1;
         b.style.backgroundImage='url('+JSON.stringify(t.art)+')';
+        if(previewArtIds.has(t.id)){
+          b.classList.add('tile--studio');
+          const copy=document.createElement('span');copy.className='cover-copy';copy.setAttribute('aria-hidden','true');
+          const artist=document.createElement('span');artist.className='cover-artist';artist.textContent='AMARI INNISS';
+          const name=document.createElement('span');name.className='cover-title';name.textContent=t.title;
+          const label=document.createElement('span');label.className='cover-status';label.textContent=T('STUDIO PREVIEW','先行試聴');
+          copy.append(artist,name,label);b.append(copy);
+        }
         b.onclick=e=>{if(!moved||!e.detail)play(i)};
         stage.append(b);
       });
@@ -324,7 +358,7 @@
       if(navigator.share)navigator.share({title:t,url:u}).catch(e=>{if(e&&e.name!=='AbortError')copy()});else copy();
     }
     const ribbonUrl=()=>location.origin+'/amari-inniss/'+(JA?'ja/':'')+'#ribbon';
-    share.onclick=()=>{const c=queue[idx];if(c)sendLink(ribbonUrl()+'/'+encodeURIComponent(c.id),c.title+' \u2014 Amari Inniss')};
+    share.onclick=()=>{const c=queue[idx];if(c)sendLink(ribbonUrl()+'/'+encodeURIComponent(publicTrackId(c.id)),c.title+' \u2014 Amari Inniss')};
     shareRibbon.onclick=()=>sendLink(ribbonUrl(),'Amari Inniss \u2014 Infinity Ribbon');
     words.onclick=()=>{shown=null;sheet.hidden=false;lyrics();shut.focus()};
     shut.onclick=()=>{sheet.hidden=true;words.focus()};
@@ -363,9 +397,11 @@
     controls();
     document.addEventListener('amari:navigated',controls);
     window.amariRibbonReady=true;
-    function linked(){
+    async function linked(){
       if(!/^#ribbon(?:\/|$)/.test(location.hash))return;
-      const tracks=collect(), i=tracks.findIndex(t=>t.id===location.hash.slice(8));
+      const requested=internalTrackId(location.hash.slice(8));
+      let tracks=collect(), i=tracks.findIndex(t=>t.id===requested);
+      if(requested&&i<0){tracks=mergeRibbonTracks(await libraryTracks(),tracks);i=tracks.findIndex(t=>t.id===requested);}
       if(i>=0){
         audio.pause();queue=tracks;load(i,false);audio.currentTime=0;
       }

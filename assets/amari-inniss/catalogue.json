@@ -1150,12 +1150,23 @@
         "gitBlobSha": "fa1e8bfdf9455155c26a4968172d6691fb16fe9d",
         "bytes": 4266284
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "d0d51e2d0e23334ccedc736e16bbcbd17cfe709776416868eb42d564c0d4c53b",
         "url": "/assets/amari-inniss/studio/twenty-miles-past-the-turnoff-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2620280",
+        "page": "/amari-inniss/music/twenty-miles-past-the-turnoff/",
+        "links": [
+          "https://open.spotify.com/track/5XrrlRWuB3eGlFeC3CjWrF",
+          "https://soundcloud.com/amari-inniss-350138907/twenty-miles-past-the-turnoff",
+          "https://audiomack.com/amariinniss2027/song/twenty-miles-past-the-turnoff",
+          "https://music.amazon.in/albums/B0HXCP95GC"
+        ]
       }
     },
     {
@@ -1177,12 +1188,23 @@
         "gitBlobSha": "9352d38662ac9fe8c683fc6e38f121f9fe6c4aba",
         "bytes": 4537964
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/back-forty-waltz-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "ae95e7d01f83289212df48f81fc3b8151a85a872c3892af275047a9af06f0977",
         "url": "/assets/amari-inniss/studio/back-forty-waltz-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622169",
+        "page": "/amari-inniss/music/back-forty-waltz/",
+        "links": [
+          "https://open.spotify.com/track/4DE4lk5r4ECpY9IWtDnKaP",
+          "https://soundcloud.com/amari-inniss-350138907/back-forty-waltz",
+          "https://audiomack.com/amariinniss2027/song/back-forty-waltz",
+          "https://music.amazon.in/albums/B0HXCW5HV1"
+        ]
       }
     },
     {
@@ -1204,12 +1226,23 @@
         "gitBlobSha": "2f248ac0d824552c36ff1e784eefc578fcc39bee",
         "bytes": 4958924
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/one-more-plate-on-sunday-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "82b38dc4b799121cb6db2f7e12bc2cc5d0c4c5377389b0faffcc4eb9f54b253f",
         "url": "/assets/amari-inniss/studio/one-more-plate-on-sunday-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622170",
+        "page": "/amari-inniss/music/one-more-plate-on-sunday/",
+        "links": [
+          "https://open.spotify.com/track/6h87uFg8U28WsyWrw30J23",
+          "https://soundcloud.com/amari-inniss-350138907/one-more-plate-on-sunday",
+          "https://audiomack.com/amariinniss2027/song/one-more-plate-on-sunday",
+          "https://music.amazon.in/albums/B0HXCWQH26"
+        ]
       }
     },
     {
@@ -1231,12 +1264,23 @@
         "gitBlobSha": "5ecc84f1638223ad92b8889baf990b8a081b9e02",
         "bytes": 4599884
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/dont-wave-like-were-fine-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "17f7a9dd2fb0ebd5292faaf8168dba7807d4dc873896e2aa53a5432c73cfb0ad",
         "url": "/assets/amari-inniss/studio/dont-wave-like-were-fine-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622172",
+        "page": "/amari-inniss/music/dont-wave-like-were-fine/",
+        "links": [
+          "https://open.spotify.com/track/4uLO04hCfwoy88fDdH8Bqo",
+          "https://soundcloud.com/amari-inniss-350138907/dont-wave-like-were-fine",
+          "https://audiomack.com/amariinniss2027/song/dont-wave-like-were-fine",
+          "https://music.amazon.in/albums/B0HXCTH5GV"
+        ]
       }
     },
     {
@@ -1258,12 +1302,23 @@
         "gitBlobSha": "b62377eebea49e67475962852df952768dc9f77d",
         "bytes": 3330764
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/trouble-dont-start-till-nine-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "6870223be09027d32a00c39cac2906828148e858f840fdd95e3b78f152b6633c",
         "url": "/assets/amari-inniss/studio/trouble-dont-start-till-nine-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622173",
+        "page": "/amari-inniss/music/trouble-dont-start-till-nine/",
+        "links": [
+          "https://open.spotify.com/track/3drPDL2TuEMGmPJUDixbNJ",
+          "https://soundcloud.com/amari-inniss-350138907/trouble-dont-start-till-nine",
+          "https://audiomack.com/amariinniss2027/song/trouble-dont-start-till-nine",
+          "https://music.amazon.in/albums/B0HXD453JS"
+        ]
       }
     },
     {
@@ -1285,12 +1340,23 @@
         "gitBlobSha": "e91cf1734ca1cc3f4ea8b32b855b3fd52b175109",
         "bytes": 5308364
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/yellow-in-the-window-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "37b2fc2d0567e09c1870947d712fc868c1bed9dc8fe19565b57b3edf40673bcc",
         "url": "/assets/amari-inniss/studio/yellow-in-the-window-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622174",
+        "page": "/amari-inniss/music/yellow-in-the-window/",
+        "links": [
+          "https://open.spotify.com/track/6fIi3UYZUcQ63AVidfpawg",
+          "https://soundcloud.com/amari-inniss-350138907/yellow-in-the-window",
+          "https://audiomack.com/amariinniss2027/song/yellow-in-the-window",
+          "https://music.amazon.in/albums/B0HXD1MPGV"
+        ]
       }
     },
     {
@@ -1312,12 +1378,23 @@
         "gitBlobSha": "d0b21d4ff03db0ef73b7c3b1f5c5db94758042dc",
         "bytes": 3506924
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/text-the-girls-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "93be8ea49fb3ba8d2e2c441fb760952bc804770f88bcfe22e6622fc75e458669",
         "url": "/assets/amari-inniss/studio/text-the-girls-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622175",
+        "page": "/amari-inniss/music/text-the-girls/",
+        "links": [
+          "https://open.spotify.com/track/4pCBoiRlViKOjBDfAlyj6Z",
+          "https://soundcloud.com/amari-inniss-350138907/text-the-girls",
+          "https://audiomack.com/amariinniss2027/song/text-the-girls",
+          "https://music.amazon.in/albums/B0HXD1YV15"
+        ]
       }
     },
     {
@@ -1339,12 +1416,23 @@
         "gitBlobSha": "c5abaa81a669120544727516dcd0c4c80730a9e3",
         "bytes": 4563404
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/fair-warning-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "488b5383fe357cca8e4ec4b18b0ce15069c5d4fac201a02f5bea6a1c2ff43288",
         "url": "/assets/amari-inniss/studio/fair-warning-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622176",
+        "page": "/amari-inniss/music/fair-warning/",
+        "links": [
+          "https://open.spotify.com/track/0xEm8t4yNkp9pMQ0XdAHh0",
+          "https://soundcloud.com/amari-inniss-350138907/fair-warning",
+          "https://audiomack.com/amariinniss2027/song/fair-warning",
+          "https://music.amazon.in/albums/B0HXDCG5MB"
+        ]
       }
     },
     {
@@ -1366,12 +1454,22 @@
         "gitBlobSha": "eff64341be111a5f7362879272bc9ae62dbcb507",
         "bytes": 3313484
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/paid-in-full-minus-you-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "92d26dd8a9c56f1e2bf684b0e3e8fc09d1916b0bc9d1f0508b2bcc60c732cb79",
         "url": "/assets/amari-inniss/studio/paid-in-full-minus-you-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622177",
+        "page": "/amari-inniss/music/paid-in-full-minus-you/",
+        "links": [
+          "https://open.spotify.com/track/6cnNV5PzURO0AdFvO482Ds",
+          "https://soundcloud.com/amari-inniss-350138907/paid-in-full-minus-you",
+          "https://audiomack.com/amariinniss2027/song/paid-in-full-minus-you"
+        ]
       }
     },
     {
@@ -1392,12 +1490,23 @@
         "gitBlobSha": "0187dee3209e57eccf5c618b7ea298374e70bb5b",
         "bytes": 2993324
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/cheap-perfume-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "ee34d09c3bba2d195443791d52506f2eba9b3ba18526df1c952346ebca0a8535",
         "url": "/assets/amari-inniss/studio/cheap-perfume-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622178",
+        "page": "/amari-inniss/music/cheap-perfume/",
+        "links": [
+          "https://open.spotify.com/track/0igen6gn7Yzxfd6LQKs0Q3",
+          "https://soundcloud.com/amari-inniss-350138907/cheap-perfume",
+          "https://audiomack.com/amariinniss2027/song/cheap-perfume",
+          "https://music.amazon.in/albums/B0HXD5RGXD"
+        ]
       }
     },
     {
@@ -1446,12 +1555,23 @@
         "gitBlobSha": "ce369c1af9925336e578caa7cb9b56288a4cb3c9",
         "bytes": 4419404
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3",
         "durationSec": 14.9,
         "sha256": "b23196318d1bd852b8c3aae5abf6e82f9489f538b4a49153964f33f630d428d6",
         "url": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622179",
+        "page": "/amari-inniss/music/call-me-when-the-rain-stops/",
+        "links": [
+          "https://open.spotify.com/track/1SXizGhnf07liRKbcD3LvH",
+          "https://soundcloud.com/amari-inniss-350138907/call-me-when-the-rain-stops",
+          "https://audiomack.com/amariinniss2027/song/call-me-when-the-rain-stops",
+          "https://music.amazon.in/albums/B0HXD73KBK"
+        ]
       }
     },
     {
@@ -1472,12 +1592,23 @@
         "gitBlobSha": "41d1a20fe163086da13d4743c137764a6a811537",
         "bytes": 3373484
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3",
         "durationSec": 16.3,
         "sha256": "db06f025f51ce33cca6cb3c322168088122e76aafeb90bc9c3b396d560891d02",
         "url": "/assets/amari-inniss/studio/my-boo-rnb-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622180",
+        "page": "/amari-inniss/music/my-boo-rnb/",
+        "links": [
+          "https://open.spotify.com/track/063sNe4NZHhIQGVba8VQqm",
+          "https://soundcloud.com/amari-inniss-350138907/my-boo-r-b",
+          "https://audiomack.com/amariinniss2027/song/my-boo-rb",
+          "https://music.amazon.in/albums/B0HXD2BSJV"
+        ]
       }
     },
     {
@@ -1499,12 +1630,23 @@
         "gitBlobSha": "97722f02022b6b3e62bcd9023fc5529814e570a4",
         "bytes": 2362604
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/my-boo-rap-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "e98bb750e61305d8b62af2f8790c35a6a6657bded61d65840a8ef25e3f8a38c7",
         "url": "/assets/amari-inniss/studio/my-boo-rap-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622181",
+        "page": "/amari-inniss/music/my-boo-rap/",
+        "links": [
+          "https://open.spotify.com/track/79NQZyBrSOajrHE6k78Zv6",
+          "https://soundcloud.com/amari-inniss-350138907/my-boo-rap",
+          "https://audiomack.com/amariinniss2027/song/my-boo-rap",
+          "https://music.amazon.in/albums/B0HXD1B4W8"
+        ]
       }
     },
     {
@@ -1526,12 +1668,23 @@
         "gitBlobSha": "d73c05ba267ebe17e2aadf81d959510ed4ce31e3",
         "bytes": 3049484
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3",
         "durationSec": 14,
         "sha256": "b6419b88b0132e0f3c567b8e8c1a4256643ff68fb3d2decce0d175491e8fb484",
         "url": "/assets/amari-inniss/studio/this-trini-gyal-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622182",
+        "page": "/amari-inniss/music/this-trini-gyal/",
+        "links": [
+          "https://open.spotify.com/track/2tuLGiCBWWwixXTAAbxE6L",
+          "https://soundcloud.com/amari-inniss-350138907/this-trini-gyal",
+          "https://audiomack.com/amariinniss2027/song/this-trini-gyal",
+          "https://music.amazon.in/albums/B0HXCTK8DN"
+        ]
       }
     },
     {
@@ -1553,12 +1706,23 @@
         "gitBlobSha": "0c925490d63999207acb63f63dc07b3d85f5025a",
         "bytes": 2522924
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/trini-gyal-ready-for-you-preview-v1.mp3",
         "durationSec": 16,
         "sha256": "baac16258a2676e108e2a2a6f52df9e6386e57c63c044bd75a086c3e9ee9b494",
         "url": "/assets/amari-inniss/studio/trini-gyal-ready-for-you-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622183",
+        "page": "/amari-inniss/music/ready-for-you/",
+        "links": [
+          "https://open.spotify.com/track/1W59axdp9Jh1ALiX817gZt",
+          "https://soundcloud.com/amari-inniss-350138907/ready-for-you",
+          "https://audiomack.com/amariinniss2027/song/ready-for-you",
+          "https://music.amazon.in/albums/B0HXCTHCBQ"
+        ]
       }
     },
     {
@@ -1580,12 +1744,22 @@
         "gitBlobSha": "f346605a96037ccbc33b6bdeeb43a3de64d4efc0",
         "bytes": 2973164
       },
-      "status": "preview",
+      "status": "available",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3",
         "durationSec": 15.6,
         "sha256": "21a2c3af23dab75959c65532e4f473c9834029e88905afd2cfe204123893d6b8",
         "url": "/assets/amari-inniss/studio/catch-me-outside-preview-v1.mp3"
+      },
+      "release": {
+        "date": "2026-12-22",
+        "isrc": "QTAJQ2622184",
+        "page": "/amari-inniss/music/catch-me-outside/",
+        "links": [
+          "https://open.spotify.com/track/5PRLdpstZeon3kSkWyIz8h",
+          "https://soundcloud.com/amari-inniss-350138907/catch-me-outside",
+          "https://audiomack.com/amariinniss2027/song/catch-me-outside"
+        ]
       }
     },
     {
@@ -1617,9 +1791,9 @@
     },
     {
       "id": "what-we-want-instrumental",
-      "studioNote": "I’m leaving the mic alone on this one. I want to see how much the beat can say on its own.",
-      "title": "What We Want (Instrumental)",
-      "style": "Hip-Hop Instrumental",
+      "studioNote": "This track pairs vocals with a hip-hop beat.",
+      "title": "What We Want",
+      "style": "Hip-Hop / Rap",
       "realm": "urban",
       "moods": [
         "chill",
@@ -1849,7 +2023,7 @@
         "gitBlobSha": "26dbd03fe205f6e29e1442b337c749f0fd758912",
         "bytes": 3584684
       },
-      "status": "preview",
+      "status": "archived",
       "art": "/assets/amari-inniss/studio-covers/1157-ballad.webp",
       "archivedPreviewAudio": {
         "file": "/assets/amari-inniss/studio/1157-ballad-preview-v1.mp3",

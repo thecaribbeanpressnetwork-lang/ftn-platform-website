@@ -35,7 +35,7 @@ const en = (s) => s.replace(/&/g, '&amp;');
 const homeText = homeJa;
 const notes = cat.studio.filter((t) => t.studioNote);
 ok(notes.length === 33, `expected 33 studio notes, found ${notes.length}`);
-for (const t of notes) { const j = ja.strings[t.studioNote] || ja.strings[en(t.studioNote)]; ok(j && homeText.includes(j), `JA note missing for ${t.id}`); }
+for (const t of notes.filter(t=>t.status!=='archived')) { const j = ja.strings[t.studioNote] || ja.strings[en(t.studioNote)]; ok(j && homeText.includes(j), `JA note missing for ${t.id}`); }
 for (const r of cat.realms) { const j = ja.strings[r.voice] || ja.strings[en(r.voice)]; ok(j && rd(`amari-inniss/ja/worlds/${r.id}/index.html`).includes(j), `JA room description missing for ${r.id}`); }
 ok(cat.realms.length === 6, 'expected six studio environments');
 
