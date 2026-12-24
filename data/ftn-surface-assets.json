@@ -4,12 +4,33 @@
   "policy": "Directory panels and approved composite boards are reference-only. Only explicit approved production assets may render. The founder-locked FTN Index raster master is the authoritative visual source of truth; SVG marks are implementation derivatives and must not redefine, redraw or substitute the locked identity.",
   "surfaces": [
     {
+      "productId": "boss-consulting-marble-logo",
+      "productionAsset": "/assets/boss-consulting/boss-consulting-marble-logo.webp",
+      "source": "Founder-approved 2026-12-24 carved charcoal marble winged lion, ivory serif wordmark and signature crimson marble O; supersedes chrome identity.",
+      "license": "Approved for public FTN site use by the founder",
+      "dimensions": "800x800 WEBP",
+      "fileHashSha256": "e9b3bb2688acdf215e7a897c79fd343d91ad9392de74b5cf102842477e415038",
+      "desktopFocalPoint": "50% 50%",
+      "mobileFocalPoint": "50% 50%",
+      "safeArea": "Preserve the full winged lion and crimson O; do not recolor or reinterpret.",
+      "approvedForProduction": true
+    },
+    {
+      "productId": "boss-consulting-marble-share",
+      "productionAsset": "/assets/boss-consulting/boss-consulting-marble-share.jpg",
+      "source": "Founder-approved 2026-12-24 carved charcoal marble winged lion, ivory serif wordmark and signature crimson marble O; supersedes chrome identity.",
+      "license": "Approved for public FTN site use by the founder",
+      "dimensions": "1200x630 JPEG",
+      "fileHashSha256": "d434456f6d595eb95db74bd1125e62016a5992e038b21525ad54dc440f45390d",
+      "approvedForProduction": true
+    },
+    {
       "productId": "boss-consulting-share-v9",
       "productionAsset": "/assets/boss-consulting/boss-consulting-political-strategy-share-v9.jpg",
-      "source": "Founder-selected gunmetal headline and gold political strategy subtitle",
-      "license": "FTN site use under the founder’s approval of the source artwork",
+      "source": "Founder-approved 2026-12-24 carved charcoal marble winged lion, ivory serif wordmark and signature crimson marble O; supersedes chrome identity.",
+      "license": "Approved for public FTN site use by the founder",
       "dimensions": "1200x630 JPEG",
-      "fileHashSha256": "81c62b3322a1e1eb32f4fcb02fa0a268fb4ace7cc412212e030df3ea72f6fd37",
+      "fileHashSha256": "d434456f6d595eb95db74bd1125e62016a5992e038b21525ad54dc440f45390d",
       "approvedForProduction": true
     },
     {
@@ -78,19 +99,19 @@
     {
       "productId": "boss-consulting-share",
       "productionAsset": "/assets/boss-consulting/boss-consulting-political-strategy-share.jpg",
-      "source": "Share card derived from the founder-supplied Boss Consulting winged-lion artwork",
-      "license": "FTN site use under the founder’s approval of the source artwork",
+      "source": "Founder-approved 2026-12-24 carved charcoal marble winged lion, ivory serif wordmark and signature crimson marble O; supersedes chrome identity.",
+      "license": "Approved for public FTN site use by the founder",
       "dimensions": "1200x630 JPEG",
-      "fileHashSha256": "a5d84ba3731e2afb69d100d0710306be16fc3410210ed57cddbbb18f80f63633",
+      "fileHashSha256": "d434456f6d595eb95db74bd1125e62016a5992e038b21525ad54dc440f45390d",
       "approvedForProduction": true
     },
     {
       "productId": "boss-consulting",
       "productionAsset": "/assets/boss-consulting/boss-consulting-winged-lion.webp",
-      "source": "Founder-supplied Boss Consulting winged-lion logo",
+      "source": "Founder-approved 2026-12-24 carved charcoal marble winged lion, ivory serif wordmark and signature crimson marble O; supersedes chrome identity.",
       "license": "Approved for public FTN site use by the founder",
       "dimensions": "1200x800 WEBP",
-      "fileHashSha256": "1aa102fa14a4923e095a23a3c463c756f76a152f2083708446b3eb21cb7ddb93",
+      "fileHashSha256": "86047ca6c0be06ca8334b1f23d88aed7c70ee7efdad8384edf8ea5f1169ad0d5",
       "desktopFocalPoint": "50% 50%",
       "mobileFocalPoint": "50% 50%",
       "safeArea": "Display the full winged-lion artwork and wordmark without cropping.",
