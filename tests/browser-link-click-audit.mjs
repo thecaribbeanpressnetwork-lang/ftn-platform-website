@@ -121,6 +121,12 @@ for (const target of clickTargets.values()) {
     const start = await page.goto(BASE + target.route, { waitUntil: 'domcontentloaded', timeout: 30000 });
     assert(start && start.ok(), `${target.route} reload returned ${start?.status()}`);
     await page.waitForTimeout(80);
+    // A remembered Japanese locale may redirect an English Amari page just after initial navigation.
+    // Exercise links on the settled rendered surface, rather than pressing a stale pre-redirect node.
+    if(target.route.startsWith('/amari-inniss/')){
+      await page.waitForFunction(()=>{try{return !(document.documentElement.lang==='en'&&localStorage.getItem('amariLang')==='ja'&&!!document.querySelector('link[rel="alternate"][hreflang="ja"]'))}catch(e){return true}},null,{timeout:5000});
+      await page.waitForLoadState('domcontentloaded');
+    }
     const matches = page.locator(`a[href=${JSON.stringify(target.href)}]`);
     assert(await matches.count(), `${target.route}: rendered link disappeared: ${target.href}`);
 
@@ -146,6 +152,10 @@ for (const target of clickTargets.values()) {
       await page.keyboard.press('Enter');
       await page.waitForTimeout(80);
       const destination = page.locator(target.url.hash).first();
+      await destination.waitFor({state:'attached',timeout:5000});
+      if(target.route.startsWith('/amari-inniss/')){
+        await page.waitForFunction(hash=>location.hash===hash||document.activeElement?.id===hash.slice(1),target.url.hash,{timeout:5000});
+      }
       assert(await destination.count(), `${target.route}: skip-link target missing: ${target.href}`);
       keyboardActivations += 1;
       continue;
@@ -173,11 +183,18 @@ for (const target of clickTargets.values()) {
       const popup = await popupPromise;
       assert(popup, `${target.route}: internal target=_blank did not open: ${target.href}`);
       await popup.waitForLoadState('domcontentloaded', { timeout: 8000 }).catch(() => {});
+      if(target.route.startsWith('/amari-inniss/')&&popup.url().includes('/amari-inniss/doorway/')) {
+        await popup.waitForURL(url=>!url.pathname.includes('/amari-inniss/doorway/'),{timeout:5000});
+      }
       assert(!popup.url().startsWith('chrome-error://'), `${target.route}: browser error opening internal ${target.href}`);
       await popup.close();
     } else {
       await locator.click({ timeout: 5000 });
       await page.waitForTimeout(120);
+      // The artist's requested exit sequence is a short real navigation, not a broken href.
+      if(target.route.startsWith('/amari-inniss/')&&target.url.pathname!==new URL(before).pathname&&page.url()===before){
+        await page.waitForURL(url=>url.href!==before,{timeout:5000});
+      }
       const after = page.url();
       const sameDocument = target.url.origin === new URL(before).origin && target.url.pathname === new URL(before).pathname;
       const sameExact = target.url.href === before;

@@ -1,7 +1,7 @@
 /* Original BOSS screen transition. Canvas geometry only; actual page remains interactive. */
 (function(){
 'use strict';
-const PHI=(1+Math.sqrt(5))/2,D=3.9;
+const PHI=(1+Math.sqrt(5))/2,D=3.9,EXIT_D=2.25;
 const REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.querySelector('meta[name="amari-screen-reveal"]');
 if(!root||/[?&]amari-gate-preview\b/.test(location.search))return;
@@ -42,7 +42,7 @@ function golden(w,h){
 function track(name,action,destination){
  try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}
 }
-let active=false,lastOutcome='idle';
+let active=false,lastOutcome='idle',departing=false;
 function createOverlay(){
  const o=document.createElement('div');o.className='amari-screen-reveal';o.setAttribute('aria-hidden','true');o.style.opacity='0';
  const glass=document.createElement('div');glass.className='amari-screen-reveal__glass';
@@ -51,37 +51,68 @@ function createOverlay(){
  const format=v.canPlayType('video/webm; codecs="vp9"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-motion.'+format;
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
- glass.append(poster,v,shade,hardware);
+ const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
+ const signalWrap=document.createElement('div');signalWrap.className='amari-screen-reveal__signal-wrap';
+ const signal=document.createElement('img');signal.className='amari-screen-reveal__signal-board';signal.alt='';signal.src=mediaRoot+'amari-screen-signal-board.webp';signalWrap.append(signal);
+ const optics=document.createElement('div');optics.className='amari-screen-reveal__optics';
+ glass.append(poster,v,shade,staticSignal,signalWrap,hardware,optics);
  const canvas=document.createElement('canvas');canvas.className='amari-screen-reveal__math';
  const r=document.createElement('div');r.className='amari-screen-reveal__readouts';r.append(segmentDisplay('Golden ratio', '1.618034'),segmentDisplay('Chosen A4 reference · Hz','432.0000'));
  const f=document.createElement('div');f.className='amari-screen-reveal__third amari-screen-reveal__display';f.innerHTML='<label>Golden ratio inverse · 0.618034</label><div class="amari-screen-reveal__fib">FIB 08 13 21 34 55</div>';
  const slogan=document.createElement('div');slogan.className='amari-screen-reveal__slogan';slogan.textContent='ELEVATE YOUR MIND';
  const edge=document.createElement('div');edge.className='amari-screen-reveal__edge';
  o.append(glass,canvas,r,f,slogan,edge);document.body.append(o);
- return{o,poster,v,hardware,canvas,r,f,slogan,edge,glass};
+ return{o,poster,v,hardware,staticSignal,signal,signalWrap,canvas,r,f,slogan,edge,glass};
 }
-function run({intentional=false}={}){
- if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData)return;
- active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();return}let frame,finished=false,watchdog,loadWatchdog;
+function run({intentional=false,direction='entry',onFinish}={}){
+ const exiting=direction==='exit',maxLoad=exiting?1100:2450;
+ if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){onFinish?.();return}
+ active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
+ const duration=exiting?EXIT_D:D;
+ const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
+ function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
+ const pauseButton=control('pause','Pause'),slowButton=control('slow','Slow 0.4×'),continueButton=control('continue','Continue');
+ pauseButton.setAttribute('aria-label','Pause doorway');slowButton.setAttribute('aria-pressed','false');continueButton.setAttribute('aria-label','Skip animation and continue');
+ document.body.append(controls);const previousFocus=document.activeElement;
+ function timeline(){return exiting?D*(1-elapsed/EXIT_D):elapsed}
+ function armWatchdog(){clearTimeout(watchdog);if(!paused&&!finished)watchdog=setTimeout(()=>finish('complete'),Math.max(0,(duration-elapsed)/rate)*1000+500)}
+ function togglePause(){
+  if(finished||!start)return;
+  paused=!paused;
+  pauseButton.textContent=paused?'Resume':'Pause';pauseButton.setAttribute('aria-label',paused?'Resume doorway':'Pause doorway');controls.dataset.paused=String(paused);
+  if(paused){clearTimeout(watchdog);cancelAnimationFrame(frame);q.v.pause();lastOutcome='paused'}
+  else{lastFrame=performance.now();lastOutcome=exiting?'leaving':'playing';q.v.play().catch(e=>finish('media-play-'+(e?.name||'rejected')));frame=requestAnimationFrame(draw);armWatchdog()}
+ }
+ function toggleSlow(){
+  if(finished||!start)return;
+  rate=rate===1?.4:1;q.v.playbackRate=rate;slowButton.setAttribute('aria-pressed',String(rate!==1));slowButton.textContent=rate===1?'Slow 0.4×':'Normal 1×';controls.dataset.speed=String(rate);
+  armWatchdog();
+ }
+ pauseButton.addEventListener('click',togglePause);slowButton.addEventListener('click',toggleSlow);continueButton.addEventListener('click',()=>finish('skipped'));
  function resize(){
   w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  geo=golden(w,h);chip=h>=w?[w*.50,h*.905]:[w*.905,h*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');
+  geo=golden(w,h);chip=h>=w?[w*.50,h*.905]:[w*.905,h*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');if(start&&paused)paint(timeline());
  }
- const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);};
- const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipPointer=()=>finish('skipped');
- resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
+ const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
+ resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
  if(intentional)track('landing_view','replay','website');
- const loadStart=performance.now();let start=0,started=false;
- const startMotion=()=>{if(finished||started||performance.now()-loadStart>2450||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth)return;
+ q.o.dataset.direction=direction;
+ const loadStart=performance.now();
+ const startMotion=()=>{if(finished||started||performance.now()-loadStart>maxLoad||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth||!q.signal.complete||!q.signal.naturalWidth)return;
   started=true;
-  q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastOutcome='playing';q.o.style.opacity='1';frame=requestAnimationFrame(draw);watchdog=setTimeout(()=>finish('complete'),4100)}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
+  q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
- q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});
- q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});
- startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-video='+q.v.readyState+'-hardware='+q.hardware.naturalWidth)},2600);
+ q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
+ q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});q.signal.addEventListener('error',()=>finish('signal-layer-error'),{once:true});
+ startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-video='+q.v.readyState+'-hardware='+q.hardware.naturalWidth+'-signal='+q.signal.naturalWidth)},maxLoad+150);
  function draw(now){
-  let t=(now-start)/1000;if(t>=D||document.hidden){finish();return}
+  if(finished||paused)return;if(document.hidden){finish();return}
+  elapsed+=Math.max(0,(now-lastFrame)/1000)*rate;lastFrame=now;if(elapsed>=duration){finish();return}
+  paint(timeline());frame=requestAnimationFrame(draw);
+ }
+ function paint(t){
   let intro=ease(t/.52),gridIn=ease((t-.13)/.52),read=ease((t-.22)/.52)*(1-ease((t-2.77)/.50));
   q.r.style.opacity=read;q.f.style.opacity=read*.92;q.slogan.style.opacity=ease((t-.48)/.35)*(1-ease((t-2.71)/.54));
   let contraction=ease((t-2.15)/.85),sc=1-.94*contraction,target=[geo.pole[0]*(1-contraction)+chip[0]*contraction,geo.pole[1]*(1-contraction)+chip[1]*contraction],T=p=>[target[0]+(p[0]-geo.pole[0])*sc,target[1]+(p[1]-geo.pole[1])*sc];
@@ -89,22 +120,68 @@ function run({intentional=false}={}){
   let ga=gridIn*(1-ease((t-2.55)/1.06));
   ctx.lineWidth=1;ctx.strokeStyle='rgba(235,162,60,'+(.52*ga)+')';
   for(let j=0;j<geo.rects.length;j++){const r=geo.rects[j],p=T(r.slice(0,2)),p2=T(r.slice(2));ctx.globalAlpha=j===0?1:.65;ctx.strokeRect(p[0],p[1],p2[0]-p[0],p2[1]-p[1])}
-  ctx.globalAlpha=1;const count=Math.max(2,Math.min(geo.pts.length,Math.floor(geo.pts.length*ease((t-.07)/2.20))));const tail=Math.max(0,count-Math.floor(geo.pts.length*.42));
+  ctx.globalAlpha=1;
+  // The signal rises from the actual lower processor into the spiral, then travels from its inner coil outward to the eyes.
+  const pointCount=geo.pts.length,up=ease((t-.12)/1.85),lead=Math.max(0,pointCount-1-Math.floor((pointCount-1)*up)),trailEnd=Math.min(pointCount,lead+Math.max(25,Math.floor(pointCount*.32)));
   function path(begin,end,width,color,blur){ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]);if(j===begin)ctx.moveTo(...p);else ctx.lineTo(...p)}ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=width;ctx.strokeStyle=color;ctx.shadowColor='#ff9714';ctx.shadowBlur=blur;ctx.stroke();ctx.shadowBlur=0}
-  let glow=intro*(1-ease((t-2.92)/.40));path(0,geo.pts.length,Math.max(.7,1.0*sc),'rgba(192,122,30,'+(.21*ga)+')',0);path(0,count,Math.max(1,2.2*sc),'rgba(232,111,14,'+(.55*glow)+')',10);path(tail,count,Math.max(1,3.4*sc),'rgba(255,210,110,'+glow+')',14);
-  // Fine fiery ribbons follow the current path into the processor, never a flashing strobe.
-  for(let k=0;k<3;k++){const begin=Math.max(tail,count-70-k*25);ctx.beginPath();for(let j=begin;j<count;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*3)*Math.sin(Math.PI*j0/Math.max(1,count-begin-1))*sc,px=p[0]+Math.sin(j0*.14+t*5+k*2)*amp,py=p[1]+Math.cos(j0*.14+t*5+k*2)*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle='rgba(255,139,31,'+(.4*glow)+')';ctx.lineWidth=Math.max(.6,1.3*sc);ctx.stroke()}
+  const glow=intro*(1-ease((t-2.92)/.40)),feed=ease(t/.34),p0=chip,p1=h>=w?[chip[0],chip[1]-h*.08]:[chip[0]-w*.08,chip[1]],p2=geo.pole;
+  const feedPoint=k=>k<.5?[p0[0]+(p1[0]-p0[0])*k*2,p0[1]+(p1[1]-p0[1])*k*2]:[p1[0]+(p2[0]-p1[0])*(k-.5)*2,p1[1]+(p2[1]-p1[1])*(k-.5)*2];
+  ctx.beginPath();for(let i=0;i<=24;i++){const p=feedPoint(feed*i/24);if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p)}ctx.strokeStyle='rgba(242,156,34,'+(.65*intro*(1-ease((t-1.8)/.85)))+')';ctx.lineWidth=1.6;ctx.shadowColor='#ff9714';ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;
+  path(0,pointCount,Math.max(.7,1.0*sc),'rgba(192,122,30,'+(.21*ga)+')',0);
+  path(lead,pointCount,Math.max(1,2.2*sc),'rgba(232,111,14,'+(.55*glow)+')',10);
+  path(lead,trailEnd,Math.max(1,3.4*sc),'rgba(255,210,110,'+glow+')',14);
+  // Localized fine fire filaments trace the rising conductor without a strobe.
+  for(let k=0;k<3;k++){const begin=lead,end=Math.min(trailEnd,lead+70+k*25);ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*3)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.14+t*5+k*2)*amp,py=p[1]+Math.cos(j0*.14+t*5+k*2)*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle='rgba(255,139,31,'+(.4*glow)+')';ctx.lineWidth=Math.max(.6,1.3*sc);ctx.stroke()}
+  const spark=t<.25?feedPoint(feed):T(geo.pts[lead]);
+  q.o.style.setProperty('--signal-x',(100*spark[0]/w).toFixed(2)+'%');q.o.style.setProperty('--signal-y',(100*spark[1]/h).toFixed(2)+'%');
+  q.o.style.setProperty('--signal-opacity',.36*intro*(1-ease((t-2.88)/.48)));
+  q.o.style.setProperty('--static-signal',.055*intro*(1-ease((t-2.85)/.48)));
   // REAL page underneath grows as a hole in the translucent visual layer.
   const emerge=ease((t-2.87)/.87),radius=emerge*Math.hypot(Math.max(chip[0],w-chip[0]),Math.max(chip[1],h-chip[1]))*1.08;
-  q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.20+.58*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.95*ease(t/.28));q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
+  q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.22+.74*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.95*ease(t/.28));
+  // Depth comes from different optical planes, fixed to the animation timeline (including pause/slow).
+  q.o.style.setProperty('--optics',.32*ease(t/.45)*(1-ease((t-3.02)/.50)));
+  q.o.style.setProperty('--layer-x',(2.6*Math.sin(t*1.30)).toFixed(2)+'px');q.o.style.setProperty('--layer-y',(1.8*Math.cos(t*1.12)).toFixed(2)+'px');q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
   q.edge.style.opacity=gridIn*(1-ease((t-3.65)/.24))*.75;
-  frame=requestAnimationFrame(draw);
  }
 
 }
-// No artificial traffic, no forced loop, no access to hardware. Real browser pageviews are tracked by the existing site analytics.
-// Once page assets are ready, overlay runs once; users can access content underneath and use Escape/reduced motion.
-if(!REDUCE.matches&&location.hash.length<2){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>run(),{once:true});else run()}
+// A same-origin departure marker avoids showing two full transitions for one click.
+function arrivalMarked(){
+ try{const raw=sessionStorage.getItem('amari-door-arrival');if(!raw)return false;sessionStorage.removeItem('amari-door-arrival');const d=JSON.parse(raw);return d.path===location.pathname+location.search&&Date.now()-d.at<15000}catch(e){return false}
+}
+function arrivalMarker(u){
+ if(u.origin===location.origin&&/^\/amari-inniss(?:\/|$)/.test(u.pathname)){
+  try{sessionStorage.setItem('amari-door-arrival',JSON.stringify({path:u.pathname+u.search,at:Date.now()}))}catch(e){}
+ }
+}
+function allowedDestination(value){
+ try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&!(u.origin===location.origin&&u.pathname==='/amari-inniss/doorway/')?u:null}catch(e){return null}
+}
+function exitTo(u,replace=false){
+ if(departing)return;departing=true;
+ const go=()=>{arrivalMarker(u);if(replace)location.replace(u.href);else location.assign(u.href)};
+ run({direction:'exit',onFinish:go});
+}
+function doorway(){
+ const token=location.hash.slice(1);let payload;
+ if(/^[0-9a-f-]{36}$/i.test(token)){
+  try{const key='amari-door:'+token;payload=JSON.parse(localStorage.getItem(key)||'null');localStorage.removeItem(key)}catch(e){}
+ }
+ const u=payload&&typeof payload.at==='number'&&Date.now()-payload.at<45000&&Date.now()>=payload.at?allowedDestination(payload.href):null;
+ if(!u){document.getElementById('doorStatus').textContent='This doorway has expired. Return to Amari to continue.';return}
+ const link=document.getElementById('doorContinue');link.href=u.href;link.hidden=false;
+ document.getElementById('doorStatus').textContent='Leaving Amari’s world…';
+ try{window.opener=null}catch(e){}
+ exitTo(u,true);
+}
+function initialize(){
+ if(root.content==='exit'){doorway();return}
+ // Direct arrivals get the full entrance; same-document anchors and internal door arrivals do not.
+ if(location.hash.length<2&&!arrivalMarked())run();
+ else arrivalMarked();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
 function electronicFoley(){
  try{
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
@@ -123,5 +200,19 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)
  if(u.pathname==='/amari-inniss/'&&location.pathname.includes('/dj-pack-2027/'))track('amari_enter','full_site','website');
  if(u.hostname==='wa.me')track('share_click','whatsapp','whatsapp');
  if(u.hostname==='drive.google.com'&&u.pathname.includes('/drive/folders/'))track('track_view','pack_folder_download','google_drive');
+});
+document.addEventListener('click',e=>{
+ if(root.content==='exit'||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||REDUCE.matches||navigator.connection?.saveData)return;
+ const a=e.target.closest('a[href]');if(!a||a.matches('.skip,.skip-link')||a.hasAttribute('download')||a.hasAttribute('data-amari-no-door'))return;
+ const u=allowedDestination(a.href);if(!u)return;
+ // A direct file download is not navigation out of the artist world; keep browser download activation intact.
+ if(u.hostname==='drive.google.com'&&u.pathname==='/uc'&&u.searchParams.get('export')==='download')return;
+ // Same-document jumps are not doorways. Native app schemes, downloads, modifier clicks and named targets stay native.
+ if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search)return;
+ const target=(a.target||'_self').toLowerCase();
+ if(target==='_blank'){
+  // One same-origin, short-lived intent token; not an externally controllable redirect URL.
+  let token,key,child;try{token=crypto.randomUUID();key='amari-door:'+token;localStorage.setItem(key,JSON.stringify({href:u.href,at:Date.now()}));child=window.open('/amari-inniss/doorway/#'+token,'_blank');if(!child){localStorage.removeItem(key);return}try{child.opener=null}catch(e){}e.preventDefault();setTimeout(()=>{try{localStorage.removeItem(key)}catch(e){}},45000)}catch(err){if(key){try{localStorage.removeItem(key)}catch(e){}}return}
+ }else if(target==='_self'||target===''){e.preventDefault();if(!departing)exitTo(u)}
 });
 })();
