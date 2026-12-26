@@ -78,7 +78,7 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
     try { await page.waitForFunction(()=>!!document.querySelector('.amari-screen-reveal__motion.is-ready'),null,{timeout:5250}); } catch(err) { const diagnostic=await page.evaluate(()=>({state:window.AmariReveal?.state,hidden:document.hidden,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,root:!!document.querySelector('meta[name="amari-screen-reveal"]'),media:document.createElement('video').canPlayType('video/webm; codecs="vp9"'),resources:performance.getEntriesByType('resource').filter(e=>e.name.includes('amari-screen')).map(e=>({name:e.name,duration:e.duration,bytes:e.transferSize}))})); throw Error('Entrance did not start: '+JSON.stringify(diagnostic)+'; '+err.message); }
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
-      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking.'),soundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-linger.'),soundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
     assert(sample.hw&&sample.signal&&sample.opening&&sample.soundControl&&sample.trackSilent&&!sample.loop&&sample.realPage&&sample.readouts===3,'opening voice has its own one-shot video with controls; songs stay silent');
@@ -88,6 +88,14 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
     const collision=await page.evaluate(()=>{const a=document.querySelector('.amari-screen-reveal__slogan').getBoundingClientRect(),b=document.querySelector('.amari-screen-reveal__third').getBoundingClientRect();return a.x<b.right&&a.right>b.x&&a.y<b.bottom&&a.bottom>b.y});
     assert.equal(collision,false,'slogan and Fibonacci panel must not overlap');
     await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.waitForSelector('.amari-screen-reveal[data-stage="hold"]',{timeout:5500});
+    const held=await page.evaluate(()=>({r:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__readouts')).opacity),f:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__third')).opacity),s:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__slogan')).opacity),hole:parseFloat(document.querySelector('.amari-screen-reveal').style.getPropertyValue('--hole'))}));
+    assert(held.r>.9&&held.f>.85&&held.s>.9&&held.hole===0,'completed spiral and digital readouts remain readable before the page emerges');
+    await page.screenshot({path:'test-artifacts/amari-spiral-hold-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.waitForTimeout(650);
+    assert.equal(await page.locator('.amari-screen-reveal').getAttribute('data-stage'),'hold','golden geometry has a deliberate dwell, not an immediate collapse');
+    await page.waitForFunction(()=>{const o=document.querySelector('.amari-screen-reveal');return !!o&&o.dataset.stage==='reveal'&&parseFloat(o.style.getPropertyValue('--hole'))>20},null,{timeout:3500});
+    await page.screenshot({path:'test-artifacts/amari-site-emergence-'+viewport.width+'x'+viewport.height+'.png'});
     await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:5000});
     assert.equal(await page.locator('.tracklist').count(),4,'three DJ genres and NYE listening bonus');
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
@@ -160,8 +168,8 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   await page.waitForTimeout(700);
   await controls.locator('[data-action="pause"]').click();
   await page.screenshot({path:'test-artifacts/amari-exit-portrait.png'});
-  await page.waitForTimeout(2600);
-  assert(new URL(page.url()).pathname.endsWith('/dj-pack-2027/'),'paused exit waits past the normal transition duration');
+  await page.waitForTimeout(3900);
+  assert(new URL(page.url()).pathname.endsWith('/dj-pack-2027/'),'paused exit waits past the slower transition duration');
   assert.equal(await controls.getAttribute('data-paused'),'true');
   await controls.locator('[data-action="slow"]').click();
   assert.equal(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.playbackRate),.4);
