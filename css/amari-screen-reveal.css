@@ -67,3 +67,14 @@
 .amari-doorway__actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .amari-doorway__actions a{display:inline-block;color:#ffe3b0;border:1px solid #9d7438;padding:9px 13px;border-radius:7px;text-decoration:none}
 .amari-doorway__actions a[hidden]{display:none!important}
+
+/* Playback controls are outside the decorative aria-hidden scene: focusable, touch-friendly and nonblocking. */
+.amari-door-controls{position:fixed;z-index:10000;left:50%;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:4px;border:1px solid #ac7d3b99;border-radius:12px;background:#080a0cdd;box-shadow:0 4px 18px #0008;pointer-events:auto;max-width:calc(100vw - 16px);isolation:isolate}
+.amari-door-controls[hidden]{display:none!important}
+.amari-door-controls button{min-height:44px;min-width:56px;padding:6px 10px;border:1px solid #816238;border-radius:8px;background:#16130fee;color:#f2d49e;font:700 12px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.amari-door-controls button:hover,.amari-door-controls button[aria-pressed=true],.amari-door-controls[data-paused=true] button[data-action=pause]{background:#3d2915;border-color:#fad18b;color:#fff0d1}
+.amari-door-controls button:focus-visible{outline:3px solid #ffe7a6;outline-offset:2px}
+.amari-door-controls button[data-action=continue]{background:#e9c587;color:#19130c;border-color:#e9c587}
+@media(orientation:landscape){.amari-door-controls{left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none}}
+@media(max-width:360px){.amari-door-controls button{padding:6px 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.amari-door-controls{display:none!important}}

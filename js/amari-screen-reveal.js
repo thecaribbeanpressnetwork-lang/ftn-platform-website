@@ -61,29 +61,54 @@ function createOverlay(){
  return{o,poster,v,hardware,canvas,r,f,slogan,edge,glass};
 }
 function run({intentional=false,direction='entry',onFinish}={}){
- const exiting=direction==='exit',maxLoad=exiting?700:2450;
+ const exiting=direction==='exit',maxLoad=exiting?1100:2450;
  if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData){onFinish?.();return}
- active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog;
+ active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
+ const duration=exiting?EXIT_D:D;
+ const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
+ function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
+ const pauseButton=control('pause','Pause'),slowButton=control('slow','Slow 0.4×'),continueButton=control('continue','Continue');
+ pauseButton.setAttribute('aria-label','Pause doorway');slowButton.setAttribute('aria-pressed','false');continueButton.setAttribute('aria-label','Skip animation and continue');
+ document.body.append(controls);const previousFocus=document.activeElement;
+ function timeline(){return exiting?D*(1-elapsed/EXIT_D):elapsed}
+ function armWatchdog(){clearTimeout(watchdog);if(!paused&&!finished)watchdog=setTimeout(()=>finish('complete'),Math.max(0,(duration-elapsed)/rate)*1000+500)}
+ function togglePause(){
+  if(finished||!start)return;
+  paused=!paused;
+  pauseButton.textContent=paused?'Resume':'Pause';pauseButton.setAttribute('aria-label',paused?'Resume doorway':'Pause doorway');controls.dataset.paused=String(paused);
+  if(paused){clearTimeout(watchdog);cancelAnimationFrame(frame);q.v.pause();lastOutcome='paused'}
+  else{lastFrame=performance.now();lastOutcome=exiting?'leaving':'playing';q.v.play().catch(e=>finish('media-play-'+(e?.name||'rejected')));frame=requestAnimationFrame(draw);armWatchdog()}
+ }
+ function toggleSlow(){
+  if(finished||!start)return;
+  rate=rate===1?.4:1;q.v.playbackRate=rate;slowButton.setAttribute('aria-pressed',String(rate!==1));slowButton.textContent=rate===1?'Slow 0.4×':'Normal 1×';controls.dataset.speed=String(rate);
+  armWatchdog();
+ }
+ pauseButton.addEventListener('click',togglePause);slowButton.addEventListener('click',toggleSlow);continueButton.addEventListener('click',()=>finish('skipped'));
  function resize(){
   w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  geo=golden(w,h);chip=h>=w?[w*.50,h*.905]:[w*.905,h*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');
+  geo=golden(w,h);chip=h>=w?[w*.50,h*.905]:[w*.905,h*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');if(start&&paused)paint(timeline());
  }
- const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);onFinish?.();};
- const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipPointer=()=>finish('skipped');
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);onFinish?.();};
+ const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
  resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);
  if(intentional)track('landing_view','replay','website');
  q.o.dataset.direction=direction;
- const loadStart=performance.now();let start=0,started=false;
+ const loadStart=performance.now();
  const startMotion=()=>{if(finished||started||performance.now()-loadStart>maxLoad||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth)return;
   started=true;
-  q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';frame=requestAnimationFrame(draw);watchdog=setTimeout(()=>finish('complete'),(exiting?EXIT_D:D)*1000+200)}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
+  q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
  q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});
  q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});
  startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-video='+q.v.readyState+'-hardware='+q.hardware.naturalWidth)},maxLoad+150);
  function draw(now){
-  const elapsed=(now-start)/1000;if(elapsed>=(exiting?EXIT_D:D)||document.hidden){finish();return}let t=exiting?D*(1-elapsed/EXIT_D):elapsed;
+  if(finished||paused)return;if(document.hidden){finish();return}
+  elapsed+=Math.max(0,(now-lastFrame)/1000)*rate;lastFrame=now;if(elapsed>=duration){finish();return}
+  paint(timeline());frame=requestAnimationFrame(draw);
+ }
+ function paint(t){
   let intro=ease(t/.52),gridIn=ease((t-.13)/.52),read=ease((t-.22)/.52)*(1-ease((t-2.77)/.50));
   q.r.style.opacity=read;q.f.style.opacity=read*.92;q.slogan.style.opacity=ease((t-.48)/.35)*(1-ease((t-2.71)/.54));
   let contraction=ease((t-2.15)/.85),sc=1-.94*contraction,target=[geo.pole[0]*(1-contraction)+chip[0]*contraction,geo.pole[1]*(1-contraction)+chip[1]*contraction],T=p=>[target[0]+(p[0]-geo.pole[0])*sc,target[1]+(p[1]-geo.pole[1])*sc];
@@ -100,7 +125,6 @@ function run({intentional=false,direction='entry',onFinish}={}){
   const emerge=ease((t-2.87)/.87),radius=emerge*Math.hypot(Math.max(chip[0],w-chip[0]),Math.max(chip[1],h-chip[1]))*1.08;
   q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.20+.58*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.95*ease(t/.28));q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
   q.edge.style.opacity=gridIn*(1-ease((t-3.65)/.24))*.75;
-  frame=requestAnimationFrame(draw);
  }
 
 }
