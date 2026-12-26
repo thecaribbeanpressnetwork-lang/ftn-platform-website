@@ -243,21 +243,6 @@ export const tracks = [
     "seasonal": true
   },
   {
-    "id": "1157-fresh-lyrics",
-    "title": "11:57 (Fresh Lyrics)",
-    "genre": "Trinidadian R&B / Caribbean Soul",
-    "duration": 154.03,
-    "cue": "Alternate countdown",
-    "art": "/assets/amari-inniss/studio-covers/1157-fresh-lyrics.webp",
-    "audio": "/assets/amari-inniss/studio/1157-fresh-lyrics-full.mp3",
-    "note": "Alternate version",
-    "group": "NYE",
-    "isrc": null,
-    "downloadId": null,
-    "spotify": null,
-    "seasonal": true
-  },
-  {
     "id": "midnight-auld-lang-syne",
     "title": "00:00 (Auld Lang Syne)",
     "genre": "Groovy Soca",
@@ -266,21 +251,6 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/midnight-auld-lang-syne.webp",
     "audio": "/assets/amari-inniss/studio/midnight-auld-lang-syne-full.mp3",
     "note": "At midnight",
-    "group": "NYE",
-    "isrc": null,
-    "downloadId": null,
-    "spotify": null,
-    "seasonal": true
-  },
-  {
-    "id": "new-year-song",
-    "title": "New Year Song",
-    "genre": "Soca / Folk / Party",
-    "duration": 180.12,
-    "cue": "Just after midnight",
-    "art": "/assets/amari-inniss/studio-covers/new-year-song.webp",
-    "audio": "/assets/amari-inniss/studio/new-year-song-full.mp3",
-    "note": "First dance of 2027",
     "group": "NYE",
     "isrc": null,
     "downloadId": null,

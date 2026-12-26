@@ -89,8 +89,10 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
     await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:5000});
     assert.equal(await page.locator('.tracklist').count(),4,'three DJ genres and NYE listening bonus');
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
-    assert.equal(await page.locator('#nye article.nye-track').count(),4,'four New Year records');
+    assert.equal(await page.locator('#nye article.nye-track').count(),2,'two New Year records');
     assert.equal(await page.locator('#nye article[data-track="1157-ballad"]').count(),1,'original archived ballad present');
+    assert.equal(await page.locator('#nye article[data-track="midnight-auld-lang-syne"]').count(),1,'midnight Auld Lang Syne present');
+    assert.equal(await page.locator('#nye [data-play="1157-fresh-lyrics"],#nye [data-play="new-year-song"]').count(),0,'exclude alternate and after-midnight tracks');
     assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
     assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
