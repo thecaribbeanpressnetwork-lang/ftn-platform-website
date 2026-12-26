@@ -98,3 +98,11 @@
 /* Voice controls exist on the opening only, not departure. Keep every control touch-sized. */
 .amari-door-controls:has([data-action=sound]){gap:4px;flex-wrap:nowrap}.amari-door-controls button[data-action=sound]{min-width:66px}.amari-door-controls button[data-action=sound][aria-pressed=true]{background:#3d2915;border-color:#fad18b}
 @media(max-width:380px){.amari-door-controls:has([data-action=sound]) button{min-width:44px;padding:6px 7px;font-size:11px}.amari-door-controls:has([data-action=sound]){gap:3px;padding:3px}}
+
+/* Readouts must remain entirely visible above the real controls on short mobile viewports. */
+.amari-screen-reveal__third{bottom:var(--readout-bottom,18%)}
+.amari-screen-reveal__slogan{bottom:var(--slogan-bottom,30%)}
+.amari-screen-reveal__fib-label{display:block;margin:5px 0 3px;color:#e1a4a1;font:600 9px/1.1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.11em}
+.amari-screen-reveal__fib{font-size:clamp(10px,3.1vw,12px);letter-spacing:.075em}
+@media(orientation:landscape){.amari-screen-reveal__third{bottom:var(--readout-bottom,7%)}.amari-screen-reveal__slogan{bottom:var(--slogan-bottom,max(24%,72px))}}
+@media(max-width:360px){.amari-screen-reveal__display label,.amari-screen-reveal__fib-label{font-size:8px}.amari-screen-reveal__fib{letter-spacing:.04em}}

@@ -1,7 +1,7 @@
 /* Original BOSS screen transition. Canvas geometry only; actual page remains interactive. */
 (function(){
 'use strict';
-const PHI=(1+Math.sqrt(5))/2,D=3.9,EXIT_D=2.25;
+const PHI=(1+Math.sqrt(5))/2,D=6.4,VISUAL_D=3.9,EXIT_D=3.4,SPIRAL_READY=3.7,SPIRAL_HOLD_END=4.85;
 const REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.querySelector('meta[name="amari-screen-reveal"]');
 if(!root||/[?&]amari-gate-preview\b/.test(location.search))return;
@@ -39,6 +39,16 @@ function golden(w,h){
  if(!portrait){const rot=p=>[dh-p[1],p[0]];return{rects:rects.map(r=>[dh-r[3],r[0],dh-r[1],r[2]]),pts:pts.map(rot),pole:rot(pole)}}
  return{rects,pts,pole};
 }
+// Reflect the golden construction so the small coil sits high; uniformly scale/translate
+// it around the measured brow landmark. No change to the ratios or quarter-circle geometry.
+function browSpiral(original,w,h,anchor){
+ const reflectedPole=[original.pole[0],h-original.pole[1]],r=original.rects[0],outer=[r[0],h-r[3],r[2],h-r[1]],margin=Math.max(8,Math.min(w,h)*.025);
+ const spans=[reflectedPole[0]-outer[0],reflectedPole[1]-outer[1],outer[2]-reflectedPole[0],outer[3]-reflectedPole[1]];
+ const available=[anchor[0]-margin,anchor[1]-margin,w-margin-anchor[0],h-margin-anchor[1]];
+ const scale=Math.max(.20,Math.min(1,...spans.map((s,i)=>s>0?available[i]/s:1)));
+ const map=p=>[anchor[0]+(p[0]-reflectedPole[0])*scale,anchor[1]+(h-p[1]-reflectedPole[1])*scale];
+ return {rects:original.rects.map(r=>{const a=map(r.slice(0,2)),b=map(r.slice(2));return[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])] }),pts:original.pts.map(map),pole:anchor};
+}
 function track(name,action,destination){
  try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}
 }
@@ -48,7 +58,7 @@ function createOverlay(speaking){
  const glass=document.createElement('div');glass.className='amari-screen-reveal__glass';
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=document.createElement('video');v.className='amari-screen-reveal__motion';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
- const format=v.canPlayType(speaking?'video/webm; codecs="vp9, opus"':'video/webm; codecs="vp9"')?'webm':'mp4';v.src=mediaRoot+(speaking?'amari-screen-speaking.':'amari-screen-motion.')+format;
+ const format=v.canPlayType(speaking?'video/webm; codecs="vp9, opus"':'video/webm; codecs="vp9"')?'webm':'mp4';v.src=mediaRoot+(speaking?'amari-screen-speaking-linger.':'amari-screen-motion.')+format;
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
@@ -57,8 +67,8 @@ function createOverlay(speaking){
  const optics=document.createElement('div');optics.className='amari-screen-reveal__optics';
  glass.append(poster,v,shade,staticSignal,signalWrap,hardware,optics);
  const canvas=document.createElement('canvas');canvas.className='amari-screen-reveal__math';
- const r=document.createElement('div');r.className='amari-screen-reveal__readouts';r.append(segmentDisplay('Golden ratio', '1.618034'),segmentDisplay('Chosen A4 reference · Hz','432.0000'));
- const f=document.createElement('div');f.className='amari-screen-reveal__third amari-screen-reveal__display';f.innerHTML='<label>Golden ratio inverse · 0.618034</label><div class="amari-screen-reveal__fib">FIB 08 13 21 34 55</div>';
+ const r=document.createElement('div');r.className='amari-screen-reveal__readouts';r.append(segmentDisplay('Golden ratio φ', '1.618034'),segmentDisplay('A4 tuning reference · Hz','432.0000'));
+ const f=document.createElement('div');f.className='amari-screen-reveal__third amari-screen-reveal__display';f.innerHTML='<label>Golden ratio inverse · 0.618034</label><div class="amari-screen-reveal__fib-label">Fibonacci sequence</div><div class="amari-screen-reveal__fib">03 05 08 13 21 34 55</div>';
  const slogan=document.createElement('div');slogan.className='amari-screen-reveal__slogan';slogan.textContent='ELEVATE YOUR MIND';
  const edge=document.createElement('div');edge.className='amari-screen-reveal__edge';
  o.append(glass,canvas,r,f,slogan,edge);document.body.append(o);
@@ -67,16 +77,17 @@ function createOverlay(speaking){
 function run({intentional=false,direction='entry',onFinish}={}){
  const exiting=direction==='exit',speaking=!exiting,maxLoad=exiting?1100:2450;
  if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){onFinish?.();return}
- active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
+ active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
  const duration=exiting?EXIT_D:D;
  const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
  function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
  const pauseButton=control('pause','Pause'),slowButton=control('slow','Slow 0.4×'),soundButton=speaking?control('sound','Sound on'):null,continueButton=control('continue','Continue');
- function syncVoiceButton(){if(!soundButton)return;soundButton.textContent=q.v.muted?'Sound on':'Mute';soundButton.setAttribute('aria-label',q.v.muted?'Hear Amari’s opening voice':'Mute Amari’s opening voice');soundButton.setAttribute('aria-pressed',String(!q.v.muted));}
+ function syncVoiceButton(){if(!soundButton)return;soundButton.textContent=q.v.muted?'Sound on':'Mute';soundButton.setAttribute('aria-label',q.v.muted?'Hear Amari’s opening voice':'Mute Amari’s opening voice');soundButton.setAttribute('aria-pressed',String(!q.v.muted));if(!controls.hidden)positionReadouts();}
  syncVoiceButton();
  pauseButton.setAttribute('aria-label','Pause doorway');slowButton.setAttribute('aria-pressed','false');continueButton.setAttribute('aria-label','Skip animation and continue');
  document.body.append(controls);const previousFocus=document.activeElement;
- function timeline(){return exiting?D*(1-elapsed/EXIT_D):elapsed}
+ // Voice stays at its natural tempo; golden geometry takes longer and holds as a readable diagram.
+ function timeline(){if(exiting)return VISUAL_D*(1-elapsed/EXIT_D);if(elapsed<SPIRAL_READY)return 2.12*elapsed/SPIRAL_READY;if(elapsed<SPIRAL_HOLD_END)return 2.12;return 2.12+(VISUAL_D-2.12)*(elapsed-SPIRAL_HOLD_END)/(D-SPIRAL_HOLD_END)}
  function armWatchdog(){clearTimeout(watchdog);if(!paused&&!finished)watchdog=setTimeout(()=>finish('complete'),Math.max(0,(duration-elapsed)/rate)*1000+500)}
  function togglePause(){
   if(finished||!start)return;
@@ -101,14 +112,30 @@ function run({intentional=false,direction='entry',onFinish}={}){
  }
  soundButton?.addEventListener('click',toggleVoice);
  pauseButton.addEventListener('click',togglePause);slowButton.addEventListener('click',toggleSlow);continueButton.addEventListener('click',()=>finish('skipped'));
+ // Keep the entire data panel above the real control bar, including mobile browser toolbars.
+ function positionReadouts(){
+  if(controls.hidden)return;
+  const o=q.o.getBoundingClientRect(),c=controls.getBoundingClientRect(),f=q.f.getBoundingClientRect(),portrait=h>=w;
+  const overlapsX=f.right>c.left+1&&f.left<c.right-1;
+  const bottom=Math.ceil(Math.max(o.height*(portrait?.12:.07),overlapsX?o.bottom-c.top+12:0));
+  q.o.style.setProperty('--readout-bottom',bottom+'px');
+  const sloganBottom=Math.ceil(Math.max(portrait?o.height*.25:Math.max(o.height*.24,72),bottom+q.f.getBoundingClientRect().height+12));
+  q.o.style.setProperty('--slogan-bottom',sloganBottom+'px');
+ }
  function resize(){
   w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  geo=golden(w,h);const portrait=h>=w,dw=portrait?w:h,dh=portrait?h:w,boardHeight=Math.max(dh,dw*1672/941),processorY=Math.max(0,dh-.095*boardHeight);chip=portrait?[dw*.50,processorY]:[processorY,dw*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');if(start&&paused)paint(timeline());
+  const portrait=h>=w,dw=portrait?w:h,dh=portrait?h:w,boardHeight=Math.max(dh,dw*1672/941),processorY=Math.max(0,dh-.095*boardHeight);chip=portrait?[dw*.50,processorY]:[processorY,dw*.50];
+  // The original 720×1280 held-gaze frame has its between-brows landmark at (387,337).
+  // Use the same object-fit cover crop and actual rendered video box, in either orientation.
+  const box=q.v.getBoundingClientRect(),outer=q.o.getBoundingClientRect(),sc=Math.max(box.width/720,box.height/1280),ox=(box.width-720*sc)*.5,oy=(box.height-1280*sc)*(portrait?.5:.26);
+  facePole=[box.left-outer.left+ox+387*sc,box.top-outer.top+oy+337*sc];
+  geo=browSpiral(golden(w,h),w,h,facePole);
+  q.o.style.setProperty('--rx',facePole[0]+'px');q.o.style.setProperty('--ry',facePole[1]+'px');if(start&&paused)paint(timeline());positionReadouts();
  }
- const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',positionReadouts);window.visualViewport?.removeEventListener('scroll',positionReadouts);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
  const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
- resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
+ resize();window.addEventListener('resize',resize,{passive:true});window.visualViewport?.addEventListener('resize',positionReadouts,{passive:true});window.visualViewport?.addEventListener('scroll',positionReadouts,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
  if(intentional)track('landing_view','replay','website');
  q.o.dataset.direction=direction;q.o.dataset.speaking=String(speaking);
  const loadStart=performance.now();
@@ -116,7 +143,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
   started=true;
   if(speaking)q.v.muted=false;
   const playback=q.v.play().catch(e=>{if(!speaking||finished)throw e;q.v.muted=true;return q.v.play()});
-  playback.then(()=>{if(finished)return;syncVoiceButton();q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
+  playback.then(()=>{if(finished)return;syncVoiceButton();q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';positionReadouts();frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
  q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
  q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});q.signal.addEventListener('error',()=>finish('signal-layer-error'),{once:true});
@@ -127,9 +154,11 @@ function run({intentional=false,direction='entry',onFinish}={}){
   paint(timeline());frame=requestAnimationFrame(draw);
  }
  function paint(t){
+  const holding=!exiting&&elapsed>=SPIRAL_READY&&elapsed<SPIRAL_HOLD_END;
+  q.o.dataset.stage=exiting?'departure':holding?'hold':elapsed>=SPIRAL_HOLD_END?'reveal':'rising';
   let intro=ease(t/.52),gridIn=ease((t-.13)/.52),read=ease((t-.22)/.52)*(1-ease((t-2.77)/.50));
   q.r.style.opacity=read;q.f.style.opacity=read*.92;q.slogan.style.opacity=ease((t-.48)/.35)*(1-ease((t-2.71)/.54));
-  let contraction=ease((t-2.15)/.85),sc=1-.94*contraction,target=[geo.pole[0]*(1-contraction)+chip[0]*contraction,geo.pole[1]*(1-contraction)+chip[1]*contraction],T=p=>[target[0]+(p[0]-geo.pole[0])*sc,target[1]+(p[1]-geo.pole[1])*sc];
+  let contraction=ease((t-2.15)/.85),sc=1-.94*contraction,target=geo.pole,T=p=>[target[0]+(p[0]-geo.pole[0])*sc,target[1]+(p[1]-geo.pole[1])*sc];
   ctx.clearRect(0,0,w,h);
   let ga=gridIn*(1-ease((t-2.55)/1.06));
   ctx.lineWidth=1;ctx.strokeStyle='rgba(235,162,60,'+(.52*ga)+')';
@@ -144,18 +173,32 @@ function run({intentional=false,direction='entry',onFinish}={}){
   path(0,pointCount,Math.max(.7,1.0*sc),'rgba(192,122,30,'+(.21*ga)+')',0);
   path(lead,pointCount,Math.max(1,2.2*sc),'rgba(232,111,14,'+(.55*glow)+')',10);
   path(lead,trailEnd,Math.max(1,3.4*sc),'rgba(255,210,110,'+glow+')',14);
+  if(holding){const gentle=.49+.055*Math.sin(elapsed*2.3);path(0,pointCount,2.15,'rgba(255,201,100,'+gentle+')',12);}
   // Localized fine fire filaments trace the rising conductor without a strobe.
-  for(let k=0;k<3;k++){const begin=lead,end=Math.min(trailEnd,lead+70+k*25);ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*3)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.14+t*5+k*2)*amp,py=p[1]+Math.cos(j0*.14+t*5+k*2)*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle='rgba(255,139,31,'+(.4*glow)+')';ctx.lineWidth=Math.max(.6,1.3*sc);ctx.stroke()}
-  const spark=t<.25?feedPoint(feed):T(geo.pts[lead]);
+  for(let k=0;k<3;k++){const begin=lead,end=Math.min(trailEnd,lead+70+k*25);ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*3)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.14+elapsed*3+k*2)*amp,py=p[1]+Math.cos(j0*.14+elapsed*3+k*2)*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle='rgba(255,139,31,'+(.4*glow)+')';ctx.lineWidth=Math.max(.6,1.3*sc);ctx.stroke()}
+  const spark=holding||contraction>.2?geo.pole:t<.25?feedPoint(feed):T(geo.pts[lead]);
   q.o.style.setProperty('--signal-x',(100*spark[0]/w).toFixed(2)+'%');q.o.style.setProperty('--signal-y',(100*spark[1]/h).toFixed(2)+'%');
   q.o.style.setProperty('--signal-opacity',.29*intro*(1-ease((t-2.88)/.48)));
   q.o.style.setProperty('--static-signal',.035*intro*(1-ease((t-2.85)/.48)));
   // REAL page underneath grows as a hole in the translucent visual layer.
-  const emerge=ease((t-2.87)/.87),radius=emerge*Math.hypot(Math.max(chip[0],w-chip[0]),Math.max(chip[1],h-chip[1]))*1.08;
+  const emerge=ease((t-2.87)/.87),radius=emerge*Math.hypot(Math.max(facePole[0],w-facePole[0]),Math.max(facePole[1],h-facePole[1]))*1.08;
   q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.20+.72*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.95*ease(t/.28));
   // Depth comes from different optical planes, fixed to the animation timeline (including pause/slow).
   q.o.style.setProperty('--optics',.24*ease(t/.45)*(1-ease((t-3.02)/.50)));
   q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
+  // Symbolic A4=432 Hz octave mapping: 432*2^40 Hz corresponds to ~631 nm.
+  // Screen RGB is an artistic approximation; a small, gently fading copper point, never a strobe.
+  const warm=ease((t-1.53)/.59),coreAlpha=ease((t-.3)/.45)*(1-ease((t-3.56)/.34));
+  if(coreAlpha>0){
+   const cx=facePole[0],cy=facePole[1],radius=2.6+1.4*contraction,halo=10+4*contraction;
+   const g=Math.round(219-89*warm),b=Math.round(142-51*warm);
+   const soft=ctx.createRadialGradient(cx,cy,radius*.4,cx,cy,halo);
+   soft.addColorStop(0,'rgba(255,183,93,'+(.28*coreAlpha)+')');
+   soft.addColorStop(1,'rgba(255,161,91,0)');
+   ctx.fillStyle=soft;ctx.beginPath();ctx.arc(cx,cy,halo,0,2*Math.PI);ctx.fill();
+   ctx.beginPath();ctx.arc(cx,cy,radius,0,2*Math.PI);
+   ctx.fillStyle='rgba(255,'+g+','+b+','+(.88*coreAlpha)+')';ctx.fill();
+  }
   q.edge.style.opacity=gridIn*(1-ease((t-3.65)/.24))*.75;
  }
 
