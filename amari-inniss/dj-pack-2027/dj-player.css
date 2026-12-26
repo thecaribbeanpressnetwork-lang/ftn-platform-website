@@ -136,3 +136,15 @@ footer{border-top-color:#f1c59b25}
 .partner-note p{margin:4px 0 0;color:#d9cbd7;font-size:.82rem}
 .partner-note .button{color:#fbd9b6}
 @media(max-width:640px){.partner-note{align-items:flex-start;flex-direction:column;padding:11px;gap:8px}}
+
+/* Tactile deck controls: actual playback state, never simulated activity. */
+@media(min-width:1000px){.hero .actions .button{font-size:.83rem;padding:9px 11px}.hero h1{font-size:clamp(1.9rem,3.75vw,3.05rem)}}
+@media(min-width:641px){.now-head::before{background-image:linear-gradient(90deg,#160f1a 0%,#160f1a calc(100% - min(56%,480px)),rgba(22,15,26,.86) calc(100% - min(48%,410px)),rgba(22,15,26,.12) 82%,rgba(22,15,26,.12) 100%),url('/assets/amari-inniss/enter/enter-amari-eyes.webp')}}
+.controls button{position:relative;box-shadow:inset 0 1px 0 #ffffff26,inset 0 -3px 7px #0007,0 3px 5px #0004}
+.controls .play-toggle{border-color:#fd9a8977;box-shadow:inset 0 1px 0 #fff4,inset 0 -3px 6px #700b2266,0 0 12px #d23a402a}
+.controls #seek{appearance:none;-webkit-appearance:none;min-height:44px;background:transparent;margin:0 2px;cursor:pointer;--seek-progress:0%;touch-action:pan-y}
+.controls #seek::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#f16a63 var(--seek-progress),#5e4758 var(--seek-progress));border:1px solid #c79a9150;box-shadow:inset 0 1px 3px #0007}
+.controls #seek::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#f16a63 var(--seek-progress),#5e4758 var(--seek-progress));border:1px solid #c79a9150;box-shadow:inset 0 1px 3px #0007}
+.controls #seek::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-7px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 36% 24%,#ffb09a,#e34547 50%,#841d36 100%);border:1px solid #ffd0b97a;box-shadow:0 2px 6px #000a,0 0 8px #e8484b55}
+.controls #seek::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 36% 24%,#ffb09a,#e34547 50%,#841d36 100%);border:1px solid #ffd0b97a;box-shadow:0 2px 6px #000a,0 0 8px #e8484b55}
+@media(max-width:640px){.controls button{min-width:44px;min-height:44px}.controls .play-toggle{min-width:66px}.controls #seek{margin:0}}
