@@ -87,13 +87,25 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
     assert.equal(collision,false,'slogan and Fibonacci panel must not overlap');
     await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
     await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:5000});
-    assert(await page.locator('.tracklist').count()===3,'all three genre tracklists remain available after reveal');
+    assert.equal(await page.locator('.tracklist').count(),4,'three DJ genres and NYE listening bonus');
+    assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
+    assert.equal(await page.locator('#nye article.nye-track').count(),4,'four New Year records');
+    assert.equal(await page.locator('#nye article[data-track="1157-ballad"]').count(),1,'original archived ballad present');
+    assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
+    assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
     assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
     const values=await page.locator('.momentum-grid strong').allTextContents();
     await page.waitForTimeout(500);
     assert.deepEqual(await page.locator('.momentum-grid strong').allTextContents(),values,'decorative motion cannot change statistics');
+    // Playwright uses a generated one-second fixture in place of the real track, never a real music stream.
+    await page.route('**/assets/amari-inniss/studio/1157-ballad-full.mp3',route=>route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(1)}));
+    await page.locator('#nye article[data-track="1157-ballad"] button').click();
+    assert.equal(await page.locator('#nowTitle').innerText(),'11:57 (Original Ballad)','NYE original loads into signature player');
+    assert.equal(await page.locator('#nowDownload').isHidden(),true,'unverified download link hidden');
+    assert.equal(await page.locator('#nowSpotify').isHidden(),true,'unverified store link hidden');
+    await page.locator('#djAudio').evaluate(a=>a.pause());
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload({waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('.amari-screen-reveal').count(),0,'reduced motion skips transition');
