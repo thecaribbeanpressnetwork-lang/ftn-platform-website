@@ -66,7 +66,7 @@ function wavBuffer(seconds=1,sampleRate=8000){
 }
 
 // Amari: the true web page is under the reveal; test only local visual assets, not streams or analytics.
-for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
+for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844,height:390}]) {
   await scenario('amari-entrance-'+viewport.width+'x'+viewport.height, async page=>{
     await page.route('**/*', route=>{
       const request=route.request();
@@ -87,12 +87,15 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
     assert(depth.faceOpacity>.85&&depth.signalOpacity>.15&&depth.photoFit==='cover'&&depth.hardwareFit==='cover'&&depth.signalFit==='cover'&&depth.optics&&depth.localMask.includes('radial-gradient')&&depth.headX,'natural-proportion clear face and hardware with localized moving circuitry, not stretched or ghosted');
     const collision=await page.evaluate(()=>{const a=document.querySelector('.amari-screen-reveal__slogan').getBoundingClientRect(),b=document.querySelector('.amari-screen-reveal__third').getBoundingClientRect();return a.x<b.right&&a.right>b.x&&a.y<b.bottom&&a.bottom>b.y});
     assert.equal(collision,false,'slogan and Fibonacci panel must not overlap');
+    const readout=await page.evaluate(()=>{const f=document.querySelector('.amari-screen-reveal__third'),a=f.getBoundingClientRect(),b=document.querySelector('.amari-door-controls').getBoundingClientRect(),overlap=a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;return {overlap,label:f.querySelector('.amari-screen-reveal__fib-label')?.textContent,terms:f.querySelector('.amari-screen-reveal__fib')?.textContent}});
+    assert.equal(readout.overlap,false,'Fibonacci and inverse golden ratio never hidden by mobile controls');
+    assert.equal(readout.label,'Fibonacci sequence');assert.equal(readout.terms,'03 05 08 13 21 34 55');
     await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
     await page.waitForSelector('.amari-screen-reveal[data-stage="hold"]',{timeout:5500});
     const held=await page.evaluate(()=>({r:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__readouts')).opacity),f:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__third')).opacity),s:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__slogan')).opacity),hole:parseFloat(document.querySelector('.amari-screen-reveal').style.getPropertyValue('--hole'))}));
     assert(held.r>.9&&held.f>.85&&held.s>.9&&held.hole===0,'completed spiral and digital readouts remain readable before the page emerges');
     await page.screenshot({path:'test-artifacts/amari-spiral-hold-'+viewport.width+'x'+viewport.height+'.png'});
-    await page.waitForTimeout(650);
+    await page.waitForTimeout(500);
     assert.equal(await page.locator('.amari-screen-reveal').getAttribute('data-stage'),'hold','golden geometry has a deliberate dwell, not an immediate collapse');
     await page.waitForFunction(()=>{const o=document.querySelector('.amari-screen-reveal');return !!o&&o.dataset.stage==='reveal'&&parseFloat(o.style.getPropertyValue('--hole'))>20},null,{timeout:3500});
     await page.screenshot({path:'test-artifacts/amari-site-emergence-'+viewport.width+'x'+viewport.height+'.png'});
