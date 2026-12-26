@@ -9,6 +9,7 @@
   var audio = document.getElementById('upAudio');
   var bar = document.getElementById('uPlayer');
   if (!audio || !bar) return;
+  var signature = null;
   var $ = function (id) { return document.getElementById(id); };
   var rep = $('upRepeat'), shr = $('upShare'), art = $('upArt'), title = $('upTitle'), sub = $('upSub'), playBtn = $('upPlay'), prev = $('upPrev'), next = $('upNext'), seek = $('upSeek'), time = $('upTime'), status = $('upStatus');
   var queue = [], idx = -1, seeking = false, repeat = 1; // repeat: 0 off, 1 all, 2 one
@@ -74,13 +75,14 @@
     show(c);
     if (resume > 0) audio.currentTime = resume;
     if (start) {
+      signature?.arm();
       document.querySelector('#spDock:not([hidden]) .sp-dock__x')?.click();
       var p = audio.play();
       if (p && p.catch) p.catch(function () { say(T('Playback was blocked. Press Play.', '再生がブロックされました。再生ボタンを押してください。')); });
       track('track_view', { track: c.id });
     }
   }
-  function toggle() { if (!audio.src) return; if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () { say(T('Playback was blocked. Press Play.', '再生がブロックされました。再生ボタンを押してください。')); }); } else audio.pause(); }
+  function toggle() { if (!audio.src) return; if (audio.paused) { signature?.arm(); var p = audio.play(); if (p && p.catch) p.catch(function () { say(T('Playback was blocked. Press Play.', '再生がブロックされました。再生ボタンを押してください。')); }); } else audio.pause(); }
 
   document.addEventListener('click', function (e) {
     var al = e.target.closest && e.target.closest('.u-play-album');
@@ -206,9 +208,10 @@
 <nav><button aria-label="${T('Random track','ランダム')}">⤨</button><button aria-label="${T('Previous','前へ')}">❮</button><button class="start"></button><button aria-label="${T('Next','次へ')}">❯</button><button>↻</button></nav>
 <nav><button class="home"></button><button>${T('Lyrics','歌詞')}</button></nav>
 <nav><button>${T('Share song','曲を共有')}</button><button>${T('Share ribbon','リボンを共有')}</button></nav>
-<small class="note" role="status"></small></section>
+<div id="amariSignature" class="signature-host"></div><small class="note" role="status"></small></section>
 <aside class="lyrics" hidden aria-label="${T('Lyrics','歌詞')}"><nav><strong></strong><button>${T('Close','閉じる')}</button></nav><div tabindex="0"></div></aside>`;
     document.body.append(d);
+    import('/js/boss-signature-visualizer.js').then(mod=>{signature=mod.mountSignature(audio,d.querySelector('#amariSignature'),()=>audio.dataset.id||'');}).catch(()=>{});
     const [close,zoom,back,ahead,dice,left,start,right,loop,home,words,share,shareRibbon,shut]=d.querySelectorAll('button');
     const sheet=d.querySelector('.lyrics'),note=d.querySelector('.note');
     let shown;
