@@ -103,6 +103,17 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>{const o=document.querySelector('.amari-screen-reveal');return !!o&&o.dataset.stage==='reveal'&&parseFloat(o.style.getPropertyValue('--hole'))>20},null,{timeout:3500});
     await page.screenshot({path:'test-artifacts/amari-site-emergence-'+viewport.width+'x'+viewport.height+'.png'});
     await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:5000});
+    assert.equal(await page.locator('.hero .artist-name').innerText(),'AMARI INNISS','artist name visible independently of image');
+    await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('gradient'),null,{timeout:5000});
+    const layout=await page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect(),p=document.querySelector('.now'),t=document.querySelector('.track-actions .button'),h=document.querySelector('.hero img');return {left:m.left,right:m.right,viewport:innerWidth,glass:getComputedStyle(p).backdropFilter,button:t.getBoundingClientRect().height,heroRatio:h.getBoundingClientRect().width/h.getBoundingClientRect().height}});
+    assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
+    await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('.browse-link').click();
+    await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect();return p.top>=-1&&p.top<36},null,{timeout:5000});
+    await page.screenshot({path:'test-artifacts/amari-pack-player-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('.genre-nav a[href="#soca"]').click();
+    await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#soca').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
+    await page.screenshot({path:'test-artifacts/amari-pack-soca-'+viewport.width+'x'+viewport.height+'.png'});
     assert.equal(await page.locator('.tracklist').count(),4,'three DJ genres and NYE listening bonus');
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
     assert.equal(await page.locator('#nye article.nye-track').count(),2,'two New Year records');
@@ -130,6 +141,23 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('.momentum-pulse-js').count(),0,'decorative pulsing disabled in reduced motion');
   },viewport);
 }
+
+// Desktop layout keeps momentum compact and player prominent without autoplay.
+await scenario('amari-dj-pack-glass-desktop',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\\.mp3(?:\\?|$)|\\.wav(?:\\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&!!document.querySelector('#signature .bsp-canvas'),null,{timeout:5000});
+  const g=await page.evaluate(()=>{const m=document.querySelector('.momentum-grid').getBoundingClientRect(),c=document.querySelector('.momentum-chart').getBoundingClientRect(),p=document.querySelector('#now').getBoundingClientRect();return {left:m.right,right:c.left,gTop:m.top,cTop:c.top,pTop:p.top,paused:document.querySelector('#djAudio').paused}});
+  assert(g.left<g.right&&Math.abs(g.gTop-g.cTop)<70&&g.pTop<980&&g.paused,'compact desktop momentum dashboard with no music autoplay');
+  await page.screenshot({path:'test-artifacts/amari-pack-glass-1280x900.png'});
+  await page.locator('.browse-link').click();
+  await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:3000});
+  await page.screenshot({path:'test-artifacts/amari-pack-player-1280x900.png'});
+  await page.locator('.genre-nav a[href="#soca"]').click();
+  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55},null,{timeout:3000});
+  await page.screenshot({path:'test-artifacts/amari-pack-soca-1280x900.png'});
+},{width:1280,height:900});
 
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.
 await scenario('amari-world-entry-and-exit-links', async page=>{

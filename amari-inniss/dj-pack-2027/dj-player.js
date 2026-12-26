@@ -29,3 +29,8 @@ document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('cli
 $('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download','google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));
 try{if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}}catch(e){}
 audio.controls=false;audio.hidden=true;$('controls').hidden=false;show(current);status.textContent='Choose any track to play. No autoplay.';
+
+// Keep genre headings directly below the actual sticky signature player, not a fixed double offset.
+const nowPanel=$('now');
+function alignGenreAnchors(){const h=getComputedStyle(nowPanel).position==='sticky'?Math.ceil(nowPanel.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--player-clearance',h+'px')}
+alignGenreAnchors();if(window.ResizeObserver)new ResizeObserver(alignGenreAnchors).observe(nowPanel);window.addEventListener('resize',alignGenreAnchors,{passive:true});
