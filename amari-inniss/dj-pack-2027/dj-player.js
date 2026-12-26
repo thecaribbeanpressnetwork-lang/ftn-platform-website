@@ -1,5 +1,5 @@
 import {tracks} from './tracks.js';
-import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261226.2';
+import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261226.3';
 const audio=document.getElementById('djAudio'),$=id=>document.getElementById(id);
 const toggle=$('toggle'),seek=$('seek'),clock=$('clock'),status=$('status'),previous=$('previous'),next=$('next'),nowArt=$('nowArt');
 let current=tracks[0],seeking=false;
