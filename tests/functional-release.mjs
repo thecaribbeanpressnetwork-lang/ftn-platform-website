@@ -65,6 +65,56 @@ function wavBuffer(seconds=1,sampleRate=8000){
   const s=x=>{b.write(x,o,'ascii');o+=x.length};s('RIFF');b.writeUInt32LE(36+dataSize,o);o+=4;s('WAVE');s('fmt ');b.writeUInt32LE(16,o);o+=4;b.writeUInt16LE(1,o);o+=2;b.writeUInt16LE(1,o);o+=2;b.writeUInt32LE(sampleRate,o);o+=4;b.writeUInt32LE(sampleRate*2,o);o+=4;b.writeUInt16LE(2,o);o+=2;b.writeUInt16LE(16,o);o+=2;s('data');b.writeUInt32LE(dataSize,o);o+=4;for(let i=0;i<samples;i++){b.writeInt16LE(Math.round(Math.sin(2*Math.PI*440*i/sampleRate)*9000),o);o+=2;}return b;
 }
 
+// Amari: the true web page is under the reveal; test only local visual assets, not streams or analytics.
+for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
+  await scenario('amari-entrance-'+viewport.width+'x'+viewport.height, async page=>{
+    await page.route('**/*', route=>{
+      const request=route.request();
+      if(!request.url().startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(request.url()))return route.abort('blockedbyclient');
+      return route.continue();
+    });
+    const response=await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
+    assert(response?.ok(),'DJ pack must remain reachable');
+    try { await page.waitForFunction(()=>!!document.querySelector('.amari-screen-reveal__motion.is-ready'),null,{timeout:5250}); } catch(err) { const diagnostic=await page.evaluate(()=>({state:window.AmariReveal?.state,hidden:document.hidden,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,root:!!document.querySelector('meta[name="amari-screen-reveal"]'),media:document.createElement('video').canPlayType('video/webm; codecs="vp9"'),resources:performance.getEntriesByType('resource').filter(e=>e.name.includes('amari-screen')).map(e=>({name:e.name,duration:e.duration,bytes:e.transferSize}))})); throw Error('Entrance did not start: '+JSON.stringify(diagnostic)+'; '+err.message); }
+    const sample=await page.evaluate(()=>{
+      const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),v=o.querySelector('video');
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,muted:v.muted,loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+    });
+    assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
+    assert(sample.hw&&sample.muted&&!sample.loop&&sample.realPage&&sample.readouts===3,'hardware, real page, silent one-shot and data displays must coexist');
+    await page.waitForTimeout(800);
+    const collision=await page.evaluate(()=>{const a=document.querySelector('.amari-screen-reveal__slogan').getBoundingClientRect(),b=document.querySelector('.amari-screen-reveal__third').getBoundingClientRect();return a.x<b.right&&a.right>b.x&&a.y<b.bottom&&a.bottom>b.y});
+    assert.equal(collision,false,'slogan and Fibonacci panel must not overlap');
+    await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:5000});
+    assert.equal(await page.locator('.tracklist').count(),4,'three DJ genres and NYE listening bonus');
+    assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
+    assert.equal(await page.locator('#nye article.nye-track').count(),2,'two New Year records');
+    assert.equal(await page.locator('#nye article[data-track="1157-ballad"]').count(),1,'original archived ballad present');
+    assert.equal(await page.locator('#nye article[data-track="midnight-auld-lang-syne"]').count(),1,'midnight Auld Lang Syne present');
+    assert.equal(await page.locator('#nye [data-play="1157-fresh-lyrics"],#nye [data-play="new-year-song"]').count(),0,'exclude alternate and after-midnight tracks');
+    assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
+    assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
+    assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
+    assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
+    assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
+    const values=await page.locator('.momentum-grid strong').allTextContents();
+    await page.waitForTimeout(500);
+    assert.deepEqual(await page.locator('.momentum-grid strong').allTextContents(),values,'decorative motion cannot change statistics');
+    // Playwright uses a generated one-second fixture in place of the real track, never a real music stream.
+    await page.route('**/assets/amari-inniss/studio/1157-ballad-full.mp3',route=>route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(1)}));
+    await page.locator('#nye article[data-track="1157-ballad"] button').click();
+    assert.equal(await page.locator('#nowTitle').innerText(),'11:57 (Original Ballad)','NYE original loads into signature player');
+    assert.equal(await page.locator('#nowDownload').isHidden(),true,'unverified download link hidden');
+    assert.equal(await page.locator('#nowSpotify').isHidden(),true,'unverified store link hidden');
+    await page.locator('#djAudio').evaluate(a=>a.pause());
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('.amari-screen-reveal').count(),0,'reduced motion skips transition');
+    assert.equal(await page.locator('.momentum-pulse-js').count(),0,'decorative pulsing disabled in reduced motion');
+  },viewport);
+}
+
 await scenario('home-desktop', async page=>{await open(page,'/');assert.equal(await page.locator('.site-header--dark').count(),1,'homepage header must use the approved black surface');assert.equal(await page.locator('.ecosystem-hero__actions .btn').count(),2,'homepage hero must have exactly two actions');assert.equal(await page.locator('.ecosystem-hero h1').innerText(),'THE CARIBBEAN\nECOSYSTEM.');assert.match(await page.locator('.ecosystem-hero__copy>p').innerText(),/^One connected home for the region’s public life, information, culture and opportunity\.$/);assert.equal(await page.locator('[data-ecosystem-reveal]').isHidden(),true,'ecosystem directory must start collapsed');await page.locator('[data-ecosystem-toggle]').click();await page.waitForSelector('[data-ecosystem-reveal]:not([hidden])');assert.equal(await page.locator('[data-ecosystem-toggle]').getAttribute('aria-expanded'),'true');assert.equal(await page.locator('.ftn-directory-group').count(),6,'registry ecosystem group count changed');assert.equal(await page.locator('.ecosystem-product-link').count(),14,'FTN Consolidation (2026-09-18): count dropped from 24 to 14 because 11 products (Scenario Workspace, Parliament, TV, Display, Learn, Riddim, FTN Fire, Kaiso, FTN DAW, FTN EPK, Top Picks) now carry absorbedInto and correctly stop appearing as standalone ecosystem cards -- see GOVERNANCE/FTN_Consolidation_2026-09-18.md');assert.equal(await page.locator('.ecosystem-product-link[href="/account/"]').count(),0,'FTN Account became a first-class public product card');assert.equal(await page.locator('.ftn-account-utility a[href="/account/"]').count(),1,'FTN Account shared utility is missing');assert.equal(await page.locator('.ecosystem-product-link[href="/love/"],.ecosystem-product-link[href="/health/"],.ecosystem-product-link[href="/mission-control/"]').count(),0,'private or vaulted work leaked into the public reveal');// FTN ibis deliberately appears in both the 'information-intelligence' and 'music-creation'
 // ecosystem groups (js/product-registry-data.js ECOSYSTEM_GROUPS) -- the second placement
 // represents the Caribbean music/audio engines absorbed from Riddim/Fire/DAW/EPK, not a

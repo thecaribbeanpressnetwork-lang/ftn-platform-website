@@ -14,11 +14,30 @@
 .momentum-chart{margin:10px 0 5px;max-width:600px}.momentum-chart figcaption{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#e8d0a4;font-size:.79rem}.momentum-chart figcaption span{color:#c6b9bf;font-size:.7rem}.momentum-chart svg{width:100%;height:auto;display:block;max-width:600px;overflow:visible}@media(min-width:641px){.momentum-chart svg{max-height:135px}}
 .momentum-date{color:var(--muted);font-size:.68rem;font-weight:600}
 
-/* Organic momentum accent: decorative, low-amplitude, staggered flame glow. */
-.momentum-grid strong{display:flex;align-items:center;gap:5px;white-space:nowrap}.momentum-flame{width:15px;height:18px;flex:none;color:#55f181;opacity:.75;filter:drop-shadow(0 0 3px #33d96677);animation:momentum-flicker 3.7s ease-in-out infinite;transform-origin:center 70%}.momentum-grid>div:nth-child(2) .momentum-flame{animation-duration:4.9s;animation-delay:-2.3s}.momentum-grid>div:nth-child(3) .momentum-flame{animation-duration:3.1s;animation-delay:-.8s}.momentum-grid>div:nth-child(4) .momentum-flame{animation-duration:5.3s;animation-delay:-3.1s}@keyframes momentum-flicker{0%,100%{opacity:.68;transform:translateY(0) scale(.95)}13%{opacity:.91}28%{opacity:.82;transform:translateY(-1px) scale(1)}49%{opacity:.64}64%{opacity:1;transform:translateY(-1px) scale(1.05)}77%{opacity:.78;transform:translateY(0) scale(.97)}}@media(max-width:640px){.momentum-flame{width:12px;height:15px}}@media(prefers-reduced-motion:reduce){.momentum-flame{animation:none;opacity:.85;transform:none}}
-
+/* Decorative motion only. Metric values are dated measurements, not a real-time feed. */
+.momentum-grid strong{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.momentum-arrow{width:15px;height:18px;flex:none;color:#35a85e;opacity:.68;filter:drop-shadow(0 0 1px #25bd5c50);transform-origin:center;animation:momentum-flicker 3.7s ease-in-out infinite}
+.momentum-grid>div:nth-child(2) .momentum-arrow{animation-duration:4.9s;animation-delay:-2.3s}
+.momentum-grid>div:nth-child(3) .momentum-arrow{animation-duration:3.1s;animation-delay:-.8s}
+.momentum-grid>div:nth-child(4) .momentum-arrow{animation-duration:5.3s;animation-delay:-3.1s}
+@keyframes momentum-flicker{0%,100%{opacity:.64;color:#35a85e;transform:translateY(0) scale(.96)}27%{opacity:.8}40%{opacity:1;color:#77ff9e;filter:drop-shadow(0 0 4px #58ef8b99);transform:translateY(-1px) scale(1.04)}69%{opacity:.67;color:#35a85e;transform:translateY(0) scale(.97)}}
+.momentum-pulse-js .momentum-arrow,.momentum-pulse-js .momentum-trend-point,.momentum-pulse-js .momentum-trend-line{animation:none}
+@media(max-width:640px){.momentum-arrow{width:12px;height:15px}}
+@media(prefers-reduced-motion:reduce){.momentum-arrow{animation:none;opacity:1;color:#61ef94;transform:none;filter:none}}
 .momentum-trend-line{filter:drop-shadow(0 0 1.8px #48ec8880);animation:momentum-line-glow 4.3s ease-in-out infinite}.momentum-trend-point{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 2px #61ef9499);animation:momentum-point-glow 3.8s ease-in-out -1.4s infinite}@keyframes momentum-line-glow{0%,100%{opacity:.84}18%{opacity:1}39%{opacity:.91}56%{opacity:.82}72%{opacity:1}91%{opacity:.9}}@keyframes momentum-point-glow{0%,100%{opacity:.73;transform:scale(.95)}17%{opacity:.98;transform:scale(1.06)}43%{opacity:.83}63%{opacity:1;transform:scale(1.11)}82%{opacity:.87;transform:scale(.98)}}@media(prefers-reduced-motion:reduce){.momentum-trend-line,.momentum-trend-point{animation:none;opacity:1;transform:none}}
 
 .player-credit{font-size:.72rem;line-height:1.35;color:#d5c6ad;margin:5px 0 0;letter-spacing:.015em}.player-credit strong{color:#f0d4a4;font-weight:800}@media(max-width:640px){.player-credit{font-size:.64rem;margin-top:3px}}
 
 .player-credit a{color:#f0d4a4;text-decoration:underline;text-underline-offset:2px}
+
+/* Seasonal listening bonus, separate from the downloadable DJ masters. */
+.nye-special{border:1px solid #806133;background:linear-gradient(135deg,#2d221a,#1a1820 52%,#291c27);border-radius:15px;padding:14px}
+.nye-special .genre-heading{align-items:flex-start}
+.nye-badge{flex:none;color:#f5d08e;border:1px solid #886638;border-radius:30px;padding:5px 9px;font-weight:800;font-size:.65rem;letter-spacing:.08em}
+.nye-intro{color:#e9dfd3;font-size:.87rem;margin:4px 0 10px}
+.nye-cue{color:#ebc986;font-size:.75rem;font-weight:750}
+.nye-note{color:var(--muted);font-size:.74rem;margin:10px 0 0}
+.genre-nav .nye-nav{color:#17120d;background:#f0ce91;border-color:#f0ce91}
+.genre-nav .nye-nav:hover{background:#ffe2b0;color:#16110b}
+.now-links a[hidden]{display:none!important}
+@media(max-width:460px){.nye-special{padding:11px}.nye-badge{font-size:.58rem;padding:4px 6px}.nye-special h2{font-size:1.45rem}}

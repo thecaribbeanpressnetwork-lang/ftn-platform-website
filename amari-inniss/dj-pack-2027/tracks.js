@@ -226,5 +226,35 @@ export const tracks = [
     "audio": "/assets/amari-inniss/audio/10-no-long-talk.mp3",
     "downloadId": "13Mp9obctrsLIDYndDKyW6s1rMllEno8w",
     "spotify": "https://open.spotify.com/track/4PxNzWebAbQ37KtjefbG63"
+  },
+  {
+    "id": "1157-ballad",
+    "title": "11:57 (Original Ballad)",
+    "genre": "R&B Ballad / Reggae",
+    "duration": null,
+    "cue": "11:57 PM · Dec 31, 2026",
+    "art": "/assets/amari-inniss/studio-covers/1157-ballad.webp",
+    "audio": "/assets/amari-inniss/studio/1157-ballad-full.mp3",
+    "note": "Play at 11:57 PM",
+    "group": "NYE",
+    "isrc": null,
+    "downloadId": null,
+    "spotify": null,
+    "seasonal": true
+  },
+  {
+    "id": "midnight-auld-lang-syne",
+    "title": "00:00 (Auld Lang Syne)",
+    "genre": "Groovy Soca",
+    "duration": 170.88,
+    "cue": "12:00 AM · Jan 1, 2027",
+    "art": "/assets/amari-inniss/studio-covers/midnight-auld-lang-syne.webp",
+    "audio": "/assets/amari-inniss/studio/midnight-auld-lang-syne-full.mp3",
+    "note": "At midnight",
+    "group": "NYE",
+    "isrc": null,
+    "downloadId": null,
+    "spotify": null,
+    "seasonal": true
   }
 ];
