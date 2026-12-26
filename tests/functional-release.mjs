@@ -115,6 +115,47 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
   },viewport);
 }
 
+// The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.
+await scenario('amari-world-entry-and-exit-links', async page=>{
+  const context=page.context();let portalSeen=false;
+  await context.route('**/amari-inniss/doorway/',route=>{portalSeen=true;return route.continue()});
+  // The external platform is a deterministic HTML fixture, not a real stream.
+  await context.route('https://open.spotify.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Spotify fixture</title><main>External endpoint fixture</main>'}));
+  await page.route('**/*',route=>{
+    const u=route.request().url();
+    if(!u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u))return route.abort('blockedbyclient');
+    return route.continue();
+  });
+  await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('.amari-screen-reveal__motion.is-ready',{timeout:5250});
+  await page.waitForSelector('.amari-screen-reveal',{state:'detached',timeout:6000});
+  await page.locator('.genre-nav a[href="#nye"]').click();
+  assert.equal(new URL(page.url()).hash,'#nye','same-page anchor never starts exit');
+  assert.equal(await page.locator('.amari-screen-reveal').count(),0);
+  await page.locator('.top a[href="/amari-inniss/"]').click();
+  await page.waitForSelector('.amari-screen-reveal[data-direction="exit"]',{timeout:1600});
+  await page.screenshot({path:'test-artifacts/amari-exit-portrait.png'});
+  await page.waitForURL(BASE+'/amari-inniss/',{timeout:6000});
+  await page.waitForLoadState('domcontentloaded');
+  assert.equal(await page.locator('.amari-screen-reveal').count(),0,'one transition per internal doorway, not double animation');
+  // Opening a store link retains the original artist page and original target.
+  await page.goto(BASE+'/amari-inniss/dj-pack-2027/#nye',{waitUntil:'domcontentloaded'});
+  const intended=await page.locator('#nowSpotify').getAttribute('href');
+  const pop=page.waitForEvent('popup',{timeout:5000});
+  await page.locator('#nowSpotify').click();
+  const popup=await pop;
+  await popup.waitForURL(intended,{timeout:8000});
+  assert(portalSeen,'new-tab departure went through the real doorway');
+  assert.equal(await popup.evaluate(()=>window.opener===null),true,'external destination cannot control source tab');
+  assert(new URL(page.url()).pathname.endsWith('/dj-pack-2027/'),'source player stays open');
+  await popup.close();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('.top a[href="/amari-inniss/"]').click();
+  await page.waitForURL(BASE+'/amari-inniss/',{timeout:5000});
+  assert.equal(await page.locator('.amari-screen-reveal').count(),0,'reduced motion preserves direct navigation');
+},{width:390,height:844});
+
 await scenario('home-desktop', async page=>{await open(page,'/');assert.equal(await page.locator('.site-header--dark').count(),1,'homepage header must use the approved black surface');assert.equal(await page.locator('.ecosystem-hero__actions .btn').count(),2,'homepage hero must have exactly two actions');assert.equal(await page.locator('.ecosystem-hero h1').innerText(),'THE CARIBBEAN\nECOSYSTEM.');assert.match(await page.locator('.ecosystem-hero__copy>p').innerText(),/^One connected home for the region’s public life, information, culture and opportunity\.$/);assert.equal(await page.locator('[data-ecosystem-reveal]').isHidden(),true,'ecosystem directory must start collapsed');await page.locator('[data-ecosystem-toggle]').click();await page.waitForSelector('[data-ecosystem-reveal]:not([hidden])');assert.equal(await page.locator('[data-ecosystem-toggle]').getAttribute('aria-expanded'),'true');assert.equal(await page.locator('.ftn-directory-group').count(),6,'registry ecosystem group count changed');assert.equal(await page.locator('.ecosystem-product-link').count(),14,'FTN Consolidation (2026-09-18): count dropped from 24 to 14 because 11 products (Scenario Workspace, Parliament, TV, Display, Learn, Riddim, FTN Fire, Kaiso, FTN DAW, FTN EPK, Top Picks) now carry absorbedInto and correctly stop appearing as standalone ecosystem cards -- see GOVERNANCE/FTN_Consolidation_2026-09-18.md');assert.equal(await page.locator('.ecosystem-product-link[href="/account/"]').count(),0,'FTN Account became a first-class public product card');assert.equal(await page.locator('.ftn-account-utility a[href="/account/"]').count(),1,'FTN Account shared utility is missing');assert.equal(await page.locator('.ecosystem-product-link[href="/love/"],.ecosystem-product-link[href="/health/"],.ecosystem-product-link[href="/mission-control/"]').count(),0,'private or vaulted work leaked into the public reveal');// FTN ibis deliberately appears in both the 'information-intelligence' and 'music-creation'
 // ecosystem groups (js/product-registry-data.js ECOSYSTEM_GROUPS) -- the second placement
 // represents the Caribbean music/audio engines absorbed from Riddim/Fire/DAW/EPK, not a

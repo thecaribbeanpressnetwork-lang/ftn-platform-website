@@ -57,3 +57,13 @@
 
 /* Fit the landscape slogan in its own row; hardware and upper readouts stay level. */
 @media(orientation:landscape){.amari-screen-reveal__slogan{bottom:max(24%,72px);left:8%;right:8%;font-size:clamp(15px,3vw,25px)}.amari-screen-reveal__third{bottom:7%}.amari-screen-reveal__poster,.amari-screen-reveal__motion{width:min(62vw,95vh);object-fit:cover;object-position:center 26%;mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent)}}
+
+/* Intentional new-tab doorway; temporary, local, no analytics. */
+.amari-doorway{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#08090b;color:#ffe3b0;font:16px/1.5 system-ui,sans-serif;text-align:center}
+.amari-doorway main{max-width:min(28rem,90vw);padding:30px}
+.amari-doorway__brand{letter-spacing:.22em;font-weight:800;color:#c39044;font-size:.78rem}
+.amari-doorway h1{font-size:clamp(24px,6vw,42px);line-height:1.15;margin:12px 0}
+.amari-doorway #doorStatus{color:#e7d8c2}
+.amari-doorway__actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.amari-doorway__actions a{display:inline-block;color:#ffe3b0;border:1px solid #9d7438;padding:9px 13px;border-radius:7px;text-decoration:none}
+.amari-doorway__actions a[hidden]{display:none!important}

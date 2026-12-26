@@ -1,7 +1,7 @@
 /* Original BOSS screen transition. Canvas geometry only; actual page remains interactive. */
 (function(){
 'use strict';
-const PHI=(1+Math.sqrt(5))/2,D=3.9;
+const PHI=(1+Math.sqrt(5))/2,D=3.9,EXIT_D=2.25;
 const REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.querySelector('meta[name="amari-screen-reveal"]');
 if(!root||/[?&]amari-gate-preview\b/.test(location.search))return;
@@ -42,7 +42,7 @@ function golden(w,h){
 function track(name,action,destination){
  try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}
 }
-let active=false,lastOutcome='idle';
+let active=false,lastOutcome='idle',departing=false;
 function createOverlay(){
  const o=document.createElement('div');o.className='amari-screen-reveal';o.setAttribute('aria-hidden','true');o.style.opacity='0';
  const glass=document.createElement('div');glass.className='amari-screen-reveal__glass';
@@ -60,28 +60,30 @@ function createOverlay(){
  o.append(glass,canvas,r,f,slogan,edge);document.body.append(o);
  return{o,poster,v,hardware,canvas,r,f,slogan,edge,glass};
 }
-function run({intentional=false}={}){
- if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData)return;
- active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();return}let frame,finished=false,watchdog,loadWatchdog;
+function run({intentional=false,direction='entry',onFinish}={}){
+ const exiting=direction==='exit',maxLoad=exiting?700:2450;
+ if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData){onFinish?.();return}
+ active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog;
  function resize(){
   w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   geo=golden(w,h);chip=h>=w?[w*.50,h*.905]:[w*.905,h*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');
  }
- const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);};
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);onFinish?.();};
  const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipPointer=()=>finish('skipped');
  resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);
  if(intentional)track('landing_view','replay','website');
+ q.o.dataset.direction=direction;
  const loadStart=performance.now();let start=0,started=false;
- const startMotion=()=>{if(finished||started||performance.now()-loadStart>2450||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth)return;
+ const startMotion=()=>{if(finished||started||performance.now()-loadStart>maxLoad||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth)return;
   started=true;
-  q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastOutcome='playing';q.o.style.opacity='1';frame=requestAnimationFrame(draw);watchdog=setTimeout(()=>finish('complete'),4100)}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
+  q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';frame=requestAnimationFrame(draw);watchdog=setTimeout(()=>finish('complete'),(exiting?EXIT_D:D)*1000+200)}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
  q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});
  q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});
- startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-video='+q.v.readyState+'-hardware='+q.hardware.naturalWidth)},2600);
+ startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-video='+q.v.readyState+'-hardware='+q.hardware.naturalWidth)},maxLoad+150);
  function draw(now){
-  let t=(now-start)/1000;if(t>=D||document.hidden){finish();return}
+  const elapsed=(now-start)/1000;if(elapsed>=(exiting?EXIT_D:D)||document.hidden){finish();return}let t=exiting?D*(1-elapsed/EXIT_D):elapsed;
   let intro=ease(t/.52),gridIn=ease((t-.13)/.52),read=ease((t-.22)/.52)*(1-ease((t-2.77)/.50));
   q.r.style.opacity=read;q.f.style.opacity=read*.92;q.slogan.style.opacity=ease((t-.48)/.35)*(1-ease((t-2.71)/.54));
   let contraction=ease((t-2.15)/.85),sc=1-.94*contraction,target=[geo.pole[0]*(1-contraction)+chip[0]*contraction,geo.pole[1]*(1-contraction)+chip[1]*contraction],T=p=>[target[0]+(p[0]-geo.pole[0])*sc,target[1]+(p[1]-geo.pole[1])*sc];
@@ -102,9 +104,42 @@ function run({intentional=false}={}){
  }
 
 }
-// No artificial traffic, no forced loop, no access to hardware. Real browser pageviews are tracked by the existing site analytics.
-// Once page assets are ready, overlay runs once; users can access content underneath and use Escape/reduced motion.
-if(!REDUCE.matches&&location.hash.length<2){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>run(),{once:true});else run()}
+// A same-origin departure marker avoids showing two full transitions for one click.
+function arrivalMarked(){
+ try{const raw=sessionStorage.getItem('amari-door-arrival');if(!raw)return false;sessionStorage.removeItem('amari-door-arrival');const d=JSON.parse(raw);return d.path===location.pathname+location.search&&Date.now()-d.at<15000}catch(e){return false}
+}
+function arrivalMarker(u){
+ if(u.origin===location.origin&&/^\/amari-inniss(?:\/|$)/.test(u.pathname)){
+  try{sessionStorage.setItem('amari-door-arrival',JSON.stringify({path:u.pathname+u.search,at:Date.now()}))}catch(e){}
+ }
+}
+function allowedDestination(value){
+ try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&!(u.origin===location.origin&&u.pathname==='/amari-inniss/doorway/')?u:null}catch(e){return null}
+}
+function exitTo(u,replace=false){
+ if(departing)return;departing=true;
+ const go=()=>{arrivalMarker(u);if(replace)location.replace(u.href);else location.assign(u.href)};
+ run({direction:'exit',onFinish:go});
+}
+function doorway(){
+ const token=location.hash.slice(1);let payload;
+ if(/^[0-9a-f-]{36}$/i.test(token)){
+  try{const key='amari-door:'+token;payload=JSON.parse(localStorage.getItem(key)||'null');localStorage.removeItem(key)}catch(e){}
+ }
+ const u=payload&&typeof payload.at==='number'&&Date.now()-payload.at<45000&&Date.now()>=payload.at?allowedDestination(payload.href):null;
+ if(!u){document.getElementById('doorStatus').textContent='This doorway has expired. Return to Amari to continue.';return}
+ const link=document.getElementById('doorContinue');link.href=u.href;link.hidden=false;
+ document.getElementById('doorStatus').textContent='Leaving Amari’s world…';
+ try{window.opener=null}catch(e){}
+ exitTo(u,true);
+}
+function initialize(){
+ if(root.content==='exit'){doorway();return}
+ // Direct arrivals get the full entrance; same-document anchors and internal door arrivals do not.
+ if(location.hash.length<2&&!arrivalMarked())run();
+ else arrivalMarked();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
 function electronicFoley(){
  try{
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
@@ -123,5 +158,19 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)
  if(u.pathname==='/amari-inniss/'&&location.pathname.includes('/dj-pack-2027/'))track('amari_enter','full_site','website');
  if(u.hostname==='wa.me')track('share_click','whatsapp','whatsapp');
  if(u.hostname==='drive.google.com'&&u.pathname.includes('/drive/folders/'))track('track_view','pack_folder_download','google_drive');
+});
+document.addEventListener('click',e=>{
+ if(root.content==='exit'||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||REDUCE.matches||navigator.connection?.saveData)return;
+ const a=e.target.closest('a[href]');if(!a||a.hasAttribute('download')||a.hasAttribute('data-amari-no-door'))return;
+ const u=allowedDestination(a.href);if(!u)return;
+ // A direct file download is not navigation out of the artist world; keep browser download activation intact.
+ if(u.hostname==='drive.google.com'&&u.pathname==='/uc'&&u.searchParams.get('export')==='download')return;
+ // Same-document jumps are not doorways. Native app schemes, downloads, modifier clicks and named targets stay native.
+ if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search)return;
+ const target=(a.target||'_self').toLowerCase();
+ if(target==='_blank'){
+  // One same-origin, short-lived intent token; not an externally controllable redirect URL.
+  let token,key,child;try{token=crypto.randomUUID();key='amari-door:'+token;localStorage.setItem(key,JSON.stringify({href:u.href,at:Date.now()}));child=window.open('/amari-inniss/doorway/#'+token,'_blank');if(!child){localStorage.removeItem(key);return}try{child.opener=null}catch(e){}e.preventDefault();setTimeout(()=>{try{localStorage.removeItem(key)}catch(e){}},45000)}catch(err){if(key){try{localStorage.removeItem(key)}catch(e){}}return}
+ }else if(target==='_self'||target===''){e.preventDefault();if(!departing)exitTo(u)}
 });
 })();

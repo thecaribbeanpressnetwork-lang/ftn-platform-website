@@ -173,11 +173,18 @@ for (const target of clickTargets.values()) {
       const popup = await popupPromise;
       assert(popup, `${target.route}: internal target=_blank did not open: ${target.href}`);
       await popup.waitForLoadState('domcontentloaded', { timeout: 8000 }).catch(() => {});
+      if(target.route.startsWith('/amari-inniss/')&&popup.url().includes('/amari-inniss/doorway/')) {
+        await popup.waitForURL(url=>!url.pathname.includes('/amari-inniss/doorway/'),{timeout:5000});
+      }
       assert(!popup.url().startsWith('chrome-error://'), `${target.route}: browser error opening internal ${target.href}`);
       await popup.close();
     } else {
       await locator.click({ timeout: 5000 });
       await page.waitForTimeout(120);
+      // The artist's requested exit sequence is a short real navigation, not a broken href.
+      if(target.route.startsWith('/amari-inniss/')&&target.url.pathname!==new URL(before).pathname&&page.url()===before){
+        await page.waitForURL(url=>url.href!==before,{timeout:5000});
+      }
       const after = page.url();
       const sameDocument = target.url.origin === new URL(before).origin && target.url.pathname === new URL(before).pathname;
       const sameExact = target.url.href === before;
