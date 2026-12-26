@@ -99,8 +99,9 @@
     ]
   },
   "right-dey": {
-    "source": "Founder-authored lyric archive already published on official site",
-    "timing": "untimed",
+    "timing": "timed",
+    "alignment": "auto-section",
+    "source": "Exact original lyric sheet; section boundaries from observed audio-word alignment, not individual lyric timestamps",
     "lines": [
       "Mm…",
       "Doh move.",
@@ -236,11 +237,114 @@
       "Doh move.",
       "You finally get it.",
       "Right dey."
+    ],
+    "cues": [
+      {
+        "start": 5.04,
+        "end": 18.38,
+        "text": "Mm…  •  Doh move.  •  Yeah…  •  Right dey.  •  Walk in de fete,"
+      },
+      {
+        "start": 18.38,
+        "end": 26.62,
+        "text": "Wasn’t looking for nobody,  •  Just me and meh girls  •  And a little something in meh cup.  •  Music playing sweet,"
+      },
+      {
+        "start": 26.62,
+        "end": 35.38,
+        "text": "I was minding meh business,  •  Then you catch de timing  •  When de bassline pick up.  •  You doh pull too hard,  •  You doh rush meh waist,"
+      },
+      {
+        "start": 35.38,
+        "end": 43.24,
+        "text": "You just catch de riddim  •  And fall into place.  •  I turn round once  •  Just to see who it is—  •  Boy…  •  Doh change nothing.  •  When de riddim roll,"
+      },
+      {
+        "start": 43.24,
+        "end": 54.22,
+        "text": "You know where to go.  •  When I bring it low,  •  You follow me slow.  •  No talking necessary,  •  I already know—  •  Just stay…  •  Right dey.  •  Right dey,  •  Doh shift from right dey.  •  Catch meh waist"
+      },
+      {
+        "start": 54.22,
+        "end": 61.22,
+        "text": "And keep that pace.  •  Right dey,  •  Boy, stay right dey.  •  When de bassline roll,  •  Doh move away.  •  Slow wine,  •  Take time,"
+      },
+      {
+        "start": 61.22,
+        "end": 70.98,
+        "text": "Hold me  •  On de right line.  •  Right dey…  •  Yeah—  •  right dey.  •  Right dey, right dey,  •  That is de spot.  •  Right dey, right dey,"
+      },
+      {
+        "start": 70.98,
+        "end": 78.4,
+        "text": "Doh spoil what we got.  •  Right dey, right dey,  •  Hold that wine.  •  Doh move now—  •  You catch it this time.  •  Now meh friend watching,  •  She giving me eye,"
+      },
+      {
+        "start": 78.4,
+        "end": 87.66,
+        "text": "Like, “Girl, we come together,”  •  I tell she, “I coming just now.”  •  Because you have patience,  •  And that is de difference,"
+      },
+      {
+        "start": 87.66,
+        "end": 95.86,
+        "text": "You listen to meh waist  •  Instead of fighting de riddim.  •  Know when to hold,  •  Know when to ease,  •  Know when to follow  •  When I move with de beat."
+      },
+      {
+        "start": 95.86,
+        "end": 103.12,
+        "text": "And when de drum give  •  A little room to breathe—  •  You wait…  •  Then bring it back to me.  •  When de riddim roll,  •  You know where to go."
+      },
+      {
+        "start": 103.12,
+        "end": 110.58,
+        "text": "When I bring it low,  •  You follow me slow.  •  No talking necessary,  •  I already know—  •  Just stay…  •  Right dey.  •  Right dey,"
+      },
+      {
+        "start": 110.58,
+        "end": 119.24,
+        "text": "Doh shift from right dey.  •  Catch meh waist  •  And keep that pace.  •  Right dey,  •  Boy, stay right dey.  •  When de bassline roll,  •  Doh move away.  •  Slow wine,"
+      },
+      {
+        "start": 119.24,
+        "end": 127.24,
+        "text": "Take time,  •  Hold me  •  On de right line.  •  Right dey…  •  Yeah—  •  right dey."
+      },
+      {
+        "start": 127.24,
+        "end": 135.42,
+        "text": "Easy…  •  Doh hurry.  •  Catch it.  •  Feel how de riddim breathing.  •  One step…  •  Come closer.  •  Right dey.  •  Now leh it roll."
+      },
+      {
+        "start": 135.42,
+        "end": 142.84,
+        "text": "If I move left—  •  Come with me.  •  If I dip low—  •  Doh lose me.  •  If de drum stop—  •  Hold still.  •  When it come back—"
+      },
+      {
+        "start": 142.84,
+        "end": 163.68,
+        "text": "You know de deal.  •  RIGHT DEY!  •  Right dey,  •  Doh shift from right dey.  •  Catch meh waist"
+      },
+      {
+        "start": 163.68,
+        "end": 171.54,
+        "text": "And keep that pace.  •  Right dey,  •  Boy, stay right dey.  •  When de bassline roll,  •  Doh move away.  •  Slow wine,  •  Take time,  •  Hold me"
+      },
+      {
+        "start": 171.54,
+        "end": 180.4,
+        "text": "On de right line.  •  Right dey…  •  Yeah—  •  right dey.  •  Right dey, right dey,  •  That is de spot.  •  Right dey, right dey,"
+      },
+      {
+        "start": 180.4,
+        "end": 200.33,
+        "text": "Doh spoil what we got.  •  Right dey, right dey,  •  Hold that wine.  •  Doh move now—  •  You catch it this time.  •  Mm…  •  Doh move.  •  You finally get it.  •  Right dey."
+      }
     ]
   },
   "one-for-the-road": {
-    "source": "Recovered written lyrics in user's album submission chat",
-    "timing": "untimed",
+    "timing": "timed",
+    "alignment": "auto-section",
+    "source": "Exact original lyric sheet; section boundaries from observed audio-word alignment, not individual lyric timestamps",
     "lines": [
       "I know I say I leaving",
       "But hold on",
@@ -358,6 +462,98 @@
       "Just one more",
       "I know I say I leaving",
       "Wine for de road"
+    ],
+    "cues": [
+      {
+        "start": 2.82,
+        "end": 14.6,
+        "text": "I know I say I leaving  •  But hold on  •  DJ  •  Run that back nah"
+      },
+      {
+        "start": 14.6,
+        "end": 24.34,
+        "text": "One more wine for de road  •  Doh tell me go home yet  •  Leh de bassline roll  •  I ent done with this feeling yet"
+      },
+      {
+        "start": 24.34,
+        "end": 32.88,
+        "text": "One more wine for de road  •  Come closer, take yuh time  •  Leh me feel that riddim  •  On meh bumper one more time"
+      },
+      {
+        "start": 32.88,
+        "end": 44.92,
+        "text": "One more  •  Just one more  •  Wine for de road  •  Wine me slow  •  Then wine me proper  •  Hold me close  •  Leh de riddim take over  •  Wine me slow  •  Doh watch de clock  •  I leaving after this one  •  Maybe not  •  Heel in meh hand  •  Phone lighting up"
+      },
+      {
+        "start": 44.92,
+        "end": 52.52,
+        "text": "My friend by de gate  •  Say de ride pull up  •  I tell she, “Two minutes”  •  She know that is lie  •  ’Cause de tune change over  •  And I catch your eye  •  Now de waist start talking"
+      },
+      {
+        "start": 52.52,
+        "end": 60.06,
+        "text": "I forget where I going  •  You put one hand round me  •  And de whole thing flowing  •  Was halfway out de fete  •  Now look where I reach  •  Right back in de middle  •  With you behind me"
+      },
+      {
+        "start": 60.06,
+        "end": 67.84,
+        "text": "Doh rush me  •  Doh break de vibe  •  Morning outside  •  But I still inside  •  If this is de last tune  •  Then hold me right  •  I want to feel it"
+      },
+      {
+        "start": 67.84,
+        "end": 76.72,
+        "text": "One more time  •  One more wine for de road  •  Doh tell me go home yet  •  Leh de bassline roll  •  I ent done with this feeling yet"
+      },
+      {
+        "start": 76.72,
+        "end": 84.56,
+        "text": "One more wine for de road  •  Come closer, take yuh time  •  Leh me feel that riddim  •  On meh bumper one more time"
+      },
+      {
+        "start": 84.56,
+        "end": 113.46,
+        "text": "One more  •  Just one more  •  Wine for de road  •  Sweat on meh shoulder"
+      },
+      {
+        "start": 113.46,
+        "end": 122.68,
+        "text": "Cool breeze come through  •  Lights getting brighter  •  Still I watching you  •  Everybody packing up  •  Bartender clearing  •  But somewhere in de speaker  •  That bass still beating  •  You ask if I ready  •  I say, “Not quite”"
+      },
+      {
+        "start": 122.68,
+        "end": 130.9,
+        "text": "Give me something sweet  •  Before they turn on de lights  •  No big conversation  •  No promise tonight  •  Just one last wine  •  And do it right  •  Doh rush me  •  Doh break de vibe"
+      },
+      {
+        "start": 130.9,
+        "end": 138.68,
+        "text": "Morning outside  •  But I still inside  •  If this is de last tune  •  Then hold me right  •  I want to feel it  •  One more time  •  One more for me"
+      },
+      {
+        "start": 138.68,
+        "end": 148.18,
+        "text": "Slow  •  Right dey  •  Doh move  •  Let de riddim find de waist  •  One more for me  •  Low  •  Take time  •  I want de bass  •  Right there tonight  •  My friend calling"
+      },
+      {
+        "start": 148.18,
+        "end": 155.98,
+        "text": "Let she call  •  Driver waiting  •  Let him wait  •  Sun coming  •  Let it come  •  DJ  •  ONE MORE  •  One more wine for de road"
+      },
+      {
+        "start": 155.98,
+        "end": 164.52,
+        "text": "Doh tell me go home yet  •  Leh de bassline roll  •  I ent done with this feeling yet  •  One more wine for de road"
+      },
+      {
+        "start": 164.52,
+        "end": 175.14,
+        "text": "Come closer, take yuh time  •  Leh me feel that riddim  •  On meh bumper one more time  •  One more wine for de road"
+      },
+      {
+        "start": 175.14,
+        "end": 205.9,
+        "text": "Even though de morning bright  •  If we leaving after this one  •  Make this one feel right  •  One more  •  Just one more  •  I know I say I leaving  •  Wine for de road"
+      }
     ]
   },
   "no-behaviour": {
@@ -506,8 +702,9 @@
     ]
   },
   "de-whole-road": {
-    "source": "Recovered written lyrics in user's album submission chat",
-    "timing": "untimed",
+    "timing": "timed",
+    "alignment": "auto-section",
+    "source": "Exact original lyric sheet; section boundaries from observed audio-word alignment, not individual lyric timestamps",
     "lines": [
       "Mm",
       "Gyal dem ready?",
@@ -628,6 +825,98 @@
       "WE WANT DE WHOLE ROAD",
       "Whole road",
       "Make way"
+    ],
+    "cues": [
+      {
+        "start": 1.52,
+        "end": 28.38,
+        "text": "Mm  •  Gyal dem ready?  •  Pretty face  •  Bad waist"
+      },
+      {
+        "start": 28.38,
+        "end": 49.2,
+        "text": "Whole road  •  Make way  •  Hair done neat  •  Skin looking sweet"
+      },
+      {
+        "start": 49.2,
+        "end": 57.32,
+        "text": "Boots on tight  •  And meh crew complete  •  Walk with a bounce  •  Wine with a purpose  •  If you watching me  •  Make sure it worth it"
+      },
+      {
+        "start": 57.32,
+        "end": 66.3,
+        "text": "I doh need permission  •  To move how I want  •  I could wine real slow  •  Or mash up de front  •  One minute pretty  •  Next minute wild"
+      },
+      {
+        "start": 66.3,
+        "end": 74.5,
+        "text": "Doh study meh face  •  Study meh style  •  I come to free up  •  I come to live  •  All of de pressure"
+      },
+      {
+        "start": 74.5,
+        "end": 82.78,
+        "text": "I leaving where it is  •  When de drum call me  •  I answering quick  •  One little wine  •  Then I switch"
+      },
+      {
+        "start": 82.78,
+        "end": 89.82,
+        "text": "MAKE WAY  •  I WANT DE WHOLE ROAD  •  Gyal dem coming through  •  Clear it out, leh we go"
+      },
+      {
+        "start": 89.82,
+        "end": 99.44,
+        "text": "MAKE WAY  •  I WANT DE WHOLE ROAD  •  Waistline taking over  •  When de bassline explode  •  Jump up  •  Wave up"
+      },
+      {
+        "start": 99.44,
+        "end": 110.3,
+        "text": "Anywhere we go  •  MAKE WAY  •  I WANT DE WHOLE ROAD  •  Left side jump  •  Right side jump  •  Middle of de road  •  Leh me see yuh come  •  Rag in de air  •  Cup in yuh hand  •  Whole crew moving  •  Like we own de band  •  Gyal dem wining  •  Fellas come through"
+      },
+      {
+        "start": 110.3,
+        "end": 119.96,
+        "text": "Find somebody moving  •  And catch de groove  •  Truck rolling forward  •  Iron getting mad  •  Sweet face smiling  •  But de waist real bad  •  From section to section  •  We taking de space  •  If de road too small"
+      },
+      {
+        "start": 119.96,
+        "end": 131.42,
+        "text": "MAKE MORE PLACE  •  Hold on  •  Doh rush me  •  Come closer  •  Yeah  •  Right there"
+      },
+      {
+        "start": 131.42,
+        "end": 141.4,
+        "text": "I could give you power  •  Or I could give you slow  •  One little roll  •  And de whole place know  •  Waist go round"
+      },
+      {
+        "start": 141.4,
+        "end": 148.7,
+        "text": "Then bring it back  •  Pretty little smile  •  With a dangerous attack  •  Take your time  •  Catch de motion"
+      },
+      {
+        "start": 148.7,
+        "end": 156.86,
+        "text": "Doh lose de rhythm  •  When I change de position  •  Ready?  •  JUMP  •  JUMP  •  WAVE  •  WAVE  •  LEFT SIDE  •  WHOLE ROAD"
+      },
+      {
+        "start": 156.86,
+        "end": 168.52,
+        "text": "RIGHT SIDE  •  WHOLE ROAD  •  EVERYBODY  •  WHOLE ROAD  •  MAKE WAY  •  WE WANT DE WHOLE ROAD  •  MAKE WAY  •  I WANT DE WHOLE ROAD  •  Gyal dem coming through  •  Clear it out, leh we go"
+      },
+      {
+        "start": 168.52,
+        "end": 176.6,
+        "text": "MAKE WAY  •  I WANT DE WHOLE ROAD  •  Waistline taking over  •  When de bassline explode  •  Jump up  •  Wave up  •  Anywhere we go"
+      },
+      {
+        "start": 176.6,
+        "end": 185.82,
+        "text": "MAKE WAY  •  I WANT DE WHOLE ROAD  •  How much road?  •  WHOLE ROAD  •  How much road?  •  WHOLE ROAD  •  Pretty face  •  BAD WAIST  •  Whole crew  •  MAKE SPACE"
+      },
+      {
+        "start": 185.82,
+        "end": 194.48,
+        "text": "MAKE WAY  •  WHOLE ROAD  •  WE WANT DE WHOLE ROAD  •  Whole road  •  Make way"
+      }
     ]
   },
   "pretty-in-oil": {
@@ -767,8 +1056,9 @@
     ]
   },
   "pretty-gyal-smoke-too": {
-    "timing": "untimed",
-    "source": "Approved lyric sheet in Amari's album archive",
+    "timing": "timed",
+    "source": "Approved album lyrics with archived music-video section timing; 99 word-evidence aligned lines within archived intervals",
+    "alignment": "archive-stanza",
     "lines": [
       "Quarter to one",
       "Rain threatening",
@@ -914,6 +1204,98 @@
       "Peace",
       "Mm",
       "Pretty gyal smoke too"
+    ],
+    "cues": [
+      {
+        "start": 0,
+        "end": 21.22,
+        "text": "Quarter to one  •  Rain threatening  •  And this man still calling meh phone  •  I reach home barefoot  •  Heels inside meh hand  •  Still hearing what yuh tell me  •  Like I doh understand"
+      },
+      {
+        "start": 21.22,
+        "end": 33.38,
+        "text": "Keys drop on de counter  •  Dress still smelling fete  •  Yuh last little message say  •  Call me before it get late  •  It done come already  •  And I tired of de fight  •  So I walk out on de gallery  •  And disappear into de night"
+      },
+      {
+        "start": 33.38,
+        "end": 45.32,
+        "text": "One little spliff  •  Put meh phone face down  •  Hear somebody playing reggae  •  Two houses further down  •  No heels  •  No makeup  •  No man in meh ear  •  Just smoke and cool breeze  •  And meh head getting clear"
+      },
+      {
+        "start": 45.32,
+        "end": 57.54,
+        "text": "Some girls pour wine  •  Some girls take tea  •  Me give me one good draw  •  And leh me be  •  Pretty gyal smoke too  •  Doh get it confused  •  We could look real nice  •  And still light up de room"
+      },
+      {
+        "start": 57.54,
+        "end": 69.66,
+        "text": "Pretty gyal smoke too  •  When de whole day through  •  Sometimes all a woman want  •  Is she peace and she herb too  •  Roll one  •  Light one  •  Pass it to meh crew  •  Independent woman  •  Know exactly what to do"
+      },
+      {
+        "start": 69.66,
+        "end": 81.74,
+        "text": "Pretty gyal smoke too  •  Yeah  •  Pretty gyal smoke too  •  Yeah  •  First drop hit de rail  •  Then de rain start singing  •  Dog bark twice  •  Somebody gate chain ringing"
+      },
+      {
+        "start": 81.74,
+        "end": 93.88,
+        "text": "I take another pull  •  Watch de smoke disappear  •  Funny how a quiet night  •  Could make de truth sound clear  •  Yuh does say I overthink  •  I just say yuh never hear  •  We spend three hours talking  •  And still end up nowhere"
+      },
+      {
+        "start": 93.88,
+        "end": 109.14,
+        "text": "Phone light up again  •  Yuh name bright on de screen  •  I watch it ring till silence  •  Then put it back by me  •  Not every call need answering  •  Pretty gyal smoke too  •  Doh get it confused  •  We could look real nice  •  And still light up de room"
+      },
+      {
+        "start": 109.14,
+        "end": 120,
+        "text": "Pretty gyal smoke too  •  When de whole day through  •  Sometimes all a woman want  •  Is she peace and she herb too  •  Roll one  •  Light one  •  Pass it to meh crew  •  Independent woman  •  Know exactly what to do"
+      },
+      {
+        "start": 120,
+        "end": 133.52,
+        "text": "Pretty gyal smoke too  •  Yeah  •  Pretty gyal smoke too  •  About two in de morning  •  Rain cooling down de place  •  Mascara probably running  •  Nobody here to watch meh face"
+      },
+      {
+        "start": 133.52,
+        "end": 145.5,
+        "text": "And I start remembering  •  What loving you was like  •  Before every small disagreement  •  Turn into who wrong and right  •  I still love how yuh laugh  •  Still know how yuh take yuh tea  •  Still have one of yuh old jerseys  •  Somewhere inside with me"
+      },
+      {
+        "start": 145.5,
+        "end": 169.1,
+        "text": "So this ent about hating you  •  That would make it easy  •  Is loving somebody deeply  •  And wondering why love feel this heavy  •  Spliff nearly done  •  Rain nearly stop  •  Phone still down  •  Pretty gyal smoke too  •  Pretty gyal smoke too"
+      },
+      {
+        "start": 169.1,
+        "end": 188.4,
+        "text": "After work  •  After stress  •  After everybody want something from you  •  Pretty gyal smoke too  •  Maybe love doh always mean  •  Holding on tight  •  Maybe sometimes loving yourself  •  Make de road feel lighter"
+      },
+      {
+        "start": 188.4,
+        "end": 213.42,
+        "text": "Maybe peace is knowing  •  When to close de door  •  Roll something  •  Breathe slow  •  And remember who yuh are  •  Girls who smoke  •  Girls who work  •  Girls who handle their own  •  Girls who need some peace  •  When de whole world gone"
+      },
+      {
+        "start": 213.42,
+        "end": 226.12,
+        "text": "Pretty gyal smoke too  •  Doh get it confused  •  We could dress real nice  •  And still burn something smooth  •  Pretty gyal smoke too  •  And we ent hiding from you  •  Some girls like champagne  •  Some girls like herb too"
+      },
+      {
+        "start": 226.12,
+        "end": 232.42,
+        "text": "Roll one  •  Light one  •  Pass it to meh crew  •  Working women  •  Wild women  •  Soft women too"
+      },
+      {
+        "start": 232.42,
+        "end": 254.54,
+        "text": "Pretty gyal smoke too  •  Pretty gyal smoke too  •  Office gyal smoke too  •  Fit gyal smoke too  •  Quiet gyal smoke too  •  Pretty gyal smoke too  •  Nothing to prove"
+      },
+      {
+        "start": 254.54,
+        "end": 266,
+        "text": "Ash in de tray  •  Rain on de road  •  Phone still face down  •  Peace  •  Mm  •  Pretty gyal smoke too"
+      }
     ]
   },
   "dougla-gyal-sweet-from-both-sides": {
@@ -1261,8 +1643,9 @@
     ]
   },
   "paid-in-full-minus-you": {
-    "timing": "untimed",
-    "source": "Exact founder-owned Suno original; authorised lyrics-only recovery",
+    "timing": "timed",
+    "source": "Original founder-provided lyric sheet aligned to actual release audio; missing individual line timing retained in grouped sections",
+    "alignment": "auto-section",
     "lines": [
       "Landlord at the door on the first, I had it in my hand,",
       "Electric bill and water bill laid out in a row.",
@@ -1300,11 +1683,176 @@
       "Count it twice, the number's through.",
       "Paid in full, minus you,",
       "Rent on time, and I'm thriving too."
+    ],
+    "cues": [
+      {
+        "start": 12.86,
+        "end": 16.72,
+        "text": "Landlord at the door on the first, I had it in my hand,",
+        "section": false
+      },
+      {
+        "start": 17.24,
+        "end": 20.06,
+        "text": "Electric bill and water bill laid out in a row.",
+        "section": false
+      },
+      {
+        "start": 20.06,
+        "end": 23.52,
+        "text": "You said without you I'd never make the rent,",
+        "section": false
+      },
+      {
+        "start": 23.52,
+        "end": 27.36,
+        "text": "Well look at all this paper, and the lights are still on, so.",
+        "section": false
+      },
+      {
+        "start": 27.36,
+        "end": 33.84,
+        "text": "Cable paid, phone paid, tank is full of gas,  •  Groceries in the cupboard and the fridge is humming sweet.",
+        "section": true
+      },
+      {
+        "start": 33.84,
+        "end": 37.32,
+        "text": "You said I'd come back crying when the money ran dry,",
+        "section": false
+      },
+      {
+        "start": 37.32,
+        "end": 40.82,
+        "text": "But I'm sitting in a kitchen full of everything I need.",
+        "section": false
+      },
+      {
+        "start": 40.82,
+        "end": 43.82,
+        "text": "Add it up, add it up,",
+        "section": false
+      },
+      {
+        "start": 43.82,
+        "end": 50.06,
+        "text": "Every line I paid myself.  •  Paid in full, minus you,",
+        "section": true
+      },
+      {
+        "start": 50.06,
+        "end": 57.82,
+        "text": "Count it twice, the number's through.  •  Paid in full, minus you,",
+        "section": true
+      },
+      {
+        "start": 57.82,
+        "end": 60.28,
+        "text": "Rent on time and I'm brand new.",
+        "section": false
+      },
+      {
+        "start": 60.88,
+        "end": 63.82,
+        "text": "Ten years you told me what I couldn't be or do,",
+        "section": false
+      },
+      {
+        "start": 63.82,
+        "end": 67.3,
+        "text": "Then you asked to borrow twenty when your wallet got thin.",
+        "section": false
+      },
+      {
+        "start": 67.3,
+        "end": 70.72,
+        "text": "I put it on the counter, said, consider it a gift,",
+        "section": false
+      },
+      {
+        "start": 70.72,
+        "end": 74.08,
+        "text": "And I locked the door behind you with a grin.",
+        "section": false
+      },
+      {
+        "start": 74.08,
+        "end": 77.72,
+        "text": "Savings in the drawer where you never thought to look,",
+        "section": false
+      },
+      {
+        "start": 77.72,
+        "end": 81.08,
+        "text": "Receipts in a folder for the girl I used to be.",
+        "section": false
+      },
+      {
+        "start": 81.08,
+        "end": 84.5,
+        "text": "Every bill is stamped and every debt is closed,",
+        "section": false
+      },
+      {
+        "start": 84.5,
+        "end": 88,
+        "text": "The only thing outstanding is the old you owing me.",
+        "section": false
+      },
+      {
+        "start": 88.68,
+        "end": 91.78,
+        "text": "Add it up, add it up,",
+        "section": false
+      },
+      {
+        "start": 91.78,
+        "end": 98.08,
+        "text": "Every line I paid myself.  •  Paid in full, minus you,",
+        "section": true
+      },
+      {
+        "start": 98.08,
+        "end": 125.86,
+        "text": "Count it twice, the number's through.  •  Paid in full, minus you,  •  Rent on time and I'm brand new.  •  I'm not angry, I'm just accurate,",
+        "section": true
+      },
+      {
+        "start": 125.86,
+        "end": 128.98,
+        "text": "I did the math and the math was kind.",
+        "section": false
+      },
+      {
+        "start": 128.98,
+        "end": 132.5,
+        "text": "All those years I thought I needed you,",
+        "section": false
+      },
+      {
+        "start": 132.5,
+        "end": 136.36,
+        "text": "And the only thing I needed was my mind.",
+        "section": false
+      },
+      {
+        "start": 136.36,
+        "end": 142.68,
+        "text": "Paid in full, minus you,  •  Count it twice, the number's through.",
+        "section": true
+      },
+      {
+        "start": 142.68,
+        "end": 150.42,
+        "text": "Paid in full, minus you,  •  Rent on time, and I'm thriving too.",
+        "section": true
+      }
     ]
   },
   "cheap-perfume": {
-    "timing": "untimed",
-    "source": "Exact founder-owned Suno original; authorised lyrics-only recovery",
+    "timing": "timed",
+    "source": "Original founder-provided lyric sheet aligned to actual release audio; missing individual line timing retained in grouped sections",
+    "alignment": "auto-section",
     "lines": [
       "Cheap perfume on your collar, it's not the kind I wear,",
       "Vanilla and a petrol-station flower, I could smell it from the stair.",
@@ -1334,11 +1882,176 @@
       "Pay it all in full and then say goodbye.",
       "Cheap perfume, expensive lies,",
       "I can smell the bill, and I'm closing the tab tonight."
+    ],
+    "cues": [
+      {
+        "start": 14.1,
+        "end": 17.3,
+        "text": "Cheap perfume on your collar, it's not the kind I wear,",
+        "section": false
+      },
+      {
+        "start": 19.4,
+        "end": 23.46,
+        "text": "Vanilla and a petrol-station flower, I could smell it from the stair.",
+        "section": false
+      },
+      {
+        "start": 25.24,
+        "end": 28.94,
+        "text": "You said you were at your brother's, but your brother lives in Croydon,",
+        "section": false
+      },
+      {
+        "start": 29.1,
+        "end": 32.52,
+        "text": "And you came in through the kitchen like a man with something to spare.",
+        "section": false
+      },
+      {
+        "start": 33.1,
+        "end": 35.16,
+        "text": "I don't need the evidence,",
+        "section": false
+      },
+      {
+        "start": 35.16,
+        "end": 38.9,
+        "text": "I need you to say it plain.",
+        "section": false
+      },
+      {
+        "start": 38.9,
+        "end": 42.26,
+        "text": "Cheap perfume, expensive lies,",
+        "section": false
+      },
+      {
+        "start": 42.26,
+        "end": 46.04,
+        "text": "You brought it through my door and thought I'd close my eyes.",
+        "section": false
+      },
+      {
+        "start": 46.04,
+        "end": 49.14,
+        "text": "Cheap perfume, expensive lies,",
+        "section": false
+      },
+      {
+        "start": 49.14,
+        "end": 52.12,
+        "text": "I can smell the bill before you realize.",
+        "section": false
+      },
+      {
+        "start": 53.58,
+        "end": 56.78,
+        "text": "You folded up your shirt and put it in the wash by itself,",
+        "section": false
+      },
+      {
+        "start": 58.86,
+        "end": 64.4,
+        "text": "Like a man who thinks the washing machine keeps secrets.",
+        "section": false
+      },
+      {
+        "start": 65.38,
+        "end": 70.02,
+        "text": "I held it to the light by the window, then I held it to my face,",
+        "section": false
+      },
+      {
+        "start": 70.02,
+        "end": 73.24,
+        "text": "The truth was in the collar, and I'm done with all your excuses.",
+        "section": false
+      },
+      {
+        "start": 73.76,
+        "end": 75.36,
+        "text": "I don't need the evidence,",
+        "section": false
+      },
+      {
+        "start": 75.36,
+        "end": 79.36,
+        "text": "I need you to say it plain.",
+        "section": false
+      },
+      {
+        "start": 79.36,
+        "end": 82.56,
+        "text": "Cheap perfume, expensive lies,",
+        "section": false
+      },
+      {
+        "start": 82.56,
+        "end": 86.34,
+        "text": "You brought it through my door and thought I'd close my eyes.",
+        "section": false
+      },
+      {
+        "start": 86.34,
+        "end": 89.48,
+        "text": "Cheap perfume, expensive lies,",
+        "section": false
+      },
+      {
+        "start": 89.48,
+        "end": 109.38,
+        "text": "I can smell the bill before you realize.  •  I'm not throwing plates, I'm not making a sound,",
+        "section": true
+      },
+      {
+        "start": 109.38,
+        "end": 112.74,
+        "text": "I'm packing yesterday into a single bag.",
+        "section": false
+      },
+      {
+        "start": 112.74,
+        "end": 116.04,
+        "text": "You can keep the shirt, you can keep the smell,",
+        "section": false
+      },
+      {
+        "start": 116.04,
+        "end": 119.86,
+        "text": "The only thing I'm taking is the key you never had.",
+        "section": false
+      },
+      {
+        "start": 119.86,
+        "end": 122.92,
+        "text": "Cheap perfume, expensive lies,",
+        "section": false
+      },
+      {
+        "start": 122.92,
+        "end": 126.16,
+        "text": "Pay it all in full and then say goodbye.",
+        "section": false
+      },
+      {
+        "start": 126.16,
+        "end": 129.74,
+        "text": "Cheap perfume, expensive lies,",
+        "section": false
+      },
+      {
+        "start": 129.74,
+        "end": 133.8,
+        "text": "I can smell the bill, and I'm closing the tab tonight.",
+        "section": false
+      }
     ]
   },
   "my-boo-rnb": {
-    "timing": "untimed",
-    "source": "Exact founder-owned Suno original; authorised lyrics-only recovery",
+    "timing": "timed",
+    "source": "Original founder-provided lyric sheet aligned to actual release audio; missing individual line timing retained in grouped sections",
+    "alignment": "auto-section",
     "lines": [
       "You leave your jacket on my kitchen chair",
       "Say you’ll be back, then you’re already there",
@@ -1373,11 +2086,164 @@
       "My boo, you make the ordinary new",
       "My boo, it’s always you",
       "Just me and you"
+    ],
+    "cues": [
+      {
+        "start": 14.12,
+        "end": 17.54,
+        "text": "You leave your jacket on my kitchen chair",
+        "section": false
+      },
+      {
+        "start": 17.54,
+        "end": 21.2,
+        "text": "Say you’ll be back, then you’re already there",
+        "section": false
+      },
+      {
+        "start": 22,
+        "end": 32.64,
+        "text": "I know your order, you know my late-night calls  •  You make a little room feel like it holds us all  •  No grand entrance, no need to pretend",
+        "section": true
+      },
+      {
+        "start": 32.64,
+        "end": 36.9,
+        "text": "You’re the one I reach for again and again",
+        "section": false
+      },
+      {
+        "start": 36.9,
+        "end": 44.76,
+        "text": "You’re my boo, my favorite place to land  •  The steady in my day, the warmth inside my hands",
+        "section": true
+      },
+      {
+        "start": 44.76,
+        "end": 48.36,
+        "text": "When the whole world moves too fast, you pull me through",
+        "section": false
+      },
+      {
+        "start": 48.36,
+        "end": 61.22,
+        "text": "I don’t need a perfect thing, I just need you  •  My boo, you make the ordinary new",
+        "section": true
+      },
+      {
+        "start": 61.22,
+        "end": 64.74,
+        "text": "Your old blue hoodie, Sunday morning tea",
+        "section": false
+      },
+      {
+        "start": 64.74,
+        "end": 68.6,
+        "text": "You laugh at every bad impression I do for free",
+        "section": false
+      },
+      {
+        "start": 68.72,
+        "end": 72.18,
+        "text": "We make small plans and let the hours slide",
+        "section": false
+      },
+      {
+        "start": 72.18,
+        "end": 78.7,
+        "text": "And somehow every road feels right with you beside  •  No grand entrance, no need to pretend",
+        "section": true
+      },
+      {
+        "start": 78.7,
+        "end": 83.26,
+        "text": "You’re the one I reach for again and again",
+        "section": false
+      },
+      {
+        "start": 83.26,
+        "end": 86.96,
+        "text": "You’re my boo, my favorite place to land",
+        "section": false
+      },
+      {
+        "start": 86.96,
+        "end": 90.86,
+        "text": "The steady in my day, the warmth inside my hands",
+        "section": false
+      },
+      {
+        "start": 90.86,
+        "end": 94.48,
+        "text": "When the whole world moves too fast, you pull me through",
+        "section": false
+      },
+      {
+        "start": 94.48,
+        "end": 98.7,
+        "text": "I don’t need a perfect thing, I just need you",
+        "section": false
+      },
+      {
+        "start": 98.7,
+        "end": 106.08,
+        "text": "My boo, you make the ordinary new",
+        "section": false
+      },
+      {
+        "start": 106.7,
+        "end": 110.66,
+        "text": "If the plans change, if the rain comes down",
+        "section": false
+      },
+      {
+        "start": 110.66,
+        "end": 114.44,
+        "text": "If we miss our turn on the edge of town",
+        "section": false
+      },
+      {
+        "start": 114.44,
+        "end": 117.14,
+        "text": "I’ll still choose this, every little view",
+        "section": false
+      },
+      {
+        "start": 117.58,
+        "end": 121.7,
+        "text": "Every version of my life feels better next to you",
+        "section": false
+      },
+      {
+        "start": 121.7,
+        "end": 125.26,
+        "text": "You’re my boo, my favorite place to land",
+        "section": false
+      },
+      {
+        "start": 125.26,
+        "end": 129.26,
+        "text": "The steady in my day, the warmth inside my hands",
+        "section": false
+      },
+      {
+        "start": 129.26,
+        "end": 132.86,
+        "text": "When the whole world moves too fast, you pull me through",
+        "section": false
+      },
+      {
+        "start": 132.86,
+        "end": 141.34,
+        "text": "I don’t need a perfect thing, I just need you  •  My boo, you make the ordinary new  •  My boo, it’s always you  •  Just me and you",
+        "section": true
+      }
     ]
   },
   "my-boo-rap": {
-    "timing": "untimed",
-    "source": "Exact founder-owned Suno original; authorised lyrics-only recovery",
+    "timing": "timed",
+    "source": "Original founder-provided lyric sheet aligned to actual release audio; missing individual line timing retained in grouped sections",
+    "alignment": "auto-section",
     "lines": [
       "Yeah, look—",
       "You know who you are.",
@@ -1415,6 +2281,200 @@
       "Big talk, soft heart—yeah, that’s my boo.",
       "My boo—yeah, you.",
       "My boo—yeah, you."
+    ],
+    "cues": [
+      {
+        "start": 3.96,
+        "end": 7.48,
+        "text": "Yeah, look—  •  You know who you are.",
+        "section": true
+      },
+      {
+        "start": 7.48,
+        "end": 13.28,
+        "text": "He pull up clean, but he never do the most,",
+        "section": false
+      },
+      {
+        "start": 13.96,
+        "end": 18.14,
+        "text": "Keep my tea just how I like, remember every note.",
+        "section": false
+      },
+      {
+        "start": 18.14,
+        "end": 22.4,
+        "text": "When the room gets loud, he can read my little face,",
+        "section": false
+      },
+      {
+        "start": 23.12,
+        "end": 27.96,
+        "text": "One tap on my hand, and we’re gone without a trace.",
+        "section": false
+      },
+      {
+        "start": 27.96,
+        "end": 31.76,
+        "text": "I got plans, got a pace, got a whole lot on my plate,",
+        "section": false
+      },
+      {
+        "start": 31.76,
+        "end": 34.16,
+        "text": "He says, “Take your time,” never makes me run late.",
+        "section": false
+      },
+      {
+        "start": 34.16,
+        "end": 36.58,
+        "text": "That’s my favorite kind of fine, that’s my favorite kind of true,",
+        "section": false
+      },
+      {
+        "start": 36.58,
+        "end": 39,
+        "text": "I don’t need to say a thing—everybody knows my boo.",
+        "section": false
+      },
+      {
+        "start": 39.22,
+        "end": 44.08,
+        "text": "My boo, my boo, yeah, that’s my boo,  •  Walk in, chin up, whole room go “ooh.”",
+        "section": true
+      },
+      {
+        "start": 44.08,
+        "end": 46.28,
+        "text": "My boo, my boo, got that cool, cool move,",
+        "section": false
+      },
+      {
+        "start": 46.28,
+        "end": 48.7,
+        "text": "I do my thing, still I make time for you.",
+        "section": false
+      },
+      {
+        "start": 48.7,
+        "end": 51.1,
+        "text": "My boo, my boo, when I call, come through,",
+        "section": false
+      },
+      {
+        "start": 51.1,
+        "end": 55.08,
+        "text": "Big talk, soft heart—yeah, that’s my boo.",
+        "section": false
+      },
+      {
+        "start": 58.12,
+        "end": 60.8,
+        "text": "Quick step—switch lanes, let the syllables skate,",
+        "section": false
+      },
+      {
+        "start": 60.8,
+        "end": 63.24,
+        "text": "He’s the “you ate?” text when I’m working too late.",
+        "section": false
+      },
+      {
+        "start": 63.24,
+        "end": 65.64,
+        "text": "No games, no guessing, no keeping score,",
+        "section": false
+      },
+      {
+        "start": 65.64,
+        "end": 68.1,
+        "text": "He brings me my coat when I’m halfway out the door.",
+        "section": false
+      },
+      {
+        "start": 68.1,
+        "end": 70.5,
+        "text": "Okay, slow down—let me say this plain:",
+        "section": false
+      },
+      {
+        "start": 70.5,
+        "end": 72.62,
+        "text": "He knows my high notes, he can hold my rain.",
+        "section": false
+      },
+      {
+        "start": 72.92,
+        "end": 75.34,
+        "text": "I’m the spark, he’s the calm, we don’t copy no crew,",
+        "section": false
+      },
+      {
+        "start": 75.34,
+        "end": 77.82,
+        "text": "Two-step, spin back, all eyes on my boo.",
+        "section": false
+      },
+      {
+        "start": 78.34,
+        "end": 80.42,
+        "text": "Soft for me, solid when it counts,",
+        "section": false
+      },
+      {
+        "start": 80.42,
+        "end": 82.82,
+        "text": "Good love, no need to announce.",
+        "section": false
+      },
+      {
+        "start": 82.82,
+        "end": 85.12,
+        "text": "I say “my”—he says “boo”—",
+        "section": false
+      },
+      {
+        "start": 85.36,
+        "end": 87.5,
+        "text": "We just laugh, like we always do.",
+        "section": false
+      },
+      {
+        "start": 87.5,
+        "end": 92.6,
+        "text": "My boo, my boo, yeah, that’s my boo,  •  Walk in, chin up, whole room go “ooh.”",
+        "section": true
+      },
+      {
+        "start": 92.6,
+        "end": 94.72,
+        "text": "My boo, my boo, got that cool, cool move,",
+        "section": false
+      },
+      {
+        "start": 94.78,
+        "end": 97.2,
+        "text": "I do my thing, still I make time for you.",
+        "section": false
+      },
+      {
+        "start": 97.2,
+        "end": 99.56,
+        "text": "My boo, my boo, when I call, come through,",
+        "section": false
+      },
+      {
+        "start": 99.74,
+        "end": 102.3,
+        "text": "Big talk, soft heart—yeah, that’s my boo.",
+        "section": false
+      },
+      {
+        "start": 102.3,
+        "end": 108.18,
+        "text": "My boo—yeah, you.  •  My boo—yeah, you.",
+        "section": true
+      }
     ]
   },
   "this-trini-gyal": {
@@ -1480,8 +2540,9 @@
     ]
   },
   "trini-gyal-ready-for-you": {
-    "timing": "untimed",
-    "source": "Exact founder-owned Suno original; authorised lyrics-only recovery",
+    "timing": "timed",
+    "source": "Original founder-provided lyric sheet aligned to actual release audio; missing individual line timing retained in grouped sections",
+    "alignment": "auto-section",
     "lines": [
       "Aye, you ready?",
       "Trini gyal, I’m right here.",
@@ -1531,11 +2592,242 @@
       "This Trini gyal ready for you.",
       "Ready for you,",
       "Trini gyal, ready for you."
+    ],
+    "cues": [
+      {
+        "start": 5.72,
+        "end": 11.96,
+        "text": "Aye, you ready?  •  Trini gyal, I’m right here.  •  Walk in, whole room take a quick little measure,",
+        "section": true
+      },
+      {
+        "start": 11.96,
+        "end": 16.04,
+        "text": "Smile say sweet but the mind move clever,  •  Talk real slick, make a tight knot sever,",
+        "section": true
+      },
+      {
+        "start": 16.04,
+        "end": 21.1,
+        "text": "I don’t chase, I choose, and I choose my pleasure.  •  Salt in my laugh, got the spice in the syntax,",
+        "section": true
+      },
+      {
+        "start": 21.1,
+        "end": 25.96,
+        "text": "Flip one phrase, then I spin it right back,  •  You bring a maybe, I’m a full-on yes-act,",
+        "section": true
+      },
+      {
+        "start": 25.96,
+        "end": 30.58,
+        "text": "Step to the beat with a whole new impact.  •  You got that look, I can read that cue,",
+        "section": true
+      },
+      {
+        "start": 30.58,
+        "end": 32.92,
+        "text": "Say what you mean, I’ll say mine too,",
+        "section": false
+      },
+      {
+        "start": 32.92,
+        "end": 35.22,
+        "text": "No long game, no interview,",
+        "section": false
+      },
+      {
+        "start": 35.22,
+        "end": 37.72,
+        "text": "Tell me you’re ready, I’m ready for you.",
+        "section": false
+      },
+      {
+        "start": 37.72,
+        "end": 39.6,
+        "text": "This Trini gyal ready for you,",
+        "section": false
+      },
+      {
+        "start": 39.6,
+        "end": 41.98,
+        "text": "Ready, ready, tell me what you gon’ do,",
+        "section": false
+      },
+      {
+        "start": 41.98,
+        "end": 44.38,
+        "text": "Sweet with the talk, but I cut right through,",
+        "section": false
+      },
+      {
+        "start": 44.38,
+        "end": 47.36,
+        "text": "This Trini gyal ready for you.",
+        "section": false
+      },
+      {
+        "start": 47.36,
+        "end": 49.34,
+        "text": "Come close, come clean, bring your best one-two,",
+        "section": false
+      },
+      {
+        "start": 49.72,
+        "end": 52.16,
+        "text": "I set the pace, you can follow it through,",
+        "section": false
+      },
+      {
+        "start": 52.16,
+        "end": 54.24,
+        "text": "One little grin and the whole room knew,",
+        "section": false
+      },
+      {
+        "start": 54.58,
+        "end": 59.36,
+        "text": "This Trini gyal ready for you.  •  Quick with the wit and the feet stay nimble,",
+        "section": true
+      },
+      {
+        "start": 59.36,
+        "end": 61.9,
+        "text": "Big bold energy, no need to imitate symbols,",
+        "section": false
+      },
+      {
+        "start": 61.9,
+        "end": 64.06,
+        "text": "Sweet like a lime with a kick in the middle,",
+        "section": false
+      },
+      {
+        "start": 64.06,
+        "end": 66.7,
+        "text": "I make a hard choice look light and simple.",
+        "section": false
+      },
+      {
+        "start": 66.7,
+        "end": 68.8,
+        "text": "You got a plan? Better bring that precision,",
+        "section": false
+      },
+      {
+        "start": 68.8,
+        "end": 71.34,
+        "text": "I spot the small print, I can read your intention,",
+        "section": false
+      },
+      {
+        "start": 71.34,
+        "end": 73.72,
+        "text": "No empty flex, give me substance and vision,",
+        "section": false
+      },
+      {
+        "start": 73.72,
+        "end": 76.04,
+        "text": "I’m not a maybe, I’m the whole proposition.",
+        "section": false
+      },
+      {
+        "start": 76.04,
+        "end": 78.58,
+        "text": "Ready for you, if you’re ready for me,",
+        "section": false
+      },
+      {
+        "start": 78.58,
+        "end": 80.94,
+        "text": "Talk that truth, let your actions agree,",
+        "section": false
+      },
+      {
+        "start": 80.94,
+        "end": 85.98,
+        "text": "Ready for you, let the whole thing breathe,  •  Trini gyal, come and see.",
+        "section": true
+      },
+      {
+        "start": 85.98,
+        "end": 88.2,
+        "text": "Not here for a story you tell to impress,",
+        "section": false
+      },
+      {
+        "start": 88.2,
+        "end": 90.6,
+        "text": "Show me the care in the way that you step,",
+        "section": false
+      },
+      {
+        "start": 91.02,
+        "end": 93.18,
+        "text": "I bring the spark, you bring your best,",
+        "section": false
+      },
+      {
+        "start": 93.18,
+        "end": 95.32,
+        "text": "One clear answer, no second guess.",
+        "section": false
+      },
+      {
+        "start": 95.32,
+        "end": 97.18,
+        "text": "This Trini gyal ready for you,",
+        "section": false
+      },
+      {
+        "start": 97.18,
+        "end": 99.62,
+        "text": "Ready, ready, tell me what you gon’ do,",
+        "section": false
+      },
+      {
+        "start": 99.62,
+        "end": 101.96,
+        "text": "Sweet with the talk, but I cut right through,",
+        "section": false
+      },
+      {
+        "start": 101.96,
+        "end": 104.94,
+        "text": "This Trini gyal ready for you.",
+        "section": false
+      },
+      {
+        "start": 104.94,
+        "end": 106.96,
+        "text": "Come close, come clean, bring your best one-two,",
+        "section": false
+      },
+      {
+        "start": 107.38,
+        "end": 109.76,
+        "text": "I set the pace, you can follow it through,",
+        "section": false
+      },
+      {
+        "start": 109.76,
+        "end": 114.64,
+        "text": "One little grin and the whole room knew,  •  This Trini gyal ready for you.",
+        "section": true
+      },
+      {
+        "start": 114.64,
+        "end": 120.12,
+        "text": "Ready for you,  •  Trini gyal, ready for you.",
+        "section": true
+      }
     ]
   },
   "catch-me-outside": {
-    "timing": "untimed",
-    "source": "Exact founder-owned Suno original; authorised lyrics-only recovery",
+    "timing": "timed",
+    "source": "Original founder-provided lyric sheet aligned to actual release audio; missing individual line timing retained in grouped sections",
+    "alignment": "auto-section",
     "lines": [
       "You know where to find me",
       "Say it with your chest",
@@ -1574,11 +2866,218 @@
       "Right here, right now",
       "You know where I’ll be",
       "Catch me outside"
+    ],
+    "cues": [
+      {
+        "start": 2.2,
+        "end": 4.9,
+        "text": "You know where to find me",
+        "section": false
+      },
+      {
+        "start": 4.9,
+        "end": 27.1,
+        "text": "Say it with your chest  •  I’m by the corner where the late bus bends",
+        "section": true
+      },
+      {
+        "start": 27.1,
+        "end": 30.28,
+        "text": "Fresh white laces, two of my best friends",
+        "section": false
+      },
+      {
+        "start": 31.02,
+        "end": 33.28,
+        "text": "You said you’re outside, well, outside where?",
+        "section": false
+      },
+      {
+        "start": 34.72,
+        "end": 37.14,
+        "text": "I’m right by the shop with the braid in my hair",
+        "section": false
+      },
+      {
+        "start": 40.38,
+        "end": 42.42,
+        "text": "No long text, just a pin on the map",
+        "section": false
+      },
+      {
+        "start": 42.42,
+        "end": 44.48,
+        "text": "One quick look, then you double right back",
+        "section": false
+      },
+      {
+        "start": 44.48,
+        "end": 46.6,
+        "text": "I keep my own plans, I don’t wait on a maybe",
+        "section": false
+      },
+      {
+        "start": 46.6,
+        "end": 48.74,
+        "text": "If you want this energy, come find me, baby",
+        "section": false
+      },
+      {
+        "start": 48.74,
+        "end": 51.52,
+        "text": "Catch me outside, catch me outside",
+        "section": false
+      },
+      {
+        "start": 51.52,
+        "end": 56.4,
+        "text": "If you want my time, better get here on time",
+        "section": false
+      },
+      {
+        "start": 56.4,
+        "end": 59.58,
+        "text": "Catch me outside, catch me outside",
+        "section": false
+      },
+      {
+        "start": 60.36,
+        "end": 64.7,
+        "text": "I’m not hard to find, I’m just living my life",
+        "section": false
+      },
+      {
+        "start": 64.7,
+        "end": 68.12,
+        "text": "Catch me, catch me—where you at?  •  Right here, right here—say it like that",
+        "section": true
+      },
+      {
+        "start": 68.12,
+        "end": 71.82,
+        "text": "Catch me outside, catch me outside",
+        "section": false
+      },
+      {
+        "start": 72.5,
+        "end": 78.9,
+        "text": "If you want my time, better get here on time",
+        "section": false
+      },
+      {
+        "start": 81.52,
+        "end": 83.56,
+        "text": "Phone on ten, but I’m done with the scroll",
+        "section": false
+      },
+      {
+        "start": 83.56,
+        "end": 85.58,
+        "text": "Got a little list and a place to go",
+        "section": false
+      },
+      {
+        "start": 85.58,
+        "end": 87.76,
+        "text": "You talk real big, let your footsteps prove it",
+        "section": false
+      },
+      {
+        "start": 87.76,
+        "end": 89.78,
+        "text": "I like good timing and a little bit of movement",
+        "section": false
+      },
+      {
+        "start": 89.78,
+        "end": 91.44,
+        "text": "Meet by the deli, grab a cold drink",
+        "section": false
+      },
+      {
+        "start": 92.1,
+        "end": 93.72,
+        "text": "You get one chance, better say what you think",
+        "section": false
+      },
+      {
+        "start": 93.72,
+        "end": 95.8,
+        "text": "I’m all good either way, no pressure, no chase",
+        "section": false
+      },
+      {
+        "start": 95.8,
+        "end": 97.98,
+        "text": "But don’t say you’re close if you’re still at your place",
+        "section": false
+      },
+      {
+        "start": 97.98,
+        "end": 100.56,
+        "text": "Catch me outside, catch me outside",
+        "section": false
+      },
+      {
+        "start": 101.44,
+        "end": 105.76,
+        "text": "If you want my time, better get here on time",
+        "section": false
+      },
+      {
+        "start": 105.76,
+        "end": 108.74,
+        "text": "Catch me outside, catch me outside",
+        "section": false
+      },
+      {
+        "start": 108.74,
+        "end": 116.48,
+        "text": "I’m not hard to find, I’m just living my life  •  Catch me, catch me—where you at?",
+        "section": true
+      },
+      {
+        "start": 116.48,
+        "end": 118.36,
+        "text": "Right here, right here—say it like that",
+        "section": false
+      },
+      {
+        "start": 118.36,
+        "end": 121.24,
+        "text": "Catch me outside, catch me outside",
+        "section": false
+      },
+      {
+        "start": 121.24,
+        "end": 128.4,
+        "text": "If you want my time, better get here on time",
+        "section": false
+      },
+      {
+        "start": 129.76,
+        "end": 132.02,
+        "text": "Right here, right now",
+        "section": false
+      },
+      {
+        "start": 132.02,
+        "end": 136.68,
+        "text": "You know where I’ll be",
+        "section": false
+      },
+      {
+        "start": 138.08,
+        "end": 140.16,
+        "text": "Catch me outside",
+        "section": false
+      }
     ]
   },
   "call-me-when-the-rain-stops": {
-    "timing": "untimed",
-    "source": "Exact founder-owned Suno original; authorised lyrics-only recovery",
+    "timing": "timed",
+    "source": "Original founder-provided words aligned against exact release master; automatic timing",
+    "alignment": "auto",
     "lines": [
       "There's a puddle on the porch where your boots used to be,",
       "And the gutter's singing something I can't stop myself from hearing.",
@@ -1608,6 +3107,148 @@
       "If the sun is out and your hands are clean.",
       "Call me when the rain stops,",
       "I'll be here, and I'll be fine, and I'll be me."
+    ],
+    "cues": [
+      {
+        "start": 11.72,
+        "end": 16.12,
+        "text": "There's a puddle on the porch where your boots used to be,"
+      },
+      {
+        "start": 16.96,
+        "end": 21.94,
+        "text": "And the gutter's singing something I can't stop myself from hearing."
+      },
+      {
+        "start": 23.24,
+        "end": 27.64,
+        "text": "You left on a Tuesday with the sky still on the turn,"
+      },
+      {
+        "start": 28.66,
+        "end": 33.9,
+        "text": "Said you'd call when you knew, and then the weather started clearing."
+      },
+      {
+        "start": 35.24,
+        "end": 38.92,
+        "text": "I'm not angry at the weather,"
+      },
+      {
+        "start": 38.92,
+        "end": 45.9,
+        "text": "I'm just tired of waiting in it."
+      },
+      {
+        "start": 46.64,
+        "end": 49.84,
+        "text": "Call me when the rain stops,"
+      },
+      {
+        "start": 49.84,
+        "end": 55.92,
+        "text": "When you know what you want and you can say it dry."
+      },
+      {
+        "start": 58.52,
+        "end": 61.9,
+        "text": "Call me when the rain stops,"
+      },
+      {
+        "start": 62.62,
+        "end": 67.28,
+        "text": "I'll be here, but I won't be waiting by the sky."
+      },
+      {
+        "start": 71.32,
+        "end": 75.44,
+        "text": "I put the kettle on and I stood beside the window,"
+      },
+      {
+        "start": 76.3,
+        "end": 81.72,
+        "text": "Watched a neighbour run for cover with a newspaper on his head."
+      },
+      {
+        "start": 83.1,
+        "end": 87.46,
+        "text": "Funny how a storm makes everybody honest,"
+      },
+      {
+        "start": 87.46,
+        "end": 94.22,
+        "text": "Everybody running for the thing they should have said."
+      },
+      {
+        "start": 95.1,
+        "end": 98.92,
+        "text": "I'm not angry at the weather,"
+      },
+      {
+        "start": 98.92,
+        "end": 105.88,
+        "text": "I'm just tired of waiting in it."
+      },
+      {
+        "start": 106.68,
+        "end": 109.98,
+        "text": "Call me when the rain stops,"
+      },
+      {
+        "start": 109.98,
+        "end": 115.14,
+        "text": "When you know what you want and you can say it dry."
+      },
+      {
+        "start": 118.6,
+        "end": 121.9,
+        "text": "Call me when the rain stops,"
+      },
+      {
+        "start": 121.9,
+        "end": 127.24,
+        "text": "I'll be here, but I won't be waiting by the sky."
+      },
+      {
+        "start": 154.28,
+        "end": 159.8,
+        "text": "If it takes a month, I'll plant a little garden,"
+      },
+      {
+        "start": 159.8,
+        "end": 166.06,
+        "text": "If it takes a year, I'll learn to like the rain."
+      },
+      {
+        "start": 166.06,
+        "end": 171.72,
+        "text": "And if you come back when the clouds are gone,"
+      },
+      {
+        "start": 171.72,
+        "end": 178.4,
+        "text": "I'll be someone else, and I'll say your name the same."
+      },
+      {
+        "start": 178.4,
+        "end": 181.92,
+        "text": "Call me when the rain stops,"
+      },
+      {
+        "start": 181.92,
+        "end": 188.94,
+        "text": "If the sun is out and your hands are clean."
+      },
+      {
+        "start": 190.76,
+        "end": 193.9,
+        "text": "Call me when the rain stops,"
+      },
+      {
+        "start": 193.9,
+        "end": 204.76,
+        "text": "I'll be here, and I'll be fine, and I'll be me."
+      }
     ]
   },
   "no-long-talk": {

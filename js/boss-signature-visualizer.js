@@ -1,7 +1,7 @@
 /* Boss Entertainment TT Signature Spectrum — one reusable, audio-reactive player component. */
 const graphByAudio=new WeakMap();
 let manifestPromise;
-const LYRIC_URL='/assets/amari-inniss/lyrics/signature-lyrics.json';
+const LYRIC_URL='/assets/amari-inniss/lyrics/signature-lyrics.json?v=20261226.2';
 function manifest(){if(!manifestPromise)manifestPromise=fetch(LYRIC_URL,{credentials:'same-origin'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return manifestPromise;}
 function loadStyle(){if(document.querySelector('link[data-boss-signature]'))return;const el=document.createElement('link');el.rel='stylesheet';el.href='/css/boss-signature-player.css';el.dataset.bossSignature='';document.head.append(el)}
 function makeGraph(audio){
@@ -40,9 +40,9 @@ export function mountSignature(audio,host,getTrackId=()=>audio.dataset.id||''){
  function loop(ts){if(audio.paused||audio.ended){raf=0;draw(false);return}if(ts-timer>32){timer=ts;draw(true)}raf=requestAnimationFrame(loop)}
  function start(){if(reduced){draw(!audio.paused);return}if(!raf)raf=requestAnimationFrame(loop)}
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;draw(false)}
- function showLine(s,animate=false){words.textContent=s;words.classList.remove('bsp-marquee');if(animate&&!reduced)requestAnimationFrame(()=>{if(words.scrollWidth>crawl.clientWidth){words.style.setProperty('--bsp-duration',Math.max(6,words.scrollWidth/48)+'s');words.classList.add('bsp-marquee')}})}
- function updateLyrics(){if(!entry)return;if(entry.timing==='timed'&&Array.isArray(entry.cues)){const t=audio.currentTime||0;let i=entry.cues.findIndex(c=>t>=c.start&&t<(c.end??c.start+5));if(i!==lastCue){lastCue=i;showLine(i>=0?entry.cues[i].text:'♪',false)}}}
- async function setTrack(id=getTrackId()){if(!id||id===lastTrack)return;lastTrack=id;let k=++token;entry=null;lastCue=-2;lyricLabel.textContent='LYRICS';showLine('Checking lyric archive…');let m=await manifest();if(k!==token)return;entry=m[id]||null;if(entry?.timing==='timed'&&Array.isArray(entry.cues)){lyricLabel.textContent=entry.alignment==='auto'?'LYRICS • AUTO TIMING':'SYNCED LYRICS';updateLyrics()}else if(entry?.lines?.length){lyricLabel.textContent='LYRICS • UNTIMED';showLine(entry.lines.join('   •   '),true)}else{lyricLabel.textContent='LYRICS';showLine('Verified lyrics pending',false)}}
+ function showLine(s,animate=false,seconds=null){words.textContent=s;words.classList.remove('bsp-marquee');if(animate&&!reduced)requestAnimationFrame(()=>{if(words.scrollWidth>crawl.clientWidth){words.style.setProperty('--bsp-duration',(Number.isFinite(seconds)?Math.max(1,seconds):Math.max(6,words.scrollWidth/48))+'s');words.classList.add('bsp-marquee')}})}
+ function updateLyrics(){if(!entry)return;if(entry.timing==='timed'&&Array.isArray(entry.cues)){const t=audio.currentTime||0;let i=entry.cues.findIndex(c=>t>=c.start&&t<(c.end??c.start+5));if(i!==lastCue){lastCue=i;const cue=i>=0?entry.cues[i]:null;const section=entry.alignment==='auto-section'||entry.alignment==='archive-stanza';showLine(cue?.text||'♪',Boolean(cue&&section),cue?Math.max(1,cue.end-cue.start):null)}}}
+ async function setTrack(id=getTrackId()){if(!id||id===lastTrack)return;lastTrack=id;let k=++token;entry=null;lastCue=-2;lyricLabel.textContent='LYRICS';showLine('Checking lyric archive…');let m=await manifest();if(k!==token)return;entry=m[id]||null;if(entry?.timing==='timed'&&Array.isArray(entry.cues)){lyricLabel.textContent=entry.alignment==='auto-section'||entry.alignment==='archive-stanza'?'LYRICS • SECTION TIMING':entry.alignment==='auto'?'LYRICS • AUTO TIMING':'SYNCED LYRICS';updateLyrics()}else if(entry?.lines?.length){lyricLabel.textContent='LYRICS • UNTIMED';showLine(entry.lines.join('   •   '),true)}else{lyricLabel.textContent='LYRICS';showLine('Verified lyrics pending',false)}}
  function play(){host.dataset.playing='true';setTrack();arm();start()}
  function pause(){host.dataset.playing='false';stop()}
  audio.addEventListener('play',play);audio.addEventListener('pause',pause);audio.addEventListener('ended',pause);audio.addEventListener('loadedmetadata',()=>{setTrack();draw(!audio.paused)});audio.addEventListener('timeupdate',()=>{setTrack();updateLyrics();if(reduced)draw(!audio.paused)});audio.addEventListener('error',pause);
