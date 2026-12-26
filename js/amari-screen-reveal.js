@@ -43,12 +43,12 @@ function track(name,action,destination){
  try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}
 }
 let active=false,lastOutcome='idle',departing=false;
-function createOverlay(){
+function createOverlay(speaking){
  const o=document.createElement('div');o.className='amari-screen-reveal';o.setAttribute('aria-hidden','true');o.style.opacity='0';
  const glass=document.createElement('div');glass.className='amari-screen-reveal__glass';
- const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+'amari-screen-poster.webp';
+ const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=document.createElement('video');v.className='amari-screen-reveal__motion';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
- const format=v.canPlayType('video/webm; codecs="vp9"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-motion.'+format;
+ const format=v.canPlayType(speaking?'video/webm; codecs="vp9, opus"':'video/webm; codecs="vp9"')?'webm':'mp4';v.src=mediaRoot+(speaking?'amari-screen-speaking.':'amari-screen-motion.')+format;
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
@@ -65,13 +65,15 @@ function createOverlay(){
  return{o,poster,v,hardware,staticSignal,signal,signalWrap,canvas,r,f,slogan,edge,glass};
 }
 function run({intentional=false,direction='entry',onFinish}={}){
- const exiting=direction==='exit',maxLoad=exiting?1100:2450;
+ const exiting=direction==='exit',speaking=!exiting,maxLoad=exiting?1100:2450;
  if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){onFinish?.();return}
- active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
+ active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
  const duration=exiting?EXIT_D:D;
  const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
  function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
- const pauseButton=control('pause','Pause'),slowButton=control('slow','Slow 0.4×'),continueButton=control('continue','Continue');
+ const pauseButton=control('pause','Pause'),slowButton=control('slow','Slow 0.4×'),soundButton=speaking?control('sound','Sound on'):null,continueButton=control('continue','Continue');
+ function syncVoiceButton(){if(!soundButton)return;soundButton.textContent=q.v.muted?'Sound on':'Mute';soundButton.setAttribute('aria-label',q.v.muted?'Hear Amari’s opening voice':'Mute Amari’s opening voice');soundButton.setAttribute('aria-pressed',String(!q.v.muted));}
+ syncVoiceButton();
  pauseButton.setAttribute('aria-label','Pause doorway');slowButton.setAttribute('aria-pressed','false');continueButton.setAttribute('aria-label','Skip animation and continue');
  document.body.append(controls);const previousFocus=document.activeElement;
  function timeline(){return exiting?D*(1-elapsed/EXIT_D):elapsed}
@@ -88,6 +90,16 @@ function run({intentional=false,direction='entry',onFinish}={}){
   rate=rate===1?.4:1;q.v.playbackRate=rate;slowButton.setAttribute('aria-pressed',String(rate!==1));slowButton.textContent=rate===1?'Slow 0.4×':'Normal 1×';controls.dataset.speed=String(rate);
   armWatchdog();
  }
+ // A visitor gesture may enable voice only for this opening. Muted fallback remains fully usable.
+ function toggleVoice(){
+  if(!speaking||finished||!start)return;
+  if(!q.v.muted){q.v.muted=true;syncVoiceButton();return;}
+  q.v.muted=false;elapsed=0;q.v.currentTime=0;paused=false;pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';lastFrame=performance.now();
+  cancelAnimationFrame(frame);paint(0);syncVoiceButton();
+  q.v.play().catch(()=>{q.v.muted=true;syncVoiceButton();q.v.play().catch(()=>finish('media-play-rejected'))});
+  frame=requestAnimationFrame(draw);armWatchdog();
+ }
+ soundButton?.addEventListener('click',toggleVoice);
  pauseButton.addEventListener('click',togglePause);slowButton.addEventListener('click',toggleSlow);continueButton.addEventListener('click',()=>finish('skipped'));
  function resize(){
   w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
@@ -98,11 +110,13 @@ function run({intentional=false,direction='entry',onFinish}={}){
  const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
  resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
  if(intentional)track('landing_view','replay','website');
- q.o.dataset.direction=direction;
+ q.o.dataset.direction=direction;q.o.dataset.speaking=String(speaking);
  const loadStart=performance.now();
  const startMotion=()=>{if(finished||started||performance.now()-loadStart>maxLoad||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth||!q.signal.complete||!q.signal.naturalWidth)return;
   started=true;
-  q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
+  if(speaking)q.v.muted=false;
+  const playback=q.v.play().catch(e=>{if(!speaking||finished)throw e;q.v.muted=true;return q.v.play()});
+  playback.then(()=>{if(finished)return;syncVoiceButton();q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
  q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
  q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});q.signal.addEventListener('error',()=>finish('signal-layer-error'),{once:true});
@@ -182,19 +196,7 @@ function initialize(){
  else arrivalMarked();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
-function electronicFoley(){
- try{
-  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
-  const ctx=new A();if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-  const a=ctx.currentTime;
-  // An original quiet electronic activation effect, not a song; 432 Hz reference chime.
-  const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(432,a);
-  gain.gain.setValueAtTime(0,a);gain.gain.linearRampToValueAtTime(.027,a+.14);gain.gain.exponentialRampToValueAtTime(.0002,a+1.3);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start(a);osc.stop(a+1.4);
-  const sweep=ctx.createOscillator(),g=ctx.createGain();sweep.type='sine';sweep.frequency.setValueAtTime(190,a+.30);sweep.frequency.exponentialRampToValueAtTime(46,a+2.1);g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(.045,a+.8);g.gain.exponentialRampToValueAtTime(.0001,a+2.5);sweep.connect(g);g.connect(ctx.destination);sweep.start(a+.30);sweep.stop(a+2.55);setTimeout(()=>ctx.close().catch(()=>{}),2900);
- }catch(e){}
-}
-window.AmariReveal={get state(){return lastOutcome},replay:()=>{if(!active&&!REDUCE.matches){electronicFoley();run({intentional:true})}}};
+window.AmariReveal={get state(){return lastOutcome},replay:()=>{if(!active&&!REDUCE.matches){run({intentional:true})}}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-amari-reveal-replay]'))window.AmariReveal.replay()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(e){return}
  if(u.pathname==='/amari-inniss/'&&location.pathname.includes('/dj-pack-2027/'))track('amari_enter','full_site','website');

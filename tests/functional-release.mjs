@@ -78,10 +78,10 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
     try { await page.waitForFunction(()=>!!document.querySelector('.amari-screen-reveal__motion.is-ready'),null,{timeout:5250}); } catch(err) { const diagnostic=await page.evaluate(()=>({state:window.AmariReveal?.state,hidden:document.hidden,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,root:!!document.querySelector('meta[name="amari-screen-reveal"]'),media:document.createElement('video').canPlayType('video/webm; codecs="vp9"'),resources:performance.getEntriesByType('resource').filter(e=>e.name.includes('amari-screen')).map(e=>({name:e.name,duration:e.duration,bytes:e.transferSize}))})); throw Error('Entrance did not start: '+JSON.stringify(diagnostic)+'; '+err.message); }
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
-      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking.'),soundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
-    assert(sample.hw&&sample.signal&&sample.muted&&!sample.loop&&sample.realPage&&sample.readouts===3,'hardware, real page, silent one-shot and data displays must coexist');
+    assert(sample.hw&&sample.signal&&sample.opening&&sample.soundControl&&sample.trackSilent&&!sample.loop&&sample.realPage&&sample.readouts===3,'opening voice has its own one-shot video with controls; songs stay silent');
     await page.waitForTimeout(800);
     const depth=await page.evaluate(()=>{const o=document.querySelector('.amari-screen-reveal'),f=o.querySelector('.amari-screen-reveal__signal-wrap'),v=o.querySelector('video');return {signalOpacity:parseFloat(getComputedStyle(f).opacity),faceOpacity:parseFloat(getComputedStyle(v).opacity),photoFit:getComputedStyle(v).objectFit,hardwareFit:getComputedStyle(o.querySelector('.amari-screen-reveal__hardware')).objectFit,signalFit:getComputedStyle(o.querySelector('.amari-screen-reveal__signal-board')).objectFit,optics:!!o.querySelector('.amari-screen-reveal__optics'),localMask:getComputedStyle(f).maskImage,headX:o.style.getPropertyValue('--signal-x')}});
     assert(depth.faceOpacity>.85&&depth.signalOpacity>.15&&depth.photoFit==='cover'&&depth.hardwareFit==='cover'&&depth.signalFit==='cover'&&depth.optics&&depth.localMask.includes('radial-gradient')&&depth.headX,'natural-proportion clear face and hardware with localized moving circuitry, not stretched or ghosted');
@@ -131,6 +131,11 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('.amari-screen-reveal__motion.is-ready',{timeout:5250});
   const controls=page.locator('.amari-door-controls');
+  const speaking=page.locator('.amari-screen-reveal__motion');
+  if(await speaking.evaluate(v=>v.muted))await controls.locator('[data-action="sound"]').click();
+  await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal__motion').muted&&document.querySelector('[data-action="sound"]').getAttribute('aria-pressed')==='true',null,{timeout:2000});
+  assert.equal(await page.locator('#djAudio').evaluate(a=>a.paused),true,'enabling the spoken opening never starts a DJ track');
+  await controls.locator('[data-action="sound"]').click();assert.equal(await speaking.evaluate(v=>v.muted),true,'opening voice can be muted immediately');
   await controls.locator('[data-action="pause"]').click();
   const timeBefore=await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.currentTime);
   await page.waitForTimeout(650);
@@ -150,6 +155,8 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   assert.equal(await page.locator('.amari-screen-reveal').count(),0);
   await page.locator('.top a[href="/amari-inniss/"]').click();
   await page.waitForSelector('.amari-screen-reveal[data-direction="exit"] .amari-screen-reveal__motion.is-ready',{timeout:2000});
+  assert.equal(await controls.locator('[data-action="sound"]').count(),0,'departure never offers speech');
+  assert(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.muted&&v.src.includes('amari-screen-motion.')),'departure uses original silent eye motion only');
   await page.waitForTimeout(700);
   await controls.locator('[data-action="pause"]').click();
   await page.screenshot({path:'test-artifacts/amari-exit-portrait.png'});
