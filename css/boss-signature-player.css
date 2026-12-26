@@ -4,3 +4,5 @@
 @keyframes bsp-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 35px))}}
 #aiRibbon .boss-signature{width:min(90%,560px);margin:3px auto;text-align:left}#aiRibbon .bsp-label strong{font:700 9px/1.2 system-ui,sans-serif}#aiRibbon .bsp-canvas{height:48px}
 @media(max-width:640px){.bsp-canvas{height:40px}.bsp-label{font-size:8px}.bsp-lyrics{min-height:20px;font-size:11px}.bsp-lyrics-label{font-size:7px}}@media(prefers-reduced-motion:reduce){.bsp-crawl .bsp-marquee{animation:none;white-space:nowrap;overflow-x:auto}}
+
+.bsp-lyrics[hidden]{display:none!important}

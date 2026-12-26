@@ -3,7 +3,7 @@ const graphByAudio=new WeakMap();
 let manifestPromise;
 const LYRIC_URL='/assets/amari-inniss/lyrics/signature-lyrics.json?v=20261226.2';
 function manifest(){if(!manifestPromise)manifestPromise=fetch(LYRIC_URL,{credentials:'same-origin'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return manifestPromise;}
-function loadStyle(){if(document.querySelector('link[data-boss-signature]'))return;const el=document.createElement('link');el.rel='stylesheet';el.href='/css/boss-signature-player.css';el.dataset.bossSignature='';document.head.append(el)}
+function loadStyle(){if(document.querySelector('link[data-boss-signature]'))return;const el=document.createElement('link');el.rel='stylesheet';el.href='/css/boss-signature-player.css?v=20261226.3';el.dataset.bossSignature='';document.head.append(el)}
 function makeGraph(audio){
  let g=graphByAudio.get(audio);if(g)return g;
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
@@ -11,8 +11,8 @@ function makeGraph(audio){
 }
 export function mountSignature(audio,host,getTrackId=()=>audio.dataset.id||''){
  if(!audio||!host)return {arm:()=>Promise.resolve(),setTrack:()=>{}};
- loadStyle();host.classList.add('boss-signature');host.innerHTML='<div class="bsp-label"><strong>BOSS ENTERTAINMENT TT</strong><span class="bsp-status">SIGNATURE SPECTRUM</span></div><canvas aria-hidden="true" class="bsp-canvas" width="640" height="80"></canvas><div class="bsp-lyrics" aria-label="Lyrics"><span class="bsp-lyrics-label">LYRICS</span><div class="bsp-crawl"><span>Choose a track to play</span></div></div>';
- const canvas=host.querySelector('canvas'),pen=canvas.getContext('2d'),status=host.querySelector('.bsp-status'),crawl=host.querySelector('.bsp-crawl'),words=crawl.querySelector('span'),lyricLabel=host.querySelector('.bsp-lyrics-label');
+ loadStyle();host.classList.add('boss-signature');host.innerHTML='<div class="bsp-label"><strong>BOSS ENTERTAINMENT TT</strong><span class="bsp-status">SIGNATURE SPECTRUM</span></div><canvas aria-hidden="true" class="bsp-canvas" width="640" height="80"></canvas><div class="bsp-lyrics" aria-label="Lyrics" hidden><span class="bsp-lyrics-label">LYRICS</span><div class="bsp-crawl"><span>Choose a track to play</span></div></div>';
+ const canvas=host.querySelector('canvas'),pen=canvas.getContext('2d'),status=host.querySelector('.bsp-status'),crawl=host.querySelector('.bsp-crawl'),words=crawl.querySelector('span'),lyricLabel=host.querySelector('.bsp-lyrics-label'),lyricRow=host.querySelector('.bsp-lyrics');
  let raf=0,graph=null,frequency=null,wave=null,lastTrack='',entry=null,token=0,lastCue=-1,sizing=null,arming=null,timer=0;
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  function arm(){
@@ -42,7 +42,7 @@ export function mountSignature(audio,host,getTrackId=()=>audio.dataset.id||''){
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;draw(false)}
  function showLine(s,animate=false,seconds=null){words.textContent=s;words.classList.remove('bsp-marquee');if(animate&&!reduced)requestAnimationFrame(()=>{if(words.scrollWidth>crawl.clientWidth){words.style.setProperty('--bsp-duration',(Number.isFinite(seconds)?Math.max(1,seconds):Math.max(6,words.scrollWidth/48))+'s');words.classList.add('bsp-marquee')}})}
  function updateLyrics(){if(!entry)return;if(entry.timing==='timed'&&Array.isArray(entry.cues)){const t=audio.currentTime||0;let i=entry.cues.findIndex(c=>t>=c.start&&t<(c.end??c.start+5));if(i!==lastCue){lastCue=i;const cue=i>=0?entry.cues[i]:null;const section=entry.alignment==='auto-section'||entry.alignment==='archive-stanza';showLine(cue?.text||'♪',Boolean(cue&&section),cue?Math.max(1,cue.end-cue.start):null)}}}
- async function setTrack(id=getTrackId()){if(!id||id===lastTrack)return;lastTrack=id;let k=++token;entry=null;lastCue=-2;lyricLabel.textContent='LYRICS';showLine('Checking lyric archive…');let m=await manifest();if(k!==token)return;entry=m[id]||null;if(entry?.timing==='timed'&&Array.isArray(entry.cues)){lyricLabel.textContent=entry.alignment==='auto-section'||entry.alignment==='archive-stanza'?'LYRICS • SECTION TIMING':entry.alignment==='auto'?'LYRICS • AUTO TIMING':'SYNCED LYRICS';updateLyrics()}else if(entry?.lines?.length){lyricLabel.textContent='LYRICS • UNTIMED';showLine(entry.lines.join('   •   '),true)}else{lyricLabel.textContent='LYRICS';showLine('Verified lyrics pending',false)}}
+ async function setTrack(id=getTrackId()){if(!id||id===lastTrack)return;lastTrack=id;let k=++token;entry=null;lastCue=-2;lyricRow.hidden=true;showLine('');let m=await manifest();if(k!==token)return;const candidate=m[id]||null;if(candidate?.timing==='timed'&&Array.isArray(candidate.cues)&&candidate.cues.some(c=>typeof c.text==='string'&&c.text.trim()&&Number.isFinite(c.start))){entry=candidate;lyricRow.hidden=false;lyricLabel.textContent='LYRICS';updateLyrics()}else{entry=null;lyricRow.hidden=true;showLine('')}}
  function play(){host.dataset.playing='true';setTrack();arm();start()}
  function pause(){host.dataset.playing='false';stop()}
  audio.addEventListener('play',play);audio.addEventListener('pause',pause);audio.addEventListener('ended',pause);audio.addEventListener('loadedmetadata',()=>{setTrack();draw(!audio.paused)});audio.addEventListener('timeupdate',()=>{setTrack();updateLyrics();if(reduced)draw(!audio.paused)});audio.addEventListener('error',pause);
