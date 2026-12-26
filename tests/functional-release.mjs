@@ -95,6 +95,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForSelector('.amari-screen-reveal[data-stage="hold"]',{timeout:5500});
     const held=await page.evaluate(()=>({r:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__readouts')).opacity),f:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__third')).opacity),s:Number(getComputedStyle(document.querySelector('.amari-screen-reveal__slogan')).opacity),hole:parseFloat(document.querySelector('.amari-screen-reveal').style.getPropertyValue('--hole'))}));
     assert(held.r>.9&&held.f>.85&&held.s>.9&&held.hole===0,'completed spiral and digital readouts remain readable before the page emerges');
+    const coreColor=await page.evaluate(()=>{const o=document.querySelector('.amari-screen-reveal'),c=o.querySelector('canvas'),x=parseFloat(o.style.getPropertyValue('--rx')),y=parseFloat(o.style.getPropertyValue('--ry'));return Array.from(c.getContext('2d').getImageData(Math.round(x*c.width/innerWidth),Math.round(y*c.height/innerHeight),1,1).data)});
+    assert(coreColor[0]>coreColor[1]+50&&coreColor[1]>coreColor[2]+20&&coreColor[3]>170,'the held third-eye point is a warm copper-orange, not a white flash');
     await page.screenshot({path:'test-artifacts/amari-spiral-hold-'+viewport.width+'x'+viewport.height+'.png'});
     await page.waitForTimeout(500);
     assert.equal(await page.locator('.amari-screen-reveal').getAttribute('data-stage'),'hold','golden geometry has a deliberate dwell, not an immediate collapse');

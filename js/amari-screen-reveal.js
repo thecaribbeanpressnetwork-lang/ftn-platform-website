@@ -186,8 +186,19 @@ function run({intentional=false,direction='entry',onFinish}={}){
   // Depth comes from different optical planes, fixed to the animation timeline (including pause/slow).
   q.o.style.setProperty('--optics',.24*ease(t/.45)*(1-ease((t-3.02)/.50)));
   q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
-  // The tiny core is the last point of light, precisely between the brows; the page opens from that point.
-  const coreAlpha=ease((t-.3)/.4)*(1-ease((t-3.66)/.23));if(coreAlpha>0){ctx.beginPath();ctx.arc(facePole[0],facePole[1],2.6+1.1*contraction,0,2*Math.PI);ctx.fillStyle='rgba(255,219,142,'+(.90*coreAlpha)+')';ctx.shadowColor='#ffb248';ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;}
+  // Symbolic A4=432 Hz octave mapping: 432*2^40 Hz corresponds to ~631 nm.
+  // Screen RGB is an artistic approximation; a small, gently fading copper point, never a strobe.
+  const warm=ease((t-1.53)/.59),coreAlpha=ease((t-.3)/.45)*(1-ease((t-3.56)/.34));
+  if(coreAlpha>0){
+   const cx=facePole[0],cy=facePole[1],radius=2.6+1.4*contraction,halo=10+4*contraction;
+   const g=Math.round(219-89*warm),b=Math.round(142-51*warm);
+   const soft=ctx.createRadialGradient(cx,cy,radius*.4,cx,cy,halo);
+   soft.addColorStop(0,'rgba(255,183,93,'+(.28*coreAlpha)+')');
+   soft.addColorStop(1,'rgba(255,161,91,0)');
+   ctx.fillStyle=soft;ctx.beginPath();ctx.arc(cx,cy,halo,0,2*Math.PI);ctx.fill();
+   ctx.beginPath();ctx.arc(cx,cy,radius,0,2*Math.PI);
+   ctx.fillStyle='rgba(255,'+g+','+b+','+(.88*coreAlpha)+')';ctx.fill();
+  }
   q.edge.style.opacity=gridIn*(1-ease((t-3.65)/.24))*.75;
  }
 
