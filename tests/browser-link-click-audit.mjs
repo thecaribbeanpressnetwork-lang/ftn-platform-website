@@ -121,6 +121,12 @@ for (const target of clickTargets.values()) {
     const start = await page.goto(BASE + target.route, { waitUntil: 'domcontentloaded', timeout: 30000 });
     assert(start && start.ok(), `${target.route} reload returned ${start?.status()}`);
     await page.waitForTimeout(80);
+    // A remembered Japanese locale may redirect an English Amari page just after initial navigation.
+    // Exercise links on the settled rendered surface, rather than pressing a stale pre-redirect node.
+    if(target.route.startsWith('/amari-inniss/')){
+      await page.waitForFunction(()=>{try{return !(document.documentElement.lang==='en'&&localStorage.getItem('amariLang')==='ja'&&!!document.querySelector('link[rel="alternate"][hreflang="ja"]'))}catch(e){return true}},null,{timeout:5000});
+      await page.waitForLoadState('domcontentloaded');
+    }
     const matches = page.locator(`a[href=${JSON.stringify(target.href)}]`);
     assert(await matches.count(), `${target.route}: rendered link disappeared: ${target.href}`);
 
@@ -146,6 +152,10 @@ for (const target of clickTargets.values()) {
       await page.keyboard.press('Enter');
       await page.waitForTimeout(80);
       const destination = page.locator(target.url.hash).first();
+      await destination.waitFor({state:'attached',timeout:5000});
+      if(target.route.startsWith('/amari-inniss/')){
+        await page.waitForFunction(hash=>location.hash===hash||document.activeElement?.id===hash.slice(1),target.url.hash,{timeout:5000});
+      }
       assert(await destination.count(), `${target.route}: skip-link target missing: ${target.href}`);
       keyboardActivations += 1;
       continue;

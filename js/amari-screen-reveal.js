@@ -50,19 +50,22 @@ function createOverlay(){
  const v=document.createElement('video');v.className='amari-screen-reveal__motion';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
  const format=v.canPlayType('video/webm; codecs="vp9"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-motion.'+format;
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
- const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
- glass.append(poster,v,shade,hardware);
+ const boardBase=document.createElement('img');boardBase.className='amari-screen-reveal__board-base';boardBase.alt='';boardBase.src=mediaRoot+'amari-screen-board.webp';
+ const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-board.webp';
+ const film=document.createElement('img');film.className='amari-screen-reveal__film';film.alt='';film.src=mediaRoot+'amari-screen-film.webp';
+ const optics=document.createElement('div');optics.className='amari-screen-reveal__optics';
+ glass.append(boardBase,poster,v,shade,hardware,film,optics);
  const canvas=document.createElement('canvas');canvas.className='amari-screen-reveal__math';
  const r=document.createElement('div');r.className='amari-screen-reveal__readouts';r.append(segmentDisplay('Golden ratio', '1.618034'),segmentDisplay('Chosen A4 reference · Hz','432.0000'));
  const f=document.createElement('div');f.className='amari-screen-reveal__third amari-screen-reveal__display';f.innerHTML='<label>Golden ratio inverse · 0.618034</label><div class="amari-screen-reveal__fib">FIB 08 13 21 34 55</div>';
  const slogan=document.createElement('div');slogan.className='amari-screen-reveal__slogan';slogan.textContent='ELEVATE YOUR MIND';
  const edge=document.createElement('div');edge.className='amari-screen-reveal__edge';
  o.append(glass,canvas,r,f,slogan,edge);document.body.append(o);
- return{o,poster,v,hardware,canvas,r,f,slogan,edge,glass};
+ return{o,poster,v,boardBase,hardware,film,canvas,r,f,slogan,edge,glass};
 }
 function run({intentional=false,direction='entry',onFinish}={}){
  const exiting=direction==='exit',maxLoad=exiting?1100:2450;
- if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData){onFinish?.();return}
+ if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){onFinish?.();return}
  active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
  const duration=exiting?EXIT_D:D;
  const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
@@ -88,21 +91,21 @@ function run({intentional=false,direction='entry',onFinish}={}){
  function resize(){
   w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  geo=golden(w,h);chip=h>=w?[w*.50,h*.905]:[w*.905,h*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');if(start&&paused)paint(timeline());
+  geo=golden(w,h);chip=h>=w?[w*.515,h*.71]:[w*.71,h*.485];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');if(start&&paused)paint(timeline());
  }
- const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);onFinish?.();};
- const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
- resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
+ const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
+ resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
  if(intentional)track('landing_view','replay','website');
  q.o.dataset.direction=direction;
  const loadStart=performance.now();
- const startMotion=()=>{if(finished||started||performance.now()-loadStart>maxLoad||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth)return;
+ const startMotion=()=>{if(finished||started||performance.now()-loadStart>maxLoad||q.v.readyState<2||!q.boardBase.complete||!q.boardBase.naturalWidth||!q.hardware.complete||!q.hardware.naturalWidth||!q.film.complete||!q.film.naturalWidth)return;
   started=true;
   q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
- q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});
- q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});
- startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-video='+q.v.readyState+'-hardware='+q.hardware.naturalWidth)},maxLoad+150);
+ q.v.addEventListener('loadeddata',startMotion,{once:true});q.boardBase.addEventListener('load',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.film.addEventListener('load',startMotion,{once:true});
+ q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.boardBase.addEventListener('error',()=>finish('board-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});q.film.addEventListener('error',()=>finish('optical-layer-error'),{once:true});
+ startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-video='+q.v.readyState+'-hardware='+q.hardware.naturalWidth+'-film='+q.film.naturalWidth)},maxLoad+150);
  function draw(now){
   if(finished||paused)return;if(document.hidden){finish();return}
   elapsed+=Math.max(0,(now-lastFrame)/1000)*rate;lastFrame=now;if(elapsed>=duration){finish();return}
@@ -123,7 +126,10 @@ function run({intentional=false,direction='entry',onFinish}={}){
   for(let k=0;k<3;k++){const begin=Math.max(tail,count-70-k*25);ctx.beginPath();for(let j=begin;j<count;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*3)*Math.sin(Math.PI*j0/Math.max(1,count-begin-1))*sc,px=p[0]+Math.sin(j0*.14+t*5+k*2)*amp,py=p[1]+Math.cos(j0*.14+t*5+k*2)*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle='rgba(255,139,31,'+(.4*glow)+')';ctx.lineWidth=Math.max(.6,1.3*sc);ctx.stroke()}
   // REAL page underneath grows as a hole in the translucent visual layer.
   const emerge=ease((t-2.87)/.87),radius=emerge*Math.hypot(Math.max(chip[0],w-chip[0]),Math.max(chip[1],h-chip[1]))*1.08;
-  q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.20+.58*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.95*ease(t/.28));q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
+  q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.14+.64*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.26*ease(t/.28));
+  // Depth comes from different optical planes, fixed to the animation timeline (including pause/slow).
+  q.o.style.setProperty('--film',.15*ease(t/.4)*(1-ease((t-3.05)/.48)));q.o.style.setProperty('--optics',.64*ease(t/.45)*(1-ease((t-3.02)/.50)));
+  q.o.style.setProperty('--layer-x',(2.6*Math.sin(t*1.30)).toFixed(2)+'px');q.o.style.setProperty('--layer-y',(1.8*Math.cos(t*1.12)).toFixed(2)+'px');q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
   q.edge.style.opacity=gridIn*(1-ease((t-3.65)/.24))*.75;
  }
 
@@ -185,7 +191,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)
 });
 document.addEventListener('click',e=>{
  if(root.content==='exit'||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||REDUCE.matches||navigator.connection?.saveData)return;
- const a=e.target.closest('a[href]');if(!a||a.hasAttribute('download')||a.hasAttribute('data-amari-no-door'))return;
+ const a=e.target.closest('a[href]');if(!a||a.matches('.skip,.skip-link')||a.hasAttribute('download')||a.hasAttribute('data-amari-no-door'))return;
  const u=allowedDestination(a.href);if(!u)return;
  // A direct file download is not navigation out of the artist world; keep browser download activation intact.
  if(u.hostname==='drive.google.com'&&u.pathname==='/uc'&&u.searchParams.get('export')==='download')return;

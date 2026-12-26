@@ -78,3 +78,27 @@
 @media(orientation:landscape){.amari-door-controls{left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none}}
 @media(max-width:360px){.amari-door-controls button{padding:6px 8px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.amari-door-controls{display:none!important}}
+
+/* Optical depth: the moving face is recessed behind separate real component and transparent conductive-film planes. */
+.amari-screen-reveal__glass{perspective:1000px;transform-style:preserve-3d}
+.amari-screen-reveal__poster,.amari-screen-reveal__motion{transform:translate3d(var(--layer-x,0px),var(--layer-y,0px),-20px) scale(1.055);filter:saturate(.69) brightness(.9) contrast(.94);mask-image:radial-gradient(ellipse at 50% 43%,black 42%,rgba(0,0,0,.84) 71%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at 50% 43%,black 42%,rgba(0,0,0,.84) 71%,transparent 100%)}
+.amari-screen-reveal__hardware{filter:brightness(.8) saturate(.86);opacity:var(--hardware,.87)}
+.amari-screen-reveal__film{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:3;pointer-events:none;opacity:var(--film,0);filter:brightness(.77) saturate(.78) contrast(1.12);transform:translate3d(calc(-.5 * var(--layer-x,0px)),calc(-.5 * var(--layer-y,0px)),8px) scale(1.035)}
+.amari-screen-reveal__optics{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:var(--optics,0);mix-blend-mode:screen;background:linear-gradient(119deg,transparent 14%,rgba(223,199,159,.055) 37%,rgba(255,229,184,.13) 38%,rgba(228,239,242,.05) 42%,transparent 56%),radial-gradient(ellipse at 39% 36%,rgba(110,133,143,.10),transparent 45%),radial-gradient(ellipse at 50% 91%,rgba(255,159,55,.15),transparent 25%);box-shadow:inset 0 0 22px #f3ae3f15}
+@media(orientation:landscape){
+ .amari-screen-reveal__poster,.amari-screen-reveal__motion{transform:translate3d(calc(-50% + var(--layer-x,0px)),var(--layer-y,0px),-20px) scale(1.055);mask-image:radial-gradient(ellipse at 50% 43%,black 37%,rgba(0,0,0,.86) 61%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at 50% 43%,black 37%,rgba(0,0,0,.86) 61%,transparent 100%)}
+ .amari-screen-reveal__film{inset:auto;left:50%;top:50%;width:100vh;height:100vw;transform:translate3d(calc(-50% - .5 * var(--layer-x,0px)),calc(-50% - .5 * var(--layer-y,0px)),8px) rotate(-90deg) scale(1.035)}
+}
+
+/* Full electronic board, not an aperture. The same compact photo supplies rear and near planes.
+   A feathered moving portrait is optically projected between them; foreground circuitry visibly crosses her.
+   The processor is the actual lower-centre golden square, and the canvas portal is aligned to it. */
+.amari-screen-reveal__board-base{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;filter:brightness(.83) saturate(.9);pointer-events:none;z-index:0}
+.amari-screen-reveal__poster,.amari-screen-reveal__motion{filter:saturate(.82) brightness(.92) contrast(.97);mix-blend-mode:normal;mask-image:radial-gradient(ellipse at 50% 45%,black 48%,rgba(0,0,0,.75) 72%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,black 48%,rgba(0,0,0,.75) 72%,transparent 100%)}
+.amari-screen-reveal__hardware{opacity:var(--hardware,.26);filter:brightness(.86) saturate(.91);transform:translate3d(calc(-.22 * var(--layer-x,0px)),calc(-.22 * var(--layer-y,0px)),3px) scale(1.015)}
+.amari-screen-reveal__film{opacity:var(--film,0)}
+@media(orientation:landscape){
+  .amari-screen-reveal__board-base{inset:auto;left:50%;top:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(-90deg)}
+  .amari-screen-reveal__hardware{transform:translate3d(calc(-50% - .22 * var(--layer-x,0px)),calc(-50% - .22 * var(--layer-y,0px)),3px) rotate(-90deg) scale(1.015)}
+  .amari-screen-reveal__poster,.amari-screen-reveal__motion{mask-image:radial-gradient(ellipse at 50% 44%,black 42%,rgba(0,0,0,.8) 64%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at 50% 44%,black 42%,rgba(0,0,0,.8) 64%,transparent 100%)}
+}
