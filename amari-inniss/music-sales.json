@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "products": {
+    "elevate": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "ELEVATE"
+    },
+    "fire-under-the-skin": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Fire Under the Skin"
+    },
+    "one-for-the-road": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "One for the Road"
+    },
+    "right-dey": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Right Dey"
+    },
+    "no-behaviour": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "No Behaviour"
+    },
+    "de-whole-road": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "De Whole Road"
+    },
+    "pretty-in-oil": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Pretty in Oil"
+    },
+    "pretty-gyal-smoke-too": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Pretty Gyal Smoke Too"
+    },
+    "dougla-gyal-sweet-from-both-sides": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Dougla Gyal (Sweet From Both Sides)"
+    },
+    "take-your-time-with-me": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Take Your Time With Me"
+    },
+    "doh-study-me": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Doh Study Me"
+    },
+    "no-long-talk": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "NO LONG TALK"
+    },
+    "one-pocket-reggae": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "One-Pocket Reggae"
+    },
+    "market-woman": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Market Woman"
+    },
+    "my-heart-wears-your-name": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "My Heart Wears Your Name"
+    },
+    "black-cake-in-my-carry-on": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Black Cake in My Carry-On"
+    },
+    "twenty-miles-past-the-turnoff": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Twenty Miles Past the Turnoff"
+    },
+    "back-forty-waltz": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Back Forty Waltz"
+    },
+    "one-more-plate-on-sunday": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "One More Plate on Sunday"
+    },
+    "dont-wave-like-were-fine": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Don't Wave Like We're Fine"
+    },
+    "trouble-dont-start-till-nine": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Trouble Don't Start Till Nine"
+    },
+    "yellow-in-the-window": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Yellow in the Window"
+    },
+    "text-the-girls": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Text the Girls"
+    },
+    "fair-warning": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Fair Warning"
+    },
+    "paid-in-full-minus-you": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Paid in Full, Minus You"
+    },
+    "cheap-perfume": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Cheap Perfume"
+    },
+    "the-other-side-of-your-pillow": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "The Other Side of Your Pillow"
+    },
+    "call-me-when-the-rain-stops": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Call Me When the Rain Stops"
+    },
+    "my-boo-rnb": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "My Boo (R&B)"
+    },
+    "my-boo-rap": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "My Boo (Rap)"
+    },
+    "this-trini-gyal": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "This Trini Gyal"
+    },
+    "trini-gyal-ready-for-you": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Ready for You"
+    },
+    "catch-me-outside": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Catch Me Outside"
+    },
+    "what-a-girl-wants": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "What a Girl Wants"
+    },
+    "what-we-want-instrumental": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "What We Want (Instrumental)"
+    },
+    "main-character": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Main Character"
+    },
+    "1990-we-free": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "1990 (We Free)"
+    },
+    "bat-in-yuh-crease": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Bat in Yuh Crease"
+    },
+    "christmas-by-granny": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Christmas by Granny"
+    },
+    "sunshine-this-christmas": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Sunshine This Christmas"
+    },
+    "christmas-come-home": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "Christmas Come Home"
+    },
+    "1157-fresh-lyrics": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "11:57 (Fresh Lyrics)"
+    },
+    "1157-ballad": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "11:57 (Ballad)"
+    },
+    "midnight-auld-lang-syne": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "00:00 (Auld Lang Syne)"
+    },
+    "new-year-song": {
+      "enabled": false,
+      "provider": "payhip",
+      "productKey": null,
+      "priceCents": 69,
+      "currency": "USD",
+      "title": "New Year Song"
+    }
+  }
+}

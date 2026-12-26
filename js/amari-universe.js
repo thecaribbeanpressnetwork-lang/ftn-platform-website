@@ -53,3 +53,139 @@ document.addEventListener('click', function (e) {
   if (mq.addEventListener) mq.addEventListener('change', sync);
   menu.addEventListener('click', function (e) { if (mq.matches && e.target.closest('a')) menu.removeAttribute('open'); });
 })();
+
+
+/* Buy MP3: only verified products are offered. The cart stores track IDs, never
+   buyer information; Payhip validates the products, final amount and payment. */
+(function () {
+  'use strict';
+  var manifest, cart = [], storageKey = 'amari-music-cart-v1';
+  function T(en, ja) { return document.documentElement.lang === 'ja' ? ja : en; }
+  function money(cents) { return 'US$' + (cents / 100).toFixed(2); }
+  function product(id) {
+    var p = manifest && Object.prototype.hasOwnProperty.call(manifest, id) ? manifest[id] : null;
+    return p && p.enabled === true && p.provider === 'payhip' &&
+      typeof p.productKey === 'string' && /^[A-Za-z0-9]{3,32}$/.test(p.productKey) &&
+      Number.isSafeInteger(p.priceCents) && p.priceCents > 0 && p.priceCents <= 100000 &&
+      p.currency === 'USD' ? p : null;
+  }
+  function clean(ids) {
+    var seen = new Set();
+    return (Array.isArray(ids) ? ids : []).filter(function (id) {
+      if (typeof id !== 'string') return false;
+      var p = product(id);
+      if (!p || seen.has(p.productKey)) return false;
+      seen.add(p.productKey); return true;
+    });
+  }
+  function save() {
+    try { sessionStorage.setItem(storageKey, JSON.stringify(cart)); } catch (_) {}
+  }
+  function checkout(ids) {
+    var keys = clean(ids).map(function (id) { return product(id).productKey; });
+    if (!keys.length) return null;
+    return 'https://payhip.com/buy?' + (keys.length === 1 ?
+      'link=' + encodeURIComponent(keys[0]) :
+      keys.map(function (key) { return 'cart_links[]=' + encodeURIComponent(key); }).join('&'));
+  }
+  function make(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function active(id) {
+    var p = product(id);
+    return p && cart.some(function (item) { return product(item).productKey === p.productKey; });
+  }
+  function trackTitle(id) { var p = product(id); return p.title || id; }
+  function updateButtons() {
+    document.querySelectorAll('main .amari-cart-add[data-track]').forEach(function (btn) {
+      var id = btn.getAttribute('data-track');
+      var added = active(id);
+      btn.textContent = added ? T('In cart · View', 'カート内・表示') : T('Add to cart', 'カートに追加');
+      btn.setAttribute('aria-label', (added ? T('View cart: ', 'カートを表示: ') : T('Add to cart: ', 'カートに追加: ')) + trackTitle(id));
+    });
+  }
+  function renderCart(focus) {
+    var main = document.querySelector('main');
+    if (!main) return;
+    var panel = document.getElementById('amariMusicCart');
+    if (!panel) {
+      panel = make('section', 'wrap u-section amari-music-cart');
+      panel.id = 'amariMusicCart';
+      panel.setAttribute('aria-label', T('Music cart', '音楽カート'));
+      if (main.firstElementChild) main.firstElementChild.insertAdjacentElement('afterend', panel);
+      else main.appendChild(panel);
+    }
+    panel.replaceChildren();
+    panel.hidden = !cart.length;
+    if (!cart.length) { updateButtons(); return; }
+    var title = make('h2', '', T('Music cart', '音楽カート') + ' (' + cart.length + ')');
+    title.tabIndex = -1; panel.appendChild(title);
+    var list = make('ul', '');
+    cart.forEach(function (id) {
+      var p = product(id);
+      var row = make('li', '', trackTitle(id) + ' · ' + money(p.priceCents) + ' ');
+      var remove = make('button', 'btn btn--ghost', T('Remove', '削除'));
+      remove.type = 'button';
+      remove.setAttribute('aria-label', T('Remove ', '削除: ') + trackTitle(id));
+      remove.addEventListener('click', function () {
+        cart = cart.filter(function (x) { return x !== id; }); save(); renderCart(true);
+        if (!cart.length) {
+          var buttons = Array.from(document.querySelectorAll('main .amari-cart-add[data-track]'));
+          var next = buttons.find(function (b) { return b.getAttribute('data-track') === id; }) || buttons[0];
+          if (next) next.focus(); else main.focus();
+        }
+      });
+      row.appendChild(remove); list.appendChild(row);
+    });
+    panel.appendChild(list);
+    var total = cart.reduce(function (sum, id) { return sum + product(id).priceCents; }, 0);
+    var subtotal = make('p', '', T('Subtotal: ', '小計: ') + money(total));
+    subtotal.setAttribute('aria-live', 'polite'); panel.appendChild(subtotal);
+    var link = make('a', 'btn', T('Checkout with PayPal', 'PayPalで購入'));
+    link.href = checkout(cart); link.target = '_blank'; link.rel = 'noopener noreferrer';
+    link.setAttribute('data-event', 'music_checkout_click');
+    link.setAttribute('data-destination', 'payhip');
+    link.setAttribute('data-placement', 'cart');
+    panel.appendChild(link);
+    panel.appendChild(make('p', 'u-meta', T('Final total at checkout. Opens in a new tab.', '最終金額は決済画面で確認できます。新しいタブで開きます。')));
+    updateButtons();
+    if (focus) { title.focus({preventScroll:true}); panel.scrollIntoView({block:'start'}); }
+  }
+  function render() {
+    if (!manifest) return;
+    document.querySelectorAll('main .u-play[data-track]').forEach(function (play) {
+      var id = play.getAttribute('data-track'), entry = product(id);
+      if (!entry) return;
+      if (play.nextElementSibling && play.nextElementSibling.classList.contains('amari-buy-mp3')) return;
+      var title = play.getAttribute('data-title') || trackTitle(id);
+      var price = money(entry.priceCents);
+      var link = make('a', 'btn btn--ghost amari-buy-mp3', T('Buy MP3', 'MP3を購入') + ' · ' + price);
+      link.href = checkout([id]); link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', T('Buy MP3: ', 'MP3を購入: ') + title + ' · ' + price + T(' (opens checkout in a new tab)', '（新しいタブ）'));
+      link.setAttribute('data-event', 'music_checkout_click');
+      link.setAttribute('data-track', id);
+      link.setAttribute('data-destination', 'payhip');
+      play.insertAdjacentElement('afterend', link);
+      var add = make('button', 'btn btn--ghost amari-cart-add');
+      add.type = 'button'; add.setAttribute('data-track', id);
+      add.addEventListener('click', function () {
+        if (active(id)) { renderCart(true); return; }
+        cart = clean(cart.concat(id)); save(); renderCart(false);
+      });
+      link.insertAdjacentElement('afterend', add);
+    });
+    renderCart(false);
+  }
+  fetch('/amari-inniss/music-sales.json', {cache: 'no-store', credentials: 'same-origin'})
+    .then(function (r) { if (!r.ok) throw new Error('Unavailable'); return r.json(); })
+    .then(function (data) {
+      if (!data || data.schema !== 1 || !data.products || typeof data.products !== 'object' || Array.isArray(data.products)) return;
+      manifest = data.products;
+      try { cart = clean(JSON.parse(sessionStorage.getItem(storageKey) || '[]')); } catch (_) {}
+      save(); render();
+    }).catch(function () { /* Fail closed if configuration is unavailable. */ });
+  document.addEventListener('amari:navigated', render);
+})();
