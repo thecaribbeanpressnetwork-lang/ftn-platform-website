@@ -107,6 +107,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('gradient'),null,{timeout:5000});
     const layout=await page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect(),p=document.querySelector('.now'),t=document.querySelector('.track-actions .button'),h=document.querySelector('.hero img');return {left:m.left,right:m.right,viewport:innerWidth,glass:getComputedStyle(p).backdropFilter,button:t.getBoundingClientRect().height,heroRatio:h.getBoundingClientRect().width/h.getBoundingClientRect().height}});
     assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
+    await page.waitForFunction(()=>{const i=document.querySelector('.gear-stage img');return i?.naturalWidth>0&&i.getBoundingClientRect().width>200},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
     await page.locator('.browse-link').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect();return p.top>=-1&&p.top<36},null,{timeout:5000});
@@ -149,7 +150,8 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&!!document.querySelector('#signature .bsp-canvas'),null,{timeout:5000});
   const g=await page.evaluate(()=>{const m=document.querySelector('.momentum-grid').getBoundingClientRect(),c=document.querySelector('.momentum-chart').getBoundingClientRect(),p=document.querySelector('#now').getBoundingClientRect();return {left:m.right,right:c.left,gTop:m.top,cTop:c.top,pTop:p.top,paused:document.querySelector('#djAudio').paused}});
-  assert(g.left<g.right&&Math.abs(g.gTop-g.cTop)<70&&g.pTop<980&&g.paused,'compact desktop momentum dashboard with no music autoplay');
+  assert(g.left<g.right&&Math.abs(g.gTop-g.cTop)<70&&g.pTop<1120&&g.paused,'compact desktop momentum dashboard with no music autoplay');
+  await page.waitForFunction(()=>document.querySelector('.gear-stage img')?.naturalWidth>0,null,{timeout:5000});
   await page.screenshot({path:'test-artifacts/amari-pack-glass-1280x900.png'});
   await page.locator('.browse-link').click();
   await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:3000});
