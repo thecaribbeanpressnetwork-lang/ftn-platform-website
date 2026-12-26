@@ -65,6 +65,21 @@ function wavBuffer(seconds=1,sampleRate=8000){
   const s=x=>{b.write(x,o,'ascii');o+=x.length};s('RIFF');b.writeUInt32LE(36+dataSize,o);o+=4;s('WAVE');s('fmt ');b.writeUInt32LE(16,o);o+=4;b.writeUInt16LE(1,o);o+=2;b.writeUInt16LE(1,o);o+=2;b.writeUInt32LE(sampleRate,o);o+=4;b.writeUInt32LE(sampleRate*2,o);o+=4;b.writeUInt16LE(2,o);o+=2;b.writeUInt16LE(16,o);o+=2;s('data');b.writeUInt32LE(dataSize,o);o+=4;for(let i=0;i<samples;i++){b.writeInt16LE(Math.round(Math.sin(2*Math.PI*440*i/sampleRate)*9000),o);o+=2;}return b;
 }
 
+// A delayed entry script proves the hardware curtain is present before the site appears.
+await scenario('amari-doorway-first-paint', async page=>{
+  for(const dest of ['/amari-inniss/dj-pack-2027/','/amari-inniss/']){
+    await page.route('**/js/amari-screen-reveal.js?*',async route=>{await new Promise(r=>setTimeout(r,1100));await route.continue()});
+    await page.goto(BASE+dest,{waitUntil:'commit'});
+    await page.waitForFunction(()=>document.documentElement.classList.contains('amari-door-boot'),null,{timeout:4000});
+    const cover=await page.evaluate(()=>{const c=getComputedStyle(document.documentElement,'::before');return {position:c.position,z:Number(c.zIndex),image:c.backgroundImage,display:c.display}});
+    assert(cover.position==='fixed'&&cover.z>100000&&cover.image.includes('amari-screen-hardware.webp')&&cover.display!=='none','hardware curtain covers first paint before deferred code');
+    await page.screenshot({path:'test-artifacts/amari-first-paint-'+(dest.includes('dj-pack')?'pack':'main')+'.png'});
+    await page.waitForFunction(()=>!document.documentElement.classList.contains('amari-door-boot'),null,{timeout:11000});
+    if(await page.locator('.amari-screen-reveal').count())assert.equal(await page.locator('.amari-screen-reveal').evaluate(n=>n.style.opacity),'1','curtain yields only to active doorway');
+    await page.unroute('**/js/amari-screen-reveal.js?*');
+  }
+},{width:390,height:844});
+
 // Amari: the true web page is under the reveal; test only local visual assets, not streams or analytics.
 for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844,height:390}]) {
   await scenario('amari-entrance-'+viewport.width+'x'+viewport.height, async page=>{
@@ -120,6 +135,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.locator('.genre-nav .booth-nav').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#booth').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     assert.equal(await page.locator('.booth-card').count(),6,'six independently illustrated equipment recommendations');
+    assert(await page.evaluate(()=>!!(document.querySelector('#booth').compareDocumentPosition(document.querySelector('#nye'))&Node.DOCUMENT_POSITION_FOLLOWING)),'DJ equipment section precedes New Year special');
     assert.equal(await page.locator('.booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),6,'all gear links point to manufacturer details without affiliate tracking');
     assert((await page.locator('.booth-disclosure').innerText()).includes('no brand sponsorship or affiliate links'),'explicit truthful independence');
     await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});

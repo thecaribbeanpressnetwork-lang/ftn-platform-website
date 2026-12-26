@@ -175,3 +175,7 @@ footer{border-top-color:#f1c59b25}
 @media(max-width:330px){.booth-grid{grid-template-columns:1fr}}
 @media(max-height:540px){.booth{scroll-margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.booth-card{transition:none}}
+
+/* Copper and dark equipment surfaces distinguish the destination from the portal. */
+.booth-head{padding:12px;border-radius:12px;background:linear-gradient(110deg,#151219f2 0%,#211820cf 62%,#73482948 100%);border:1px solid #b97a4d40;box-shadow:inset 0 1px #fff1,0 5px 12px #0004}
+@media(max-width:640px){.booth-head{padding:9px}}
