@@ -35,18 +35,18 @@
 
 /* Separate photographic internal components in front of the face, not a rendering of a phone case. */
 .amari-screen-reveal__glass{background:#07090b}
-.amari-screen-reveal__poster,.amari-screen-reveal__motion{object-fit:fill;object-position:center;filter:saturate(.79) brightness(.82);opacity:var(--visual,.2)}
+.amari-screen-reveal__poster,.amari-screen-reveal__motion{object-fit:cover;object-position:center;filter:saturate(.79) brightness(.82);opacity:var(--visual,.2)}
 .amari-screen-reveal__motion.is-ready{opacity:var(--visual,.2)}
 .amari-screen-reveal__motion:not(.is-ready){opacity:0}
 .amari-screen-reveal__shade{background:radial-gradient(ellipse at 49% 38%,transparent 18%,rgba(1,6,9,.19) 47%,rgba(3,7,10,.66) 84%);mix-blend-mode:multiply}
-.amari-screen-reveal__hardware{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;opacity:var(--hardware,.95);filter:brightness(.83) saturate(.87);pointer-events:none;z-index:2}
+.amari-screen-reveal__hardware{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:var(--hardware,.95);filter:brightness(.83) saturate(.87);pointer-events:none;z-index:2}
 .amari-screen-reveal__readouts{top:11%;left:9%;right:9%}
 .amari-screen-reveal__display{background:#090509d9;box-shadow:inset 0 0 6px #22080d,0 0 12px #a70b2738}
 .amari-screen-reveal__slogan{bottom:25%;letter-spacing:.13em}
 .amari-screen-reveal__third{bottom:12%;left:8%}
 @media(orientation:landscape){
   .amari-screen-reveal__glass{background:#07090b}
-  .amari-screen-reveal__hardware{inset:auto;left:50%;top:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(-90deg);object-fit:fill}
+  .amari-screen-reveal__hardware{inset:auto;left:50%;top:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(-90deg);object-fit:cover}
   .amari-screen-reveal__poster,.amari-screen-reveal__motion{left:42%;width:min(56vw,67vh);object-fit:contain;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent,black 13%,black 87%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 13%,black 87%,transparent)}
   .amari-screen-reveal__readouts{top:8%;left:8%;right:8%}
   .amari-screen-reveal__slogan{bottom:11%;left:12%;right:20%}
@@ -79,17 +79,18 @@
 @media(max-width:360px){.amari-door-controls button{padding:6px 8px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.amari-door-controls{display:none!important}}
 
-/* Preserve the clear face and original physical interior. Electronic traces emerge only near the moving spiral signal. */
-.amari-screen-reveal__glass{perspective:1000px;transform-style:preserve-3d}
-.amari-screen-reveal__poster,.amari-screen-reveal__motion{filter:saturate(.87) brightness(.94) contrast(.99);transform:translate3d(var(--layer-x,0px),var(--layer-y,0px),-8px) scale(1.025);mask-image:radial-gradient(ellipse at 50% 43%,black 67%,rgba(0,0,0,.91) 81%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at 50% 43%,black 67%,rgba(0,0,0,.91) 81%,transparent 100%)}
-.amari-screen-reveal__hardware{opacity:var(--hardware,.95)}
+
+/* Original composition, natural source aspect ratio. Crop around the centre rather than stretch the portrait or phone photograph. */
+.amari-screen-reveal__poster,.amari-screen-reveal__motion{object-fit:cover;object-position:50% 50%;filter:saturate(.84) brightness(.92);opacity:var(--visual,.2)}
+.amari-screen-reveal__motion.is-ready{opacity:var(--visual,.2)}
+.amari-screen-reveal__motion:not(.is-ready){opacity:0}
+.amari-screen-reveal__hardware{object-fit:cover;object-position:50% 100%;filter:brightness(.87) saturate(.89)}
 .amari-screen-reveal__signal-static,.amari-screen-reveal__signal-wrap{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}
-.amari-screen-reveal__signal-static{object-fit:fill;display:block;opacity:var(--static-signal,0);filter:saturate(.82) brightness(.91)}
+.amari-screen-reveal__signal-static{object-fit:cover;object-position:50% 100%;display:block;opacity:var(--static-signal,0);filter:saturate(.82) brightness(.91)}
 .amari-screen-reveal__signal-wrap{overflow:hidden;opacity:var(--signal-opacity,0);mask-image:radial-gradient(ellipse at var(--signal-x,50%) var(--signal-y,85%),black 0%,rgba(0,0,0,.78) 12%,rgba(0,0,0,.30) 27%,transparent 55%);-webkit-mask-image:radial-gradient(ellipse at var(--signal-x,50%) var(--signal-y,85%),black 0%,rgba(0,0,0,.78) 12%,rgba(0,0,0,.30) 27%,transparent 55%)}
-.amari-screen-reveal__signal-board{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;filter:saturate(1.12) brightness(1.05);transform:translate3d(calc(-.4 * var(--layer-x,0px)),calc(-.4 * var(--layer-y,0px)),3px) scale(1.018)}
-.amari-screen-reveal__optics{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--optics,0);mix-blend-mode:screen;background:linear-gradient(119deg,transparent 16%,rgba(223,199,159,.035) 36%,rgba(255,229,184,.10) 38%,rgba(228,239,242,.03) 42%,transparent 56%),radial-gradient(ellipse at 50% 91%,rgba(255,159,55,.15),transparent 25%);box-shadow:inset 0 0 16px #f3ae3f12}
+.amari-screen-reveal__signal-board{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 100%;filter:saturate(1.05) brightness(1.04)}
+.amari-screen-reveal__optics{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--optics,0);mix-blend-mode:screen;background:linear-gradient(119deg,transparent 16%,rgba(223,199,159,.025) 36%,rgba(255,229,184,.065) 38%,rgba(228,239,242,.02) 42%,transparent 56%),radial-gradient(ellipse at 50% 91%,rgba(255,159,55,.13),transparent 25%);box-shadow:inset 0 0 12px #f3ae3f10}
 @media(orientation:landscape){
- .amari-screen-reveal__poster,.amari-screen-reveal__motion{transform:translate3d(calc(-50% + var(--layer-x,0px)),var(--layer-y,0px),-8px) scale(1.025);mask-image:linear-gradient(90deg,transparent,black 16%,black 84%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 16%,black 84%,transparent)}
+ .amari-screen-reveal__poster,.amari-screen-reveal__motion{left:42%;width:min(62vw,95vh);height:100%;object-fit:cover;object-position:center 26%;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent)}
  .amari-screen-reveal__signal-static,.amari-screen-reveal__signal-board{inset:auto;left:50%;top:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(-90deg)}
- .amari-screen-reveal__signal-board{transform:translate3d(calc(-50% - .4 * var(--layer-x,0px)),calc(-50% - .4 * var(--layer-y,0px)),3px) rotate(-90deg) scale(1.018)}
 }

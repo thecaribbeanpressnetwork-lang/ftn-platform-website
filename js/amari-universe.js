@@ -58,6 +58,6 @@ document.addEventListener('click', function (e) {
 (function(){
  if(!/^\/amari-inniss(?:\/|$)/.test(location.pathname)||document.querySelector('meta[name="amari-screen-reveal"]'))return;
  var m=document.createElement('meta');m.name='amari-screen-reveal';m.content='on';document.head.appendChild(m);
- var css=document.createElement('link');css.rel='stylesheet';css.href='/css/amari-screen-reveal.css?v=20261226.4';document.head.appendChild(css);
- var script=document.createElement('script');script.src='/js/amari-screen-reveal.js?v=20261226.4';script.async=true;document.head.appendChild(script);
+ var css=document.createElement('link');css.rel='stylesheet';css.href='/css/amari-screen-reveal.css?v=20261226.5';document.head.appendChild(css);
+ var script=document.createElement('script');script.src='/js/amari-screen-reveal.js?v=20261226.5';script.async=true;document.head.appendChild(script);
 })();

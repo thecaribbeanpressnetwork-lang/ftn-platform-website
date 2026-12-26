@@ -92,7 +92,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
  function resize(){
   w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  geo=golden(w,h);chip=h>=w?[w*.50,h*.905]:[w*.905,h*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');if(start&&paused)paint(timeline());
+  geo=golden(w,h);const portrait=h>=w,dw=portrait?w:h,dh=portrait?h:w,boardHeight=Math.max(dh,dw*1672/941),processorY=Math.max(0,dh-.095*boardHeight);chip=portrait?[dw*.50,processorY]:[processorY,dw*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');if(start&&paused)paint(timeline());
  }
  const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
  const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
@@ -134,14 +134,14 @@ function run({intentional=false,direction='entry',onFinish}={}){
   for(let k=0;k<3;k++){const begin=lead,end=Math.min(trailEnd,lead+70+k*25);ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*3)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.14+t*5+k*2)*amp,py=p[1]+Math.cos(j0*.14+t*5+k*2)*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle='rgba(255,139,31,'+(.4*glow)+')';ctx.lineWidth=Math.max(.6,1.3*sc);ctx.stroke()}
   const spark=t<.25?feedPoint(feed):T(geo.pts[lead]);
   q.o.style.setProperty('--signal-x',(100*spark[0]/w).toFixed(2)+'%');q.o.style.setProperty('--signal-y',(100*spark[1]/h).toFixed(2)+'%');
-  q.o.style.setProperty('--signal-opacity',.36*intro*(1-ease((t-2.88)/.48)));
-  q.o.style.setProperty('--static-signal',.055*intro*(1-ease((t-2.85)/.48)));
+  q.o.style.setProperty('--signal-opacity',.29*intro*(1-ease((t-2.88)/.48)));
+  q.o.style.setProperty('--static-signal',.035*intro*(1-ease((t-2.85)/.48)));
   // REAL page underneath grows as a hole in the translucent visual layer.
   const emerge=ease((t-2.87)/.87),radius=emerge*Math.hypot(Math.max(chip[0],w-chip[0]),Math.max(chip[1],h-chip[1]))*1.08;
-  q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.22+.74*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.95*ease(t/.28));
+  q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.20+.72*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.95*ease(t/.28));
   // Depth comes from different optical planes, fixed to the animation timeline (including pause/slow).
-  q.o.style.setProperty('--optics',.32*ease(t/.45)*(1-ease((t-3.02)/.50)));
-  q.o.style.setProperty('--layer-x',(2.6*Math.sin(t*1.30)).toFixed(2)+'px');q.o.style.setProperty('--layer-y',(1.8*Math.cos(t*1.12)).toFixed(2)+'px');q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
+  q.o.style.setProperty('--optics',.24*ease(t/.45)*(1-ease((t-3.02)/.50)));
+  q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
   q.edge.style.opacity=gridIn*(1-ease((t-3.65)/.24))*.75;
  }
 
