@@ -42,12 +42,13 @@ function golden(w,h){
 function track(name,action,destination){
  try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}
 }
-let active=false;
+let active=false,lastOutcome='idle';
 function createOverlay(){
- const o=document.createElement('div');o.className='amari-screen-reveal';o.setAttribute('aria-hidden','true');o.style.visibility='hidden';
+ const o=document.createElement('div');o.className='amari-screen-reveal';o.setAttribute('aria-hidden','true');o.style.opacity='0';
  const glass=document.createElement('div');glass.className='amari-screen-reveal__glass';
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+'amari-screen-poster.webp';
- const v=document.createElement('video');v.className='amari-screen-reveal__motion';v.muted=true;v.playsInline=true;v.preload='auto';v.src=mediaRoot+'amari-screen-motion.mp4';
+ const v=document.createElement('video');v.className='amari-screen-reveal__motion';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+ const format=v.canPlayType('video/webm; codecs="vp9"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-motion.'+format;
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
  glass.append(poster,v,shade,hardware);
@@ -61,24 +62,24 @@ function createOverlay(){
 }
 function run({intentional=false}={}){
  if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData)return;
- active=true;const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;q.o.remove();return}let frame;
+ active=true;lastOutcome='loading';const q=createOverlay();let w=0,h=0,geo,chip;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();return}let frame,finished=false,watchdog,loadWatchdog;
  function resize(){
   w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   geo=golden(w,h);chip=h>=w?[w*.50,h*.905]:[w*.905,h*.50];q.o.style.setProperty('--rx',chip[0]+'px');q.o.style.setProperty('--ry',chip[1]+'px');
  }
- const finish=()=>{if(!active)return;active=false;cancelAnimationFrame(frame);q.v.pause();q.o.remove();window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);};
- const skip=e=>{if(e.key==='Escape')finish()};const skipPointer=()=>finish();
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();window.removeEventListener('resize',resize);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);};
+ const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipPointer=()=>finish('skipped');
  resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);
  if(intentional)track('landing_view','replay','website');
  const loadStart=performance.now();let start=0,started=false;
- const startMotion=()=>{if(!active||started||performance.now()-loadStart>1050||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth)return;
+ const startMotion=()=>{if(finished||started||performance.now()-loadStart>2450||q.v.readyState<2||!q.hardware.complete||!q.hardware.naturalWidth)return;
   started=true;
-  q.v.play().then(()=>{if(!active)return;q.v.classList.add('is-ready');start=performance.now();q.o.style.visibility='visible';frame=requestAnimationFrame(draw);setTimeout(()=>{if(active)finish()},4100)}).catch(finish);
+  q.v.play().then(()=>{if(finished)return;q.v.classList.add('is-ready');start=performance.now();lastOutcome='playing';q.o.style.opacity='1';frame=requestAnimationFrame(draw);watchdog=setTimeout(()=>finish('complete'),4100)}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
  q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});
- q.v.addEventListener('error',finish,{once:true});q.poster.addEventListener('error',finish,{once:true});q.hardware.addEventListener('error',finish,{once:true});
- startMotion();setTimeout(()=>{if((!started||!start)&&active)finish()},1250);
+ q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});
+ startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-video='+q.v.readyState+'-hardware='+q.hardware.naturalWidth)},2600);
  function draw(now){
   let t=(now-start)/1000;if(t>=D||document.hidden){finish();return}
   let intro=ease(t/.52),gridIn=ease((t-.13)/.52),read=ease((t-.22)/.52)*(1-ease((t-2.77)/.50));
@@ -116,7 +117,7 @@ function electronicFoley(){
   const sweep=ctx.createOscillator(),g=ctx.createGain();sweep.type='sine';sweep.frequency.setValueAtTime(190,a+.30);sweep.frequency.exponentialRampToValueAtTime(46,a+2.1);g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(.045,a+.8);g.gain.exponentialRampToValueAtTime(.0001,a+2.5);sweep.connect(g);g.connect(ctx.destination);sweep.start(a+.30);sweep.stop(a+2.55);setTimeout(()=>ctx.close().catch(()=>{}),2900);
  }catch(e){}
 }
-window.AmariReveal={replay:()=>{if(!active&&!REDUCE.matches){electronicFoley();run({intentional:true})}}};
+window.AmariReveal={get state(){return lastOutcome},replay:()=>{if(!active&&!REDUCE.matches){electronicFoley();run({intentional:true})}}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-amari-reveal-replay]'))window.AmariReveal.replay()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(e){return}
  if(u.pathname==='/amari-inniss/'&&location.pathname.includes('/dj-pack-2027/'))track('amari_enter','full_site','website');
