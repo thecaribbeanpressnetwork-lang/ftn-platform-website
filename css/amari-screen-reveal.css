@@ -54,3 +54,6 @@
 }
 @media(max-width:360px){.amari-screen-reveal__digit{transform:scale(.92);transform-origin:center}.amari-screen-reveal__readouts{left:5%;right:5%;gap:6px}.amari-screen-reveal__display{padding:6px 7px}.amari-screen-reveal__display label{font-size:8px}}
 .amari-screen-reveal__glass:has(.amari-screen-reveal__motion.is-ready) .amari-screen-reveal__poster{opacity:0}
+
+/* Fit the landscape slogan in its own row; hardware and upper readouts stay level. */
+@media(orientation:landscape){.amari-screen-reveal__slogan{bottom:max(24%,72px);left:8%;right:8%;font-size:clamp(15px,3vw,25px)}.amari-screen-reveal__third{bottom:7%}.amari-screen-reveal__poster,.amari-screen-reveal__motion{width:min(62vw,95vh);object-fit:cover;object-position:center 26%;mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent)}}

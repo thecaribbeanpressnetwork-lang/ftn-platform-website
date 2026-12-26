@@ -83,12 +83,21 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
     assert(sample.hw&&sample.muted&&!sample.loop&&sample.realPage&&sample.readouts===3,'hardware, real page, silent one-shot and data displays must coexist');
     await page.waitForTimeout(800);
+    const collision=await page.evaluate(()=>{const a=document.querySelector('.amari-screen-reveal__slogan').getBoundingClientRect(),b=document.querySelector('.amari-screen-reveal__third').getBoundingClientRect();return a.x<b.right&&a.right>b.x&&a.y<b.bottom&&a.bottom>b.y});
+    assert.equal(collision,false,'slogan and Fibonacci panel must not overlap');
     await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
     await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:5000});
     assert(await page.locator('.tracklist').count()===3,'all three genre tracklists remain available after reveal');
+    assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
+    assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
+    assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
+    const values=await page.locator('.momentum-grid strong').allTextContents();
+    await page.waitForTimeout(500);
+    assert.deepEqual(await page.locator('.momentum-grid strong').allTextContents(),values,'decorative motion cannot change statistics');
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload({waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('.amari-screen-reveal').count(),0,'reduced motion skips transition');
+    assert.equal(await page.locator('.momentum-pulse-js').count(),0,'decorative pulsing disabled in reduced motion');
   },viewport);
 }
 
