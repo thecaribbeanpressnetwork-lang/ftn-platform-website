@@ -117,6 +117,16 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.locator('.genre-nav a[href="#soca"]').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#soca').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-soca-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('.genre-nav .booth-nav').click();
+    await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#booth').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
+    assert.equal(await page.locator('.booth-card').count(),6,'six independently illustrated equipment recommendations');
+    assert.equal(await page.locator('.booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),6,'all gear links point to manufacturer details without affiliate tracking');
+    assert((await page.locator('.booth-disclosure').innerText()).includes('no brand sponsorship or affiliate links'),'explicit truthful independence');
+    await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
+    const boothFit=await page.evaluate(()=>{const g=document.querySelector('.booth-grid').getBoundingClientRect();return Array.from(document.querySelectorAll('.booth-card')).every(e=>{const r=e.getBoundingClientRect();return r.left>=g.left-1&&r.right<=g.right+1})});
+    assert(boothFit,'gear grid stays in its responsive container');
+    await page.screenshot({path:'test-artifacts/amari-pack-booth-'+viewport.width+'x'+viewport.height+'.png'});
+
     assert.equal(await page.locator('.tracklist').count(),4,'three DJ genres and NYE listening bonus');
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
     assert.equal(await page.locator('#nye article.nye-track').count(),2,'two New Year records');
@@ -161,6 +171,12 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.locator('.genre-nav a[href="#soca"]').click();
   await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55},null,{timeout:3000});
   await page.screenshot({path:'test-artifacts/amari-pack-soca-1280x900.png'});
+  await page.locator('.genre-nav .booth-nav').click();
+  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55},null,{timeout:3000});
+  await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
+  assert.equal(await page.locator('.booth-card').count(),6);
+  await page.screenshot({path:'test-artifacts/amari-pack-booth-1280x900.png'});
+
 },{width:1280,height:900});
 
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.
