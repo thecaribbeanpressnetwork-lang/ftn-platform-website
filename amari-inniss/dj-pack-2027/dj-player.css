@@ -342,3 +342,68 @@ body{
 
 /* Keep the iconic eyes legible in the centre glass without stretching skin texture. */
 .twin-mixer.now-head::before{background-image:linear-gradient(180deg,rgba(17,13,23,.25),rgba(26,16,29,.73) 37%,rgba(23,16,27,.96) 75%),url('/assets/amari-inniss/enter/enter-amari-eyes.webp');background-size:100% 100%,100% auto;background-position:center,center top;background-repeat:no-repeat;opacity:.92}
+
+/* Fixed-in-flow dock: the deck pair sticks to the top only after it reaches it.
+ * Content remains independently scrollable; live controls never move to a popup. */
+.now.twin-player{position:sticky;top:0;z-index:30;isolation:isolate;background:linear-gradient(135deg,#34232e,#15151d 56%,#2b1c26);scroll-margin-top:0;overflow-anchor:none}
+.dock-credit{margin:-10px 0 12px;color:#b9acb3;font-size:.66rem;line-height:1.4}
+.twin-player .deck-surface{width:min(100%,230px);margin-inline:auto}
+.twin-player .deck-track-name{min-height:1.3em}
+.mixer-cover{cursor:zoom-in;display:block;color:inherit}
+.mixer-cover .cover-zoom-icon{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:24px;height:24px;border:1px solid #e8c8a5a0;background:#100b15e8;border-radius:5px;color:#f5dbb6;font:bold 16px/1 system-ui;z-index:1;box-shadow:0 2px 5px #0009}
+.cover-viewer{position:fixed;inset:0;margin:auto;max-width:min(92vw,670px);max-height:94dvh;width:max-content;padding:14px;border:1px solid #e1bc95a0;border-radius:18px;background:#18131f;color:#fff4df;box-shadow:0 18px 80px #000e;overflow:auto;text-align:center}
+.cover-viewer::backdrop{background:#08070be8;backdrop-filter:blur(12px)}
+.cover-viewer-image{display:block;padding:0;border:0;background:none;cursor:zoom-out;margin:auto}
+.cover-viewer-image img{display:block;width:min(82vw,600px,65dvh);height:auto;aspect-ratio:1;object-fit:contain;border-radius:9px}
+.cover-reduce{display:flex;align-items:center;gap:8px;margin:0 0 10px auto;padding:8px 13px;min-height:44px;border:1px solid #cfae907d;background:linear-gradient(#6b5058,#2b252f);border-radius:7px;color:#fff0d6;font-weight:750}
+.cover-viewer h2{font-size:1.05rem;margin:10px 0 0}.cover-viewer p{font-size:.8rem;color:#d4c4ca;margin:4px 0}
+.now.twin-player .signature-host{min-height:0}
+.now.twin-player .bsp-canvas{height:32px}
+.now.twin-player .bsp-label{padding-block:2px}
+.now.twin-player .bsp-lyrics{padding-block:2px}
+@media(max-width:640px){
+ .now.twin-player{padding:6px 7px;margin-bottom:12px}
+ .twin-console-title{padding-bottom:3px;margin-bottom:3px}
+ .twin-console{row-gap:3px}
+ .twin-player .deck-track-name{font-size:.64rem;margin:3px 0;min-height:1.1em}
+ .twin-player .deck-surface{width:min(100%,98px)}
+ .twin-player .deck-transport{min-height:36px}
+ .twin-player .mixer-cover{width:min(96%,88px)}
+ .twin-player .now-info{padding:4px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 7px;align-items:center}
+ .twin-player .now-info .eyebrow,.twin-player .now-info h2,.twin-player .now-info p{grid-column:1;margin:0}
+ .twin-player .now-info h2{font-size:.83rem}
+ .twin-player .now-info p{font-size:.59rem}
+ .twin-player .now-links{grid-column:2;grid-row:1/4;flex-direction:column;gap:1px;text-align:right}
+ .twin-player .now-links a{font-size:.63rem;line-height:1.6}
+ .twin-mix-controls{display:flex;gap:4px;padding:3px;margin:4px 0}
+ .master-output{grid-template-columns:20px minmax(0,1fr) auto;column-gap:3px;min-width:88px;padding:1px;grid-template-rows:auto 20px}
+ .master-knob{width:20px;height:20px}.master-output label{font-size:.49rem}.master-output output{font-size:.55rem}
+ .handoff-controls .board-control{min-height:36px;font-size:.52rem;padding:4px;gap:2px 3px}.handoff-controls .board-control small{font-size:.53rem}
+ .twin-player .status{font-size:.58rem;margin:2px 0}.twin-player .signature-host{margin:3px 0}
+ .twin-player .bsp-canvas{height:26px}
+ .twin-transport{margin:3px 0 0;padding:2px}
+ .dock-credit{margin:-5px 1px 9px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .now.twin-player{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3px 8px;padding:6px 8px;margin-bottom:9px}
+ .twin-console-title{grid-column:1/-1;padding:0;margin:0;font-size:.7rem}
+ .twin-console{grid-column:1;grid-row:2/5;gap:4px}
+ .twin-player .deck-surface{width:min(100%,86px)}
+ .twin-player .deck-track-name{font-size:.61rem;margin:3px 0}
+ .twin-player .deck-transport{min-height:30px;font-size:.62rem}
+ .twin-mixer.now-head{padding:2px;gap:2px}
+ .twin-player .mixer-cover{width:min(95%,60px)}
+ .twin-player .now-info h2{font-size:.75rem}.twin-player .now-info p{font-size:.56rem}.twin-player .now-links a{font-size:.55rem}
+ .twin-mix-controls{grid-column:2;grid-row:2;margin:0;padding:3px;gap:3px}
+ .master-output{min-width:72px;grid-template-columns:20px minmax(0,1fr) auto;column-gap:3px;grid-template-rows:auto 20px}
+ .master-knob{width:20px;height:20px}.master-output label,.master-output output{font-size:.49rem}
+ .board-control{min-height:32px;padding:3px;font-size:.48rem}.board-control small{font-size:.49rem}
+ .now.twin-player .signature-host{grid-column:2;grid-row:3;margin:0}.now.twin-player .bsp-canvas{height:23px}
+ .twin-transport{grid-column:2;grid-row:4;margin:0;padding:2px;gap:3px}.twin-transport button{min-height:32px;min-width:28px}.twin-transport .play-toggle{min-width:50px;padding:0 5px}.clock{font-size:.65rem}
+ .twin-player .status{grid-column:1/-1;margin:0;font-size:.59rem}
+}
+
+/* Native focus/scroll alignment uses the dock clearance for elements below it. */
+.genre-nav,.genre-nav a,.track,.track-actions button,.track-actions a,.cover-tile,.booth-card,.booth-scrollbar button,.radar-filters button,.radar-event,.radar-actions a{scroll-margin-top:calc(var(--player-clearance) + 10px)}
+
+.genre,#booth,#fete-radar{scroll-margin-top:calc(var(--player-clearance) + 12px)}

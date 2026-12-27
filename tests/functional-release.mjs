@@ -135,7 +135,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('gradient'),null,{timeout:5000});
     const layout=await page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect(),p=document.querySelector('.now'),t=document.querySelector('.track-actions .button'),h=document.querySelector('.hero img');return {left:m.left,right:m.right,viewport:innerWidth,glass:getComputedStyle(p).backdropFilter,button:t.getBoundingClientRect().height,heroRatio:h.getBoundingClientRect().width/h.getBoundingClientRect().height}});
     assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
-    assert.equal(await page.locator('#now').evaluate(el=>getComputedStyle(el).position),'relative','signature player is inline, not floating');
+    assert.equal(await page.locator('#now').evaluate(el=>getComputedStyle(el).position),'sticky','twin deck stays docked as tracks scroll underneath');
     assert.equal(await page.locator('.genre-player-link[href="#now"]').count(),4,'each music section has an inline return-to-player control');
     await page.waitForFunction(()=>{const i=document.querySelector('.gear-stage img');return i?.naturalWidth>0&&i.getBoundingClientRect().width>200},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
@@ -143,9 +143,25 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.locator('.browse-link').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect();return p.top>=-1&&p.top<36},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-player-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('#coverToggle').click();
+    await page.waitForFunction(()=>document.querySelector('#coverViewer').open&&document.querySelector('#coverLargeArt').naturalWidth>0);
+    assert.equal(await page.locator('#coverViewerTitle').innerText(),'ELEVATE');
+    const zoom=await page.locator('#coverLargeArt').evaluate(el=>({w:el.getBoundingClientRect().width,h:el.getBoundingClientRect().height,small:document.querySelector('#nowArt').getBoundingClientRect().width}));
+    assert(zoom.w>zoom.small&&Math.abs(zoom.w-zoom.h)<2,'centre cover expands uncropped');
+    await page.screenshot({path:'test-artifacts/amari-cover-expanded-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('#coverViewerImage').click();
+    assert(!(await page.locator('#coverViewer').evaluate(el=>el.open)),'second tap reduces cover');
+    assert.equal(await page.locator('#coverToggle').getAttribute('aria-expanded'),'false');
+
     await page.locator('.genre-nav a[href="#soca"]').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#soca').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-soca-'+viewport.width+'x'+viewport.height+'.png'});
+    const dock=await page.locator('#now').evaluate(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height,viewport:innerHeight}));
+    assert(dock.top>=-2&&dock.top<3&&dock.height<dock.viewport*.72,'dock preserves room for scrolling music: '+JSON.stringify(dock));
+    await page.evaluate(()=>window.scrollBy(0,230));
+    await page.waitForTimeout(400);
+    assert(await page.locator('#now').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<3),'decks remain pinned during scrolling');
+
     await page.locator('.genre-nav .booth-nav').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#booth').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     assert.equal(await page.locator('.booth-card').count(),6,'six independently illustrated equipment recommendations');
@@ -214,10 +230,10 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:3000});
   await page.screenshot({path:'test-artifacts/amari-pack-player-1280x900.png'});
   await page.locator('.genre-nav a[href="#soca"]').click();
-  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return s.top>=-2&&s.top<55&&getComputedStyle(document.querySelector('#now')).position==='relative'},null,{timeout:3000});
+  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55&&getComputedStyle(document.querySelector('#now')).position==='sticky'},null,{timeout:3000});
   await page.screenshot({path:'test-artifacts/amari-pack-soca-1280x900.png'});
   await page.locator('.genre-nav .booth-nav').click();
-  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return s.top>=-2&&s.top<55&&getComputedStyle(document.querySelector('#now')).position==='relative'},null,{timeout:3000});
+  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55&&getComputedStyle(document.querySelector('#now')).position==='sticky'},null,{timeout:3000});
   await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
   assert.equal(await page.locator('.booth-card').count(),6);
   await page.screenshot({path:'test-artifacts/amari-pack-booth-1280x900.png'});

@@ -112,4 +112,14 @@ document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('cli
 $('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download','google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));
 try{if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',()=>active().audio.pause());navigator.mediaSession.setActionHandler('nexttrack',playCue);navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}}catch(e){}
 decks[0].track=current;decks[0].audio.dataset.id=current.id;queued=nextDefault(current);setMediaIds();setVolume();$('controls').hidden=false;show(current);status.textContent='Choose any track to play • Queue on the standby deck • No autoplay.';
-document.documentElement.style.setProperty('--player-clearance','0px');
+// Measure the actual sticky dock so all genre anchors land underneath it.
+function updateClearance(){document.documentElement.style.setProperty('--player-clearance',Math.ceil(panel.getBoundingClientRect().height)+'px')}
+new ResizeObserver(updateClearance).observe(panel);updateClearance();
+const coverToggle=$('coverToggle'),viewer=$('coverViewer'),largeArt=$('coverLargeArt');
+function syncCover(){largeArt.src=nowArt.src;largeArt.alt=nowArt.alt;$('coverViewerTitle').textContent=current.title}
+coverToggle.addEventListener('click',()=>{syncCover();viewer.showModal();coverToggle.setAttribute('aria-expanded','true');$('coverReduce').focus()});
+$('coverReduce').addEventListener('click',()=>viewer.close());
+$('coverViewerImage').addEventListener('click',()=>viewer.close());
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+viewer.addEventListener('close',()=>{coverToggle.setAttribute('aria-expanded','false');coverToggle.focus({preventScroll:true})});
+new MutationObserver(()=>{if(viewer.open)syncCover()}).observe(nowArt,{attributes:true,attributeFilter:['src','alt']});
