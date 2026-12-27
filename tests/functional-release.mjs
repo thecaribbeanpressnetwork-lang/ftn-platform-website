@@ -152,8 +152,12 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert(zoom.w>zoom.small&&Math.abs(zoom.w-zoom.h)<2,'centre cover expands uncropped');
     await page.screenshot({path:'test-artifacts/amari-cover-expanded-'+viewport.width+'x'+viewport.height+'.png'});
     await page.locator('#coverViewerImage').click();
+    await page.waitForFunction(()=>!document.querySelector('#coverViewer').open&&document.querySelector('#coverToggle').getAttribute('aria-expanded')==='false');
     assert(!(await page.locator('#coverViewer').evaluate(el=>el.open)),'second tap reduces cover');
     assert.equal(await page.locator('#coverToggle').getAttribute('aria-expanded'),'false');
+    await page.locator('#coverToggle').click();
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>!document.querySelector('#coverViewer').open&&document.querySelector('#coverToggle').getAttribute('aria-expanded')==='false'&&document.activeElement.id==='coverToggle');
 
     await page.locator('.genre-nav a[href="#soca"]').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#soca').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});

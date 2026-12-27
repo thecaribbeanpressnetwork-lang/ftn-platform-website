@@ -140,10 +140,13 @@ new ResizeObserver(updateClearance).observe(panel);updateClearance();
 const coverToggle=$('coverToggle'),viewer=$('coverViewer'),largeArt=$('coverLargeArt');
 function syncCover(){largeArt.src=nowArt.src;largeArt.alt=nowArt.alt;$('coverViewerTitle').textContent=current.title}
 coverToggle.addEventListener('click',()=>{syncCover();viewer.showModal();coverToggle.setAttribute('aria-expanded','true');$('coverReduce').focus()});
-$('coverReduce').addEventListener('click',()=>viewer.close());
-$('coverViewerImage').addEventListener('click',()=>viewer.close());
-viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
-viewer.addEventListener('close',()=>{coverToggle.setAttribute('aria-expanded','false');coverToggle.focus({preventScroll:true})});
+function resetCover(){coverToggle.setAttribute('aria-expanded','false');coverToggle.focus({preventScroll:true})}
+function closeCover(){if(!viewer.open)return;coverToggle.setAttribute('aria-expanded','false');viewer.close();resetCover()}
+$('coverReduce').addEventListener('click',closeCover);
+$('coverViewerImage').addEventListener('click',closeCover);
+viewer.addEventListener('click',e=>{if(e.target===viewer)closeCover()});
+viewer.addEventListener('cancel',e=>{e.preventDefault();closeCover()});
+viewer.addEventListener('close',()=>{if(!viewer.open)resetCover()});
 new MutationObserver(()=>{if(viewer.open)syncCover()}).observe(nowArt,{attributes:true,attributeFilter:['src','alt']});
 
 // One local filter for both the track rows and artwork. Only known values are searchable.
