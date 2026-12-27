@@ -109,3 +109,6 @@
 
 /* Optional browser-native full screen, never attempts to hide system UI without a gesture. */
 .amari-door-fullscreen{position:fixed;z-index:10001;top:max(6px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);min-width:44px;min-height:44px;border:1px solid #aa7e43ad;background:#0b090bda;color:#efc995;border-radius:11px;font:700 21px/1 system-ui;cursor:pointer;touch-action:manipulation}.amari-door-fullscreen[hidden]{display:none!important}.amari-door-fullscreen:focus-visible{outline:3px solid #ffe7a6;outline-offset:2px}
+
+/* Clear words rather than a device-dependent fullscreen glyph. */
+.amari-door-fullscreen{font:700 11px/1.15 system-ui,sans-serif;padding:6px 9px;min-width:72px;white-space:nowrap}
