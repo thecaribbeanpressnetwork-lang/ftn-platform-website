@@ -1,7 +1,7 @@
 /* Original BOSS screen transition. Canvas geometry only; actual page remains interactive. */
 (function(){
 'use strict';
-const PHI=(1+Math.sqrt(5))/2,D=5.55,VISUAL_D=3.9,SPIRAL_READY=3.0,SPIRAL_HOLD_END=4.0;
+const PHI=(1+Math.sqrt(5))/2,D=5.75,VISUAL_D=3.9,SPIRAL_READY=3.20,SPIRAL_HOLD_END=4.30;
 const REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.querySelector('meta[name="amari-screen-reveal"]');
 if(!root||/[?&]amari-gate-preview\b/.test(location.search))return;
@@ -60,7 +60,7 @@ function createOverlay(speaking){
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=speaking?document.createElement('video'):null;
  if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-natural.'+format;v.volume=1;v.playbackRate=1;}
+  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-smooth.'+format;v.volume=1;v.playbackRate=1;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
@@ -101,7 +101,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
  // Replay is a real visitor gesture: restart both the picture and its embedded voice.
  function replayOpening(){
   if(finished||!started)return;
-  awaitingSound=false;start=performance.now();clearTimeout(loadWatchdog);q.v.muted=false;q.v.defaultMuted=false;q.v.volume=1;q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
+  awaitingSound=false;start=performance.now();clearTimeout(loadWatchdog);clearTimeout(watchdog);q.v.pause();q.v.muted=false;q.v.defaultMuted=false;q.v.volume=1;q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
   pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';controls.dataset.speed='1';lastFrame=performance.now();
   cancelAnimationFrame(frame);paint(0);syncReplayButton();
   q.v.play().then(()=>{lastOutcome='playing';frame=requestAnimationFrame(draw);armWatchdog()}).catch(()=>showSoundGate());
@@ -220,13 +220,24 @@ function allowedDestination(value){
  try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&!(u.origin===location.origin&&u.pathname==='/amari-inniss/doorway/')?u:null}catch(e){return null}
 }
 const countryNoExit=location.pathname.startsWith('/amari-inniss/us-dj-pack-2027/')||document.body?.dataset.packRegion==='us';
-let clubArt,clubSound;
-function preloadClub(){if(countryNoExit)return;clubArt=new Image();clubArt.src=mediaRoot+'club-doors.webp';clubSound=new Audio(mediaRoot+'club-close.ogg');clubSound.preload='auto';clubSound.volume=.72;}
+let clubVideo,clubPoster;
+function preloadClub(){if(countryNoExit)return;clubPoster=new Image();clubPoster.src=mediaRoot+'club-exit-open.webp';
+ clubVideo=document.createElement('video');clubVideo.className='amari-club-exit__video';clubVideo.playsInline=true;clubVideo.setAttribute('playsinline','');clubVideo.preload='auto';clubVideo.poster=clubPoster.src;
+ const format=clubVideo.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';clubVideo.src=mediaRoot+'club-exit-realistic.'+format;clubVideo.volume=.82;clubVideo.muted=false;clubVideo.defaultMuted=false;}
 function clubExit(done){
- if(countryNoExit||REDUCE.matches||document.hidden||navigator.connection?.saveData){done();return}if(!clubArt)preloadClub();
- let closed=false,timer,overlay;const finish=()=>{if(closed)return;closed=true;clearTimeout(timer);overlay?.remove();document.removeEventListener('keydown',escape);done()};const escape=e=>{if(e.key==='Escape')finish()};
- const start=()=>{if(closed)return;if(!clubArt.naturalWidth){finish();return}clearTimeout(timer);overlay=document.createElement('div');overlay.className='amari-club-exit';overlay.setAttribute('aria-hidden','true');overlay.dataset.stage='closing';overlay.innerHTML='<div class="amari-club-exit__frame"><img alt="" src="'+clubArt.src+'"><div class="amari-club-exit__aperture"><div class="amari-club-exit__leaf left"></div><div class="amari-club-exit__leaf right"></div></div></div>';document.body.append(overlay);clubSound?.play().catch(()=>{});document.addEventListener('keydown',escape);setTimeout(()=>{if(overlay)overlay.dataset.stage='closed'},580);timer=setTimeout(finish,940);};
- if(clubArt.complete)start();else{clubArt.addEventListener('load',start,{once:true});clubArt.addEventListener('error',finish,{once:true});timer=setTimeout(finish,350)}
+ if(countryNoExit||REDUCE.matches||document.hidden||navigator.connection?.saveData){done();return}if(!clubVideo)preloadClub();
+ let closed=false,timer,overlay,frameTick;const v=clubVideo;
+ const finish=()=>{if(closed)return;closed=true;clearTimeout(timer);cancelAnimationFrame(frameTick);v?.pause();overlay?.remove();document.removeEventListener('keydown',escape);done()};
+ const escape=e=>{if(e.key==='Escape')finish()};
+ overlay=document.createElement('div');overlay.className='amari-club-exit';overlay.setAttribute('aria-hidden','true');overlay.dataset.stage='closing';
+ const frame=document.createElement('div');frame.className='amari-club-exit__frame';frame.append(v);overlay.append(frame);document.body.append(overlay);
+ v.muted=false;v.defaultMuted=false;v.playbackRate=1;v.currentTime=0;v.volume=.82;
+ let closedFrame=false;const monitor=()=>{if(closed)return;if(v.currentTime>=1.79&&!closedFrame){closedFrame=true;overlay.dataset.stage='closed';}frameTick=requestAnimationFrame(monitor)};frameTick=requestAnimationFrame(monitor);
+ v.addEventListener('ended',()=>{if(closed)return;overlay.dataset.stage='closed';clearTimeout(timer);timer=setTimeout(finish,300)},{once:true});v.addEventListener('error',finish,{once:true});
+ document.addEventListener('keydown',escape);timer=setTimeout(finish,4500);
+ // A trusted navigation click starts both film and Foley together. Browser policies may
+ // restrict new-tab autoplay, in which case preserve the seamless visual exit without blocking navigation.
+ v.play().catch(err=>{if(closed)return;if(err?.name==='NotAllowedError'){v.muted=true;v.play().catch(finish)}else finish()});
 }
 function exitTo(u,replace=false){
  if(departing)return;departing=true;

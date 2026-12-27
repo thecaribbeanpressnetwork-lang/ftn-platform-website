@@ -110,7 +110,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert(await page.locator('.amari-screen-reveal__poster').evaluate(i=>i.complete&&i.naturalWidth>0&&parseFloat(getComputedStyle(i).opacity)>.75),'first frame keeps Amari visible beneath decoding video');
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
-      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-natural.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-smooth.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
     const bounds=await page.locator('.amari-screen-reveal').evaluate(o=>{const r=o.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight};});
@@ -487,10 +487,11 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   await page.locator('.top a[href="/amari-inniss/"]').click();
   await page.waitForSelector('.amari-club-exit[data-stage="closing"]',{timeout:1500});
   assert.equal(await controls.count(),0,'club exit has no elaborate controls');
-  assert.equal(await page.locator('.amari-club-exit__leaf').count(),2,'two hinged doors');
+  assert.equal(await page.locator('.amari-club-exit__leaf').count(),0,'no fake CSS door leaves');
+  await page.waitForFunction(()=>{const v=document.querySelector('.amari-club-exit__video');return v&&v.videoWidth>0&&!v.paused&&v.currentTime>.1&&!v.muted&&v.webkitAudioDecodedByteCount>0},null,{timeout:2200});
   assert.equal(await page.locator('.amari-screen-reveal').count(),0,'old reverse geometry eliminated');
-  assert(await page.locator('.amari-club-exit__frame img').evaluate(i=>i.complete&&i.naturalWidth>0),'two-guard club artwork loaded');
-  await page.waitForSelector('.amari-club-exit[data-stage="closed"]',{timeout:1600});
+  assert(await page.locator('.amari-club-exit__video').evaluate(v=>v.src.includes('club-exit-realistic.')&&v.duration>2&&v.duration<3),'real club closure with two guards, line and synchronized creak/slam loaded');
+  await page.waitForSelector('.amari-club-exit[data-stage="closed"]',{timeout:3200});
   await page.screenshot({path:'test-artifacts/amari-exit-club-doors.png'});
   await page.waitForURL(BASE+'/amari-inniss/',{timeout:6000});
   await page.waitForLoadState('domcontentloaded');

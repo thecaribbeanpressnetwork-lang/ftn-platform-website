@@ -1,2 +1,4 @@
 /* First paint is Amari herself: never show the empty hardware aperture while media loads. */
 html.amari-door-boot::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#07090b url('/assets/amari-inniss/entrance/amari-screen-speaking-poster.webp') center/cover no-repeat;pointer-events:none}@media(orientation:landscape){html.amari-door-boot::before{background-size:auto 100%}}@media(prefers-reduced-motion:reduce){html.amari-door-boot::before{display:none}}
+
+html.amari-door-boot::before{filter:brightness(1.10) saturate(.92)}
