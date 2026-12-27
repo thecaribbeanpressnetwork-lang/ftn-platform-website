@@ -380,6 +380,32 @@ export const tracks = [
     "camelot": "5A"
   },
   {
+    "id": "fire-under-the-skin",
+    "title": "Fire Under the Skin",
+    "genre": "Roots Reggae / Dub",
+    "group": "Reggae & Dancehall",
+    "duration": 303.432,
+    "isrc": null,
+    "art": "/assets/amari-inniss/studio/fire-under-the-skin-pan-workshop-640.webp",
+    "audio": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3?v=20261226.2",
+    "downloadPath": "/assets/amari-inniss/studio/fire-under-the-skin-site.mp3?v=20261226.2",
+    "downloadName": "Amari Inniss - Fire Under the Skin.mp3",
+    "downloadId": null,
+    "spotify": null,
+    "earlyListen": true,
+    "bpm": 131.5,
+    "bpmApprox": true,
+    "bpmConfidence": "moderate",
+    "key": "G minor",
+    "keyApprox": true,
+    "keyConfidence": "high",
+    "camelot": "6A",
+    "tempoRange": [
+      128,
+      133.6
+    ]
+  },
+  {
     "id": "1157-ballad",
     "title": "11:57 (Original Ballad)",
     "genre": "R&B Ballad / Reggae",
@@ -392,21 +418,25 @@ export const tracks = [
     "isrc": null,
     "downloadId": null,
     "spotify": null,
-    "seasonal": true
+    "seasonal": true,
+    "downloadPath": "/assets/amari-inniss/studio/1157-ballad-full.mp3",
+    "downloadName": "Amari Inniss - 1157 (Original Ballad).mp3"
   },
   {
-    "id": "midnight-auld-lang-syne",
-    "title": "00:00 (Auld Lang Syne)",
-    "genre": "Groovy Soca",
-    "duration": 170.88,
+    "id": "new-year-song",
+    "title": "Better Days (New Year Song)",
+    "genre": "Soca / Folk / Party",
+    "duration": 180.12,
     "cue": "12:00 AM · Jan 1, 2027",
-    "art": "/assets/amari-inniss/studio-covers/midnight-auld-lang-syne.webp",
-    "audio": "/assets/amari-inniss/studio/midnight-auld-lang-syne-full.mp3",
-    "note": "At midnight",
+    "art": "/assets/amari-inniss/studio-covers/new-year-song.webp",
+    "audio": "/assets/amari-inniss/studio/new-year-song-full.mp3",
+    "note": "Ring in 2027 at midnight",
     "group": "NYE",
     "isrc": null,
     "downloadId": null,
     "spotify": null,
-    "seasonal": true
+    "seasonal": true,
+    "downloadPath": "/assets/amari-inniss/studio/new-year-song-full.mp3",
+    "downloadName": "Amari Inniss - Better Days (New Year Song).mp3"
   }
 ];
