@@ -52,6 +52,7 @@ function browSpiral(original,w,h,anchor){
 function track(name,action,destination){
  try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}
 }
+const releaseBoot=()=>window.__amariDoorBootRelease?.();
 let active=false,lastOutcome='idle',departing=false;
 function createOverlay(speaking){
  const o=document.createElement('div');o.className='amari-screen-reveal';o.setAttribute('aria-hidden','true');o.style.opacity='0';
@@ -76,8 +77,8 @@ function createOverlay(speaking){
 }
 function run({intentional=false,direction='entry',onFinish}={}){
  const exiting=direction==='exit',speaking=!exiting,maxLoad=exiting?1100:2450;
- if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){onFinish?.();return}
- active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
+ if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){releaseBoot();onFinish?.();return}
+ active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();releaseBoot();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
  const duration=exiting?EXIT_D:D;
  const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
  function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
@@ -85,7 +86,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
  function syncVoiceButton(){if(!soundButton)return;soundButton.textContent=q.v.muted?'Sound on':'Mute';soundButton.setAttribute('aria-label',q.v.muted?'Hear Amari’s opening voice':'Mute Amari’s opening voice');soundButton.setAttribute('aria-pressed',String(!q.v.muted));if(!controls.hidden)positionReadouts();}
  syncVoiceButton();
  pauseButton.setAttribute('aria-label','Pause doorway');slowButton.setAttribute('aria-pressed','false');continueButton.setAttribute('aria-label','Skip animation and continue');
- document.body.append(controls);const previousFocus=document.activeElement;
+ document.body.append(controls);let ownedFullscreen=false;const fullscreenButton=document.createElement('button');fullscreenButton.type='button';fullscreenButton.className='amari-door-fullscreen';fullscreenButton.textContent='Full screen';fullscreenButton.title='Full screen (if supported)';fullscreenButton.setAttribute('aria-label','Open doorway in full screen');fullscreenButton.hidden=true;const canFullscreen=!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);if(canFullscreen){document.body.append(fullscreenButton);fullscreenButton.addEventListener('click',async()=>{try{if(document.fullscreenElement&&ownedFullscreen){await document.exitFullscreen();ownedFullscreen=false;}else if(!document.fullscreenElement){await document.documentElement.requestFullscreen();ownedFullscreen=true;}}catch(e){fullscreenButton.title='Full screen unavailable in this browser';}fullscreenButton.textContent=document.fullscreenElement?'Exit full screen':'Full screen';fullscreenButton.setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Open doorway in full screen');});}const previousFocus=document.activeElement;
  // Voice stays at its natural tempo; golden geometry takes longer and holds as a readable diagram.
  function timeline(){if(exiting)return VISUAL_D*(1-elapsed/EXIT_D);if(elapsed<SPIRAL_READY)return 2.12*elapsed/SPIRAL_READY;if(elapsed<SPIRAL_HOLD_END)return 2.12;return 2.12+(VISUAL_D-2.12)*(elapsed-SPIRAL_HOLD_END)/(D-SPIRAL_HOLD_END)}
  function armWatchdog(){clearTimeout(watchdog);if(!paused&&!finished)watchdog=setTimeout(()=>finish('complete'),Math.max(0,(duration-elapsed)/rate)*1000+500)}
@@ -133,8 +134,8 @@ function run({intentional=false,direction='entry',onFinish}={}){
   geo=browSpiral(golden(w,h),w,h,facePole);
   q.o.style.setProperty('--rx',facePole[0]+'px');q.o.style.setProperty('--ry',facePole[1]+'px');if(start&&paused)paint(timeline());positionReadouts();
  }
- const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',positionReadouts);window.visualViewport?.removeEventListener('scroll',positionReadouts);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
- const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v.pause();q.o.remove();releaseBoot();const returnFocus=controls.contains(document.activeElement);controls.remove();fullscreenButton.remove();if(ownedFullscreen&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',positionReadouts);window.visualViewport?.removeEventListener('scroll',positionReadouts);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
+ const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls,.amari-door-fullscreen')||paused)return;finish('skipped')};
  resize();window.addEventListener('resize',resize,{passive:true});window.visualViewport?.addEventListener('resize',positionReadouts,{passive:true});window.visualViewport?.addEventListener('scroll',positionReadouts,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
  if(intentional)track('landing_view','replay','website');
  q.o.dataset.direction=direction;q.o.dataset.speaking=String(speaking);
@@ -143,7 +144,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
   started=true;
   if(speaking)q.v.muted=false;
   const playback=q.v.play().catch(e=>{if(!speaking||finished)throw e;q.v.muted=true;return q.v.play()});
-  playback.then(()=>{if(finished)return;syncVoiceButton();q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';positionReadouts();frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
+  playback.then(()=>{if(finished)return;syncVoiceButton();q.v.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';paint(timeline());releaseBoot();controls.hidden=false;if(canFullscreen)fullscreenButton.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';positionReadouts();frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
  q.v.addEventListener('loadeddata',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
  q.v.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});q.signal.addEventListener('error',()=>finish('signal-layer-error'),{once:true});
@@ -236,7 +237,7 @@ function initialize(){
  if(root.content==='exit'){doorway();return}
  // Direct arrivals get the full entrance; same-document anchors and internal door arrivals do not.
  if(location.hash.length<2&&!arrivalMarked())run();
- else arrivalMarked();
+ else{arrivalMarked();releaseBoot()}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
 window.AmariReveal={get state(){return lastOutcome},replay:()=>{if(!active&&!REDUCE.matches){run({intentional:true})}}};

@@ -65,6 +65,29 @@ function wavBuffer(seconds=1,sampleRate=8000){
   const s=x=>{b.write(x,o,'ascii');o+=x.length};s('RIFF');b.writeUInt32LE(36+dataSize,o);o+=4;s('WAVE');s('fmt ');b.writeUInt32LE(16,o);o+=4;b.writeUInt16LE(1,o);o+=2;b.writeUInt16LE(1,o);o+=2;b.writeUInt32LE(sampleRate,o);o+=4;b.writeUInt32LE(sampleRate*2,o);o+=4;b.writeUInt16LE(2,o);o+=2;b.writeUInt16LE(16,o);o+=2;s('data');b.writeUInt32LE(dataSize,o);o+=4;for(let i=0;i<samples;i++){b.writeInt16LE(Math.round(Math.sin(2*Math.PI*440*i/sampleRate)*9000),o);o+=2;}return b;
 }
 
+// A delayed entry script proves the hardware curtain is present before the site appears.
+await scenario('amari-doorway-first-paint', async page=>{
+  for(const dest of ['/amari-inniss/dj-pack-2027/','/amari-inniss/']){
+    await page.route('**/js/amari-screen-reveal.js?*',async route=>{await new Promise(r=>setTimeout(r,1100));await route.continue()});
+    await page.goto(BASE+dest,{waitUntil:'commit'});
+    await page.waitForFunction(()=>document.documentElement.classList.contains('amari-door-boot'),null,{timeout:4000});
+    const cover=await page.evaluate(()=>{const c=getComputedStyle(document.documentElement,'::before');return {position:c.position,z:Number(c.zIndex),image:c.backgroundImage,display:c.display}});
+    assert(cover.position==='fixed'&&cover.z>100000&&cover.image.includes('amari-screen-hardware.webp')&&cover.display!=='none','hardware curtain covers first paint before deferred code');
+    await page.screenshot({path:'test-artifacts/amari-first-paint-'+(dest.includes('dj-pack')?'pack':'main')+'.png'});
+    await page.waitForFunction(()=>!document.documentElement.classList.contains('amari-door-boot'),null,{timeout:11000});
+    if(await page.locator('.amari-screen-reveal').count())assert.equal(await page.locator('.amari-screen-reveal').evaluate(n=>n.style.opacity),'1','curtain yields only to active doorway');
+    if(dest==='/amari-inniss/'){
+      await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:11000});
+      const art=page.locator('.u-marquee--fire .u-marquee__art');
+      await page.waitForFunction(()=>document.querySelector('.u-marquee--fire .u-marquee__art')?.naturalWidth>0,null,{timeout:5000});
+      assert((await art.getAttribute('src')).includes('fire-under-the-skin-pan-workshop'),'Fire artwork depicts the new pan-workshop concept');
+      assert.equal(await page.locator('button[data-track="fire-under-the-skin"][data-src*="fire-under-the-skin-site.mp3?v=20261226.2"]').count(),2,'both main-site Fire players point to the updated vocal mix');
+      await art.screenshot({path:'test-artifacts/amari-fire-pan-workshop.png'});
+    }
+    await page.unroute('**/js/amari-screen-reveal.js?*');
+  }
+},{width:390,height:844});
+
 // Amari: the true web page is under the reveal; test only local visual assets, not streams or analytics.
 for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844,height:390}]) {
   await scenario('amari-entrance-'+viewport.width+'x'+viewport.height, async page=>{
@@ -111,14 +134,39 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
     await page.waitForFunction(()=>{const i=document.querySelector('.gear-stage img');return i?.naturalWidth>0&&i.getBoundingClientRect().width>200},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('.reach-proof').screenshot({path:'test-artifacts/amari-reach-'+viewport.width+'x'+viewport.height+'.png'});
     await page.locator('.browse-link').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect();return p.top>=-1&&p.top<36},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-player-'+viewport.width+'x'+viewport.height+'.png'});
     await page.locator('.genre-nav a[href="#soca"]').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#soca').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-soca-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('.genre-nav .booth-nav').click();
+    await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#booth').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
+    assert.equal(await page.locator('.booth-card').count(),6,'six independently illustrated equipment recommendations');
+    assert(await page.evaluate(()=>!!(document.querySelector('#nye').compareDocumentPosition(document.querySelector('#booth'))&Node.DOCUMENT_POSITION_FOLLOWING)),'all music including New Year special precedes the DJ equipment section');
+    assert.equal(await page.locator('.booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),6,'all gear links point to manufacturer details without affiliate tracking');
+    assert((await page.locator('.booth-disclosure').innerText()).includes('no brand sponsorship or affiliate links'),'explicit truthful independence');
+    await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
+    const boothFit=await page.evaluate(()=>{const g=document.querySelector('.booth-grid'),r=g.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&g.scrollWidth>g.clientWidth&&[...g.children].every(e=>e.getBoundingClientRect().width<=g.clientWidth+1)});
+    assert(boothFit,'gear ribbon scrolls inside its responsive container');
+    await page.locator('#gear-next').click();await page.waitForFunction(()=>document.querySelector('#booth-ribbon').scrollLeft>20,null,{timeout:2500});
+    assert.equal(await page.locator('.booth-tool a[href="/events/"]').count(),1,'existing FTN Events planner linked in ribbon');
+    await page.locator('#gear-prev').click();await page.waitForFunction(()=>document.querySelector('#booth-ribbon').scrollLeft<3,null,{timeout:2500});
+    await page.screenshot({path:'test-artifacts/amari-pack-booth-'+viewport.width+'x'+viewport.height+'.png'});
+
     assert.equal(await page.locator('.tracklist').count(),4,'three DJ genres and NYE listening bonus');
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
+    assert.equal(await page.locator('.full-site-cta a[href="/amari-inniss/"]').count(),1,'prominent full artist website link before gear');
+    assert(await page.evaluate(()=>['soca','urban','reggae','nye','booth','fete-radar'].every((id,i,ids)=>i===0||!!(document.querySelector('#'+ids[i-1]).compareDocumentPosition(document.querySelector('#'+id))&Node.DOCUMENT_POSITION_FOLLOWING))),'DJ music order before gear');
+    assert.equal(await page.locator('.radar-event').count(),13,'curated sourced upcoming calendar');
+    assert.equal(await page.locator('#fete-radar a[href="fete-radar-2027.ics"][download]').count(),1);
+    await page.locator('.genre-nav a[href="#fete-radar"]').click();
+    await page.locator('#fete-radar [data-region-filter="regional"]').click();
+    assert.equal(await page.locator('#fete-radar .radar-event[data-region="tt"]:visible').count(),0,'regional filter excludes Trinidad dates');
+    await page.locator('#fete-radar [data-region-filter="all"]').click();
+    await page.screenshot({path:'test-artifacts/amari-fete-radar-'+viewport.width+'x'+viewport.height+'.png'});
+    assert(await page.evaluate(()=>!!(document.querySelector('.resources').compareDocumentPosition(document.querySelector('#booth'))&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(document.querySelector('#booth').compareDocumentPosition(document.querySelector('#fete-radar'))&Node.DOCUMENT_POSITION_FOLLOWING)),'gear and radar sit at the very end after download resources');
     assert.equal(await page.locator('#nye article.nye-track').count(),2,'two New Year records');
     assert.equal(await page.locator('#nye article[data-track="1157-ballad"]').count(),1,'original archived ballad present');
     assert.equal(await page.locator('#nye article[data-track="midnight-auld-lang-syne"]').count(),1,'midnight Auld Lang Syne present');
@@ -126,6 +174,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
     assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
+    assert.equal(await page.locator('.reach-stat').count(),3,'three verified credibility figures without invented playlist totals');
+    assert((await page.locator('.reach-proof').innerText()).includes('49+')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine invitation'),'documented combined reach, radio and forthcoming magazine feature');
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
     assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
     const values=await page.locator('.momentum-grid strong').allTextContents();
@@ -161,6 +211,12 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.locator('.genre-nav a[href="#soca"]').click();
   await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55},null,{timeout:3000});
   await page.screenshot({path:'test-artifacts/amari-pack-soca-1280x900.png'});
+  await page.locator('.genre-nav .booth-nav').click();
+  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55},null,{timeout:3000});
+  await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
+  assert.equal(await page.locator('.booth-card').count(),6);
+  await page.screenshot({path:'test-artifacts/amari-pack-booth-1280x900.png'});
+
 },{width:1280,height:900});
 
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.

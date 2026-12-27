@@ -1,0 +1,136 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BOSS Entertainment//Amari Fete Radar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fete-radar-2027-1@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:CIAO: Hello Carnival Cooler Cruise
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://islandetickets.com/event/ciao27
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-2@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Mical Teja: MAS The Festival
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://islandetickets.com/event/micaltejamas2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-3@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Hot Sun & Soca
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://islandetickets.com/event/HOTSUNSOCA27
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-4@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:Fete Lovers Street
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://islandetickets.com/event/FeteLovers2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-5@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270131
+SUMMARY:Army Fete
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://islandetickets.com/event/Army-Fete-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-6@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Lavish All Inclusive
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://islandetickets.com/event/Lavish2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-7@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270204
+SUMMARY:SHHH Trinidad
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://islandetickets.com/event/SHHH-TRINIDAD27
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-8@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:South Oman Must Look Good
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://frontlineticketing.com/index.php/event/SOUTHOMAN/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-9@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Panorama: Large Conventional Band Finals
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://www.pantrinbago.co.tt/Panorama/PANORAMA2027.aspx
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-10@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270210
+SUMMARY:Trinidad Carnival Monday & Tuesday
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://visittrinidad.tt/things-to-do/trinidad-carnival/
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-11@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Carnival Lagniappe
+LOCATION:Trinidad & Tobago
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://ipv4.pantrinbago.co.tt/PanInthe21stCenturyPanDownMemoryLane2023/TabId/279/ArtMID/1036/ArticleID/8757/Carnival-2027-Lagniappe.aspx
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-12@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270803
+SUMMARY:Crop Over Festival
+LOCATION:Barbados
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://www.visitbarbados.org/crop-over-festival-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-13@ftnplatform.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270811
+SUMMARY:Spicemas: J'ouvert & Fancy Mas
+LOCATION:Grenada
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+URL:https://spicemasgrenada.com/
+END:VEVENT
+END:VCALENDAR
