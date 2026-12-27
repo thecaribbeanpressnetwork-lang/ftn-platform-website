@@ -17,7 +17,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "6B"
+    "camelot": "6B",
+    "apple": "https://music.apple.com/us/album/one-for-the-road/6816052091?i=6816052092"
   },
   {
     "id": "pretty-in-oil",
@@ -37,7 +38,8 @@ export const tracks = [
     "keyConfidence": "low",
     "bpmApprox": true,
     "keyApprox": false,
-    "camelot": null
+    "camelot": null,
+    "apple": "https://music.apple.com/us/album/pretty-in-oil/6816052091?i=6816052097"
   },
   {
     "id": "elevate",
@@ -57,7 +59,8 @@ export const tracks = [
     "keyConfidence": "moderate",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "4B"
+    "camelot": "4B",
+    "apple": "https://music.apple.com/us/album/elevate/6843712684?i=6843712685"
   },
   {
     "id": "right-dey",
@@ -77,7 +80,8 @@ export const tracks = [
     "keyConfidence": "moderate",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "6B"
+    "camelot": "6B",
+    "apple": "https://music.apple.com/us/album/right-dey/6816052091?i=6816052094"
   },
   {
     "id": "no-behaviour",
@@ -97,7 +101,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "6B"
+    "camelot": "6B",
+    "apple": "https://music.apple.com/us/album/no-behaviour/6816052091?i=6816052095"
   },
   {
     "id": "de-whole-road",
@@ -117,7 +122,8 @@ export const tracks = [
     "keyConfidence": "moderate",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "5B"
+    "camelot": "5B",
+    "apple": "https://music.apple.com/us/album/de-whole-road/6816052091?i=6816052096"
   },
   {
     "id": "dougla-gyal-sweet-from-both-sides",
@@ -137,7 +143,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "2B"
+    "camelot": "2B",
+    "apple": "https://music.apple.com/us/album/dougla-gyal-sweet-from-both-sides/6816052091?i=6816052101"
   },
   {
     "id": "paid-in-full-minus-you",
@@ -157,7 +164,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "2A"
+    "camelot": "2A",
+    "apple": "https://music.apple.com/us/album/paid-in-full-minus-you/6850962590?i=6850962591"
   },
   {
     "id": "cheap-perfume",
@@ -177,7 +185,8 @@ export const tracks = [
     "keyConfidence": "low",
     "bpmApprox": true,
     "keyApprox": false,
-    "camelot": null
+    "camelot": null,
+    "apple": "https://music.apple.com/us/album/cheap-perfume/6850963604?i=6850963605"
   },
   {
     "id": "call-me-when-the-rain-stops",
@@ -197,7 +206,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "6B"
+    "camelot": "6B",
+    "apple": "https://music.apple.com/us/album/call-me-when-the-rain-stops/6850963646?i=6850963647"
   },
   {
     "id": "my-boo-rnb",
@@ -217,7 +227,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "4B"
+    "camelot": "4B",
+    "apple": "https://music.apple.com/us/album/my-boo-r-b/6850962650?i=6850962651"
   },
   {
     "id": "my-boo-rap",
@@ -237,7 +248,8 @@ export const tracks = [
     "keyConfidence": "moderate",
     "bpmApprox": false,
     "keyApprox": true,
-    "camelot": "6B"
+    "camelot": "6B",
+    "apple": "https://music.apple.com/us/album/my-boo-rap/6850963650?i=6850963651"
   },
   {
     "id": "this-trini-gyal",
@@ -257,7 +269,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "6B"
+    "camelot": "6B",
+    "apple": "https://music.apple.com/us/album/this-trini-gyal/6850963676?i=6850963677"
   },
   {
     "id": "trini-gyal-ready-for-you",
@@ -277,7 +290,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "5B"
+    "camelot": "5B",
+    "apple": "https://music.apple.com/us/album/ready-for-you/6850962672?i=6850962673"
   },
   {
     "id": "catch-me-outside",
@@ -297,7 +311,8 @@ export const tracks = [
     "keyConfidence": "moderate",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "3A"
+    "camelot": "3A",
+    "apple": "https://music.apple.com/us/album/catch-me-outside/6850963556?i=6850963557"
   },
   {
     "id": "pretty-gyal-smoke-too",
@@ -317,7 +332,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "6B"
+    "camelot": "6B",
+    "apple": "https://music.apple.com/us/album/pretty-gyal-smoke-too/6816052091?i=6816052098"
   },
   {
     "id": "take-your-time-with-me",
@@ -337,7 +353,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "6B"
+    "camelot": "6B",
+    "apple": "https://music.apple.com/us/album/take-your-time-with-me/6816052091?i=6816052102"
   },
   {
     "id": "doh-study-me",
@@ -357,7 +374,8 @@ export const tracks = [
     "keyConfidence": "low",
     "bpmApprox": true,
     "keyApprox": false,
-    "camelot": null
+    "camelot": null,
+    "apple": "https://music.apple.com/us/album/doh-study-me/6816052091?i=6816052104"
   },
   {
     "id": "no-long-talk",
@@ -377,7 +395,8 @@ export const tracks = [
     "keyConfidence": "high",
     "bpmApprox": true,
     "keyApprox": true,
-    "camelot": "5A"
+    "camelot": "5A",
+    "apple": "https://music.apple.com/us/album/no-long-talk/6816052091?i=6816052105"
   },
   {
     "id": "fire-under-the-skin",

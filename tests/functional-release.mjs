@@ -271,6 +271,7 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert.equal(await page.locator('#now').getAttribute('data-active-deck'),'A');
   assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Pretty in Oil');
   assert.equal(await page.locator('#nowTitle').innerText(),'One for the Road');
+  assert((await page.locator('#nowApple').getAttribute('href')).includes('6816052091?i=6816052092'),'correct Apple Music link for default song');
   assert.equal(await page.locator('#autoHandoff').getAttribute('aria-pressed'),'false','auto handoff requires opt-in');
   assert.equal(await page.locator('#crossfadeToggle').getAttribute('aria-pressed'),'false','crossfade requires opt-in');
   // Filter both the ribbon and the music library, then export exact local filenames.
@@ -331,6 +332,8 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'pause stops all playback after fade');
 
   assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'all original DJ MP3s intact');
+  assert.equal(await page.locator('article.track .apple-music[href^="https://music.apple.com/"]').count(),19,'all 19 issued masters have exact Apple Music links');
+  assert.equal(await page.locator('#nye .apple-music').count(),0,'no invented Apple links for bonus tracks');
   await page.locator('#reggae article[data-track="fire-under-the-skin"] [data-play]').click();
   assert.equal(await page.locator('#nowTitle').innerText(),'Fire Under the Skin');
   assert((await page.locator('#djAudio').getAttribute('src')).includes('fire-under-the-skin-site.mp3?v=20261226.2'));

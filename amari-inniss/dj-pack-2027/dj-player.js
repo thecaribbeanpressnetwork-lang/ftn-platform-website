@@ -1,4 +1,4 @@
-const {tracks}=await import(new URL('tracks.js?v=20261227.4',location.href).href);
+const {tracks}=await import(new URL('tracks.js?v=20261227.5',location.href).href);
 const packRegion=document.body.dataset.packRegion==='us'?'us':'caribbean';
 import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.1';
 const $=id=>document.getElementById(id), panel=$('now'), consolePanel=panel.querySelector('.twin-console');
@@ -59,12 +59,13 @@ function buttons(){
 function writeDjData(el,t){el.replaceChildren();const labels=[];if(Number.isFinite(t.bpm))labels.push((t.bpmApprox?'≈ ':'')+t.bpm+' BPM');if(t.key)labels.push((t.keyApprox?'≈ ':'')+t.key+(t.camelot?' · '+t.camelot:''));for(const label of labels){const x=document.createElement('span');x.textContent=label;el.append(x)}el.hidden=!labels.length;el.title=labels.length?'Audio-analysis estimates; check by ear before beatmatching. '+(t.bpm?'Tempo confidence: '+t.bpmConfidence+'. ':'')+(t.key?'Key confidence: '+t.keyConfidence+'.':'')+(t.tempoRange?' Tempo range: '+t.tempoRange.join('–')+' BPM (variable).':''):''}
 function show(t){
   $('nowTitle').textContent=t.title;$('nowMeta').textContent=t.genre+(t.isrc?' · ISRC '+t.isrc:' · Bonus promo MP3');nowArt.src=t.art;nowArt.alt=t.title+' cover';writeDjData($('nowDjMeta'),t);
-  const dl=$('nowDownload'),sp=$('nowSpotify');dl.hidden=!(t.downloadId||t.downloadPath);sp.hidden=!t.spotify;
+  const dl=$('nowDownload'),sp=$('nowSpotify'),ap=$('nowApple');dl.hidden=!(t.downloadId||t.downloadPath);sp.hidden=!t.spotify;ap.hidden=!t.apple;
   dl.removeAttribute('download');dl.removeAttribute('target');
   if(t.downloadId){dl.href='https://drive.google.com/uc?export=download&id='+t.downloadId;dl.target='_blank';dl.dataset.track=t.id}
   else if(t.downloadPath){dl.href=t.downloadPath;dl.download=t.downloadName;dl.dataset.track=t.id}
   else dl.removeAttribute('href');
   if(t.spotify){sp.href=t.spotify;sp.dataset.track=t.id}else sp.removeAttribute('href');
+  if(t.apple){ap.href=t.apple;ap.dataset.track=t.id}else ap.removeAttribute('href');
   clock.textContent='0:00 / '+(Number.isFinite(t.duration)?fmt(t.duration):'—');seek.value='0';syncSeekFill();
   active().signature.setTrack(t.id);buttons();
   try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Amari Inniss',artwork:[{src:new URL(t.art,location.origin).href,type:'image/webp'}]})}catch(e){}
@@ -134,8 +135,8 @@ $('crossfadeToggle').addEventListener('click',()=>{crossfade=!crossfade;if(!cros
 $('masterVolume').addEventListener('input',setVolume);
 seek.addEventListener('input',()=>{seeking=true;syncSeekFill();const a=active().audio;if(Number.isFinite(a.duration))clock.textContent=fmt(a.duration*Number(seek.value)/1000)+' / '+fmt(a.duration)});
 seek.addEventListener('change',()=>{const a=active().audio;if(Number.isFinite(a.duration))a.currentTime=a.duration*Number(seek.value)/1000;seeking=false;deckArm()});
-document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('click',()=>{const id=a.closest('.track')?.dataset.track;if(a.href.includes('spotify.com'))analytics('streaming_link_click',id,'stream','spotify');else analytics('track_view',id,'download',a.hasAttribute('download')?'website':'google-drive')}));
-$('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download',current.downloadPath?'website':'google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));
+document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('click',()=>{const id=a.closest('.track')?.dataset.track;if(a.href.includes('spotify.com'))analytics('streaming_link_click',id,'stream','spotify');else if(a.href.includes('music.apple.com'))analytics('streaming_link_click',id,'stream','apple-music');else analytics('track_view',id,'download',a.hasAttribute('download')?'website':'google-drive')}));
+$('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download',current.downloadPath?'website':'google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));$('nowApple').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','apple-music'));
 try{if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pauseAll);navigator.mediaSession.setActionHandler('nexttrack',playCue);navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}}catch(e){}
 decks[0].track=current;decks[0].audio.dataset.id=current.id;decks[0].audio.src=current.audio;queued=nextDefault(current);setMediaIds();setVolume();$('controls').hidden=false;show(current);status.textContent='Choose any track to play • Queue on the standby deck • No autoplay.';
 // Measure the actual sticky dock so all genre anchors land underneath it.
