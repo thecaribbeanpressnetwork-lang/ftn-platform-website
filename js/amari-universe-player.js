@@ -211,7 +211,7 @@
 <div id="amariSignature" class="signature-host"></div><small class="note" role="status"></small></section>
 <aside class="lyrics" hidden aria-label="${T('Lyrics','歌詞')}"><nav><strong></strong><button>${T('Close','閉じる')}</button></nav><div tabindex="0"></div></aside>`;
     document.body.append(d);
-    import('/js/boss-signature-visualizer.js?v=20261226.3').then(mod=>{signature=mod.mountSignature(audio,d.querySelector('#amariSignature'),()=>audio.dataset.id||'');}).catch(()=>{});
+    import('/js/boss-signature-visualizer.js?v=20261227.3').then(mod=>{signature=mod.mountSignature(audio,d.querySelector('#amariSignature'),()=>audio.dataset.id||'');}).catch(()=>{});
     const [close,zoom,back,ahead,dice,left,start,right,loop,home,words,share,shareRibbon,shut]=d.querySelectorAll('button');
     const sheet=d.querySelector('.lyrics'),note=d.querySelector('.note');
     let shown;
