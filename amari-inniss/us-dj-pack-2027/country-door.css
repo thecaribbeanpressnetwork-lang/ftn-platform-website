@@ -39,3 +39,8 @@ html[data-amari-door-theme="country"] .amari-country-door-brand small{display:bl
 html[data-amari-door-theme="country"] .amari-screen-reveal__display{border-color:#89666a;background:#132039e8;box-shadow:inset 0 0 8px #080e1d,0 1px 8px #0009}
 html[data-amari-door-theme="country"] .amari-screen-reveal__readouts{top:10%}
 @media(orientation:landscape){html[data-amari-door-theme="country"] .amari-country-door-brand small{font-size:7px}}
+
+/* Concert calendar belongs to the U.S. pack, not the Caribbean event planner. */
+html[data-amari-door-theme="country"] #concert-radar{scroll-margin-top:calc(var(--player-clearance,0px) + 12px);border-color:#7688a14a;background:linear-gradient(130deg,rgba(32,45,72,.64),rgba(27,19,25,.78));}
+html[data-amari-door-theme="country"] #concert-radar .radar-filters button[aria-pressed=true]{background:#f0dfc4;color:#172940;border-color:#d6998f;}
+html[data-amari-door-theme="country"] #concert-radar .radar-label{color:#c5d5ed}

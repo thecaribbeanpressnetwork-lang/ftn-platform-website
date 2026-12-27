@@ -110,7 +110,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert(await page.locator('.amari-screen-reveal__poster').evaluate(i=>i.complete&&i.naturalWidth>0&&parseFloat(getComputedStyle(i).opacity)>.75),'first frame keeps Amari visible beneath decoding video');
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
-      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-smooth.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-continuous.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
     const bounds=await page.locator('.amari-screen-reveal').evaluate(o=>{const r=o.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight};});
@@ -447,9 +447,16 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.locator('.genre-nav a[href="#country"]').click();
   await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
   await page.screenshot({path:'test-artifacts/amari-us-country-dock.png'});
-  await page.goto(BASE+'/amari-inniss/dj-pack-2027/planner/?edition=us',{waitUntil:'domcontentloaded'});
-  await page.waitForSelector('#events-form',{timeout:8000});
-  assert.equal(await page.locator('.workspace__back').getAttribute('href'),'/amari-inniss/us-dj-pack-2027/');
+  assert.equal(await page.locator('#fete-radar').count(),0,'U.S. pack does not show Caribbean fete listings');
+  assert.equal(await page.locator('#concert-radar .radar-event').count(),20);
+  assert.equal(await page.locator('#concert-radar a[href="us-concert-radar-2027.ics"][download]').count(),1);
+  await page.locator('.genre-nav a[href="#concert-radar"]').click();
+  await page.locator('#concert-radar [data-region-filter="reggae"]').click();
+  assert(await page.locator('#concert-radar .radar-event:visible').evaluateAll(el=>el.every(e=>e.dataset.genres.split(' ').includes('reggae'))),'reggae filter excludes other genres');
+  const ics=await (await page.request.get(BASE+'/amari-inniss/us-dj-pack-2027/us-concert-radar-2027.ics')).text();
+  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,20);
+  assert(!ics.includes('South Oman'),'U.S. calendar excludes Trinidad events');
+  await page.screenshot({path:'test-artifacts/amari-us-concert-radar.png'});
 },{width:390,height:844});
 
 // U.S. artwork is a market-specific country radio booth; preserve original voice and no exit.
@@ -461,6 +468,7 @@ await scenario('amari-country-doorway',async page=>{
   assert.match(await page.locator('.amari-country-door-brand small').innerText(),/COUNTRY.*R&B.*HIP-HOP.*REGGAE/);
   assert(await page.locator('.amari-screen-reveal__hardware').evaluate(h=>h.complete&&h.naturalWidth>0&&h.src.includes('us-radio-studio-frame.webp')));
   assert.equal(await page.locator('.amari-screen-reveal__signal-wrap').evaluate(s=>getComputedStyle(s).display),'none');
+  assert.equal(await page.locator('.amari-screen-reveal__poster').evaluate(p=>getComputedStyle(p).opacity),'0','no still-image ghost through moving face');
   await page.screenshot({path:'test-artifacts/amari-country-doorway-390.png'});
   await page.locator('.amari-door-controls [data-action="replay"]').click();
   await page.waitForFunction(()=>{const v=document.querySelector('.amari-screen-reveal__motion');return v&&!v.muted&&v.playbackRate===1&&v.currentTime>0},null,{timeout:3000});
