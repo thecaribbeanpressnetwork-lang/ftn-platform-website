@@ -517,3 +517,75 @@ body{
 
 /* Unified momentum tiles: one date, matching physical controls, identical two-column geometry. */
 .artist-proof{grid-template-areas:"title date" "stats graph" "reach graph";grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.artist-proof .reach-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.artist-proof .momentum-grid>div,.artist-proof .reach-stat{min-width:0;min-height:66px;padding:8px 9px;border:1px solid #d0b6a526;border-radius:10px;background:linear-gradient(155deg,#ffffff0d,#ffffff02);box-shadow:inset 0 1px #ffffff0e;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.artist-proof .momentum-grid strong,.artist-proof .reach-stat strong{display:flex;align-items:center;gap:5px;font-size:clamp(1.3rem,2.5vw,1.83rem);line-height:1.25;color:#f5d7b1;letter-spacing:normal;text-shadow:none;white-space:nowrap;font-variant-numeric:tabular-nums}.artist-proof .momentum-grid span,.artist-proof .reach-stat>span{font-size:.75rem;color:#e5dfe5;font-weight:650;margin:0}.artist-proof .reach-stat small{color:#c8b9bf;font-size:.62rem;line-height:1.2}.artist-proof .reach-stat:last-child{grid-column:auto}.artist-proof .reach-stat:nth-child(1) .momentum-arrow{animation-delay:-1.8s}.artist-proof .reach-stat:nth-child(2) .momentum-arrow{animation-delay:-.5s}.artist-proof .reach-stat:nth-child(3) .momentum-arrow{animation-delay:-3.4s}.artist-proof .reach-stat:nth-child(4) .momentum-arrow{animation-delay:-2.7s}@media(max-width:640px){.artist-proof{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "date" "stats" "reach" "graph"}.artist-proof .momentum-grid strong,.artist-proof .reach-stat strong,.artist-proof .reach-stat:last-child strong{font-size:1.3rem}.artist-proof .momentum-grid>div,.artist-proof .reach-stat{min-height:66px;padding:8px 9px}}
+
+/* A modular mixer: only the compact upper unit sticks. The physical control panel
+   is its adjacent normal-flow sibling and scrolls away while the decks stay live. */
+.player-origin{height:0;scroll-margin-top:0;overflow-anchor:none}
+#now.now.twin-player{display:flex;flex-direction:column;gap:4px;grid-template-columns:none;grid-template-areas:none;margin:0;border-radius:14px 14px 10px 10px;padding:6px 8px;background:linear-gradient(135deg,#34232e,#15151d 56%,#2b1c26)}
+#now .twin-console-title{margin:0;padding:1px 2px 4px;min-height:0}
+#now .twin-console{min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,.68fr) minmax(0,1fr);gap:6px;align-items:stretch}
+#now .twin-deck{grid-row:1;padding:4px}
+#now .twin-mixer.now-head{grid-column:2;grid-row:1;display:flex;justify-content:center;align-items:center;padding:3px;min-height:0}
+#now .twin-mixer.now-head::before{opacity:.5}
+#now .mixer-cover{width:min(90%,98px);min-width:44px;margin:auto;aspect-ratio:1}
+#now .deck-surface{width:min(100%,155px)}
+#now .deck-track-name{margin:2px 0;min-height:1.15em;font-size:.73rem;line-height:1.15;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now .deck-transport{min-height:44px;font-size:.64rem;padding:3px 5px}
+#now .signature-host{margin:0;align-self:stretch}
+#now .bsp-canvas{height:26px}
+#now .bsp-label,#now .bsp-lyrics{padding:1px 4px;margin:0}
+#now .current-track-display{min-width:0;position:relative;border:1px solid #d3baa65b;border-radius:7px;background:linear-gradient(90deg,#21121de8 0%,#221725cf 54%,#22182440 100%),url('/assets/amari-inniss/enter/enter-amari-eyes-mobile.webp') right center/cover}
+#now .current-track-display .now-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 8px;width:100%;max-width:none;text-align:left;padding:4px 7px;margin:0;min-width:0}
+#now .current-track-display .now-info .eyebrow,#now .current-track-display h2,#now .current-track-display p{grid-column:1;margin:0;min-width:0;overflow-wrap:anywhere}
+#now .current-track-display .now-info .eyebrow{display:block;font-size:.52rem;letter-spacing:.06em}
+#now .current-track-display h2{font-size:.9rem;line-height:1.1}
+#now .current-track-display #nowMeta{display:block;font-size:.58rem;line-height:1.13}
+#now .current-track-display #nowDjMeta{font-size:.56rem!important;justify-content:flex-start;gap:3px;margin:1px 0}
+#now .current-track-display #nowDjMeta span{padding:1px 3px}
+#now .current-track-display .now-links{grid-column:2;grid-row:1/5;display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap;margin:0}
+#now .current-track-display .now-links a{font-size:.64rem;line-height:1.4}
+.player-detail{position:static!important;overflow-anchor:none;display:grid;gap:4px;margin:0 0 12px;padding:5px 8px 7px;border:1px solid #eed5b470;border-top:0;border-radius:0 0 14px 14px;background:linear-gradient(145deg,#392b38,#17151e 65%,#29202a);box-shadow:inset 0 1px #ffffff18,0 9px 20px #0008;z-index:auto}
+.player-detail .twin-mix-controls,.player-detail .twin-transport,.player-detail .status{grid-column:auto;grid-row:auto;margin:0}
+.player-detail .twin-mix-controls{display:flex;gap:7px;padding:5px}
+.player-detail .twin-transport{padding:3px 6px}
+.player-detail .board-control,.player-detail .controls button{min-height:44px}
+.player-detail .status{font-size:.67rem;padding:1px 3px}
+.player-detail .handoff-controls{align-items:stretch}
+@media(max-width:640px){
+ #now.now.twin-player{padding:4px 5px;gap:3px}
+ #now .twin-console-title strong{font-size:.72rem}
+ #now .twin-console-title{padding:0 0 2px}
+ #now .twin-console{gap:4px;grid-template-columns:minmax(0,1fr) minmax(0,.64fr) minmax(0,1fr)}
+ #now .deck-surface{width:min(100%,69px)}
+ #now .deck-display{margin:0 0 2px;font-size:.52rem}
+ #now .deck-state{font-size:.45rem;padding:2px 3px}
+ #now .deck-track-name{font-size:.62rem;margin:2px 0}
+ #now .deck-transport{min-height:44px;font-size:.57rem}
+ #now .mixer-cover{width:min(92%,65px)}
+ #now .mixer-cover .cover-zoom-icon{width:19px;height:19px;font-size:12px;right:2px;bottom:2px}
+ #now .bsp-canvas{height:20px}
+ #now .bsp-label{font-size:.55rem}
+ #now .current-track-display .now-info{padding:3px 5px;gap:1px 5px}
+ #now .current-track-display h2{font-size:.75rem;line-height:1.12}
+ #now .current-track-display #nowMeta{font-size:.53rem}
+ #now .current-track-display #nowDjMeta{font-size:.51rem!important}
+ #now .current-track-display .now-links a{font-size:.59rem}
+ .player-detail{padding:4px 5px 6px;gap:3px}
+ .player-detail .twin-mix-controls{padding:4px;gap:4px}
+ .player-detail .board-control{min-height:44px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #now.now.twin-player{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"title title" "decks spectrum" "decks info";gap:3px 6px}
+ #now .twin-console-title{grid-area:title}
+ #now .twin-console{grid-area:decks}
+ #now .signature-host{grid-area:spectrum;align-self:stretch}
+ #now .current-track-display{grid-area:info}
+ #now .deck-surface{width:min(100%,72px)}
+ #now .deck-transport{min-height:34px}
+ #now .mixer-cover{width:min(90%,62px)}
+ #now .bsp-canvas{height:19px}
+ #now .current-track-display h2{font-size:.68rem}
+ #now .current-track-display .now-links a{font-size:.55rem}
+ .player-detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .player-detail .status{grid-column:1/-1}
+}

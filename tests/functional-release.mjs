@@ -171,10 +171,13 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#soca').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-soca-'+viewport.width+'x'+viewport.height+'.png'});
     const dock=await page.locator('#now').evaluate(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height,viewport:innerHeight}));
-    assert(dock.top>=-2&&dock.top<3&&dock.height<dock.viewport*.72,'dock preserves room for scrolling music: '+JSON.stringify(dock));
+    assert(dock.top>=-2&&dock.top<3&&dock.height<dock.viewport*.48,'dock preserves room for scrolling music: '+JSON.stringify(dock));
     await page.evaluate(()=>window.scrollBy(0,230));
     await page.waitForTimeout(400);
     assert(await page.locator('#now').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<3),'decks remain pinned during scrolling');
+    const split=await page.evaluate(()=>{const p=document.querySelector('#now'),d=document.querySelector('#playerDetails'),s=document.querySelector('#signature'),inf=document.querySelector('.current-track-display');return {sticky:getComputedStyle(p).position,detail:getComputedStyle(d).position,detailBottom:d.getBoundingClientRect().bottom,deckBottom:p.getBoundingClientRect().bottom,signatureInside:p.contains(s),infoInside:p.contains(inf),mixerInside:p.contains(document.querySelector('#masterVolume')),transportInside:p.contains(document.querySelector('#controls'))}});assert(split.sticky==='sticky'&&split.detail==='static'&&split.detailBottom<=split.deckBottom+2&&split.signatureInside&&split.infoInside&&!split.mixerInside&&!split.transportInside,'only decks, live spectrum and now-playing stay pinned: '+JSON.stringify(split));
+    await page.locator('#soca .genre-player-link[href="#now"]').evaluate(a=>a.scrollIntoView({block:'center'}));await page.locator('#soca .genre-player-link[href="#now"]').click();await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),d=document.querySelector('#playerDetails').getBoundingClientRect();return Math.abs(p.top)<3&&Math.abs(d.top-p.bottom)<3&&d.bottom<=innerHeight+3},null,{timeout:5000});
+    await page.locator('.genre-nav a[href="#soca"]').click();
 
     await page.locator('.genre-nav .booth-nav').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#booth').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
@@ -194,8 +197,10 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
     assert.equal(await page.locator('.full-site-cta a[href="/amari-inniss/"]').count(),1,'prominent full artist website link before gear');
     assert(await page.evaluate(()=>['soca','urban','reggae','nye','booth','fete-radar'].every((id,i,ids)=>i===0||!!(document.querySelector('#'+ids[i-1]).compareDocumentPosition(document.querySelector('#'+id))&Node.DOCUMENT_POSITION_FOLLOWING))),'DJ music order before gear');
-    assert.equal(await page.locator('.radar-event').count(),13,'curated sourced upcoming calendar');
+    assert.equal(await page.locator('.radar-event').count(),18,'curated sourced upcoming calendar');
     assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Selecta Tifa'),'official cruise DJ lineup displayed');
+    assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Hey Choppi'),'official cruise artist displayed');
+    for(const title of ['IZ WE 2027','Soca Startr:','Blue Range Cooler Fete','Soca Brainwash Music Festival','POWDA']) assert.equal(await page.locator('.radar-event').filter({hasText:title}).count(),1,'approved event '+title+' exists once');
     assert((await page.locator('.radar-event').filter({hasText:'South Oman Must Look Good'}).locator('.radar-lineup').textContent()).includes('Scrunter'),'promoter-supplied lineup displayed');
     assert.equal(await page.locator('#fete-radar a[href="fete-radar-2027.ics"][download]').count(),1);
     await page.locator('.genre-nav a[href="#fete-radar"]').click();
@@ -631,7 +636,7 @@ await scenario('events-workflow', async page=>{
   assert(cal.ok(),'shared event calendar must be reachable');
   const raw=await cal.text(), todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Port_of_Spain',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const today=['year','month','day'].map(k=>todayParts.find(p=>p.type===k).value).join('');
-  const calendarEvents=raw.split('BEGIN:VEVENT').slice(1).filter(entry=>{const end=entry.match(/DTEND;VALUE=DATE:(\d{8})/);return end&&end[1]>today});
+  const calendarEvents=raw.split('BEGIN:VEVENT').slice(1).filter(entry=>{const end=entry.match(/DTEND;VALUE=DATE:(\d{8})/);const timed=entry.match(/DTEND:(\d{8}T\d{6}Z)/);return end?end[1]>today:!!timed&&Date.parse(timed[1].replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,'$1-$2-$3T$4:$5:$6Z'))>Date.now()});
   await page.waitForFunction(()=>{const list=document.querySelector('#events-public-list');return list&&!list.textContent.includes('Loading the shared event calendar')},null,{timeout:10000});
   assert.equal(await page.locator('.events-public-card').count(),calendarEvents.length,'shared source-listed upcoming event records missing');
   assert.equal(await page.locator('.events-public-card').filter({hasText:'Trinbago Knight Riders'}).count(),0,'expired 2026 CPL listing reappeared');
@@ -640,7 +645,8 @@ await scenario('events-workflow', async page=>{
     assert.equal(await south.count(),1,'South Oman must be listed once');
     assert((await south.locator('.events-public-lineup').innerText()).includes('Yung Bredda'),'shared calendar renders promoter-announced artists');
     assert((await page.locator('.events-public-card').filter({hasText:'CIAO:'}).locator('.events-public-lineup').innerText()).includes('Selecta Tifa'),'verified ticket-source DJs rendered');
-    assert.match(await south.innerText(),/3 Feb 2027.*9:00 PM AST/i,'organizer-confirmed start time missing');
+    assert.match(await south.innerText(),/3 Feb 2027.*9:00 PM AST.*4:00 AM AST/i,'organizer-confirmed overnight hours missing');
+    assert(raw.includes('DTSTART:20270204T010000Z')&&raw.includes('DTEND:20270204T080000Z'),'South Oman ICS timed AST-converted UTC range');
     assert.match(await south.innerText(),/Creative Arts Centre.*San Fernando/i,'correct event venue missing');
     assert.match(await south.locator('a').first().getAttribute('href'),/frontlineticketing\.com\/index\.php\/event\/SOUTHOMAN\/tickets/i);
     await south.locator('[data-event-save]').click();
@@ -680,7 +686,7 @@ for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
     assert.equal(await page.locator('#events-public-discovery a[download="fete-radar-2027.ics"]').count(),1);
     const raw=await (await page.request.get(BASE+'/amari-inniss/dj-pack-2027/fete-radar-2027.ics')).text();
     const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Port_of_Spain',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();const today=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('');
-    const count=raw.split('BEGIN:VEVENT').slice(1).filter(e=>{const m=e.match(/DTEND;VALUE=DATE:(\d{8})/);return m&&m[1]>today}).length;
+    const count=raw.split('BEGIN:VEVENT').slice(1).filter(e=>{const m=e.match(/DTEND;VALUE=DATE:(\d{8})/);const timed=e.match(/DTEND:(\d{8}T\d{6}Z)/);return m?m[1]>today:!!timed&&Date.parse(timed[1].replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,'$1-$2-$3T$4:$5:$6Z'))>Date.now()}).length;
     assert.equal(await page.locator('.events-public-card').count(),count);
     await page.screenshot({path:'test-artifacts/amari-dj-planner-'+viewport.width+'.png'});
     await page.locator('#event-field-name').fill('DJ Pack Test Fete');

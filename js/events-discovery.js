@@ -4,6 +4,8 @@ var SOURCE='/amari-inniss/dj-pack-2027/fete-radar-2027.ics', RADAR=new URLSearch
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function unescapeICS(s){return String(s||'').replace(/\\([nN,;\\])/g,function(_,c){return c.toLowerCase()==='n'?'\n':c;});}
 function validDate(s){if(!/^\d{8}$/.test(s))return false;var d=Date.parse(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8));return Number.isFinite(d)&&new Date(d).toISOString().slice(0,10).replace(/-/g,'')===s;}
+function localDate(ms){var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Port_of_Spain',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ms));return ['year','month','day'].map(function(k){return parts.find(function(p){return p.type===k;}).value;}).join('');}
+function timedUTC(s){if(!/^\d{8}T\d{6}Z$/.test(s))return NaN;var ms=Date.parse(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+'T'+s.slice(9,11)+':'+s.slice(11,13)+':'+s.slice(13,15)+'Z');return ms;}
 function today(){var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Port_of_Spain',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();return ['year','month','day'].map(function(k){return parts.find(function(p){return p.type===k;}).value;}).join('');}
 function dateDisplay(s){return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+'T00:00:00Z'));}
 function inclusiveEnd(s){var d=new Date(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10).replace(/-/g,'');}
@@ -15,11 +17,13 @@ function parseCalendar(raw){
    var rows=current, map={};current=null;
    rows.forEach(function(row){var colon=row.indexOf(':');if(colon>0){var key=row.slice(0,colon).split(';')[0].toUpperCase();if(!Object.prototype.hasOwnProperty.call(map,key))map[key]=row.slice(colon+1);}});
    var start=map.DTSTART||'', end=map.DTEND||'', title=unescapeICS(map.SUMMARY), source=unescapeICS(map.URL), location=unescapeICS(map.LOCATION), description=unescapeICS(map.DESCRIPTION),time=unescapeICS(map['X-FTN-START-TIME']),lineup=unescapeICS(map['X-FTN-LINEUP']),lineupLabel=unescapeICS(map['X-FTN-LINEUP-LABEL']);
-   if(!validDate(start)||!validDate(end)||end<=start||!title||!location)return;
+   var startAt=timedUTC(start),endAt=timedUTC(end),timed=Number.isFinite(startAt)&&Number.isFinite(endAt);
+   if(timed){if(endAt<=startAt)return;start=localDate(startAt);end=localDate(endAt);}else if(!validDate(start)||!validDate(end)||end<=start)return;
+   if(!title||!location)return;
    try{var u=new URL(source);if(u.protocol!=='https:')return;source=u.href;}catch(e){return;}
-   var last=inclusiveEnd(end),id='radar-'+start+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+   var last=timed?end:inclusiveEnd(end),id='radar-'+start+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
    var display=dateDisplay(start)+(last===start?'':' – '+dateDisplay(last))+(time?' · '+time:' · Time: check organizer');
-   records.push({id:id,title:title,start:start,end:last,display:display,location:location,description:description,source:source,rows:rows,time:time,lineup:lineup,lineupLabel:lineupLabel});return;
+   records.push({id:id,title:title,start:start,end:last,display:display,location:location,description:description,source:source,rows:rows,time:time,timed:timed,endAt:timed?endAt:null,lineup:lineup,lineupLabel:lineupLabel});return;
   }
   if(current)current.push(line);
  });
@@ -30,14 +34,14 @@ function set(a){try{localStorage.setItem('ftn.events.saved-public',JSON.stringif
 function ics(e){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FTN Platform//FTN Events//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT'].concat(e.rows,['END:VEVENT','END:VCALENDAR']).join('\r\n')+'\r\n';}
 function download(e){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(e)],{type:'text/calendar'}));a.download=e.id+'.ics';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}
 function render(mount){
- var a=saved(),list=mount.querySelector('#events-public-list'), upcoming=events.filter(function(e){return e.end>=today();});
+ var a=saved(),list=mount.querySelector('#events-public-list'), upcoming=events.filter(function(e){return e.timed?e.endAt>Date.now():e.end>=today();});
  if(!loaded){list.innerHTML='<p class="workspace-muted" role="status">Loading the shared event calendar…</p>';return;}
  if(loadError){list.innerHTML='<p class="workspace-muted" role="status">The latest calendar is unavailable. <a href="'+RADAR+'">Check Fete Radar</a> for the most recent published dates.</p>';return;}
  if(!upcoming.length){list.innerHTML='<p class="workspace-muted" role="status">No upcoming verified dates are listed yet. <a href="'+RADAR+'">Check Fete Radar</a> for updates.</p>';return;}
  list.innerHTML=upcoming.map(function(e){
-  var detail=e.title==='South Oman Must Look Good'?'Carnival fete · organizer-confirmed start. End time not yet confirmed.':'Source-listed date; confirm details and availability with the organizer.';
+  var detail=e.title==='South Oman Must Look Good'?'Carnival fete · organizer-confirmed start and finish.':'Source-listed date; confirm details and availability with the organizer.';
   var direct=e.title==='South Oman Must Look Good'?'Tickets ↗':'Verify source ↗';
-  return '<article class="events-public-card" data-public-event="'+esc(e.id)+'"><div class="events-public-meta"><span>'+esc(e.location.indexOf('Trinidad')>=0?'TRINIDAD & TOBAGO':e.location.toUpperCase())+'</span><span>UPCOMING</span></div><h3>'+esc(e.title)+'</h3><p><strong>'+esc(e.display)+'</strong><br>'+esc(e.location)+'</p>'+(e.lineup?'<p class="events-public-lineup"><strong>'+esc(e.lineupLabel||'Announced performers')+':</strong> '+esc(e.lineup)+'</p>':'')+'<p><small>'+esc(detail)+' Calendar export is date-only.</small></p><div class="events-public-actions"><a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+direct+'</a><button type="button" data-calendar="'+esc(e.id)+'">Add calendar</button><button type="button" data-event-save="'+esc(e.id)+'">'+(a.indexOf(e.id)>=0?'Saved':'Save')+'</button><button type="button" data-event-share="'+esc(e.id)+'">Share</button></div></article>';
+  return '<article class="events-public-card" data-public-event="'+esc(e.id)+'"><div class="events-public-meta"><span>'+esc(e.location.indexOf('Trinidad')>=0?'TRINIDAD & TOBAGO':e.location.toUpperCase())+'</span><span>UPCOMING</span></div><h3>'+esc(e.title)+'</h3><p><strong>'+esc(e.display)+'</strong><br>'+esc(e.location)+'</p>'+(e.lineup?'<p class="events-public-lineup"><strong>'+esc(e.lineupLabel||'Announced performers')+':</strong> '+esc(e.lineup)+'</p>':'')+'<p><small>'+esc(detail)+(e.timed?' Calendar includes confirmed times.':' Calendar export is date-only.')+'</small></p><div class="events-public-actions"><a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+direct+'</a><button type="button" data-calendar="'+esc(e.id)+'">Add calendar</button><button type="button" data-event-save="'+esc(e.id)+'">'+(a.indexOf(e.id)>=0?'Saved':'Save')+'</button><button type="button" data-event-share="'+esc(e.id)+'">Share</button></div></article>';
  }).join('');
  mount.querySelectorAll('[data-calendar]').forEach(function(b){b.onclick=function(){var e=upcoming.find(function(x){return x.id===b.dataset.calendar;});if(e)download(e);};});
  mount.querySelectorAll('[data-event-save]').forEach(function(b){b.onclick=function(){var now=saved(),i=now.indexOf(b.dataset.eventSave);if(i>=0)now.splice(i,1);else now.push(b.dataset.eventSave);set(now);render(mount);};});

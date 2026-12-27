@@ -9,10 +9,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:CIAO: Hello Carnival Cooler Cruise
-X-FTN-LINEUP-LABEL:Announced DJs
-X-FTN-LINEUP:Selecta Tifa · Reecie Tee · Ken Simmons & Jon Boi · Kevon X & Smokey
+X-FTN-LINEUP-LABEL:Announced artist & DJs
+X-FTN-LINEUP:Hey Choppi · Selecta Tifa · Reecie Tee · Ken Simmons & Jon Boi · Kevon X & Smokey
 LOCATION:Trinidad & Tobago
-DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability. Announced DJs: Selecta Tifa · Reecie Tee · Ken Simmons & Jon Boi · Kevon X & Smokey.
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability. Announced artist & DJs: Hey Choppi · Selecta Tifa · Reecie Tee · Ken Simmons & Jon Boi · Kevon X & Smokey.
 URL:https://islandetickets.com/event/ciao27
 END:VEVENT
 BEGIN:VEVENT
@@ -78,17 +78,52 @@ DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availab
 URL:https://islandetickets.com/event/SHHH-TRINIDAD27
 END:VEVENT
 BEGIN:VEVENT
+UID:fete-radar-2027-14@ftnplatform.org
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:IZ WE 2027: Roots\, Rock\, Soca — We Coming Home
+X-FTN-LINEUP-LABEL:Headline artist
+X-FTN-LINEUP:Kes The Band
+LOCATION:Queen's Park Savannah\, Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:6:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Check organizer for current timing and availability. Date-only calendar entry. Headline artist: Kes The Band.
+URL:https://www.eventbrite.com/e/iz-we-2027-roots-rock-soca-we-coming-home-tickets-2000643943892?aff=ebdssbdestsearch
+END:VEVENT
+BEGIN:VEVENT
 UID:fete-radar-2027-8@ftnplatform.org
 DTSTAMP:20261227T000000Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
+DTSTART:20270204T010000Z
+DTEND:20270204T080000Z
 SUMMARY:South Oman Must Look Good
 X-FTN-LINEUP-LABEL:Promoter-announced performers
 X-FTN-LINEUP:Scrunter · DEV · Yung Bredda · General Grant
 LOCATION:Creative Arts Centre\, 97C Circular Road\, San Fernando\, Trinidad & Tobago
-X-FTN-START-TIME:9:00 PM AST (organizer-confirmed)
-DESCRIPTION:Starts at 9:00 PM Trinidad time; end time not confirmed. Check the official ticket link for availability. Date-only calendar entry. Promoter-announced performers: Scrunter · DEV · Yung Bredda · General Grant.
+X-FTN-START-TIME:9:00 PM AST – 4:00 AM AST (organizer-confirmed)
+DESCRIPTION:Starts Feb 3 at 9:00 PM and ends Feb 4 at 4:00 AM Trinidad time. Organizer-confirmed schedule. Check the official ticket link for availability. Promoter-announced performers: Scrunter · DEV · Yung Bredda · General Grant.
 URL:https://frontlineticketing.com/index.php/event/SOUTHOMAN/tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-15@ftnplatform.org
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Soca Startr: The Dawn’s Treasure
+LOCATION:Trinidad & Tobago (venue TBA)
+X-FTN-START-TIME:8:00 AM – 1:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Check organizer for current timing and availability. Date-only calendar entry.
+URL:https://islandetickets.com/event/Socastartr
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-16@ftnplatform.org
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270207
+SUMMARY:Blue Range Cooler Fete 2027
+LOCATION:Blue Range Tennis Court\, Trinidad & Tobago
+X-FTN-START-TIME:9:00 PM – 4:00 AM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Check organizer for current timing and availability. Date-only calendar entry.
+URL:https://islandetickets.com/event/BRC-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-9@ftnplatform.org
@@ -99,6 +134,28 @@ SUMMARY:Panorama: Large Conventional Band Finals
 LOCATION:Trinidad & Tobago
 DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
 URL:https://www.pantrinbago.co.tt/Panorama/PANORAMA2027.aspx
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-17@ftnplatform.org
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Soca Brainwash Music Festival: A Pirate’s Tale
+LOCATION:St Mary's College Grounds\, Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:12:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Check organizer for current timing and availability. Date-only calendar entry.
+URL:https://www.eventbrite.com/e/soca-brainwash-music-festival-a-pirates-tale-tickets-1988933894820?aff=oddtdtcreator
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-18@ftnplatform.org
+DTSTAMP:20261227T130000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:POWDA
+LOCATION:Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:3:00 AM – 9:00 AM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Check organizer for current timing and availability. Date-only calendar entry.
+URL:https://islandetickets.com/event/Powda
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-10@ftnplatform.org
