@@ -13,13 +13,13 @@ export function mountSignature(audio,host,getTrackId=()=>audio.dataset.id||''){
  if(!audio||!host)return {arm:()=>Promise.resolve(),setTrack:()=>{}};
  loadStyle();host.classList.add('boss-signature');host.innerHTML='<div class="bsp-label"><strong>BOSS ENTERTAINMENT TT</strong><span class="bsp-status">SIGNATURE SPECTRUM</span></div><canvas aria-hidden="true" class="bsp-canvas" width="640" height="80"></canvas><div class="bsp-lyrics" aria-label="Lyrics" hidden><span class="bsp-lyrics-label">LYRICS</span><div class="bsp-crawl"><span>Choose a track to play</span></div></div>';
  const canvas=host.querySelector('canvas'),pen=canvas.getContext('2d'),status=host.querySelector('.bsp-status'),crawl=host.querySelector('.bsp-crawl'),words=crawl.querySelector('span'),lyricLabel=host.querySelector('.bsp-lyrics-label'),lyricRow=host.querySelector('.bsp-lyrics');
- let raf=0,graph=null,frequency=null,wave=null,lastTrack='',entry=null,token=0,lastCue=-1,sizing=null,arming=null,timer=0;
+ let mixGain=1,raf=0,graph=null,frequency=null,wave=null,lastTrack='',entry=null,token=0,lastCue=-1,sizing=null,arming=null,timer=0;
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  function arm(){
   if(arming)return arming;
   graph=makeGraph(audio);if(!graph)return Promise.resolve();
   // Connect a source only after the AudioContext is actually running. If WebAudio is unavailable, native audio remains untouched.
-  arming=(async()=>{try{if(graph.ctx.state!=='running')await graph.ctx.resume();if(graph.ctx.state!=='running')return;if(!graph.source){graph.analyser=graph.ctx.createAnalyser();graph.analyser.fftSize=1024;graph.analyser.smoothingTimeConstant=.76;graph.source=graph.ctx.createMediaElementSource(audio);graph.source.connect(graph.analyser);graph.analyser.connect(graph.ctx.destination)}frequency=new Uint8Array(graph.analyser.frequencyBinCount);wave=new Uint8Array(graph.analyser.fftSize);if(!audio.paused)start()}catch(e){/* preserve native playback if a graph cannot be connected */}finally{arming=null}})();return arming
+  arming=(async()=>{try{if(graph.ctx.state!=='running')await graph.ctx.resume();if(graph.ctx.state!=='running')return;if(!graph.source){graph.analyser=graph.ctx.createAnalyser();graph.analyser.fftSize=1024;graph.analyser.smoothingTimeConstant=.76;graph.source=graph.ctx.createMediaElementSource(audio);graph.source.connect(graph.analyser);graph.output=graph.ctx.createGain();graph.output.gain.value=mixGain;graph.analyser.connect(graph.output);graph.output.connect(graph.ctx.destination)}frequency=new Uint8Array(graph.analyser.frequencyBinCount);wave=new Uint8Array(graph.analyser.fftSize);if(!audio.paused)start()}catch(e){/* preserve native playback if a graph cannot be connected */}finally{arming=null}})();return arming
  }
  function resize(){let w=canvas.clientWidth||host.clientWidth||640,h=canvas.clientHeight||62,dpr=Math.min(2,window.devicePixelRatio||1);if(!sizing||sizing.w!==w||sizing.h!==h){canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));sizing={w,h,dpr};pen.setTransform(dpr,0,0,dpr,0,0)}return sizing}
  function draw(active){
@@ -48,5 +48,6 @@ export function mountSignature(audio,host,getTrackId=()=>audio.dataset.id||''){
  audio.addEventListener('play',play);audio.addEventListener('pause',pause);audio.addEventListener('ended',pause);audio.addEventListener('loadedmetadata',()=>{setTrack();draw(!audio.paused)});audio.addEventListener('timeupdate',()=>{setTrack();updateLyrics();if(reduced)draw(!audio.paused)});audio.addEventListener('error',pause);
  if(window.ResizeObserver)new ResizeObserver(()=>draw(!audio.paused)).observe(canvas);
  setTrack();draw(false);
- return {arm,setTrack};
+ function setMixGain(value,seconds=0){mixGain=Math.max(0,Math.min(1,value));if(!graph?.output||graph.ctx.state!=='running')return false;const p=graph.output.gain,t=graph.ctx.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);if(seconds>0)p.linearRampToValueAtTime(mixGain,t+seconds);else p.setValueAtTime(mixGain,t);return true}
+ return {arm,setTrack,setMixGain};
 }

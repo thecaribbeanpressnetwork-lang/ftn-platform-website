@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 
 const BASE = process.env.FTN_TEST_BASE || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({ headless: true });
@@ -91,6 +92,8 @@ await scenario('amari-doorway-first-paint', async page=>{
 // Amari: the true web page is under the reveal; test only local visual assets, not streams or analytics.
 for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844,height:390}]) {
   await scenario('amari-entrance-'+viewport.width+'x'+viewport.height, async page=>{
+    // Measure actual in-browser stage dwell rather than adding screenshot latency to it.
+    await page.addInitScript(()=>{window.__doorStages={};new MutationObserver(records=>{for(const m of records){const e=m.target;if(e.classList?.contains('amari-screen-reveal')&&e.dataset.stage&&!Object.hasOwn(window.__doorStages,e.dataset.stage))window.__doorStages[e.dataset.stage]=performance.now()}}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-stage']})});
     await page.route('**/*', route=>{
       const request=route.request();
       if(!request.url().startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(request.url()))return route.abort('blockedbyclient');
@@ -126,9 +129,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     const coreColor=await page.evaluate(()=>{const o=document.querySelector('.amari-screen-reveal'),c=o.querySelector('canvas'),x=parseFloat(o.style.getPropertyValue('--rx')),y=parseFloat(o.style.getPropertyValue('--ry'));return Array.from(c.getContext('2d').getImageData(Math.round(x*c.width/innerWidth),Math.round(y*c.height/innerHeight),1,1).data)});
     assert(coreColor[0]>coreColor[1]+50&&coreColor[1]>coreColor[2]+20&&coreColor[3]>170,'the held third-eye point is a warm copper-orange, not a white flash');
     await page.screenshot({path:'test-artifacts/amari-spiral-hold-'+viewport.width+'x'+viewport.height+'.png'});
-    await page.waitForTimeout(500);
-    assert.equal(await page.locator('.amari-screen-reveal').getAttribute('data-stage'),'hold','golden geometry has a deliberate dwell, not an immediate collapse');
     await page.waitForFunction(()=>{const o=document.querySelector('.amari-screen-reveal');return !!o&&o.dataset.stage==='reveal'&&parseFloat(o.style.getPropertyValue('--hole'))>20},null,{timeout:3500});
+    const holdDuration=await page.evaluate(()=>window.__doorStages.reveal-window.__doorStages.hold);assert(holdDuration>=500,'golden geometry has a deliberate dwell in the live animation: '+holdDuration);
     await page.screenshot({path:'test-artifacts/amari-site-emergence-'+viewport.width+'x'+viewport.height+'.png'});
     await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:5000});
     assert.equal(await page.locator('.hero .artist-name').innerText(),'AMARI INNISS','artist name visible independently of image');
@@ -252,6 +254,23 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert.equal(await page.locator('#now').getAttribute('data-active-deck'),'A');
   assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Right Dey');
   assert.equal(await page.locator('#autoHandoff').getAttribute('aria-pressed'),'false','auto handoff requires opt-in');
+  assert.equal(await page.locator('#crossfadeToggle').getAttribute('aria-pressed'),'false','crossfade requires opt-in');
+  // Filter both the ribbon and the music library, then export exact local filenames.
+  assert.equal(await page.locator('article.track[data-recording-code] .dj-data:not([hidden])').count(),19,'all analyzed masters have at least one reliable metadata field');
+  assert((await page.locator('#nowDjMeta').innerText()).includes('144.9 BPM')&&(await page.locator('#nowDjMeta').innerText()).includes('4B'),'ELEVATE measured tempo and Camelot key');
+  await page.locator('#trackSearch').fill('My Boo');
+  assert.equal(await page.locator('article.track:visible').count(),2);
+  assert.equal(await page.locator('.cover-tile:visible').count(),2);
+  assert((await page.locator('#searchResult').innerText()).includes('2 downloadable masters'));
+  const [playlist]=await Promise.all([page.waitForEvent('download'),page.locator('#exportPlaylist').click()]);
+  assert(playlist.suggestedFilename().endsWith('.m3u8'));
+  const list=await readFile(await playlist.path(),'utf8');
+  assert(list.includes('02 — Urban (R&B & Hip-Hop)/Amari Inniss - My Boo (R&B).mp3')&&list.includes('02 — Urban (R&B & Hip-Hop)/Amari Inniss - My Boo (Rap).mp3')&&!list.includes('ELEVATE.mp3'),'playlist contains exact relative Drive paths, no unrelated tracks');
+  const [csv]=await Promise.all([page.waitForEvent('download'),page.locator('#exportCsv').click()]);
+  assert((await readFile(await csv.path(),'utf8')).includes('QTAJQ2622180'),'CSV contains exact ISRC');
+  await page.locator('#clearSearch').click();
+  assert.equal(await page.locator('article.track:visible').count(),21);
+
   await page.locator('.deck-body').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
   await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-idle.png'});
   await page.locator('#toggle').click();
@@ -281,6 +300,18 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert.equal(await page.locator('#signature').getAttribute('data-signature-deck'),'B');
   await page.locator('#toggle').click();
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'pause stops active deck without starting the other');
+  // Use actual fixture media elements to verify opt-in audible overlap then old deck stops.
+  await page.locator('#autoHandoff').click();
+  await page.locator('#crossfadeToggle').click();
+  await page.locator('#toggle').click();
+  await page.waitForFunction(()=>!document.querySelector('#djAudio').paused);
+  await page.locator('article.track[data-track="right-dey"] [data-play]').click();
+  await page.waitForFunction(()=>document.querySelector('#now').dataset.crossfading==='true'&&[...document.querySelectorAll('audio[data-audio-deck]')].every(a=>!a.paused&&!a.muted),null,{timeout:5000});
+  assert.equal(await page.locator('#nowTitle').innerText(),'Right Dey');
+  await page.waitForFunction(()=>document.querySelector('#now').dataset.crossfading==='false'&&[...document.querySelectorAll('audio[data-audio-deck]')].filter(a=>!a.paused).length===1,null,{timeout:5500});
+  await page.locator('#toggle').click();
+  assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'pause stops all playback after fade');
+
   assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'all original DJ MP3s intact');
 },{width:1280,height:900});
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.

@@ -9,7 +9,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/elevate/elevate-cover-640.webp",
     "audio": "/assets/amari-inniss/elevate/elevate-site.mp3",
     "downloadId": "1ti7xCr4W8masYckeW233VVM8zdirinTQ",
-    "spotify": "https://open.spotify.com/track/08iYKm2OMifwJVcARDevRj"
+    "spotify": "https://open.spotify.com/track/08iYKm2OMifwJVcARDevRj",
+    "localPath": "01 — Soca/01 Amari Inniss - ELEVATE.mp3",
+    "bpm": 144.9,
+    "key": "Ab major",
+    "bpmConfidence": "high",
+    "keyConfidence": "moderate",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "4B"
   },
   {
     "id": "right-dey",
@@ -21,7 +29,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/02-right-dey-tile.webp",
     "audio": "/assets/amari-inniss/audio/02-right-dey.mp3",
     "downloadId": "1mOluLklhigePk1rtBTN2JGizsPDNAo8r",
-    "spotify": "https://open.spotify.com/track/76DXLjJr2KbyjjyB6Y3Aii"
+    "spotify": "https://open.spotify.com/track/76DXLjJr2KbyjjyB6Y3Aii",
+    "localPath": "01 — Soca/02 Amari Inniss - Right Dey.mp3",
+    "bpm": 114,
+    "key": "Bb major",
+    "bpmConfidence": "high",
+    "keyConfidence": "moderate",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "6B"
   },
   {
     "id": "one-for-the-road",
@@ -33,7 +49,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/01-one-for-the-road-tile.webp",
     "audio": "/assets/amari-inniss/audio/01-one-for-the-road.mp3",
     "downloadId": "1jTOMO6h5BC-c4JvH9x_XbErhfJUwOe5V",
-    "spotify": "https://open.spotify.com/track/0fP9756JXfvIObyQyXWOYD"
+    "spotify": "https://open.spotify.com/track/0fP9756JXfvIObyQyXWOYD",
+    "localPath": "01 — Soca/03 Amari Inniss - One for the Road.mp3",
+    "bpm": 111.4,
+    "key": "Bb major",
+    "bpmConfidence": "high",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "6B"
   },
   {
     "id": "no-behaviour",
@@ -45,7 +69,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/03-no-behaviour-tile.webp",
     "audio": "/assets/amari-inniss/audio/03-no-behaviour.mp3",
     "downloadId": "1LI4rFLVJqEF_nmX9nUERtPZAcxsDvV6W",
-    "spotify": "https://open.spotify.com/track/4qG0muPhrVvi5dtH1BxWki"
+    "spotify": "https://open.spotify.com/track/4qG0muPhrVvi5dtH1BxWki",
+    "localPath": "01 — Soca/04 Amari Inniss - No Behaviour.mp3",
+    "bpm": 112.4,
+    "key": "Bb major",
+    "bpmConfidence": "high",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "6B"
   },
   {
     "id": "de-whole-road",
@@ -57,7 +89,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/04-de-whole-road-tile.webp",
     "audio": "/assets/amari-inniss/audio/04-de-whole-road.mp3",
     "downloadId": "1TgWzYxOXiI4vn6aa0I_lPI1nn-K1slno",
-    "spotify": "https://open.spotify.com/track/5nIm9VMxNaFK9GgZMyMgh7"
+    "spotify": "https://open.spotify.com/track/5nIm9VMxNaFK9GgZMyMgh7",
+    "localPath": "01 — Soca/05 Amari Inniss - De Whole Road.mp3",
+    "bpm": 152.2,
+    "key": "Eb major",
+    "bpmConfidence": "high",
+    "keyConfidence": "moderate",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "5B"
   },
   {
     "id": "pretty-in-oil",
@@ -69,7 +109,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/05-pretty-in-oil-tile.webp",
     "audio": "/assets/amari-inniss/audio/05-pretty-in-oil.mp3",
     "downloadId": "1tQJ7ekbFLoyqGZVOhX1iTioHwpyWhpSY",
-    "spotify": "https://open.spotify.com/track/1MBT8eHpMg6eAgV5C8Ad21"
+    "spotify": "https://open.spotify.com/track/1MBT8eHpMg6eAgV5C8Ad21",
+    "localPath": "01 — Soca/06 Amari Inniss - Pretty in Oil.mp3",
+    "bpm": 156.2,
+    "key": null,
+    "bpmConfidence": "high",
+    "keyConfidence": "low",
+    "bpmApprox": true,
+    "keyApprox": false,
+    "camelot": null
   },
   {
     "id": "dougla-gyal-sweet-from-both-sides",
@@ -81,7 +129,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/07-dougla-gyal-sweet-from-both-sides-tile.webp",
     "audio": "/assets/amari-inniss/audio/07-dougla-gyal.mp3",
     "downloadId": "1qjfQ7WwEWzq0HN5WCVOTR4HBEtANfBCg",
-    "spotify": "https://open.spotify.com/track/5ZEyhlnR6eWKJoRCLuEljt"
+    "spotify": "https://open.spotify.com/track/5ZEyhlnR6eWKJoRCLuEljt",
+    "localPath": "01 — Soca/07 Amari Inniss - Dougla Gyal (Sweet From Both Sides).mp3",
+    "bpm": 122.1,
+    "key": "F# major",
+    "bpmConfidence": "high",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "2B"
   },
   {
     "id": "paid-in-full-minus-you",
@@ -93,7 +149,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/paid-in-full-minus-you.webp",
     "audio": "/assets/amari-inniss/studio/paid-in-full-minus-you-full.mp3",
     "downloadId": "1X0h1AWrcu3-5r7nnbX9lGtm38raSuvMf",
-    "spotify": "https://open.spotify.com/track/6cnNV5PzURO0AdFvO482Ds"
+    "spotify": "https://open.spotify.com/track/6cnNV5PzURO0AdFvO482Ds",
+    "localPath": "02 — Urban (R&B & Hip-Hop)/Amari Inniss - Paid in Full, Minus You.mp3",
+    "bpm": 139.9,
+    "key": "Eb minor",
+    "bpmConfidence": "moderate",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "2A"
   },
   {
     "id": "cheap-perfume",
@@ -105,7 +169,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/cheap-perfume.webp",
     "audio": "/assets/amari-inniss/studio/cheap-perfume-full.mp3",
     "downloadId": "1yu8zyro11009whclFShRtWiLZCxrLZiA",
-    "spotify": "https://open.spotify.com/track/0igen6gn7Yzxfd6LQKs0Q3"
+    "spotify": "https://open.spotify.com/track/0igen6gn7Yzxfd6LQKs0Q3",
+    "localPath": "02 — Urban (R&B & Hip-Hop)/Amari Inniss - Cheap Perfume.mp3",
+    "bpm": 143.2,
+    "key": null,
+    "bpmConfidence": "high",
+    "keyConfidence": "low",
+    "bpmApprox": true,
+    "keyApprox": false,
+    "camelot": null
   },
   {
     "id": "call-me-when-the-rain-stops",
@@ -117,7 +189,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/call-me-when-the-rain-stops.webp",
     "audio": "/assets/amari-inniss/studio/call-me-when-the-rain-stops-full.mp3",
     "downloadId": "1ygmiQdUr8DcHLKXrM0ti4yhjb7sPVq6N",
-    "spotify": "https://open.spotify.com/track/1SXizGhnf07liRKbcD3LvH"
+    "spotify": "https://open.spotify.com/track/1SXizGhnf07liRKbcD3LvH",
+    "localPath": "02 — Urban (R&B & Hip-Hop)/Amari Inniss - Call Me When the Rain Stops.mp3",
+    "bpm": 80.1,
+    "key": "Bb major",
+    "bpmConfidence": "high",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "6B"
   },
   {
     "id": "my-boo-rnb",
@@ -129,7 +209,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/my-boo-rnb.webp",
     "audio": "/assets/amari-inniss/studio/my-boo-rnb-full.mp3",
     "downloadId": "1BQMJ5YEHkkGXpTMuNlKsOQ42KkvERCKT",
-    "spotify": "https://open.spotify.com/track/063sNe4NZHhIQGVba8VQqm"
+    "spotify": "https://open.spotify.com/track/063sNe4NZHhIQGVba8VQqm",
+    "localPath": "02 — Urban (R&B & Hip-Hop)/Amari Inniss - My Boo (R&B).mp3",
+    "bpm": 62.5,
+    "key": "Ab major",
+    "bpmConfidence": "moderate",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "4B"
   },
   {
     "id": "my-boo-rap",
@@ -141,7 +229,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/my-boo-rap.webp",
     "audio": "/assets/amari-inniss/studio/my-boo-rap-full.mp3",
     "downloadId": "1aQQbWVKPMKkzI503wMwfJomtHA96Oo_r",
-    "spotify": "https://open.spotify.com/track/79NQZyBrSOajrHE6k78Zv6"
+    "spotify": "https://open.spotify.com/track/79NQZyBrSOajrHE6k78Zv6",
+    "localPath": "02 — Urban (R&B & Hip-Hop)/Amari Inniss - My Boo (Rap).mp3",
+    "bpm": null,
+    "key": "Bb major",
+    "bpmConfidence": "low",
+    "keyConfidence": "moderate",
+    "bpmApprox": false,
+    "keyApprox": true,
+    "camelot": "6B"
   },
   {
     "id": "this-trini-gyal",
@@ -153,7 +249,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/this-trini-gyal.webp",
     "audio": "/assets/amari-inniss/studio/this-trini-gyal-full.mp3",
     "downloadId": "19N8EEkPhuF_yeIxVTkBCIJ07QTjwABto",
-    "spotify": "https://open.spotify.com/track/2tuLGiCBWWwixXTAAbxE6L"
+    "spotify": "https://open.spotify.com/track/2tuLGiCBWWwixXTAAbxE6L",
+    "localPath": "02 — Urban (R&B & Hip-Hop)/Amari Inniss - This Trini Gyal.mp3",
+    "bpm": 133.6,
+    "key": "Bb major",
+    "bpmConfidence": "high",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "6B"
   },
   {
     "id": "trini-gyal-ready-for-you",
@@ -165,7 +269,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/trini-gyal-ready-for-you.webp",
     "audio": "/assets/amari-inniss/studio/trini-gyal-ready-for-you-full.mp3",
     "downloadId": "14tZrnK94EmR0Sk6LDpw9pFluWYR7FxfL",
-    "spotify": "https://open.spotify.com/track/1W59axdp9Jh1ALiX817gZt"
+    "spotify": "https://open.spotify.com/track/1W59axdp9Jh1ALiX817gZt",
+    "localPath": "02 — Urban (R&B & Hip-Hop)/Amari Inniss - Ready for You.mp3",
+    "bpm": 133.6,
+    "key": "Eb major",
+    "bpmConfidence": "moderate",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "5B"
   },
   {
     "id": "catch-me-outside",
@@ -177,7 +289,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/studio-covers/catch-me-outside.webp",
     "audio": "/assets/amari-inniss/studio/catch-me-outside-full.mp3",
     "downloadId": "1M9ccDvFUbgUuCxfLL-SGCPkSMlsTkzEs",
-    "spotify": "https://open.spotify.com/track/5PRLdpstZeon3kSkWyIz8h"
+    "spotify": "https://open.spotify.com/track/5PRLdpstZeon3kSkWyIz8h",
+    "localPath": "02 — Urban (R&B & Hip-Hop)/Amari Inniss - Catch Me Outside.mp3",
+    "bpm": 116.8,
+    "key": "Bb minor",
+    "bpmConfidence": "moderate",
+    "keyConfidence": "moderate",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "3A"
   },
   {
     "id": "pretty-gyal-smoke-too",
@@ -189,7 +309,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/06-pretty-gyal-smoke-too-tile.webp",
     "audio": "/assets/amari-inniss/audio/06-pretty-gyal-smoke-too.mp3",
     "downloadId": "11xRQFIy4tzMXBMAvSNy3-VUvs5Y56WO5",
-    "spotify": "https://open.spotify.com/track/7FOPsPnKV7RfFNKnl3co9f"
+    "spotify": "https://open.spotify.com/track/7FOPsPnKV7RfFNKnl3co9f",
+    "localPath": "03 — Reggae & Dancehall/01 Amari Inniss - Pretty Gyal Smoke Too.mp3",
+    "bpm": 78.4,
+    "key": "Bb major",
+    "bpmConfidence": "moderate",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "6B"
   },
   {
     "id": "take-your-time-with-me",
@@ -201,7 +329,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/08-take-your-time-with-me-tile.webp",
     "audio": "/assets/amari-inniss/audio/08-take-your-time-with-me.mp3",
     "downloadId": "1UDf3eAFEsqHy3_pCtqKwaReibeV34LGA",
-    "spotify": "https://open.spotify.com/track/0UzLy3p8tZk2pL6V6XwM6L"
+    "spotify": "https://open.spotify.com/track/0UzLy3p8tZk2pL6V6XwM6L",
+    "localPath": "03 — Reggae & Dancehall/02 Amari Inniss - Take Your Time With Me.mp3",
+    "bpm": 79.9,
+    "key": "Bb major",
+    "bpmConfidence": "high",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "6B"
   },
   {
     "id": "doh-study-me",
@@ -213,7 +349,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/09-doh-study-me-tile.webp",
     "audio": "/assets/amari-inniss/audio/09-doh-study-me.mp3",
     "downloadId": "1C0IbOP1IlYZEA49hZ19j2XlMN40nOkvr",
-    "spotify": "https://open.spotify.com/track/3jSuxuOt4ACqt68sEf35bE"
+    "spotify": "https://open.spotify.com/track/3jSuxuOt4ACqt68sEf35bE",
+    "localPath": "03 — Reggae & Dancehall/03 Amari Inniss - Doh Study Me.mp3",
+    "bpm": 126.6,
+    "key": null,
+    "bpmConfidence": "moderate",
+    "keyConfidence": "low",
+    "bpmApprox": true,
+    "keyApprox": false,
+    "camelot": null
   },
   {
     "id": "no-long-talk",
@@ -225,7 +369,15 @@ export const tracks = [
     "art": "/assets/amari-inniss/locked/10-no-long-talk-tile.webp",
     "audio": "/assets/amari-inniss/audio/10-no-long-talk.mp3",
     "downloadId": "13Mp9obctrsLIDYndDKyW6s1rMllEno8w",
-    "spotify": "https://open.spotify.com/track/4PxNzWebAbQ37KtjefbG63"
+    "spotify": "https://open.spotify.com/track/4PxNzWebAbQ37KtjefbG63",
+    "localPath": "03 — Reggae & Dancehall/04 Amari Inniss - NO LONG TALK.mp3",
+    "bpm": 130.7,
+    "key": "C minor",
+    "bpmConfidence": "moderate",
+    "keyConfidence": "high",
+    "bpmApprox": true,
+    "keyApprox": true,
+    "camelot": "5A"
   },
   {
     "id": "1157-ballad",
