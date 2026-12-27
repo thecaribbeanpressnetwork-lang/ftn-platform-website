@@ -78,6 +78,10 @@ await scenario('amari-doorway-first-paint', async page=>{
     await page.waitForFunction(()=>!document.documentElement.classList.contains('amari-door-boot'),null,{timeout:11000});
     if(await page.locator('.amari-screen-reveal').count())assert.equal(await page.locator('.amari-screen-reveal').evaluate(n=>n.style.opacity),'1','curtain yields only to active doorway');
     if(dest==='/amari-inniss/'){
+      await page.waitForSelector('.amari-door-controls[data-voice="awaiting-gesture"]',{timeout:11000});
+      assert.equal(await page.locator('.amari-door-controls button:visible').count(),1,'main entrance has only its named audible entry button');
+      await page.locator('.amari-door-controls [data-action="replay"]').click();
+      await page.waitForFunction(()=>{const v=document.querySelector('.amari-screen-reveal__motion');return v&&!v.paused&&!v.muted&&v.playbackRate===1&&v.currentTime>.15},null,{timeout:2500});
       await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:11000});
       const art=page.locator('.u-marquee--fire .u-marquee__art');
       await page.waitForFunction(()=>document.querySelector('.u-marquee--fire .u-marquee__art')?.naturalWidth>0,null,{timeout:5000});
