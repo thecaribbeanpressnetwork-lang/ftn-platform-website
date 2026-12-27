@@ -60,7 +60,7 @@ function createOverlay(speaking){
  const glass=document.createElement('div');glass.className='amari-screen-reveal__glass';
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=speaking?document.createElement('video'):null;
- if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+ if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=poster.src;
   const format=v.canPlayType('video/mp4; codecs="avc1.42C01F, mp4a.40.2"')?'mp4':'webm';v.src=mediaRoot+'amari-screen-speaking-aligned.'+format;v.volume=1;v.playbackRate=1;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+(countryMode?'us-radio-studio-frame.webp':'amari-screen-hardware.webp');
@@ -80,8 +80,8 @@ function createOverlay(speaking){
 }
 function run({intentional=false,direction='entry',onFinish}={}){
  const exiting=false,speaking=true,maxLoad=12000;
- if(active||REDUCE.matches||document.hidden||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){releaseBoot();onFinish?.();return}
- active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();releaseBoot();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,gateTimer,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1,playGeneration=0,buffering=false;
+ if(active||REDUCE.matches||document.hidden||(!intentional&&window.__amariDoorBootExpired)||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){releaseBoot();onFinish?.();return}
+ active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();releaseBoot();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,gateTimer,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1,playGeneration=0,buffering=false,portraitDecoded=false,gatePending=false;
  const duration=D;
  // Native video presentation is the clock for geometry; do not spend GPU time on a separate RAF while video decodes.
  const videoClock=typeof q.v.requestVideoFrameCallback==='function';
@@ -109,7 +109,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
   if(finished||!started)return;
   awaitingSound=false;buffering=true;const attempt=++playGeneration;start=performance.now();clearTimeout(loadWatchdog);clearTimeout(watchdog);q.v.pause();q.v.muted=false;q.v.defaultMuted=false;q.v.volume=1;if(q.v.readyState>0&&q.v.currentTime>0)q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
   pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';controls.dataset.speed='1';lastFrame=performance.now();
-  cancelFrame();paint(0);syncReplayButton();delete q.o.dataset.firstVideoFrame;
+  cancelFrame();q.v.classList.remove('is-presented');paint(0);syncReplayButton();delete q.o.dataset.firstVideoFrame;
   lastOutcome='buffering';replayButton.textContent='Opening…';replayButton.disabled=true;pauseButton.disabled=true;armWatchdog();
   q.v.play().then(()=>{if(finished||attempt!==playGeneration)return;buffering=false;if(q.v.readyState>=2&&q.v.videoWidth>0)q.v.classList.add('is-ready');replayButton.disabled=false;syncReplayButton();lastOutcome='playing';lastFrame=performance.now();nextFrame();armWatchdog()}).catch(()=>{if(finished||attempt!==playGeneration)return;buffering=false;replayButton.disabled=false;showSoundGate()});
  }
@@ -143,25 +143,48 @@ function run({intentional=false,direction='entry',onFinish}={}){
  q.o.dataset.direction=direction;q.o.dataset.speaking=String(speaking);
  // The portrait and intentional Enter button are available even when video is slow.
  // Do not silently discard an opening simply because a cellular asset took >2.45s.
- function showSoundGate(){if(finished)return;awaitingSound=true;buffering=false;clearTimeout(loadWatchdog);clearTimeout(watchdog);cancelFrame();q.v.pause();q.v.muted=false;if(q.v.readyState>0&&q.v.currentTime>0)q.v.currentTime=0;elapsed=0;q.o.style.opacity='1';q.v.classList.toggle('is-ready',q.v.readyState>=2&&q.v.videoWidth>0);lastOutcome='awaiting-gesture';controls.hidden=false;controls.dataset.paused='false';controls.dataset.speed='1';paint(0);q.o.dataset.stage='awaiting-sound';releaseBoot();replayButton.disabled=false;syncReplayButton();positionReadouts();}
+ function showSoundGate(){
+  if(finished)return;
+  // A hardware aperture is never exposed without the decoded portrait under it.
+  // Keep the initial full-screen boot portrait mounted while the real stage is painted.
+  if(!portraitDecoded){gatePending=true;return}
+  gatePending=false;awaitingSound=true;buffering=false;clearTimeout(loadWatchdog);clearTimeout(watchdog);cancelFrame();q.v.pause();q.v.muted=false;
+  if(q.v.readyState>0&&q.v.currentTime>0)q.v.currentTime=0;elapsed=0;
+  q.v.classList.remove('is-presented');
+  q.v.classList.toggle('is-ready',q.v.readyState>=2&&q.v.videoWidth>0);
+  lastOutcome='awaiting-gesture';controls.hidden=false;controls.dataset.paused='false';controls.dataset.speed='1';paint(0);q.o.dataset.stage='awaiting-sound';
+  q.o.style.opacity='1';replayButton.disabled=false;syncReplayButton();positionReadouts();
+  // Two real paint opportunities establish the new portrait before removing the first.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!finished&&portraitDecoded)releaseBoot()}));
+ }
  const startMotion=()=>{if(finished)return;const decoded=q.v.readyState>=2&&q.v.videoWidth>0;
   if(decoded)q.v.classList.add('is-ready');
   if(!started&&decoded&&q.poster.complete&&q.poster.naturalWidth&&q.hardware.complete&&q.hardware.naturalWidth&&(countryMode||(q.signal.complete&&q.signal.naturalWidth))){started=true;clearTimeout(gateTimer);showSoundGate()}
  };
- q.v.addEventListener('loadeddata',startMotion);q.poster.addEventListener('load',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
+ function decodePortrait(){
+  if(finished||portraitDecoded)return;
+  const ready=()=>{if(finished||portraitDecoded||!q.poster.naturalWidth)return;portraitDecoded=true;q.o.dataset.portraitDecoded='true';if(gatePending)showSoundGate();else startMotion()};
+  if(typeof q.poster.decode==='function')q.poster.decode().then(ready).catch(()=>{if(q.poster.complete&&q.poster.naturalWidth)ready()});else ready();
+ }
+ q.v.addEventListener('loadeddata',startMotion);q.poster.addEventListener('load',decodePortrait,{once:true});
+ q.poster.addEventListener('error',()=>finish('portrait-error'),{once:true});
+ q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
+ // Native decoding and the compositor's presented-frame event are deliberately distinct.
+ decodePortrait();
  // Opening is always served as one synchronized audiovisual asset. A failed codec is
  // retried once using the other container, never switching to a muted or independent voice.
  let formatFallback=false;
- q.v.addEventListener('error',()=>{if(finished)return;if(!formatFallback){formatFallback=true;playGeneration++;clearTimeout(watchdog);q.v.classList.remove('is-ready');q.v.src=mediaRoot+'amari-screen-speaking-aligned.'+(q.v.src.endsWith('.mp4')?'webm':'mp4');q.v.load();started=true;showSoundGate();return}finish('video-error-'+(q.v.error?.code||'unknown'))});
+ q.v.addEventListener('error',()=>{if(finished)return;if(!formatFallback){formatFallback=true;playGeneration++;clearTimeout(watchdog);q.v.classList.remove('is-ready','is-presented');q.v.src=mediaRoot+'amari-screen-speaking-aligned.'+(q.v.src.endsWith('.mp4')?'webm':'mp4');q.v.load();started=true;showSoundGate();return}finish('video-error-'+(q.v.error?.code||'unknown'))});
  q.v.addEventListener('ended',()=>finish('complete'),{once:true});
  gateTimer=setTimeout(()=>{if(!started&&!finished){started=true;showSoundGate()}},900);
+ loadWatchdog=setTimeout(()=>{if(!finished&&!portraitDecoded)finish('portrait-load-timeout')},maxLoad);
  startMotion();
  function draw(now,meta){
   if(finished||paused||awaitingSound)return;if(document.hidden){if(!paused)togglePause();return}
   // mediaTime is the timestamp of the frame the compositor is actually presenting.
   // On older browsers the native media clock is the fallback.
   elapsed=Math.max(0,meta?.mediaTime??q.v.currentTime);
-  if(q.o.dataset.firstVideoFrame===undefined)q.o.dataset.firstVideoFrame=elapsed.toFixed(3);
+  if(q.o.dataset.firstVideoFrame===undefined){q.o.dataset.firstVideoFrame=elapsed.toFixed(3);q.v.classList.add('is-presented')}
   if(!videoClock&&now-lastFrame<1000/24){nextFrame();return}lastFrame=now;
   if(elapsed>=duration){finish();return}
   paint(timeline());nextFrame();
