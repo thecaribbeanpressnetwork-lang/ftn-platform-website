@@ -1,6 +1,6 @@
 (function(global){
 'use strict';
-var SOURCE='/amari-inniss/dj-pack-2027/fete-radar-2027.ics', RADAR='/amari-inniss/dj-pack-2027/#fete-radar', events=[], loadError=false, loaded=false;
+var SOURCE='/amari-inniss/dj-pack-2027/fete-radar-2027.ics', RADAR=new URLSearchParams(location.search).get('edition')==='us'?'/amari-inniss/us-dj-pack-2027/#fete-radar':'/amari-inniss/dj-pack-2027/#fete-radar', events=[], loadError=false, loaded=false;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function unescapeICS(s){return String(s||'').replace(/\\([nN,;\\])/g,function(_,c){return c.toLowerCase()==='n'?'\n':c;});}
 function validDate(s){if(!/^\d{8}$/.test(s))return false;var d=Date.parse(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8));return Number.isFinite(d)&&new Date(d).toISOString().slice(0,10).replace(/-/g,'')===s;}

@@ -342,6 +342,46 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert((await page.locator('#nowDjMeta').innerText()).includes('131.5 BPM')&&(await page.locator('#nowDjMeta').innerText()).includes('6A'));
   await page.locator('#djAudio').evaluate(a=>a.pause());
 },{width:1280,height:900});
+
+// Country-first edition shares the same actual transport but never includes the Soca collection.
+await scenario('amari-u-s-country-dj-pack',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/amari-inniss/us-dj-pack-2027/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&document.querySelector('#nowTitle').textContent==='Twenty Miles Past the Turnoff',null,{timeout:8000});
+  assert.equal(await page.locator('#soca').count(),0);
+  assert.equal(await page.locator('#country article.track').count(),8);
+  assert.equal(await page.locator('#urban article.track').count(),8);
+  assert.equal(await page.locator('#reggae article.track').count(),5);
+  assert.equal(await page.locator('#nye article.track').count(),2);
+  assert.equal(await page.locator('article.track .apple-music').count(),20);
+  assert.equal(await page.locator('#country article.track .isrc').filter({hasText:'160 kbps promo MP3'}).count(),8);
+  assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'One More Plate on Sunday');
+  assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'no autoplay in U.S. pack');
+  assert.equal(await page.locator('#nowApple').getAttribute('href'),'https://music.apple.com/us/album/twenty-miles-past-the-turnoff/6850951625?i=6850951626');
+  assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute('content'),'1200');
+  assert((await page.locator('meta[property="og:image"]').getAttribute('content')).includes('/us-dj-pack-2027/share-us-radio-country.jpg'));
+  await page.locator('.browse-link').click();
+  await page.locator('#coverToggle').click();
+  assert.equal(await page.locator('#coverViewerTitle').innerText(),'Twenty Miles Past the Turnoff');
+  await page.locator('#coverViewerImage').click();
+  await page.waitForFunction(()=>!document.querySelector('#coverViewer').open);
+  await page.locator('#trackSearch').fill('Country');
+  assert.equal(await page.locator('article.track:visible').count(),8);
+  const [playlist]=await Promise.all([page.waitForEvent('download'),page.locator('#exportPlaylist').click()]);
+  const list=await readFile(await playlist.path(),'utf8');
+  assert(playlist.suggestedFilename().includes('US-DJ-Pack'));
+  assert(list.includes('01 — Country/Amari Inniss - Twenty Miles Past the Turnoff.mp3')&&!list.includes('01 — Soca/'));
+  await page.locator('#clearSearch').click();
+  assert.equal(await page.locator('article.track:visible').count(),23);
+  await page.locator('.genre-nav a[href="#country"]').click();
+  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
+  await page.screenshot({path:'test-artifacts/amari-us-country-dock.png'});
+  await page.goto(BASE+'/amari-inniss/dj-pack-2027/planner/?edition=us',{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#events-form',{timeout:8000});
+  assert.equal(await page.locator('.workspace__back').getAttribute('href'),'/amari-inniss/us-dj-pack-2027/');
+},{width:390,height:844});
+
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.
 await scenario('amari-world-entry-and-exit-links', async page=>{
   const context=page.context();let portalSeen=false;
