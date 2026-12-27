@@ -293,7 +293,7 @@ await scenario('amari-twin-deck-handoff',async page=>{
   await page.locator('.deck-body').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
   await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-idle.png'});
   await page.locator('#toggle').click();
-  await page.waitForFunction(()=>!document.querySelector('audio[data-audio-deck=A]').paused,null,{timeout:4000});
+  await page.waitForFunction(()=>!document.querySelector('audio[data-audio-deck=A]').paused&&document.querySelector('[data-deck-panel="A"]').dataset.playing==='true',null,{timeout:4000});
   assert.equal(await page.locator('[data-deck-panel="A"]').getAttribute('data-playing'),'true');
   await page.locator('article.track[data-track="right-dey"] [data-play]').click();
   await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&!document.querySelector('audio[data-audio-deck=B]').paused,null,{timeout:4000});
