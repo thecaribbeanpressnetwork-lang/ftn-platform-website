@@ -1,6 +1,6 @@
 (function(global){
 'use strict';
-var SOURCE='/amari-inniss/dj-pack-2027/fete-radar-2027.ics', RADAR='/amari-inniss/dj-pack-2027/#fete-radar', events=[], loadError=false, loaded=false;
+var SOURCE='/amari-inniss/dj-pack-2027/fete-radar-2027.ics', RADAR=new URLSearchParams(location.search).get('edition')==='us'?'/amari-inniss/us-dj-pack-2027/#fete-radar':'/amari-inniss/dj-pack-2027/#fete-radar', events=[], loadError=false, loaded=false;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function unescapeICS(s){return String(s||'').replace(/\\([nN,;\\])/g,function(_,c){return c.toLowerCase()==='n'?'\n':c;});}
 function validDate(s){if(!/^\d{8}$/.test(s))return false;var d=Date.parse(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8));return Number.isFinite(d)&&new Date(d).toISOString().slice(0,10).replace(/-/g,'')===s;}
@@ -14,12 +14,12 @@ function parseCalendar(raw){
   if(line==='END:VEVENT'&&current){
    var rows=current, map={};current=null;
    rows.forEach(function(row){var colon=row.indexOf(':');if(colon>0){var key=row.slice(0,colon).split(';')[0].toUpperCase();if(!Object.prototype.hasOwnProperty.call(map,key))map[key]=row.slice(colon+1);}});
-   var start=map.DTSTART||'', end=map.DTEND||'', title=unescapeICS(map.SUMMARY), source=unescapeICS(map.URL), location=unescapeICS(map.LOCATION), description=unescapeICS(map.DESCRIPTION),time=unescapeICS(map['X-FTN-START-TIME']);
+   var start=map.DTSTART||'', end=map.DTEND||'', title=unescapeICS(map.SUMMARY), source=unescapeICS(map.URL), location=unescapeICS(map.LOCATION), description=unescapeICS(map.DESCRIPTION),time=unescapeICS(map['X-FTN-START-TIME']),lineup=unescapeICS(map['X-FTN-LINEUP']),lineupLabel=unescapeICS(map['X-FTN-LINEUP-LABEL']);
    if(!validDate(start)||!validDate(end)||end<=start||!title||!location)return;
    try{var u=new URL(source);if(u.protocol!=='https:')return;source=u.href;}catch(e){return;}
    var last=inclusiveEnd(end),id='radar-'+start+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
    var display=dateDisplay(start)+(last===start?'':' – '+dateDisplay(last))+(time?' · '+time:' · Time: check organizer');
-   records.push({id:id,title:title,start:start,end:last,display:display,location:location,description:description,source:source,rows:rows,time:time});return;
+   records.push({id:id,title:title,start:start,end:last,display:display,location:location,description:description,source:source,rows:rows,time:time,lineup:lineup,lineupLabel:lineupLabel});return;
   }
   if(current)current.push(line);
  });
@@ -37,7 +37,7 @@ function render(mount){
  list.innerHTML=upcoming.map(function(e){
   var detail=e.title==='South Oman Must Look Good'?'Carnival fete · organizer-confirmed start. End time not yet confirmed.':'Source-listed date; confirm details and availability with the organizer.';
   var direct=e.title==='South Oman Must Look Good'?'Tickets ↗':'Verify source ↗';
-  return '<article class="events-public-card" data-public-event="'+esc(e.id)+'"><div class="events-public-meta"><span>'+esc(e.location.indexOf('Trinidad')>=0?'TRINIDAD & TOBAGO':e.location.toUpperCase())+'</span><span>UPCOMING</span></div><h3>'+esc(e.title)+'</h3><p><strong>'+esc(e.display)+'</strong><br>'+esc(e.location)+'</p><p><small>'+esc(detail)+' Calendar export is date-only.</small></p><div class="events-public-actions"><a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+direct+'</a><button type="button" data-calendar="'+esc(e.id)+'">Add calendar</button><button type="button" data-event-save="'+esc(e.id)+'">'+(a.indexOf(e.id)>=0?'Saved':'Save')+'</button><button type="button" data-event-share="'+esc(e.id)+'">Share</button></div></article>';
+  return '<article class="events-public-card" data-public-event="'+esc(e.id)+'"><div class="events-public-meta"><span>'+esc(e.location.indexOf('Trinidad')>=0?'TRINIDAD & TOBAGO':e.location.toUpperCase())+'</span><span>UPCOMING</span></div><h3>'+esc(e.title)+'</h3><p><strong>'+esc(e.display)+'</strong><br>'+esc(e.location)+'</p>'+(e.lineup?'<p class="events-public-lineup"><strong>'+esc(e.lineupLabel||'Announced performers')+':</strong> '+esc(e.lineup)+'</p>':'')+'<p><small>'+esc(detail)+' Calendar export is date-only.</small></p><div class="events-public-actions"><a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+direct+'</a><button type="button" data-calendar="'+esc(e.id)+'">Add calendar</button><button type="button" data-event-save="'+esc(e.id)+'">'+(a.indexOf(e.id)>=0?'Saved':'Save')+'</button><button type="button" data-event-share="'+esc(e.id)+'">Share</button></div></article>';
  }).join('');
  mount.querySelectorAll('[data-calendar]').forEach(function(b){b.onclick=function(){var e=upcoming.find(function(x){return x.id===b.dataset.calendar;});if(e)download(e);};});
  mount.querySelectorAll('[data-event-save]').forEach(function(b){b.onclick=function(){var now=saved(),i=now.indexOf(b.dataset.eventSave);if(i>=0)now.splice(i,1);else now.push(b.dataset.eventSave);set(now);render(mount);};});

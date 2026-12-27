@@ -1,6 +1,6 @@
 const {tracks}=await import(new URL('tracks.js?v=20261227.5',location.href).href);
 const packRegion=document.body.dataset.packRegion==='us'?'us':'caribbean';
-import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.1';
+import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.2';
 const $=id=>document.getElementById(id), panel=$('now'), consolePanel=panel.querySelector('.twin-console');
 const toggle=$('toggle'),seek=$('seek'),clock=$('clock'),status=$('status'),previous=$('previous'),next=$('next'),nowArt=$('nowArt');
 const decks=['A','B'].map(letter=>{
@@ -71,7 +71,9 @@ function show(t){
   try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Amari Inniss',artwork:[{src:new URL(t.art,location.origin).href,type:'image/webp'}]})}catch(e){}
 }
 function play(){
-  const d=active(),a=d.audio,token=++playToken;hasStarted=true;d.signature.arm();status.textContent='Loading '+current.title+' on Deck '+d.letter+'…';
+  const d=active(),a=d.audio,token=++playToken;hasStarted=true;
+  // Keep normal play audible, even when reusing a deck that was faded out.
+  a.muted=false;d.signature.setMixGain?.(1);d.signature.arm();status.textContent='Loading '+current.title+' on Deck '+d.letter+'…';
   try{if(a.ended)a.currentTime=0;}catch(e){}
   a.play().catch(()=>{if(token===playToken&&d===active()){buttons();status.textContent='Playback did not start. Press Play to try again.'}});
 }
@@ -154,14 +156,6 @@ viewer.addEventListener('cancel',e=>{e.preventDefault();closeCover()});
 viewer.addEventListener('close',()=>{if(!viewer.open)resetCover()});
 new MutationObserver(()=>{if(viewer.open)syncCover()}).observe(nowArt,{attributes:true,attributeFilter:['src','alt']});
 
-// One local filter for both the track rows and artwork. Only known values are searchable.
-const trackSearch=$('trackSearch'),byId=new Map(tracks.map(t=>[t.id,t]));
-function normal(s){return String(s??'').normalize('NFKD').toLowerCase().replace(/\p{Diacritic}/gu,'')}
-function selectedTracks(){const terms=normal(trackSearch.value).trim().split(/\s+/).filter(Boolean);return tracks.filter(t=>terms.every(q=>normal([t.title,t.genre,t.group,t.isrc,t.bpm,Number.isFinite(t.bpm)?Math.round(t.bpm):'',t.key,t.camelot,'Amari Inniss'].join(' ')).includes(q)))}
-function applySearch(){const matched=selectedTracks(),ids=new Set(matched.map(t=>t.id));document.querySelectorAll('article.track[data-track]').forEach(row=>row.hidden=!ids.has(row.dataset.track));document.querySelectorAll('.cover-tile[data-play]').forEach(tile=>tile.hidden=!ids.has(tile.dataset.play));for(const group of document.querySelectorAll('.genre[id]')){const id=group.id,empty=![...group.querySelectorAll('article.track')].some(row=>!row.hidden);group.hidden=empty;document.querySelector('.genre-nav a[href="#'+id+'"]').hidden=empty}const downloadable=matched.filter(t=>t.downloadId&&t.localPath),bonus=matched.filter(t=>t.downloadPath).length;$('searchResult').textContent=matched.length+' matching track'+(matched.length===1?'':'s')+' · '+downloadable.length+' downloadable master'+(downloadable.length===1?'':'s')+(bonus?' · '+bonus+' bonus MP3'+(bonus===1?'':'s'):'');$('exportPlaylist').disabled=!downloadable.length;$('exportCsv').disabled=!downloadable.length}
+// Display confidence-qualified DJ information on all track cards.
+const byId=new Map(tracks.map(t=>[t.id,t]));
 for(const row of document.querySelectorAll('article.track[data-track]')){const t=byId.get(row.dataset.track);if(t){const el=document.createElement('p');el.className='dj-data';writeDjData(el,t);row.querySelector('.track-info').append(el)}}
-function exportFile(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
-function exportTracks(){return selectedTracks().filter(t=>t.downloadId&&t.localPath)}
-$('exportPlaylist').addEventListener('click',()=>{const items=exportTracks();const lines=['#EXTM3U'];for(const t of items){lines.push('#EXTINF:'+Math.round(t.duration||-1)+',Amari Inniss - '+t.title,t.localPath)}exportFile((packRegion==='us'?'Amari-Inniss-2027-US-DJ-Pack.m3u8':'Amari-Inniss-2027-Caribbean-DJ-Pack.m3u8'),lines.join('\r\n')+'\r\n','application/vnd.apple.mpegurl;charset=utf-8')});
-$('exportCsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replaceAll('"','""')+'"',head=['Artist','Title','Genre','BPM (estimate)','Tempo confidence','Key (estimate)','Key confidence','Camelot','ISRC','Duration seconds','Relative MP3 path'];const rows=exportTracks().map(t=>['Amari Inniss',t.title,t.genre,t.bpm,t.bpmConfidence,t.key,t.keyConfidence,t.camelot,t.isrc,t.duration,t.localPath]);exportFile((packRegion==='us'?'Amari-Inniss-2027-US-DJ-Track-Sheet.csv':'Amari-Inniss-2027-Caribbean-DJ-Track-Sheet.csv'),'\uFEFF'+[head,...rows].map(row=>row.map(q).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8')});
-trackSearch.addEventListener('input',applySearch);$('clearSearch').addEventListener('click',()=>{trackSearch.value='';applySearch();trackSearch.focus()});applySearch();

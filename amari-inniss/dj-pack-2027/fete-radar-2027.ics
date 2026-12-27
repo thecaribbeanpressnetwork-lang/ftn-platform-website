@@ -9,8 +9,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:CIAO: Hello Carnival Cooler Cruise
+X-FTN-LINEUP-LABEL:Announced DJs
+X-FTN-LINEUP:Selecta Tifa · Reecie Tee · Ken Simmons & Jon Boi · Kevon X & Smokey
 LOCATION:Trinidad & Tobago
-DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability. Announced DJs: Selecta Tifa · Reecie Tee · Ken Simmons & Jon Boi · Kevon X & Smokey.
 URL:https://islandetickets.com/event/ciao27
 END:VEVENT
 BEGIN:VEVENT
@@ -19,8 +21,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Mical Teja: MAS The Festival
+X-FTN-LINEUP-LABEL:Featured artist (event billing)
+X-FTN-LINEUP:Mical Teja
 LOCATION:Trinidad & Tobago
-DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability. Featured artist (event billing): Mical Teja.
 URL:https://islandetickets.com/event/micaltejamas2027
 END:VEVENT
 BEGIN:VEVENT
@@ -79,9 +83,11 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:South Oman Must Look Good
+X-FTN-LINEUP-LABEL:Promoter-announced performers
+X-FTN-LINEUP:Scrunter · DEV · Yung Bredda · General Grant
 LOCATION:Creative Arts Centre\, 97C Circular Road\, San Fernando\, Trinidad & Tobago
 X-FTN-START-TIME:9:00 PM AST (organizer-confirmed)
-DESCRIPTION:Starts at 9:00 PM Trinidad time; end time not confirmed. Check the official ticket link for availability. Date-only calendar entry.
+DESCRIPTION:Starts at 9:00 PM Trinidad time; end time not confirmed. Check the official ticket link for availability. Date-only calendar entry. Promoter-announced performers: Scrunter · DEV · Yung Bredda · General Grant.
 URL:https://frontlineticketing.com/index.php/event/SOUTHOMAN/tickets
 END:VEVENT
 BEGIN:VEVENT

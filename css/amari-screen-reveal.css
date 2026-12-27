@@ -53,7 +53,7 @@
   .amari-screen-reveal__third{bottom:9%;left:8%}
 }
 @media(max-width:360px){.amari-screen-reveal__digit{transform:scale(.92);transform-origin:center}.amari-screen-reveal__readouts{left:5%;right:5%;gap:6px}.amari-screen-reveal__display{padding:6px 7px}.amari-screen-reveal__display label{font-size:8px}}
-.amari-screen-reveal__glass:has(.amari-screen-reveal__motion.is-ready) .amari-screen-reveal__poster{opacity:0}
+.amari-screen-reveal__glass:has(.amari-screen-reveal__motion.is-ready) .amari-screen-reveal__poster{opacity:var(--visual,.94)}
 
 /* Fit the landscape slogan in its own row; hardware and upper readouts stay level. */
 @media(orientation:landscape){.amari-screen-reveal__slogan{bottom:max(24%,72px);left:8%;right:8%;font-size:clamp(15px,3vw,25px)}.amari-screen-reveal__third{bottom:7%}.amari-screen-reveal__poster,.amari-screen-reveal__motion{width:min(62vw,95vh);object-fit:cover;object-position:center 26%;mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent)}}
@@ -109,3 +109,24 @@
 
 /* The entry curtain always covers the full available browser viewport automatically. Browser chrome remains browser-controlled. */
 .amari-screen-reveal{position:fixed;inset:0;min-width:100%;min-height:100%;}
+
+
+/* Short exclusive club departure. Real photograph-like architecture and two stationary guards.
+   Each hinged door uses the exact corresponding section of the single original artwork. */
+.amari-club-exit{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#110d0a;isolation:isolate;pointer-events:none;overflow:hidden}
+.amari-club-exit:before{content:"";position:absolute;inset:-4%;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.14) 50%,rgba(0,0,0,.84)),url('/assets/amari-inniss/entrance/club-doors.webp') center/cover;filter:blur(20px) brightness(.47)}
+.amari-club-exit__frame{position:relative;aspect-ratio:2/3;width:min(100vw,66.6667vh);width:min(100vw,66.6667dvh);max-height:100vh;isolation:isolate}
+.amari-club-exit__frame>img{display:block;width:100%;height:100%;object-fit:contain}
+.amari-club-exit__aperture{position:absolute;left:22.25%;right:22.2%;top:11.25%;bottom:16.8%;perspective:650px;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#2a2017 0%,#110a07 43%,#080605 74%);box-shadow:inset 0 0 14px #000}
+.amari-club-exit__leaf{position:absolute;top:0;bottom:0;width:50%;background-image:url('/assets/amari-inniss/entrance/club-doors.webp');background-size:360.04% 138.99%;background-repeat:no-repeat;backface-visibility:hidden;will-change:transform;animation:amari-club-close-left .58s cubic-bezier(.51,.03,.88,.48) both}
+.amari-club-exit__leaf.left{left:0;transform-origin:left center;background-position:30.81% 40.10%}
+.amari-club-exit__leaf.right{right:0;transform-origin:right center;background-position:69.25% 40.10%;animation-name:amari-club-close-right}
+.amari-club-exit[data-stage="closed"] .amari-club-exit__aperture{opacity:0}
+@keyframes amari-club-close-left{0%{transform:rotateY(85deg)}100%{transform:rotateY(0)}}
+@keyframes amari-club-close-right{0%{transform:rotateY(-85deg)}100%{transform:rotateY(0)}}
+.amari-door-controls[data-voice="awaiting-gesture"] [data-action="replay"]{background:linear-gradient(180deg,#ffe5a7,#d79c4a);color:#221406;font-weight:800;border:1px solid #f6d391;box-shadow:0 0 18px #ac651948}
+.amari-door-controls[data-voice="awaiting-gesture"] [data-action="pause"]{display:none}
+@media(prefers-reduced-motion:reduce){.amari-club-exit{display:none}}
+
+/* Keep the real first-frame portrait underneath until decoded motion is fully visible. */
+.amari-screen-reveal__poster{opacity:var(--visual,.94)!important}

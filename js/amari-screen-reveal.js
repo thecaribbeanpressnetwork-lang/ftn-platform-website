@@ -1,7 +1,7 @@
 /* Original BOSS screen transition. Canvas geometry only; actual page remains interactive. */
 (function(){
 'use strict';
-const PHI=(1+Math.sqrt(5))/2,D=6.4,VISUAL_D=3.9,EXIT_D=3.4,SPIRAL_READY=3.7,SPIRAL_HOLD_END=4.85;
+const PHI=(1+Math.sqrt(5))/2,D=6.4,VISUAL_D=3.9,SPIRAL_READY=3.7,SPIRAL_HOLD_END=4.85;
 const REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.querySelector('meta[name="amari-screen-reveal"]');
 if(!root||/[?&]amari-gate-preview\b/.test(location.search))return;
@@ -60,7 +60,7 @@ function createOverlay(speaking){
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=speaking?document.createElement('video'):null;
  if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-aligned-v3.'+format;}
+  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-linger.'+format;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
@@ -77,19 +77,19 @@ function createOverlay(speaking){
  return{o,poster,v,hardware,staticSignal,signal,signalWrap,canvas,r,f,slogan,edge,glass};
 }
 function run({intentional=false,direction='entry',onFinish}={}){
- const exiting=direction==='exit',speaking=!exiting,maxLoad=exiting?1100:2450;
+ const exiting=false,speaking=true,maxLoad=2450;
  if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){releaseBoot();onFinish?.();return}
  active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();releaseBoot();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
- const duration=exiting?EXIT_D:D;
+ const duration=D;
  const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
  function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
- const pauseButton=control('pause','Pause'),slowButton=control('slow','Slow 0.4×'),replayButton=speaking?control('replay','Replay'):null,continueButton=control('continue','Continue');
- function syncReplayButton(){if(!replayButton)return;replayButton.textContent='Replay';replayButton.setAttribute('aria-label','Replay Amari’s opening with sound');controls.dataset.voice=q.v.muted?'autoplay-muted':'on';replayButton.title=q.v.muted?'Replay with sound (browser muted autoplay)':'Replay from the beginning with sound';if(!controls.hidden)positionReadouts();}
+ const pauseButton=control('pause','Pause'),replayButton=control('replay','Replay'),continueButton=control('continue','Continue'); let awaitingSound=false;
+ function syncReplayButton(){replayButton.textContent=awaitingSound?'Enter with sound':'Replay';replayButton.setAttribute('aria-label',awaitingSound?'Enter with sound':'Replay Amari’s opening with sound');controls.dataset.voice=awaitingSound?'awaiting-gesture':'on';pauseButton.disabled=awaitingSound;if(!controls.hidden)positionReadouts();}
  syncReplayButton();
- pauseButton.setAttribute('aria-label','Pause doorway');slowButton.setAttribute('aria-pressed','false');continueButton.setAttribute('aria-label','Skip animation and continue');
+ pauseButton.setAttribute('aria-label','Pause doorway');continueButton.setAttribute('aria-label','Skip animation and continue');
  document.body.append(controls);const previousFocus=document.activeElement;
  // Voice stays at its natural tempo; golden geometry takes longer and holds as a readable diagram.
- function timeline(){if(exiting)return VISUAL_D*(1-elapsed/EXIT_D);if(elapsed<SPIRAL_READY)return 2.12*elapsed/SPIRAL_READY;if(elapsed<SPIRAL_HOLD_END)return 2.12;return 2.12+(VISUAL_D-2.12)*(elapsed-SPIRAL_HOLD_END)/(D-SPIRAL_HOLD_END)}
+ function timeline(){if(elapsed<SPIRAL_READY)return 2.12*elapsed/SPIRAL_READY;if(elapsed<SPIRAL_HOLD_END)return 2.12;return 2.12+(VISUAL_D-2.12)*(elapsed-SPIRAL_HOLD_END)/(D-SPIRAL_HOLD_END)}
  function armWatchdog(){clearTimeout(watchdog);if(!paused&&!finished)watchdog=setTimeout(()=>finish('complete'),Math.max(0,(duration-elapsed)/rate)*1000+500)}
  function togglePause(){
   if(finished||!start)return;
@@ -98,22 +98,16 @@ function run({intentional=false,direction='entry',onFinish}={}){
   if(paused){clearTimeout(watchdog);cancelAnimationFrame(frame);q.v?.pause();lastOutcome='paused'}
   else{lastFrame=performance.now();lastOutcome=exiting?'leaving':'playing';if(q.v)q.v.play().catch(e=>finish('media-play-'+(e?.name||'rejected')));frame=requestAnimationFrame(draw);armWatchdog()}
  }
- function toggleSlow(){
-  if(finished||!start)return;
-  rate=rate===1?.4:1;if(q.v)q.v.playbackRate=rate;slowButton.setAttribute('aria-pressed',String(rate!==1));slowButton.textContent=rate===1?'Slow 0.4×':'Normal 1×';controls.dataset.speed=String(rate);
-  armWatchdog();
- }
  // Replay is a real visitor gesture: restart both the picture and its embedded voice.
  function replayOpening(){
-  if(!speaking||finished||!start)return;
-  q.v.muted=false;q.v.defaultMuted=false;q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
-  pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';slowButton.textContent='Slow 0.4×';slowButton.setAttribute('aria-pressed','false');controls.dataset.speed='1';lastFrame=performance.now();
+  if(finished||!started)return;
+  awaitingSound=false;start=performance.now();clearTimeout(loadWatchdog);q.v.muted=false;q.v.defaultMuted=false;q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
+  pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';controls.dataset.speed='1';lastFrame=performance.now();
   cancelAnimationFrame(frame);paint(0);syncReplayButton();
-  q.v.play().catch(()=>{q.v.muted=true;syncReplayButton();q.v.play().catch(()=>finish('media-play-rejected'))});
-  frame=requestAnimationFrame(draw);armWatchdog();
+  q.v.play().then(()=>{lastOutcome='playing';frame=requestAnimationFrame(draw);armWatchdog()}).catch(()=>showSoundGate());
  }
  replayButton?.addEventListener('click',replayOpening);
- pauseButton.addEventListener('click',togglePause);slowButton.addEventListener('click',toggleSlow);continueButton.addEventListener('click',()=>finish('skipped'));
+ pauseButton.addEventListener('click',togglePause);continueButton.addEventListener('click',()=>finish('skipped'));
  // Keep the entire data panel above the real control bar, including mobile browser toolbars.
  function positionReadouts(){
   if(controls.hidden)return;
@@ -132,26 +126,27 @@ function run({intentional=false,direction='entry',onFinish}={}){
   // Use the same object-fit cover crop and actual rendered video box, in either orientation.
   const box=(q.v||q.poster).getBoundingClientRect(),outer=q.o.getBoundingClientRect(),sc=Math.max(box.width/720,box.height/1280),ox=(box.width-720*sc)*.5,oy=(box.height-1280*sc)*(portrait?.5:.26);
   facePole=[box.left-outer.left+ox+387*sc,box.top-outer.top+oy+337*sc];
-  geo=browSpiral(golden(w,h),w,h,facePole);
+  geo=browSpiral(golden(w,h),w,h,facePole);geo.pts.push(facePole);
   q.o.style.setProperty('--rx',facePole[0]+'px');q.o.style.setProperty('--ry',facePole[1]+'px');if(start&&paused)paint(timeline());positionReadouts();
  }
  const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v?.pause();q.o.remove();releaseBoot();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',positionReadouts);window.visualViewport?.removeEventListener('scroll',positionReadouts);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
- const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused)return;finish('skipped')};
+ const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused||awaitingSound)return;finish('skipped')};
  resize();window.addEventListener('resize',resize,{passive:true});window.visualViewport?.addEventListener('resize',positionReadouts,{passive:true});window.visualViewport?.addEventListener('scroll',positionReadouts,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
  if(intentional)track('landing_view','replay','website');
  q.o.dataset.direction=direction;q.o.dataset.speaking=String(speaking);
  const loadStart=performance.now();
+ function showSoundGate(){if(finished)return;awaitingSound=true;clearTimeout(loadWatchdog);clearTimeout(watchdog);cancelAnimationFrame(frame);q.v.pause();q.v.muted=false;q.v.currentTime=0;elapsed=0;q.o.style.opacity='1';q.v.classList.add('is-ready');lastOutcome='awaiting-gesture';controls.hidden=false;controls.dataset.paused='false';controls.dataset.speed='1';paint(0);q.o.dataset.stage='awaiting-sound';releaseBoot();syncReplayButton();positionReadouts();}
  const startMotion=()=>{if(finished||started||performance.now()-loadStart>maxLoad||(q.v?q.v.readyState<2:!q.poster.complete||!q.poster.naturalWidth)||!q.hardware.complete||!q.hardware.naturalWidth||!q.signal.complete||!q.signal.naturalWidth)return;
   started=true;
   if(speaking)q.v.muted=false;
-  const playback=q.v?q.v.play().catch(e=>{if(finished)throw e;q.v.muted=true;return q.v.play()}):Promise.resolve();
-  playback.then(()=>{if(finished)return;syncReplayButton();q.v?.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';paint(timeline());releaseBoot();controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';positionReadouts();frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
+  q.v.playbackRate=1;q.v.defaultMuted=false;const playback=q.v.play();
+  playback.then(()=>{if(finished)return;syncReplayButton();q.v?.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';paint(timeline());releaseBoot();controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';positionReadouts();frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>{if(e?.name==='NotAllowedError')showSoundGate();else finish('media-play-'+(e?.name||'rejected'))});
  };
  q.v?.addEventListener('loadeddata',startMotion,{once:true});q.poster.addEventListener('load',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
  q.v?.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});q.signal.addEventListener('error',()=>finish('signal-layer-error'),{once:true});
  startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-portrait='+(q.v?q.v.readyState:q.poster.naturalWidth)+'-hardware='+q.hardware.naturalWidth+'-signal='+q.signal.naturalWidth)},maxLoad+150);
  function draw(now){
-  if(finished||paused)return;if(document.hidden){finish();return}
+  if(finished||paused||awaitingSound)return;if(document.hidden){finish();return}
   elapsed=q.v?Math.max(0,q.v.currentTime):elapsed+Math.max(0,(now-lastFrame)/1000)*rate;lastFrame=now;if(elapsed>=duration){finish();return}
   paint(timeline());frame=requestAnimationFrame(draw);
  }
@@ -167,24 +162,33 @@ function run({intentional=false,direction='entry',onFinish}={}){
   for(let j=0;j<geo.rects.length;j++){const r=geo.rects[j],p=T(r.slice(0,2)),p2=T(r.slice(2));ctx.globalAlpha=j===0?1:.65;ctx.strokeRect(p[0],p[1],p2[0]-p[0],p2[1]-p[1])}
   ctx.globalAlpha=1;
   // The signal rises from the actual lower processor into the spiral, then travels from its inner coil outward to the eyes.
-  const pointCount=geo.pts.length,up=ease((t-.12)/1.85),lead=Math.max(0,pointCount-1-Math.floor((pointCount-1)*up)),trailEnd=Math.min(pointCount,lead+Math.max(25,Math.floor(pointCount*.32)));
+  const pointCount=geo.pts.length,up=ease((t-.12)/1.85),lead=Math.min(pointCount-1,Math.floor((pointCount-1)*up)),trailStart=Math.max(0,lead-Math.max(25,Math.floor(pointCount*.32))),trailEnd=Math.min(pointCount,lead+1);
   function path(begin,end,width,color,blur){ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]);if(j===begin)ctx.moveTo(...p);else ctx.lineTo(...p)}ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=width;ctx.strokeStyle=color;ctx.shadowColor='#ff9714';ctx.shadowBlur=blur;ctx.stroke();ctx.shadowBlur=0}
-  const glow=intro*(1-ease((t-2.92)/.40)),feed=ease(t/.34),p0=chip,p1=h>=w?[chip[0],chip[1]-h*.08]:[chip[0]-w*.08,chip[1]],p2=geo.pole;
+  const glow=intro*(1-ease((t-2.92)/.40)),feed=ease(t/.34),p0=chip,p1=h>=w?[chip[0],chip[1]-h*.08]:[chip[0]-w*.08,chip[1]],p2=geo.pts[0];
   const feedPoint=k=>k<.5?[p0[0]+(p1[0]-p0[0])*k*2,p0[1]+(p1[1]-p0[1])*k*2]:[p1[0]+(p2[0]-p1[0])*(k-.5)*2,p1[1]+(p2[1]-p1[1])*(k-.5)*2];
   ctx.beginPath();for(let i=0;i<=24;i++){const p=feedPoint(feed*i/24);if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p)}ctx.strokeStyle='rgba(242,156,34,'+(.65*intro*(1-ease((t-1.8)/.85)))+')';ctx.lineWidth=1.6;ctx.shadowColor='#ff9714';ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;
   path(0,pointCount,Math.max(.7,1.0*sc),'rgba(192,122,30,'+(.21*ga)+')',0);
-  path(lead,pointCount,Math.max(1,2.2*sc),'rgba(232,111,14,'+(.55*glow)+')',10);
-  path(lead,trailEnd,Math.max(1,3.4*sc),'rgba(255,210,110,'+glow+')',14);
-  if(holding){const gentle=.49+.055*Math.sin(elapsed*2.3);path(0,pointCount,2.15,'rgba(255,201,100,'+gentle+')',12);}
+  path(0,trailEnd,Math.max(1,3.0*sc),'rgba(232,57,4,'+(.72*glow)+')',12);
+  path(trailStart,trailEnd,Math.max(1.3,4.8*sc),'rgba(255,94,10,'+(.88*glow)+')',16);
+  path(trailStart,trailEnd,Math.max(.9,1.6*sc),'rgba(255,227,145,'+(.93*glow)+')',5);
+  if(holding){const gentle=.57+.045*Math.sin(elapsed*2.3);path(0,pointCount,3.4,'rgba(238,76,10,'+gentle+')',13);path(0,pointCount,1.4,'rgba(255,222,132,'+gentle+')',6);}
+  // Flame tongues lift from the energized conductor, including the full held spiral, not merely the tip.
+  if(glow>.04){const reach=holding?pointCount-1:lead;for(let j=7;j<reach;j+=13){
+    const p=T(geo.pts[j]),phase=j*.67+elapsed*4.1,base=2.4*sc,len=(5+6*(.5+.5*Math.sin(phase)))*sc;
+    const drift=Math.sin(phase*.7)*4*sc,alpha=(.32+.22*(.5+.5*Math.sin(phase)))*glow;
+    const gr=ctx.createLinearGradient(p[0],p[1],p[0]+drift,p[1]-len);
+    gr.addColorStop(0,'rgba(255,218,95,'+alpha+')');gr.addColorStop(.38,'rgba(255,105,13,'+(alpha*.9)+')');gr.addColorStop(1,'rgba(213,35,3,0)');
+    ctx.beginPath();ctx.moveTo(p[0]-base,p[1]);ctx.quadraticCurveTo(p[0]+drift-base,p[1]-len*.48,p[0]+drift,p[1]-len);ctx.quadraticCurveTo(p[0]+drift+base*2,p[1]-len*.38,p[0]+base,p[1]);ctx.closePath();ctx.fillStyle=gr;ctx.fill();
+  }}
   // Localized fine fire filaments trace the rising conductor without a strobe.
-  for(let k=0;k<3;k++){const begin=lead,end=Math.min(trailEnd,lead+70+k*25);ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*3)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.14+elapsed*3+k*2)*amp,py=p[1]+Math.cos(j0*.14+elapsed*3+k*2)*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle='rgba(255,139,31,'+(.4*glow)+')';ctx.lineWidth=Math.max(.6,1.3*sc);ctx.stroke()}
-  const spark=holding||contraction>.2?geo.pole:t<.25?feedPoint(feed):T(geo.pts[lead]);
+  for(let k=0;k<5;k++){const begin=trailStart,end=trailEnd;ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*2.8)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.17+elapsed*5+k*2)*amp,py=p[1]-Math.abs(Math.cos(j0*.12+elapsed*5+k*2))*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle=(k%2?'rgba(255,159,30,':'rgba(232,57,7,')+(.58*glow)+')';ctx.lineWidth=Math.max(.7,(1.8-k*.20)*sc);ctx.shadowColor='#ff7811';ctx.shadowBlur=6;ctx.stroke();ctx.shadowBlur=0}
+  const spark=holding||contraction>.2?geo.pole:t<.25?feedPoint(feed):T(geo.pts[lead]);q.o.dataset.spiralDirection='inward';q.o.dataset.spiralProgress=String(up.toFixed(3));
   q.o.style.setProperty('--signal-x',(100*spark[0]/w).toFixed(2)+'%');q.o.style.setProperty('--signal-y',(100*spark[1]/h).toFixed(2)+'%');
   q.o.style.setProperty('--signal-opacity',.29*intro*(1-ease((t-2.88)/.48)));
   q.o.style.setProperty('--static-signal',.035*intro*(1-ease((t-2.85)/.48)));
   // REAL page underneath grows as a hole in the translucent visual layer.
   const emerge=ease((t-2.87)/.87),radius=emerge*Math.hypot(Math.max(facePole[0],w-facePole[0]),Math.max(facePole[1],h-facePole[1]))*1.08;
-  q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.20+.72*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.95*ease(t/.28));
+  q.o.style.setProperty('--hole',radius+'px');q.o.style.setProperty('--visual',(.94+.04*intro)*(1-ease((t-2.70)/.48)));q.o.style.setProperty('--hardware',.82+.13*ease(t/.28));
   // Depth comes from different optical planes, fixed to the animation timeline (including pause/slow).
   q.o.style.setProperty('--optics',.24*ease(t/.45)*(1-ease((t-3.02)/.50)));
   q.o.style.setProperty('--fade',1-ease((t-3.17)/.50));
@@ -217,10 +221,19 @@ function arrivalMarker(u){
 function allowedDestination(value){
  try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&!(u.origin===location.origin&&u.pathname==='/amari-inniss/doorway/')?u:null}catch(e){return null}
 }
+const countryNoExit=location.pathname.startsWith('/amari-inniss/us-dj-pack-2027/')||document.body?.dataset.packRegion==='us';
+let clubArt,clubSound;
+function preloadClub(){if(countryNoExit)return;clubArt=new Image();clubArt.src=mediaRoot+'club-doors.webp';clubSound=new Audio(mediaRoot+'club-close.ogg');clubSound.preload='auto';clubSound.volume=.72;}
+function clubExit(done){
+ if(countryNoExit||REDUCE.matches||document.hidden||navigator.connection?.saveData){done();return}if(!clubArt)preloadClub();
+ let closed=false,timer,overlay;const finish=()=>{if(closed)return;closed=true;clearTimeout(timer);overlay?.remove();document.removeEventListener('keydown',escape);done()};const escape=e=>{if(e.key==='Escape')finish()};
+ const start=()=>{if(closed)return;if(!clubArt.naturalWidth){finish();return}clearTimeout(timer);overlay=document.createElement('div');overlay.className='amari-club-exit';overlay.setAttribute('aria-hidden','true');overlay.dataset.stage='closing';overlay.innerHTML='<div class="amari-club-exit__frame"><img alt="" src="'+clubArt.src+'"><div class="amari-club-exit__aperture"><div class="amari-club-exit__leaf left"></div><div class="amari-club-exit__leaf right"></div></div></div>';document.body.append(overlay);clubSound?.play().catch(()=>{});document.addEventListener('keydown',escape);setTimeout(()=>{if(overlay)overlay.dataset.stage='closed'},580);timer=setTimeout(finish,940);};
+ if(clubArt.complete)start();else{clubArt.addEventListener('load',start,{once:true});clubArt.addEventListener('error',finish,{once:true});timer=setTimeout(finish,350)}
+}
 function exitTo(u,replace=false){
  if(departing)return;departing=true;
  const go=()=>{arrivalMarker(u);if(replace)location.replace(u.href);else location.assign(u.href)};
- run({direction:'exit',onFinish:go});
+ clubExit(go);
 }
 function doorway(){
  const token=location.hash.slice(1);let payload;
@@ -235,7 +248,7 @@ function doorway(){
  exitTo(u,true);
 }
 function initialize(){
- if(root.content==='exit'){doorway();return}
+ preloadClub();if(root.content==='exit'){doorway();return}
  // Direct arrivals get the full entrance; same-document anchors and internal door arrivals do not.
  if(location.hash.length<2&&!arrivalMarked())run();
  else{arrivalMarked();releaseBoot()}
@@ -244,12 +257,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.AmariReveal={get state(){return lastOutcome},replay:()=>{if(!active&&!REDUCE.matches){run({intentional:true})}}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-amari-reveal-replay]'))window.AmariReveal.replay()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(e){return}
- if(u.pathname==='/amari-inniss/'&&location.pathname.includes('/dj-pack-2027/'))track('amari_enter','full_site','website');
+ if(u.pathname==='/amari-inniss/'&&location.pathname.includes('dj-pack-2027/'))track('amari_enter','full_site','website');
  if(u.hostname==='wa.me')track('share_click','whatsapp','whatsapp');
  if(u.hostname==='drive.google.com'&&u.pathname.includes('/drive/folders/'))track('track_view','pack_folder_download','google_drive');
 });
 document.addEventListener('click',e=>{
- if(root.content==='exit'||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||REDUCE.matches||navigator.connection?.saveData)return;
+ if(countryNoExit||root.content==='exit'||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||REDUCE.matches||navigator.connection?.saveData)return;
  const a=e.target.closest('a[href]');if(!a||a.matches('.skip,.skip-link')||a.hasAttribute('download')||a.hasAttribute('data-amari-no-door'))return;
  const u=allowedDestination(a.href);if(!u)return;
  // A direct file download is not navigation out of the artist world; keep browser download activation intact.
