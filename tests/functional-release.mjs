@@ -227,7 +227,7 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
 // Twin deck: independent audio elements alternate with an explicit cue and optional auto handoff.
 await scenario('amari-twin-deck-handoff',async page=>{
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.route('**/*',route=>{const u=route.request().url();if(!u.startsWith(BASE))return route.abort('blockedbyclient');if(/\.mp3(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(20)});return route.continue()});
+  await page.route('**/*',route=>{const u=route.request().url();if(!u.startsWith(BASE))return route.abort('blockedbyclient');if(/\.mp3(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(u.includes('/01-one-for-the-road.mp3')?6:20)});return route.continue()});
   await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&[...document.querySelectorAll('.deck-body')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:6000});
   assert.equal(await page.locator('.twin-deck').count(),2,'two independent deck panels');
@@ -236,6 +236,7 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert.equal(await page.locator('#now').getAttribute('data-active-deck'),'A');
   assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Right Dey');
   assert.equal(await page.locator('#autoHandoff').getAttribute('aria-pressed'),'false','auto handoff requires opt-in');
+  await page.locator('.deck-body').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
   await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-idle.png'});
   await page.locator('#toggle').click();
   await page.waitForFunction(()=>!document.querySelector('audio[data-audio-deck=A]').paused,null,{timeout:4000});
@@ -258,8 +259,9 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>Math.abs(x.volume-.58)<.01)),'master volume changes both actual audio elements');
   await page.locator('article.track[data-track="no-behaviour"] [data-queue]').click();
   await page.locator('#autoHandoff').click();
-  await page.locator('#djAudio').evaluate(a=>{a.currentTime=a.duration-.05});
-  await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&document.querySelector('#nowTitle').textContent==='No Behaviour'&&!document.querySelector('#djAudio').paused,null,{timeout:4500});
+  // Let the real six-second fixture end naturally: the route fixture does not implement HTTP range seeking.
+  try{await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&document.querySelector('#nowTitle').textContent==='No Behaviour'&&!document.querySelector('#djAudio').paused,null,{timeout:12000});}
+  catch(err){throw Error('Natural auto handoff did not occur: '+JSON.stringify(await page.evaluate(()=>({status:document.querySelector('#status').textContent,active:document.querySelector('#now').dataset.activeDeck,auto:document.querySelector('#autoHandoff').getAttribute('aria-pressed'),cue:document.querySelector('#cueTrack').textContent,audios:[...document.querySelectorAll('audio[data-audio-deck]')].map(a=>({deck:a.dataset.audioDeck,paused:a.paused,ended:a.ended,time:a.currentTime,duration:a.duration,readyState:a.readyState,error:a.error?.message}))})))+'; '+err.message);}
   assert.equal(await page.locator('#signature').getAttribute('data-signature-deck'),'B');
   await page.locator('#toggle').click();
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'pause stops active deck without starting the other');
