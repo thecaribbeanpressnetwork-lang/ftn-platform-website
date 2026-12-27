@@ -63,7 +63,7 @@ function createOverlay(speaking){
  if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
   const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-smooth.'+format;v.volume=1;v.playbackRate=1;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
- const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+(countryMode?'country-radio-frame.webp':'amari-screen-hardware.webp');
+ const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+(countryMode?'us-radio-studio-frame.webp':'amari-screen-hardware.webp');
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
  const signalWrap=document.createElement('div');signalWrap.className='amari-screen-reveal__signal-wrap';
  const signal=document.createElement('img');signal.className='amari-screen-reveal__signal-board';signal.alt='';signal.src=mediaRoot+'amari-screen-signal-board.webp';signalWrap.append(signal);
@@ -74,7 +74,7 @@ function createOverlay(speaking){
  const f=document.createElement('div');f.className='amari-screen-reveal__third amari-screen-reveal__display';f.innerHTML='<label>Golden ratio inverse · 0.618034</label><div class="amari-screen-reveal__fib-label">Fibonacci sequence</div><div class="amari-screen-reveal__fib">03 05 08 13 21 34 55</div>';
  const slogan=document.createElement('div');slogan.className='amari-screen-reveal__slogan';slogan.textContent='ELEVATE YOUR MIND';
  const edge=document.createElement('div');edge.className='amari-screen-reveal__edge';
- if(countryMode){const brand=document.createElement('div');brand.className='amari-country-door-brand';brand.textContent='AMARI INNISS  •  COUNTRY RADIO';glass.append(brand);}
+ if(countryMode){const brand=document.createElement('div');brand.className='amari-country-door-brand';brand.textContent='AMARI INNISS  •  U.S. RADIO';const genres=document.createElement('small');genres.textContent='COUNTRY  ·  R&B  ·  HIP-HOP  ·  REGGAE';brand.append(genres);glass.append(brand);}
  o.append(glass,canvas,r,f,slogan,edge);document.body.append(o);
  return{o,poster,v,hardware,staticSignal,signal,signalWrap,canvas,r,f,slogan,edge,glass};
 }

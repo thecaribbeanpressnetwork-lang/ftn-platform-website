@@ -457,8 +457,9 @@ await scenario('amari-country-doorway',async page=>{
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   await page.goto(BASE+'/amari-inniss/us-dj-pack-2027/',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('.amari-screen-reveal[data-theme="country"] .amari-screen-reveal__motion.is-ready',{timeout:5250});
-  assert.match(await page.locator('.amari-country-door-brand').innerText(),/AMARI INNISS\s*•\s*COUNTRY RADIO/);
-  assert(await page.locator('.amari-screen-reveal__hardware').evaluate(h=>h.complete&&h.naturalWidth>0&&h.src.includes('country-radio-frame.webp')));
+  assert.match(await page.locator('.amari-country-door-brand').innerText(),/AMARI INNISS\s*•\s*U\.S\. RADIO/);
+  assert.match(await page.locator('.amari-country-door-brand small').innerText(),/COUNTRY.*R&B.*HIP-HOP.*REGGAE/);
+  assert(await page.locator('.amari-screen-reveal__hardware').evaluate(h=>h.complete&&h.naturalWidth>0&&h.src.includes('us-radio-studio-frame.webp')));
   assert.equal(await page.locator('.amari-screen-reveal__signal-wrap').evaluate(s=>getComputedStyle(s).display),'none');
   await page.screenshot({path:'test-artifacts/amari-country-doorway-390.png'});
   await page.locator('.amari-door-controls [data-action="replay"]').click();

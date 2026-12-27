@@ -1,10 +1,10 @@
 /* Market-specific entrance only. The approved spoken take is unchanged. */
 html[data-amari-door-theme="country"].amari-door-boot::before {
- background:#170f0a url('/assets/amari-inniss/entrance/country-radio-frame.webp') center/cover no-repeat;
+ background:#170f0a url('/assets/amari-inniss/entrance/us-radio-studio-frame.webp') center/cover no-repeat;
  background-image:url('/assets/amari-inniss/entrance/country-radio-frame.webp'),url('/assets/amari-inniss/entrance/amari-screen-speaking-poster.webp');
  background-size:100% 100%,cover; background-position:center,center;filter:none;
 }
-html[data-amari-door-theme="country"] .amari-screen-reveal__glass {background:radial-gradient(ellipse at center,#51311c,#1d120b 66%,#110a05)}
+html[data-amari-door-theme="country"] .amari-screen-reveal__glass {background:radial-gradient(ellipse at center,#392a26,#171f36 65%,#0d101d)}
 html[data-amari-door-theme="country"] .amari-screen-reveal__poster,
 html[data-amari-door-theme="country"] .amari-screen-reveal__motion {filter:brightness(1.08) saturate(.94) contrast(1.015) sepia(.025);object-position:center}
 html[data-amari-door-theme="country"] .amari-screen-reveal__hardware {opacity:1;filter:none;object-fit:fill;object-position:center}
@@ -12,7 +12,7 @@ html[data-amari-door-theme="country"] .amari-screen-reveal__signal-static,
 html[data-amari-door-theme="country"] .amari-screen-reveal__signal-wrap,
 html[data-amari-door-theme="country"] .amari-screen-reveal__optics{display:none}
 html[data-amari-door-theme="country"] .amari-screen-reveal__shade{background:radial-gradient(ellipse at 50% 38%,transparent 52%,#20100755 98%);mix-blend-mode:normal}
-html[data-amari-door-theme="country"] .amari-country-door-brand{position:absolute;top:max(7px,env(safe-area-inset-top));left:12%;right:12%;z-index:4;padding:3px 4px;text-align:center;font:800 clamp(9px,2.6vw,13px)/1.25 Georgia,serif;letter-spacing:.12em;color:#ffe2a7;text-shadow:0 1px 3px #180a04;pointer-events:none}
+html[data-amari-door-theme="country"] .amari-country-door-brand{position:absolute;top:max(4px,env(safe-area-inset-top));left:8%;right:8%;z-index:4;padding:3px 4px;text-align:center;font:800 clamp(10px,2.8vw,14px)/1.12 Georgia,serif;letter-spacing:.09em;color:#fff0d5;text-shadow:0 1px 3px #090b17;pointer-events:none}
 html[data-amari-door-theme="country"] .amari-screen-reveal__readouts{top:7%;left:11%;right:11%;gap:7px}
 html[data-amari-door-theme="country"] .amari-screen-reveal__display{border:1px solid #ae7344;background:#211409df;box-shadow:inset 0 0 8px #100a05,0 1px 8px #0009;color:#e9bb7e}
 html[data-amari-door-theme="country"] .amari-screen-reveal__display label,
@@ -22,9 +22,9 @@ html[data-amari-door-theme="country"] .amari-screen-reveal__digit i.on,
 html[data-amari-door-theme="country"] .amari-screen-reveal__decimal{background:#f1ac59;box-shadow:0 0 4px #fa8e3d80}
 html[data-amari-door-theme="country"] .amari-screen-reveal__fib{color:#f4c583;text-shadow:0 0 4px #d0904870}
 html[data-amari-door-theme="country"] .amari-screen-reveal__third {left:11%;bottom:var(--readout-bottom,18%)}
-html[data-amari-door-theme="country"] .amari-door-controls{border-color:#ae7642;background:#21150eee;box-shadow:0 4px 18px #0009}
-html[data-amari-door-theme="country"] .amari-door-controls button{border-color:#9c693b;background:#392415;color:#fbe4be}
-html[data-amari-door-theme="country"] .amari-door-controls[data-voice="awaiting-gesture"] button[data-action="replay"]{background:linear-gradient(180deg,#f3dcb0,#b98448);color:#291609;border:1px solid #e7c08a}
+html[data-amari-door-theme="country"] .amari-door-controls{border-color:#97605a;background:#182237ed;box-shadow:0 4px 18px #0009}
+html[data-amari-door-theme="country"] .amari-door-controls button{border-color:#52637c;background:#22314b;color:#fff0d5}
+html[data-amari-door-theme="country"] .amari-door-controls[data-voice="awaiting-gesture"] button[data-action="replay"]{background:linear-gradient(180deg,#fbf1db,#d9c9af);color:#1a273d;border:1px solid #af7969}
 @media(orientation:landscape){
  html[data-amari-door-theme="country"].amari-door-boot::before{background-size:auto 100%,auto 100%}
  html[data-amari-door-theme="country"] .amari-screen-reveal__hardware{inset:0;left:50%;width:auto;height:100%;aspect-ratio:9/16;transform:translateX(-50%);object-fit:contain}
@@ -34,3 +34,8 @@ html[data-amari-door-theme="country"] .amari-door-controls[data-voice="awaiting-
  html[data-amari-door-theme="country"] .amari-country-door-brand{top:3px;left:0;right:0;font-size:10px}
 }
 @media(max-width:360px){html[data-amari-door-theme="country"] .amari-screen-reveal__readouts{left:5%;right:5%;gap:4px}}
+
+html[data-amari-door-theme="country"] .amari-country-door-brand small{display:block;font:600 clamp(7px,1.9vw,10px)/1.2 system-ui,sans-serif;letter-spacing:.12em;color:#f5e5c8;margin-top:2px}
+html[data-amari-door-theme="country"] .amari-screen-reveal__display{border-color:#89666a;background:#132039e8;box-shadow:inset 0 0 8px #080e1d,0 1px 8px #0009}
+html[data-amari-door-theme="country"] .amari-screen-reveal__readouts{top:10%}
+@media(orientation:landscape){html[data-amari-door-theme="country"] .amari-country-door-brand small{font-size:7px}}
