@@ -1,6 +1,6 @@
 const {tracks}=await import(new URL('tracks.js?v=20261227.5',location.href).href);
 const packRegion=document.body.dataset.packRegion==='us'?'us':'caribbean';
-import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.1';
+import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.2';
 const $=id=>document.getElementById(id), panel=$('now'), consolePanel=panel.querySelector('.twin-console');
 const toggle=$('toggle'),seek=$('seek'),clock=$('clock'),status=$('status'),previous=$('previous'),next=$('next'),nowArt=$('nowArt');
 const decks=['A','B'].map(letter=>{
@@ -71,7 +71,9 @@ function show(t){
   try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Amari Inniss',artwork:[{src:new URL(t.art,location.origin).href,type:'image/webp'}]})}catch(e){}
 }
 function play(){
-  const d=active(),a=d.audio,token=++playToken;hasStarted=true;d.signature.arm();status.textContent='Loading '+current.title+' on Deck '+d.letter+'…';
+  const d=active(),a=d.audio,token=++playToken;hasStarted=true;
+  // Keep normal play audible, even when reusing a deck that was faded out.
+  a.muted=false;d.signature.setMixGain?.(1);d.signature.arm();status.textContent='Loading '+current.title+' on Deck '+d.letter+'…';
   try{if(a.ended)a.currentTime=0;}catch(e){}
   a.play().catch(()=>{if(token===playToken&&d===active()){buttons();status.textContent='Playback did not start. Press Play to try again.'}});
 }
@@ -165,3 +167,4 @@ function exportTracks(){return selectedTracks().filter(t=>t.downloadId&&t.localP
 $('exportPlaylist').addEventListener('click',()=>{const items=exportTracks();const lines=['#EXTM3U'];for(const t of items){lines.push('#EXTINF:'+Math.round(t.duration||-1)+',Amari Inniss - '+t.title,t.localPath)}exportFile((packRegion==='us'?'Amari-Inniss-2027-US-DJ-Pack.m3u8':'Amari-Inniss-2027-Caribbean-DJ-Pack.m3u8'),lines.join('\r\n')+'\r\n','application/vnd.apple.mpegurl;charset=utf-8')});
 $('exportCsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replaceAll('"','""')+'"',head=['Artist','Title','Genre','BPM (estimate)','Tempo confidence','Key (estimate)','Key confidence','Camelot','ISRC','Duration seconds','File version','Relative MP3 path'];const rows=exportTracks().map(t=>['Amari Inniss',t.title,t.genre,t.bpm,t.bpmConfidence,t.key,t.keyConfidence,t.camelot,t.isrc,t.duration,t.quality||'DJ bundle master',t.localPath]);exportFile((packRegion==='us'?'Amari-Inniss-2027-US-DJ-Track-Sheet.csv':'Amari-Inniss-2027-Caribbean-DJ-Track-Sheet.csv'),'\uFEFF'+[head,...rows].map(row=>row.map(q).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8')});
 trackSearch.addEventListener('input',applySearch);$('clearSearch').addEventListener('click',()=>{trackSearch.value='';applySearch();trackSearch.focus()});applySearch();
+
