@@ -60,7 +60,7 @@ function createOverlay(speaking){
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=speaking?document.createElement('video'):null;
  if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-  v.src=mediaRoot+'amari-screen-speaking-natural.mp4';v.volume=1;v.playbackRate=1;}
+  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-natural.'+format;v.volume=1;v.playbackRate=1;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
