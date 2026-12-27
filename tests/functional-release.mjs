@@ -448,15 +448,19 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
   await page.screenshot({path:'test-artifacts/amari-us-country-dock.png'});
   assert.equal(await page.locator('#fete-radar').count(),0,'U.S. pack does not show Caribbean fete listings');
-  assert.equal(await page.locator('#concert-radar .radar-event').count(),20);
-  assert.equal(await page.locator('#concert-radar a[href="us-concert-radar-2027.ics"][download]').count(),1);
+  assert.equal(await page.locator('#concert-radar .radar-event').count(),35);
+  assert.equal(await page.locator('#concert-radar a[href="us-canada-concert-radar-2027.ics"][download]').count(),1);
   await page.locator('.genre-nav a[href="#concert-radar"]').click();
   await page.locator('#concert-radar [data-region-filter="reggae"]').click();
   assert(await page.locator('#concert-radar .radar-event:visible').evaluateAll(el=>el.every(e=>e.dataset.genres.split(' ').includes('reggae'))),'reggae filter excludes other genres');
-  const ics=await (await page.request.get(BASE+'/amari-inniss/us-dj-pack-2027/us-concert-radar-2027.ics')).text();
-  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,20);
+  const ics=await (await page.request.get(BASE+'/amari-inniss/us-dj-pack-2027/us-canada-concert-radar-2027.ics')).text();
+  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,35);
   assert(!ics.includes('South Oman'),'U.S. calendar excludes Trinidad events');
-  await page.screenshot({path:'test-artifacts/amari-us-concert-radar.png'});
+  await page.locator('#concert-radar [data-region-filter="all"]').click();
+  await page.locator('#concert-radar [data-market-filter="ca"]').click();
+  assert.equal(await page.locator('#concert-radar .radar-event[data-market="ca"]').count(),15);
+  assert(await page.locator('#concert-radar .radar-event:visible').evaluateAll(el=>el.length>0&&el.every(e=>e.dataset.market==='ca')),'Canada filter excludes U.S. concerts');
+  await page.screenshot({path:'test-artifacts/amari-us-canada-concert-radar.png'});
 },{width:390,height:844});
 
 // U.S. artwork is a market-specific country radio booth; preserve original voice and no exit.

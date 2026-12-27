@@ -44,3 +44,5 @@ html[data-amari-door-theme="country"] .amari-screen-reveal__readouts{top:10%}
 html[data-amari-door-theme="country"] #concert-radar{scroll-margin-top:calc(var(--player-clearance,0px) + 12px);border-color:#7688a14a;background:linear-gradient(130deg,rgba(32,45,72,.64),rgba(27,19,25,.78));}
 html[data-amari-door-theme="country"] #concert-radar .radar-filters button[aria-pressed=true]{background:#f0dfc4;color:#172940;border-color:#d6998f;}
 html[data-amari-door-theme="country"] #concert-radar .radar-label{color:#c5d5ed}
+
+html[data-amari-door-theme="country"] #radar-market-filters{margin-bottom:5px}html[data-amari-door-theme="country"] #radar-genre-filters{margin-top:5px}html[data-amari-door-theme="country"] #radar-market-filters button[aria-pressed="true"]{background:#233e61;color:#fff0db;border-color:#c0a9a0}
