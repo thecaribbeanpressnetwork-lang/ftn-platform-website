@@ -156,11 +156,6 @@ viewer.addEventListener('cancel',e=>{e.preventDefault();closeCover()});
 viewer.addEventListener('close',()=>{if(!viewer.open)resetCover()});
 new MutationObserver(()=>{if(viewer.open)syncCover()}).observe(nowArt,{attributes:true,attributeFilter:['src','alt']});
 
-// One local filter for both the track rows and artwork. Only known values are searchable.
-const trackSearch=$('trackSearch'),byId=new Map(tracks.map(t=>[t.id,t]));
-function normal(s){return String(s??'').normalize('NFKD').toLowerCase().replace(/\p{Diacritic}/gu,'')}
-function selectedTracks(){const terms=normal(trackSearch.value).trim().split(/\s+/).filter(Boolean);return tracks.filter(t=>terms.every(q=>normal([t.title,t.genre,t.group,t.isrc,t.bpm,Number.isFinite(t.bpm)?Math.round(t.bpm):'',t.key,t.camelot,'Amari Inniss'].join(' ')).includes(q)))}
-function applySearch(){const matched=selectedTracks(),ids=new Set(matched.map(t=>t.id));document.querySelectorAll('article.track[data-track]').forEach(row=>row.hidden=!ids.has(row.dataset.track));document.querySelectorAll('.cover-tile[data-play]').forEach(tile=>tile.hidden=!ids.has(tile.dataset.play));for(const group of document.querySelectorAll('.genre[id]')){const id=group.id,empty=![...group.querySelectorAll('article.track')].some(row=>!row.hidden);group.hidden=empty;document.querySelector('.genre-nav a[href="#'+id+'"]').hidden=empty}const downloadable=matched.filter(t=>t.downloadId&&t.localPath),bonus=matched.filter(t=>t.downloadPath).length;$('searchResult').textContent=matched.length+' matching track'+(matched.length===1?'':'s')+' · '+downloadable.length+(packRegion==='us'?' downloadable track':' downloadable master')+(downloadable.length===1?'':'s')+(bonus?' · '+bonus+' bonus MP3'+(bonus===1?'':'s'):'')}
+// Display confidence-qualified DJ information on all track cards.
+const byId=new Map(tracks.map(t=>[t.id,t]));
 for(const row of document.querySelectorAll('article.track[data-track]')){const t=byId.get(row.dataset.track);if(t){const el=document.createElement('p');el.className='dj-data';writeDjData(el,t);row.querySelector('.track-info').append(el)}}
-trackSearch.addEventListener('input',applySearch);$('clearSearch').addEventListener('click',()=>{trackSearch.value='';applySearch();trackSearch.focus()});applySearch();
-

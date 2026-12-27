@@ -103,6 +103,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert(response?.ok(),'DJ pack must remain reachable');
     try { await page.waitForFunction(()=>!!document.querySelector('.amari-screen-reveal__motion.is-ready'),null,{timeout:5250}); } catch(err) { const diagnostic=await page.evaluate(()=>({state:window.AmariReveal?.state,hidden:document.hidden,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,root:!!document.querySelector('meta[name="amari-screen-reveal"]'),media:document.createElement('video').canPlayType('video/webm; codecs="vp9"'),resources:performance.getEntriesByType('resource').filter(e=>e.name.includes('amari-screen')).map(e=>({name:e.name,duration:e.duration,bytes:e.transferSize}))})); throw Error('Entrance did not start: '+JSON.stringify(diagnostic)+'; '+err.message); }
     if(await page.locator('.amari-door-controls').getAttribute('data-voice')==='awaiting-gesture'){assert.equal(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.muted),false,'autoplay restriction never silently mutes the opening');await page.locator('[data-action="replay"]').click();}
+    assert(await page.locator('.amari-screen-reveal__poster').evaluate(i=>i.complete&&i.naturalWidth>0&&parseFloat(getComputedStyle(i).opacity)>.75),'first frame keeps Amari visible beneath decoding video');
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
       return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-linger.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
@@ -190,6 +191,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('.full-site-cta a[href="/amari-inniss/"]').count(),1,'prominent full artist website link before gear');
     assert(await page.evaluate(()=>['soca','urban','reggae','nye','booth','fete-radar'].every((id,i,ids)=>i===0||!!(document.querySelector('#'+ids[i-1]).compareDocumentPosition(document.querySelector('#'+id))&Node.DOCUMENT_POSITION_FOLLOWING))),'DJ music order before gear');
     assert.equal(await page.locator('.radar-event').count(),13,'curated sourced upcoming calendar');
+    assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Selecta Tifa'),'official cruise DJ lineup displayed');
+    assert((await page.locator('.radar-event').filter({hasText:'South Oman Must Look Good'}).locator('.radar-lineup').textContent()).includes('Scrunter'),'promoter-supplied lineup displayed');
     assert.equal(await page.locator('#fete-radar a[href="fete-radar-2027.ics"][download]').count(),1);
     await page.locator('.genre-nav a[href="#fete-radar"]').click();
     await page.locator('#fete-radar [data-region-filter="regional"]').click();
@@ -282,12 +285,7 @@ await scenario('amari-twin-deck-handoff',async page=>{
   // Filter both the ribbon and the music library, then export exact local filenames.
   assert.equal(await page.locator('article.track[data-recording-code] .dj-data:not([hidden])').count(),19,'all analyzed masters have at least one reliable metadata field');
   assert((await page.locator('#nowDjMeta').innerText()).includes('111.4 BPM')&&(await page.locator('#nowDjMeta').innerText()).includes('6B'),'One for the Road measured tempo and Camelot key');
-  await page.locator('#trackSearch').fill('My Boo');
-  assert.equal(await page.locator('article.track:visible').count(),2);
-  assert.equal(await page.locator('.cover-tile:visible').count(),2);
-  assert((await page.locator('#searchResult').innerText()).includes('2 downloadable masters'));
-  assert.equal(await page.locator('#exportPlaylist,#exportCsv,.dj-exports').count(),0,'unnecessary export controls removed, track search remains');
-  await page.locator('#clearSearch').click();
+  assert.equal(await page.locator('#trackSearch,#clearSearch,#exportPlaylist,#exportCsv,.dj-library-tools').count(),0,'no redundant search or export section');
   assert.equal(await page.locator('article.track:visible').count(),22);
 
   await page.locator('.deck-body').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
@@ -434,11 +432,8 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert.equal(await page.locator('#coverViewerTitle').innerText(),'Twenty Miles Past the Turnoff');
   await page.locator('#coverViewerImage').click();
   await page.waitForFunction(()=>!document.querySelector('#coverViewer').open);
-  await page.locator('#trackSearch').fill('Country');
-  assert.equal(await page.locator('article.track:visible').count(),8);
-  assert.equal(await page.locator('#exportPlaylist,#exportCsv,.dj-exports').count(),0,'country pack has the same compact search without exports');
+  assert.equal(await page.locator('#trackSearch,#clearSearch,#exportPlaylist,#exportCsv,.dj-library-tools').count(),0,'US pack also removes the search section');
   assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
-  await page.locator('#clearSearch').click();
   assert.equal(await page.locator('article.track:visible').count(),23);
   await page.locator('.genre-nav a[href="#country"]').click();
   await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
@@ -642,6 +637,8 @@ await scenario('events-workflow', async page=>{
   if(today<='20270203'){
     const south=page.locator('.events-public-card').filter({hasText:'South Oman Must Look Good'});
     assert.equal(await south.count(),1,'South Oman must be listed once');
+    assert((await south.locator('.events-public-lineup').innerText()).includes('Yung Bredda'),'shared calendar renders promoter-announced artists');
+    assert((await page.locator('.events-public-card').filter({hasText:'CIAO:'}).locator('.events-public-lineup').innerText()).includes('Selecta Tifa'),'verified ticket-source DJs rendered');
     assert.match(await south.innerText(),/3 Feb 2027.*9:00 PM AST/i,'organizer-confirmed start time missing');
     assert.match(await south.innerText(),/Creative Arts Centre.*San Fernando/i,'correct event venue missing');
     assert.match(await south.locator('a').first().getAttribute('href'),/frontlineticketing\.com\/index\.php\/event\/SOUTHOMAN\/tickets/i);

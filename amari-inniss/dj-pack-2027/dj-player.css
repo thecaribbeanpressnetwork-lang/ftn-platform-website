@@ -512,3 +512,5 @@ body{
 .dj-library-tools{grid-template-columns:minmax(0,1fr);padding:9px 12px;gap:0}
 .dj-search-box>p{margin:3px 0 0}
 @media(max-width:640px){.artist-proof{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "date" "stats" "verify" "reach" "graph" "scope" "note";padding:10px;gap:7px}.artist-proof .momentum-head{justify-content:flex-start}.artist-proof .momentum-grid strong{font-size:1.3rem}.artist-proof .reach-stat{padding:6px;min-height:0}.artist-proof .reach-stat:last-child strong{font-size:1.25rem}.artist-proof .reach-stat .reach-symbol{display:none}.artist-proof .reach-stat span{font-size:.65rem}.artist-proof .reach-stat small{font-size:.57rem}.artist-proof .momentum-chart svg{max-height:118px}.artist-proof .momentum-chart figcaption{font-size:.67rem}.artist-proof .momentum>p,.artist-proof .reach-note{font-size:.62rem}.dj-library-tools{padding:8px}}
+
+.radar-event .radar-lineup{color:#e4c8a3;font-size:.75rem;line-height:1.35;margin:6px 0 3px;overflow-wrap:anywhere}.radar-lineup strong{color:#f0dab9;font-weight:800}@media(max-width:640px){.radar-event .radar-lineup{font-size:.67rem}}

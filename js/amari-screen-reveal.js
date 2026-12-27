@@ -172,6 +172,14 @@ function run({intentional=false,direction='entry',onFinish}={}){
   path(trailStart,trailEnd,Math.max(1.3,4.8*sc),'rgba(255,94,10,'+(.88*glow)+')',16);
   path(trailStart,trailEnd,Math.max(.9,1.6*sc),'rgba(255,227,145,'+(.93*glow)+')',5);
   if(holding){const gentle=.57+.045*Math.sin(elapsed*2.3);path(0,pointCount,3.4,'rgba(238,76,10,'+gentle+')',13);path(0,pointCount,1.4,'rgba(255,222,132,'+gentle+')',6);}
+  // Flame tongues lift from the energized conductor, including the full held spiral, not merely the tip.
+  if(glow>.04){const reach=holding?pointCount-1:lead;for(let j=7;j<reach;j+=13){
+    const p=T(geo.pts[j]),phase=j*.67+elapsed*4.1,base=2.4*sc,len=(5+6*(.5+.5*Math.sin(phase)))*sc;
+    const drift=Math.sin(phase*.7)*4*sc,alpha=(.32+.22*(.5+.5*Math.sin(phase)))*glow;
+    const gr=ctx.createLinearGradient(p[0],p[1],p[0]+drift,p[1]-len);
+    gr.addColorStop(0,'rgba(255,218,95,'+alpha+')');gr.addColorStop(.38,'rgba(255,105,13,'+(alpha*.9)+')');gr.addColorStop(1,'rgba(213,35,3,0)');
+    ctx.beginPath();ctx.moveTo(p[0]-base,p[1]);ctx.quadraticCurveTo(p[0]+drift-base,p[1]-len*.48,p[0]+drift,p[1]-len);ctx.quadraticCurveTo(p[0]+drift+base*2,p[1]-len*.38,p[0]+base,p[1]);ctx.closePath();ctx.fillStyle=gr;ctx.fill();
+  }}
   // Localized fine fire filaments trace the rising conductor without a strobe.
   for(let k=0;k<5;k++){const begin=trailStart,end=trailEnd;ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*2.8)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.17+elapsed*5+k*2)*amp,py=p[1]-Math.abs(Math.cos(j0*.12+elapsed*5+k*2))*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle=(k%2?'rgba(255,159,30,':'rgba(232,57,7,')+(.58*glow)+')';ctx.lineWidth=Math.max(.7,(1.8-k*.20)*sc);ctx.shadowColor='#ff7811';ctx.shadowBlur=6;ctx.stroke();ctx.shadowBlur=0}
   const spark=holding||contraction>.2?geo.pole:t<.25?feedPoint(feed):T(geo.pts[lead]);q.o.dataset.spiralDirection='inward';q.o.dataset.spiralProgress=String(up.toFixed(3));
