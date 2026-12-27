@@ -188,3 +188,6 @@ footer{border-top-color:#f1c59b25}
 
 /* Three credibility figures, with the third full-width on compact phone screens. */
 .reach-proof-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:640px){.reach-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reach-stat:last-child{grid-column:1/-1}.reach-stat:last-child strong{font-size:1.7rem}}
+
+/* The artist and downloads are the reason to visit. Gear is an end-of-page discovery. */
+.full-site-cta{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-top:20px;padding:16px;border:1px solid #dca46b77;border-radius:13px;background:linear-gradient(110deg,#442331,#1b161b 55%,#65422f66);box-shadow:0 5px 14px #0006}.full-site-cta h2{color:#ffe2bd;font-size:clamp(1.3rem,4vw,1.9rem);margin:5px 0}.full-site-cta p{font-size:.8rem;color:#e5d3ce;margin:4px 0 0}.full-site-cta .button{min-height:44px;text-align:center}@media(max-width:640px){.full-site-cta{flex-direction:column;align-items:stretch;padding:13px}.full-site-cta .button{width:100%}}
