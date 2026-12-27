@@ -427,3 +427,60 @@ body{
 .twin-player #nowDjMeta{justify-content:center;margin:2px 0}
 @media(max-width:640px){.dj-library-tools{grid-template-columns:1fr;padding:9px;gap:7px}.dj-exports .button{flex:1}.twin-player #nowDjMeta{grid-column:1;justify-content:flex-start;font-size:.58rem!important}.twin-player #nowDjMeta span{padding:1px 3px}.handoff-controls .board-control{font-size:.47rem;min-width:0;grid-template-columns:4px minmax(0,1fr);padding:3px;gap:2px}.handoff-controls .board-control small{font-size:.48rem}}
 @media(max-height:540px) and (orientation:landscape){.twin-player #nowDjMeta{font-size:.54rem!important}.handoff-controls .board-control{font-size:.46rem;grid-template-columns:5px minmax(0,1fr);padding:3px}.handoff-controls .board-control small{font-size:.44rem}}
+
+/* Compact dock composition: prioritize the live controls and leave usable track-list space. */
+@media(min-width:641px){
+ .now.twin-player{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:5px 10px;padding:8px 10px}
+ .twin-console-title{grid-column:1/-1;padding:0 2px 5px;margin:0}
+ .twin-console{grid-column:1;grid-row:2/5;gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,.88fr) minmax(0,1fr)}
+ .twin-player .deck-surface{width:min(100%,200px)}
+ .twin-player .twin-mixer.now-head{padding:5px;gap:4px}
+ .twin-player .mixer-cover{width:min(65%,104px)}
+ .twin-player .now-info h2{font-size:.9rem;margin:2px 0}
+ .twin-player .now-info .eyebrow{font-size:.54rem;letter-spacing:.075em}
+ .twin-player .now-info p{font-size:.64rem;margin:0}
+ .twin-player .now-links{gap:5px;line-height:1.25}
+ .twin-player .now-links a{font-size:.66rem}
+ .twin-mix-controls{grid-column:2;grid-row:2;margin:0;padding:5px;gap:4px}
+ .now.twin-player .signature-host{grid-column:2;grid-row:3;margin:0;align-self:stretch}
+ .twin-transport{grid-column:2;grid-row:4;margin:0;align-self:stretch;padding:4px}
+ .twin-player .status{grid-column:1/-1;margin:0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .now.twin-player{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:3px 6px;padding:5px 7px}
+ .twin-console-title{padding:0;margin:0}
+ .twin-console-title strong{font-size:.83rem}
+ .twin-console-title .eyebrow,.console-model{font-size:.53rem;letter-spacing:.07em}
+ .twin-console{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:4px}
+ .twin-player .deck-surface{width:min(100%,94px)}
+ .twin-player .twin-deck{padding:4px;justify-content:center}
+ .twin-player .deck-display{font-size:.58rem;margin:0 0 3px}
+ .twin-player .deck-track-name{font-size:.62rem;margin:3px 0;min-height:1em}
+ .twin-player .deck-transport{min-height:36px}
+ .twin-player .twin-mixer.now-head{gap:2px;padding:3px;margin:0}
+ .twin-player .mixer-cover{width:min(48%,58px);padding:2px}
+ .twin-player .now-info .eyebrow,.twin-player #nowMeta{display:none}
+ .twin-player .now-info h2{font-size:.75rem;line-height:1.08;margin:0 0 2px}
+ .twin-player #nowDjMeta{font-size:.55rem!important;gap:2px;justify-content:center}
+ .twin-player #nowDjMeta span{padding:1px 3px}
+ .twin-player .now-links a{font-size:.59rem;line-height:1.15}
+ .twin-mix-controls{padding:3px;gap:3px;align-self:start}
+ .twin-player .signature-host{padding:3px 5px;align-self:stretch}
+ .twin-player .bsp-canvas{height:22px}
+ .twin-player .twin-transport{padding:3px;gap:3px}
+ .twin-player .status{font-size:.58rem}
+}
+@media(max-width:640px) and (orientation:portrait){
+ .twin-console-title{display:flex;justify-content:center;padding:0 0 4px;margin:0}
+ .twin-console-title .eyebrow,.twin-console-title .console-model{display:none}
+ .twin-console-title strong{font-size:.9rem;line-height:1.2}
+ .twin-player .deck-surface{width:min(100%,88px)}
+ .twin-player .deck-track-name{margin:2px 0}
+ .twin-player .twin-deck{padding:3px}
+ .twin-player .now-info{padding:3px 6px;gap:0 5px;margin:0}
+ .twin-player .signature-host{padding:3px 5px;margin:2px 0}
+ .twin-player .bsp-canvas{height:23px}
+ .twin-player .bsp-label{padding:0;margin-bottom:1px}
+ .twin-player .twin-transport{padding:2px;gap:4px;margin:2px 0}
+ .twin-player .status{margin:1px 0}
+}
