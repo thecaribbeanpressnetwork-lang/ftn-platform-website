@@ -1,8 +1,10 @@
 /* Market-specific entrance only. The approved spoken take is unchanged. */
 html[data-amari-door-theme="country"].amari-door-boot::before {
- background:#170f0a url('/assets/amari-inniss/entrance/us-radio-studio-frame.webp') center/cover no-repeat;
- background-image:url('/assets/amari-inniss/entrance/country-radio-frame.webp'),url('/assets/amari-inniss/entrance/amari-screen-speaking-poster.webp');
- background-size:100% 100%,cover; background-position:center,center;filter:none;
+ background-color:#170f0a;
+ /* Same exact face and no missing legacy hardware file. The inline portrait
+    fallback is always present even if both full-size images are delayed. */
+ background-image:url('/assets/amari-inniss/entrance/us-radio-studio-frame.webp'),var(--amari-boot-portrait),var(--amari-boot-fallback);
+ background-size:100% 100%,cover,cover; background-position:center,center,center;filter:none;
 }
 html[data-amari-door-theme="country"] .amari-screen-reveal__glass {background:radial-gradient(ellipse at center,#392a26,#171f36 65%,#0d101d)}
 html[data-amari-door-theme="country"] .amari-screen-reveal__poster,
@@ -26,7 +28,7 @@ html[data-amari-door-theme="country"] .amari-door-controls{border-color:#97605a;
 html[data-amari-door-theme="country"] .amari-door-controls button{border-color:#52637c;background:#22314b;color:#fff0d5}
 html[data-amari-door-theme="country"] .amari-door-controls[data-voice="awaiting-gesture"] button[data-action="replay"]{background:linear-gradient(180deg,#fbf1db,#d9c9af);color:#1a273d;border:1px solid #af7969}
 @media(orientation:landscape){
- html[data-amari-door-theme="country"].amari-door-boot::before{background-size:auto 100%,auto 100%}
+ html[data-amari-door-theme="country"].amari-door-boot::before{background-size:auto 100%,auto 100%,auto 100%}
  html[data-amari-door-theme="country"] .amari-screen-reveal__hardware{inset:0;left:50%;width:auto;height:100%;aspect-ratio:9/16;transform:translateX(-50%);object-fit:contain}
  html[data-amari-door-theme="country"] .amari-screen-reveal__poster,html[data-amari-door-theme="country"] .amari-screen-reveal__motion{inset:0;left:50%;width:auto;height:100%;aspect-ratio:9/16;transform:translateX(-50%);object-fit:contain;object-position:center;mask-image:none;-webkit-mask-image:none}
  html[data-amari-door-theme="country"] .amari-screen-reveal__readouts{left:3%;right:3%;top:9%}
