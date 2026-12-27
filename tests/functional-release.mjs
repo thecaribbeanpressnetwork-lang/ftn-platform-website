@@ -126,6 +126,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
     await page.waitForFunction(()=>{const i=document.querySelector('.gear-stage img');return i?.naturalWidth>0&&i.getBoundingClientRect().width>200},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('.reach-proof').screenshot({path:'test-artifacts/amari-reach-'+viewport.width+'x'+viewport.height+'.png'});
     await page.locator('.browse-link').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect();return p.top>=-1&&p.top<36},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-player-'+viewport.width+'x'+viewport.height+'.png'});
@@ -135,7 +136,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.locator('.genre-nav .booth-nav').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#booth').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     assert.equal(await page.locator('.booth-card').count(),6,'six independently illustrated equipment recommendations');
-    assert(await page.evaluate(()=>!!(document.querySelector('#booth').compareDocumentPosition(document.querySelector('#nye'))&Node.DOCUMENT_POSITION_FOLLOWING)),'DJ equipment section precedes New Year special');
+    assert(await page.evaluate(()=>!!(document.querySelector('#nye').compareDocumentPosition(document.querySelector('#booth'))&Node.DOCUMENT_POSITION_FOLLOWING)),'all music including New Year special precedes the DJ equipment section');
     assert.equal(await page.locator('.booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),6,'all gear links point to manufacturer details without affiliate tracking');
     assert((await page.locator('.booth-disclosure').innerText()).includes('no brand sponsorship or affiliate links'),'explicit truthful independence');
     await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
@@ -155,7 +156,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#fete-radar .radar-event[data-region="tt"]:visible').count(),0,'regional filter excludes Trinidad dates');
     await page.locator('#fete-radar [data-region-filter="all"]').click();
     await page.screenshot({path:'test-artifacts/amari-fete-radar-'+viewport.width+'x'+viewport.height+'.png'});
-    assert(await page.evaluate(()=>!!(document.querySelector('#booth').compareDocumentPosition(document.querySelector('#fete-radar'))&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(document.querySelector('#fete-radar').compareDocumentPosition(document.querySelector('#nye'))&Node.DOCUMENT_POSITION_FOLLOWING)),'radar between gear and NYE');
+    assert(await page.evaluate(()=>!!(document.querySelector('.resources').compareDocumentPosition(document.querySelector('#booth'))&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(document.querySelector('#booth').compareDocumentPosition(document.querySelector('#fete-radar'))&Node.DOCUMENT_POSITION_FOLLOWING)),'gear and radar sit at the very end after download resources');
     assert.equal(await page.locator('#nye article.nye-track').count(),2,'two New Year records');
     assert.equal(await page.locator('#nye article[data-track="1157-ballad"]').count(),1,'original archived ballad present');
     assert.equal(await page.locator('#nye article[data-track="midnight-auld-lang-syne"]').count(),1,'midnight Auld Lang Syne present');
@@ -163,8 +164,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
     assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
-    assert.equal(await page.locator('.reach-stat').count(),2,'verified aggregate reach metrics without invented playlist totals');
-    assert((await page.locator('.reach-proof').innerText()).includes('45')&&(await page.locator('.reach-proof').innerText()).includes('5'),'documented audience markets and radio outlets');
+    assert.equal(await page.locator('.reach-stat').count(),3,'three verified credibility figures without invented playlist totals');
+    assert((await page.locator('.reach-proof').innerText()).includes('45+')&&(await page.locator('.reach-proof').innerText()).includes('5+')&&(await page.locator('.reach-proof').innerText()).includes('Magazine feature'),'documented follower geography, radio and forthcoming magazine feature');
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
     assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
     const values=await page.locator('.momentum-grid strong').allTextContents();
