@@ -141,6 +141,23 @@ for(const path of ['/amari-inniss/','/amari-inniss/dj-pack-2027/','/amari-inniss
  },{width:390,height:844});
 }
 
+// Exact released-master lyrics: never expose the rejected alternate recording's text.
+await scenario('amari-released-master-lyric-repair',async page=>{
+ const manifest=await (await page.request.get(BASE+'/assets/amari-inniss/lyrics/signature-lyrics.json?v=20261227.3')).json();
+ const nlt=manifest['no-long-talk'],doh=manifest['doh-study-me'];
+ assert.equal(nlt.timing,'timed');assert.equal(doh.timing,'timed');
+ assert.equal(nlt.cues.length,144);assert.equal(doh.cues.length,153);
+ assert(nlt.cues.some(c=>c.text==='Mouth like a blade'&&c.start===48.22&&c.end===48.94));
+ assert(nlt.cues.some(c=>c.text==='But I doh cut nobody'&&c.start===49.02&&c.end===50.14));
+ assert(!nlt.cues.some(c=>c.text==='I doh carry blade'));
+ for(const entry of [nlt,doh]){
+  assert(entry.cues.every(c=>Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.start>=0&&c.end>c.start&&c.text.trim()));
+  assert(entry.cues.every((c,i)=>i===0||entry.cues[i-1].end<=c.start),'verified cues never overlap');
+ }
+ const component=await (await page.request.get(BASE+'/js/boss-signature-visualizer.js?v=20261227.3')).text();
+ assert(component.includes('signature-lyrics.json?v=20261227.3'),'current player reloads the corrected manifest');
+},{width:390,height:844});
+
 // Amari: the true web page is under the reveal; test only local visual assets, not streams or analytics.
 for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844,height:390}]) {
   await scenario('amari-entrance-'+viewport.width+'x'+viewport.height, async page=>{

@@ -2,7 +2,7 @@
 const graphByAudio=new WeakMap();
 let sharedContext=null;
 let manifestPromise;
-const LYRIC_URL='/assets/amari-inniss/lyrics/signature-lyrics.json?v=20261226.2';
+const LYRIC_URL='/assets/amari-inniss/lyrics/signature-lyrics.json?v=20261227.3';
 function manifest(){if(!manifestPromise)manifestPromise=fetch(LYRIC_URL,{credentials:'same-origin'}).then(r=>r.ok?r.json():{}).catch(()=>({}));return manifestPromise;}
 function loadStyle(){if(document.querySelector('link[data-boss-signature]'))return;const el=document.createElement('link');el.rel='stylesheet';el.href='/css/boss-signature-player.css?v=20261226.3';el.dataset.bossSignature='';document.head.append(el)}
 function makeGraph(audio){
