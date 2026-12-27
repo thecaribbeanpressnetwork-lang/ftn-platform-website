@@ -188,7 +188,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.deepEqual(await page.locator('.momentum-grid strong').allTextContents(),values,'decorative motion cannot change statistics');
     // Playwright uses a generated one-second fixture in place of the real track, never a real music stream.
     await page.route('**/assets/amari-inniss/studio/1157-ballad-full.mp3',route=>route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(1)}));
-    await page.locator('#nye article[data-track="1157-ballad"] button').click();
+    await page.locator('#nye article[data-track="1157-ballad"] [data-play]').click();
     assert.equal(await page.locator('#nowTitle').innerText(),'11:57 (Original Ballad)','NYE original loads into signature player');
     assert.equal(await page.locator('#nowDownload').isHidden(),true,'unverified download link hidden');
     assert.equal(await page.locator('#nowSpotify').isHidden(),true,'unverified store link hidden');
@@ -224,6 +224,49 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
 
 },{width:1280,height:900});
 
+// Twin deck: independent audio elements alternate with an explicit cue and optional auto handoff.
+await scenario('amari-twin-deck-handoff',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/*',route=>{const u=route.request().url();if(!u.startsWith(BASE))return route.abort('blockedbyclient');if(/\.mp3(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(u.includes('/01-one-for-the-road.mp3')?6:20)});return route.continue()});
+  await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&[...document.querySelectorAll('.deck-body')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:6000});
+  assert.equal(await page.locator('.twin-deck').count(),2,'two independent deck panels');
+  assert.equal(await page.locator('audio[data-audio-deck]').count(),2,'two actual media elements');
+  assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'no song starts on page load');
+  assert.equal(await page.locator('#now').getAttribute('data-active-deck'),'A');
+  assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Right Dey');
+  assert.equal(await page.locator('#autoHandoff').getAttribute('aria-pressed'),'false','auto handoff requires opt-in');
+  await page.locator('.deck-body').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+  await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-idle.png'});
+  await page.locator('#toggle').click();
+  await page.waitForFunction(()=>!document.querySelector('audio[data-audio-deck=A]').paused,null,{timeout:4000});
+  assert.equal(await page.locator('[data-deck-panel="A"]').getAttribute('data-playing'),'true');
+  await page.locator('article.track[data-track="right-dey"] [data-play]').click();
+  await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&!document.querySelector('audio[data-audio-deck=B]').paused,null,{timeout:4000});
+  assert(await page.locator('audio[data-audio-deck="A"]').evaluate(a=>a.paused),'old deck stops before next plays');
+  assert.equal(await page.locator('#nowTitle').innerText(),'Right Dey');
+  assert.equal(await page.locator('#signature').getAttribute('data-signature-deck'),'B','spectrum follows real active audio');
+  await page.locator('article.track[data-track="one-for-the-road"] [data-queue]').click();
+  assert.equal(await page.locator('#nowTitle').innerText(),'Right Dey','queue selection does not interrupt the playing track');
+  assert.equal(await page.locator('[data-deck-title="A"]').innerText(),'One for the Road');
+  await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-cued.png'});
+  await page.locator('#playCue').click();
+  await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='A'&&!document.querySelector('audio[data-audio-deck=A]').paused,null,{timeout:4000});
+  assert.equal(await page.locator('#nowTitle').innerText(),'One for the Road');
+  assert(await page.locator('audio[data-audio-deck="B"]').evaluate(a=>a.paused),'deck B stops on/after handoff');
+  await page.locator('#masterVolume').evaluate(el=>{el.value=58;el.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await page.locator('#masterLevel').innerText(),'58%');
+  assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>Math.abs(x.volume-.58)<.01)),'master volume changes both actual audio elements');
+  await page.locator('article.track[data-track="no-behaviour"] [data-queue]').click();
+  await page.locator('#autoHandoff').click();
+  // Let the real six-second fixture end naturally: the route fixture does not implement HTTP range seeking.
+  try{await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&document.querySelector('#nowTitle').textContent==='No Behaviour'&&!document.querySelector('#djAudio').paused,null,{timeout:12000});}
+  catch(err){throw Error('Natural auto handoff did not occur: '+JSON.stringify(await page.evaluate(()=>({status:document.querySelector('#status').textContent,active:document.querySelector('#now').dataset.activeDeck,auto:document.querySelector('#autoHandoff').getAttribute('aria-pressed'),cue:document.querySelector('#cueTrack').textContent,audios:[...document.querySelectorAll('audio[data-audio-deck]')].map(a=>({deck:a.dataset.audioDeck,paused:a.paused,ended:a.ended,time:a.currentTime,duration:a.duration,readyState:a.readyState,error:a.error?.message}))})))+'; '+err.message);}
+  assert.equal(await page.locator('#signature').getAttribute('data-signature-deck'),'B');
+  await page.locator('#toggle').click();
+  assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'pause stops active deck without starting the other');
+  assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'all original DJ MP3s intact');
+},{width:1280,height:900});
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.
 await scenario('amari-world-entry-and-exit-links', async page=>{
   const context=page.context();let portalSeen=false;
@@ -261,9 +304,11 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   assert.equal(new URL(page.url()).hash,'#nye','same-page anchor never starts exit');
   assert.equal(await page.locator('.amari-screen-reveal').count(),0);
   await page.locator('.top a[href="/amari-inniss/"]').click();
-  await page.waitForSelector('.amari-screen-reveal[data-direction="exit"] .amari-screen-reveal__motion.is-ready',{timeout:2000});
+  await page.waitForSelector('.amari-screen-reveal[data-direction="exit"][data-stage="departure"]',{timeout:2000});
   assert.equal(await controls.locator('[data-action="sound"]').count(),0,'departure never offers speech');
-  assert(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.muted&&v.src.includes('amari-screen-motion.')),'departure uses original silent eye motion only');
+  assert.equal(await page.locator('.amari-screen-reveal[data-direction="exit"] video').count(),0,'departure uses a static photo, never moving lips or video');
+  const exitStill=await page.locator('.amari-screen-reveal__poster').evaluate(i=>({loaded:i.complete&&i.naturalWidth>0,src:i.getAttribute('src')}));
+  assert(exitStill.loaded&&exitStill.src.includes('amari-screen-poster.webp'),'approved static departure portrait loaded');
   await page.waitForTimeout(700);
   await controls.locator('[data-action="pause"]').click();
   await page.screenshot({path:'test-artifacts/amari-exit-portrait.png'});
@@ -271,7 +316,8 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   assert(new URL(page.url()).pathname.endsWith('/dj-pack-2027/'),'paused exit waits past the slower transition duration');
   assert.equal(await controls.getAttribute('data-paused'),'true');
   await controls.locator('[data-action="slow"]').click();
-  assert.equal(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.playbackRate),.4);
+  assert.equal(await controls.getAttribute('data-speed'),'0.4','slow still animates only geometry, not the portrait');
+  assert.equal(await page.locator('.amari-screen-reveal[data-direction="exit"] video').count(),0);
   await controls.locator('[data-action="continue"]').click();
   await page.waitForURL(BASE+'/amari-inniss/',{timeout:6000});
   await page.waitForLoadState('domcontentloaded');

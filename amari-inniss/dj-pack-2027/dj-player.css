@@ -238,3 +238,107 @@ body{
 .genre-player-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;text-decoration:none;border:1px solid #e4ba9560;border-radius:10px;color:#f5dcc2;font-size:.77rem;font-weight:700;background:linear-gradient(145deg,#77504345,#27233377)}
 .genre-player-link:hover{border-color:#ffe1a8;box-shadow:inset 0 1px #ffffff33}
 @media(max-width:640px){.genre-heading .genre-head-actions{max-width:120px;flex-direction:column;align-items:stretch}.genre-player-link{padding:7px 8px;font-size:.72rem;min-height:44px}.hero,.momentum,.reach-proof,.resources,.nye-special,.booth,.fete-radar{backdrop-filter:blur(12px) saturate(125%);-webkit-backdrop-filter:blur(12px) saturate(125%)}}
+
+/* BOSS Twin-Deck — photoreal direct-drive deck geometry, tactile mixer transport and smoked glass. */
+.now.twin-player{padding:14px 13px 12px;border:1px solid #eed5b48c;border-radius:19px;background:radial-gradient(ellipse at 75% 4%,#9a5f5d47,transparent 54%),linear-gradient(150deg,#5a3d4c88,#151521d9 42%,#36202eaa);box-shadow:inset 0 1px #ffeed751,inset 0 -2px #0009,0 15px 30px #0009}
+.twin-console-title{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:0 0 9px;padding:0 4px 8px;border-bottom:1px solid #d4bab42d}
+.twin-console-title strong{font:850 clamp(.88rem,2.5vw,1.22rem)/1 system-ui;letter-spacing:.075em;color:#f7e2c4;text-shadow:0 1px 2px #000}
+.twin-console-title strong span{color:#ec615d}
+.console-model{font:700 .57rem/1.15 system-ui;letter-spacing:.12em;color:#d4bdb5;text-align:right}
+.twin-console{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.70fr) minmax(0,1fr);gap:9px;align-items:stretch;min-width:0}
+.twin-deck{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:7px;border-radius:11px;border:1px solid #c1b4ab70;background:linear-gradient(146deg,#4e434b,#1e1d25 24%,#13141b 79%,#68504566);box-shadow:inset 0 1px #fff4,inset 0 -2px #000b,0 5px 10px #0007;overflow:hidden}
+.twin-deck[data-active=true]{border-color:#d993856f;box-shadow:inset 0 1px #ffe6d53d,0 0 15px #db3b382d,0 5px 11px #0008}
+.deck-display{display:flex;justify-content:space-between;align-items:center;gap:3px;margin:0 2px 5px;font-weight:900;color:#ecdac5;font-size:.66rem;letter-spacing:.10em}
+.deck-state{border:1px solid #747b6b55;border-radius:4px;background:#0b1512;color:#a2d1a4;font-size:.58rem;letter-spacing:.07em;padding:3px 5px;white-space:nowrap;text-shadow:0 0 8px #78d78961}
+.twin-deck[data-playing=true] .deck-state{color:#ffafa9;border-color:#e94d4577;background:#380e16;text-shadow:0 0 8px #f84574}
+.twin-deck[data-cued=true] .deck-state{color:#b6efc0;border-color:#7fcc906f}
+.deck-surface{position:relative;isolation:isolate;aspect-ratio:1100/733;width:100%;overflow:hidden;border-radius:7px;border:1px solid #a49a9362;background:#0d0e10;box-shadow:0 4px 8px #0008}
+.deck-body{display:block;width:100%;height:100%;object-fit:fill}
+.deck-label-disc{position:absolute;z-index:1;left:40.2%;top:46.65%;width:19.3%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #2e2926}
+.deck-label-disc img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;filter:brightness(.92) saturate(.9);animation:deckSpin 1.8s linear infinite;animation-play-state:paused}
+.twin-deck[data-playing=true] .deck-label-disc img{animation-play-state:running}
+.deck-label-disc img[hidden]{display:none}
+.deck-label-disc span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 28%,#e4ddd0,#9c9487 36%,#302b29 64%,#493b2f);box-shadow:0 1px 2px #000a}
+@keyframes deckSpin{to{transform:rotate(360deg)}}
+.deck-tonearm{position:absolute;inset:0;width:100%;height:100%;z-index:2;transform-origin:82.16% 24.61%;transform:rotate(var(--arm-angle,0deg));transition:transform .55s cubic-bezier(.25,.8,.25,1);filter:drop-shadow(2px 5px 3px #0009);pointer-events:none}
+.deck-led{position:absolute;top:72.2%;left:14.2%;width:2.7%;aspect-ratio:1;border-radius:50%;background:#7027278c;box-shadow:0 0 5px #f45f4955;mix-blend-mode:screen}
+.twin-deck[data-playing=true] .deck-led{background:#ff6d61;box-shadow:0 0 9px #ff6749,0 0 3px #fff}
+.deck-track-name{font-size:.77rem;font-weight:800;color:#fff2e0;line-height:1.2;min-height:2.4em;margin:7px 2px 5px;text-align:center;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.deck-transport{display:flex;gap:7px;align-items:center;justify-content:center;min-height:44px;padding:6px;border:1px solid #cfae9080;border-radius:7px;font-size:.72rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#fbe7cc;background:linear-gradient(180deg,#715b5f,#302d39 43%,#20212a 52%,#332d31);box-shadow:inset 0 1px #fff5,inset 0 -2px #000a,0 3px 6px #0006}
+.deck-transport-icon{font-size:.9rem;color:#87e6a1;text-shadow:0 0 7px #61c875}
+.twin-deck[data-playing=true] .deck-transport{border-color:#f080787f;color:#ffe1d6;background:linear-gradient(180deg,#a74747,#521926 48%,#2d1420);box-shadow:inset 0 1px #fff4,0 0 9px #ef34433c}
+.twin-deck[data-playing=true] .deck-transport-icon{color:#ffbbb0;text-shadow:0 0 8px #fa5449}
+.twin-mixer.now-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:0;padding:10px 7px;background:linear-gradient(153deg,#58414b75,#14131dbd);border:1px solid #e4bda07a;box-shadow:inset 0 1px #fff2,0 5px 12px #0006;text-align:center;isolation:isolate}
+.twin-mixer.now-head::before{background-image:linear-gradient(180deg,#18101c86,#18101cd9 70%),url('/assets/amari-inniss/enter/enter-amari-eyes.webp');background-size:cover;background-position:center top;opacity:.80}
+.mixer-cover{position:relative;aspect-ratio:1;width:min(58%,130px);border:1px solid #e6c4a59c;border-radius:9px;padding:3px;background:linear-gradient(150deg,#a9928280,#1b1722b0);box-shadow:inset 0 1px #fff5,0 7px 14px #0009;overflow:hidden}
+.mixer-cover::after{content:"";position:absolute;inset:3px;border-radius:6px;background:linear-gradient(132deg,#ffffff23,transparent 37%);pointer-events:none}
+.twin-mixer #nowArt{width:100%;height:100%;display:block;object-fit:cover;aspect-ratio:1;border-radius:6px;border:0;box-shadow:none}
+.twin-mixer .now-info{max-width:100%;width:100%;text-align:center}
+.twin-mixer .now-info .eyebrow{font-size:.60rem}.twin-mixer .now-info h2{font-size:clamp(.86rem,2.2vw,1.1rem);line-height:1.16;overflow-wrap:anywhere}
+.twin-mixer .now-info p{font-size:.66rem;line-height:1.3;overflow-wrap:anywhere}
+.twin-mixer .now-links{justify-content:center;gap:7px;flex-wrap:wrap}
+.twin-mixer .now-links a{font-size:.66rem}
+.twin-mix-controls{display:flex;gap:9px;align-items:stretch;justify-content:space-between;margin:9px 0 8px;padding:7px;background:linear-gradient(170deg,#5b4c568a,#20222bbd 37%,#0f1016b5 61%,#37282d99);border:1px solid #dabda553;border-radius:10px;box-shadow:inset 0 1px #fff3,inset 0 -1px #000b}
+.master-output{display:grid;grid-template-columns:36px 1fr auto;grid-template-rows:auto 26px;align-items:center;column-gap:9px;min-width:120px;flex:1 1 48%;padding:3px 6px;color:#eddbc3}
+.master-output label{grid-column:2/-1;align-self:end;font-size:.59rem;letter-spacing:.14em;font-weight:850}
+.master-output output{font:800 .66rem/1 system-ui;letter-spacing:.05em}
+.master-knob{position:relative;width:36px;height:36px;grid-row:1/3;grid-column:1;border-radius:50%;border:2px solid #aaa293;background:repeating-conic-gradient(#b0a597 0 2deg,#534742 2deg 7deg);box-shadow:0 3px 4px #0009,inset 0 1px 0 #fff6}
+.master-knob::before{content:"";position:absolute;inset:4px;border:1px solid #e9d3bd55;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ccc0af,#6a6159 60%,#242429 98%)}
+.master-knob span{position:absolute;inset:4px;transform:rotate(var(--knob-angle,132deg))}
+.master-knob span::after{content:"";position:absolute;left:calc(50% - 1px);top:1px;width:3px;height:8px;border-radius:2px;background:#f1c0a9;box-shadow:0 0 7px #ff9e7f}
+#masterVolume{appearance:none;-webkit-appearance:none;min-width:0;width:100%;height:36px;grid-column:2;background:transparent;cursor:pointer;accent-color:#eab291}
+#masterVolume::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:#0d0c12;box-shadow:inset 0 1px 2px #000}
+#masterVolume::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:18px;margin-top:-6px;border-radius:4px;border:1px solid #d4c7b4;background:linear-gradient(#e7ddd0,#77716e 50%,#cfc1b0 51%,#554b46);box-shadow:0 1px 4px #000}
+#masterVolume::-moz-range-track{height:5px;border-radius:6px;background:#0d0c12}
+#masterVolume::-moz-range-thumb{width:14px;height:17px;border:1px solid #d4c7b4;border-radius:4px;background:linear-gradient(#e7ddd0,#77716e 50%,#cfc1b0 51%,#554b46)}
+.handoff-controls{display:flex;flex:1 1 50%;min-width:0;gap:6px}
+.board-control{flex:1;display:grid;grid-template-columns:7px minmax(0,1fr);gap:2px 6px;align-items:center;text-align:left;min-width:0;min-height:44px;border-radius:7px;padding:7px;border:1px solid #c9a58c72;background:linear-gradient(180deg,#51434a,#24252c 54%,#18191f);box-shadow:inset 0 1px #fff3,inset 0 -3px #0007,0 3px 4px #0007;color:#ffe9d4;font-size:.59rem;font-weight:850;letter-spacing:.06em}
+.board-control small{grid-column:2;min-width:0;font-size:.60rem;font-weight:650;max-width:100%;overflow-wrap:anywhere;letter-spacing:0;color:#d0c3ba;line-height:1.15}
+.board-indicator{width:7px;height:7px;border-radius:50%;background:#aa644f;box-shadow:0 0 5px #f3aa6d65}
+.cue-control:not(:disabled) .board-indicator,.auto-control[aria-pressed=true] .board-indicator{background:#74ed9e;box-shadow:0 0 8px #6cec89}
+.auto-control[aria-pressed=true]{background:linear-gradient(180deg,#385448,#26362e);border-color:#8ac69b80;color:#c5ffd0}
+.twin-player .signature-host[hidden]{display:none!important}
+.twin-player .signature-host{margin:7px 0;border:1px solid #b4998a5e;border-radius:7px;overflow:hidden;background:#09090c}
+.twin-transport{padding:5px 7px;border-radius:8px;background:linear-gradient(160deg,#29242cbb,#14151b88);border:1px solid #c0a99639}
+.twin-player .status{font-size:.74rem;line-height:1.4}
+.cue-track{border-color:#8aab8b7d!important;color:#d2f7cd!important;background:linear-gradient(155deg,#3c524b,#1d2426)!important}
+.cue-track[aria-pressed=true]{background:linear-gradient(155deg,#395e43,#233a29)!important;border-color:#a0eba787!important;box-shadow:0 0 8px #62e77e34}
+.button,.genre-player-link,.genre-nav a,.radar-filters button,.booth-scrollbar button,.controls button,.deck-transport,.board-control,.booth-spec{
+ position:relative;
+ border-color:rgba(233,201,171,.40);
+ box-shadow:inset 0 1px 0 #fff4,inset 0 -2px 0 #0007,0 2px 6px #0008;
+ transition:transform .12s ease,box-shadow .14s ease,filter .14s ease;
+}
+.button.primary,.controls .play-toggle{background:linear-gradient(175deg,#f56d66 0%,#c33242 43%,#8f152d 51%,#b32637 100%);border-color:#fab5a580;box-shadow:inset 0 1px #fff5,inset 0 -2px 0 #650f24,0 3px 7px #0009,0 0 9px #d4444d26}
+.button.secondary,.genre-player-link,.genre-nav a:not(.nye-nav),.booth-spec{background:linear-gradient(160deg,#76646c80,#393340aa 45%,#23242eaa 57%,#4e3a4599);border-color:#ddbea760}
+.button:active,.genre-player-link:active,.controls button:active,.deck-transport:active,.board-control:active,.booth-scrollbar button:active,.radar-filters button:active,.genre-nav a:active,.booth-spec:active{transform:translateY(1px);box-shadow:inset 0 3px 8px #000a,inset 0 1px #e1c1a435;filter:brightness(.94)}
+@media(hover:hover){.button:hover,.genre-player-link:hover,.deck-transport:hover,.board-control:hover,.booth-spec:hover{filter:brightness(1.14);border-color:#f5c9ab99}}
+@media(max-width:640px){
+ .now.twin-player{padding:9px 7px 10px;border-radius:15px}.twin-console-title{gap:4px;padding:0 2px 7px;margin-bottom:6px}.twin-console-title .eyebrow{font-size:.48rem;max-width:74px}.console-model{font-size:.45rem;max-width:66px}.twin-console-title strong{font-size:.78rem;letter-spacing:.035em}
+ .twin-console{grid-template-columns:minmax(0,1fr) minmax(0,.70fr) minmax(0,1fr);gap:4px}
+ .twin-deck{padding:4px;border-radius:8px;grid-row:1/3}.twin-deck[data-deck-panel="A"]{grid-column:1}.twin-deck[data-deck-panel="B"]{grid-column:3}
+ .twin-mixer.now-head{display:contents}.twin-mixer.now-head::before{display:none}
+ .mixer-cover{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:96%;border-radius:7px;padding:2px}
+ .twin-mixer .now-info{grid-row:2;grid-column:2;align-self:center;display:block;padding:4px 2px;border:1px solid #ceb39a4d;border-radius:6px;background:linear-gradient(135deg,#4b293c99,#141821c7),url('/assets/amari-inniss/enter/enter-amari-eyes-mobile.webp') center/cover;background-blend-mode:multiply;min-width:0}
+ .twin-mixer .now-info .eyebrow{font-size:.42rem;letter-spacing:.025em}.twin-mixer .now-info h2{font-size:.68rem;margin:2px 0}.twin-mixer .now-info p{font-size:.52rem;line-height:1.22;margin:2px 0}.twin-mixer .now-links{gap:4px}.twin-mixer .now-links a{font-size:.50rem}
+ .deck-display{font-size:.51rem;letter-spacing:.035em;margin:0 0 4px}.deck-state{font-size:.44rem;padding:2px 3px}.deck-surface{border-radius:5px}
+ .deck-track-name{font-size:.63rem;min-height:2.4em;margin:5px 1px 4px}.deck-transport{min-height:44px;font-size:.59rem;gap:4px;padding:4px}.deck-transport-icon{font-size:.74rem}
+ .twin-mix-controls{padding:5px;gap:5px;margin:7px 0}.master-output{grid-template-columns:25px 1fr auto;column-gap:4px;min-width:94px;padding:2px;grid-template-rows:auto 24px}.master-knob{width:25px;height:25px;border-width:1px}.master-knob::before,.master-knob span{inset:3px}.master-knob span::after{height:6px;width:2px}.master-output label{font-size:.48rem;letter-spacing:.06em}.master-output output{font-size:.53rem}.handoff-controls{gap:4px;flex:1 1 59%}.board-control{font-size:.49rem;padding:5px 4px;gap:2px 4px;grid-template-columns:5px minmax(0,1fr)}.board-control small{font-size:.50rem;line-height:1.15}.board-indicator{width:5px;height:5px}
+ .twin-player .status{font-size:.65rem}.twin-transport{padding:3px}.twin-player .signature-host{margin:5px 0}.twin-player .player-credit{font-size:.60rem}
+}
+@media(max-width:360px){.deck-display{font-size:.46rem}.deck-state{font-size:.43rem;padding:2px}.master-output{min-width:79px}.master-output label{font-size:.43rem}.twin-mixer .now-info p{font-size:.48rem}}
+@media(prefers-reduced-motion:reduce){.deck-label-disc img{animation:none!important}.deck-tonearm,.button,.deck-transport,.board-control{transition:none}}
+
+/* On portrait phones, the cover stays physically between decks, with a readable full-width display below. */
+@media(max-width:640px){
+ .twin-deck{grid-row:1;align-self:stretch}.twin-console{row-gap:6px}
+ .twin-mixer .now-info{grid-row:2;grid-column:1/-1;text-align:left;padding:9px 12px;background:linear-gradient(90deg,#21121de8 0%,#221725cf 56%,#22182440 100%),url('/assets/amari-inniss/enter/enter-amari-eyes-mobile.webp') right center/cover;border-color:#d3baa65b}
+ .twin-mixer .now-info .eyebrow{font-size:.58rem;letter-spacing:.09em}.twin-mixer .now-info h2{font-size:1rem;margin:4px 0}.twin-mixer .now-info p{font-size:.71rem;line-height:1.35}.twin-mixer .now-links{justify-content:flex-start;gap:12px}.twin-mixer .now-links a{font-size:.70rem}
+ .deck-track-name{font-size:.69rem}.twin-mix-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ .master-output{grid-template-columns:32px minmax(0,1fr) auto;column-gap:8px;grid-template-rows:auto 28px}.master-knob{width:32px;height:32px}.master-output label{font-size:.60rem}.master-output output{font-size:.65rem}
+ .handoff-controls .board-control{grid-template-columns:6px minmax(0,1fr);font-size:.62rem;padding:7px;gap:3px 6px}.handoff-controls .board-control small{font-size:.63rem}.board-indicator{width:6px;height:6px}
+}
+@media(max-width:450px) and (max-height:740px){.twin-player .now-info{padding:6px 10px}.twin-mix-controls{margin:6px 0;padding:4px;gap:4px}}
+
+/* Keep the iconic eyes legible in the centre glass without stretching skin texture. */
+.twin-mixer.now-head::before{background-image:linear-gradient(180deg,rgba(17,13,23,.25),rgba(26,16,29,.73) 37%,rgba(23,16,27,.96) 75%),url('/assets/amari-inniss/enter/enter-amari-eyes.webp');background-size:100% 100%,100% auto;background-position:center,center top;background-repeat:no-repeat;opacity:.92}
