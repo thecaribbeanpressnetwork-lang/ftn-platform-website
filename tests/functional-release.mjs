@@ -100,7 +100,7 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
  await scenario('amari-slow-entry-'+edition,async page=>{
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\\.mp3(?:\\?|$)|\\.wav(?:\\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   let delayed=false;
-  await page.route('**/amari-screen-speaking-continuous.*',async route=>{if(!delayed){delayed=true;await new Promise(r=>setTimeout(r,4200))}await route.continue()});
+  await page.route('**/amari-screen-speaking-aligned.*',async route=>{if(!delayed){delayed=true;await new Promise(r=>setTimeout(r,4200))}await route.continue()});
   await page.goto(BASE+'/amari-inniss/'+edition+'/',{waitUntil:'domcontentloaded'});
   const enter=page.locator('.amari-door-controls [data-action="replay"]');
   await enter.waitFor({state:'visible',timeout:3000});
@@ -109,6 +109,9 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
   await enter.click();
   await page.waitForFunction(()=>{const v=document.querySelector('.amari-screen-reveal__motion');return v&&!v.paused&&!v.muted&&v.playbackRate===1&&v.currentTime>.12},null,{timeout:12000});
   assert(delayed,'opening video was actually delayed');
+  await page.waitForFunction(()=>document.querySelector('.amari-screen-reveal')?.dataset.firstVideoFrame!==undefined,null,{timeout:2000});
+  const first=await page.locator('.amari-screen-reveal').getAttribute('data-first-video-frame');
+  assert(Number(first)<.875,'a presented video frame precedes first spoken syllable: '+first);
   await page.waitForSelector('.amari-screen-reveal',{state:'detached',timeout:12000});
   assert.equal(await page.locator('#djAudio').evaluate(a=>a.paused),true);
  },{width:390,height:844});
@@ -131,7 +134,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>{const g=document.querySelector('.amari-screen-reveal__glass');if(!g)return false;const i=g.querySelector('.amari-screen-reveal__poster'),v=g.querySelector('.amari-screen-reveal__motion');return i.complete&&i.naturalWidth>0&&v.readyState>=2&&v.videoWidth>0&&parseFloat(getComputedStyle(v).opacity)>.75&&parseFloat(getComputedStyle(i).opacity)===0},null,{timeout:900}); // Decoded portrait must be visible without ghosted still; allow browser paint to commit.
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
-      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-continuous.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-aligned.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
     const bounds=await page.locator('.amari-screen-reveal').evaluate(o=>{const r=o.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight};});

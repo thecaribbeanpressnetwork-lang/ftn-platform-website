@@ -61,7 +61,7 @@ function createOverlay(speaking){
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=speaking?document.createElement('video'):null;
  if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-  const format=v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')?'mp4':'webm';v.src=mediaRoot+'amari-screen-speaking-continuous.'+format;v.volume=1;v.playbackRate=1;}
+  const format=v.canPlayType('video/mp4; codecs="avc1.42C01F, mp4a.40.2"')?'mp4':'webm';v.src=mediaRoot+'amari-screen-speaking-aligned.'+format;v.volume=1;v.playbackRate=1;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+(countryMode?'us-radio-studio-frame.webp':'amari-screen-hardware.webp');
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
@@ -83,6 +83,10 @@ function run({intentional=false,direction='entry',onFinish}={}){
  if(active||REDUCE.matches||document.hidden||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){releaseBoot();onFinish?.();return}
  active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();releaseBoot();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,gateTimer,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1,playGeneration=0,buffering=false;
  const duration=D;
+ // Native video presentation is the clock for geometry; do not spend GPU time on a separate RAF while video decodes.
+ const videoClock=typeof q.v.requestVideoFrameCallback==='function';
+ function cancelFrame(){if(frame!=null){if(videoClock)q.v.cancelVideoFrameCallback(frame);else cancelAnimationFrame(frame);frame=null}}
+ function nextFrame(){frame=videoClock?q.v.requestVideoFrameCallback((now,meta)=>draw(now,meta)):requestAnimationFrame(draw)}
  const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
  function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
  const pauseButton=control('pause','Pause'),replayButton=control('replay','Replay'),continueButton=control('continue','Continue'); let awaitingSound=false; const entryLabel=location.pathname.includes('/us-dj-pack-2027/')?'Enter Amari · U.S. DJ Pack':location.pathname.includes('/dj-pack-2027/')?'Enter Amari · Caribbean DJ Pack':'Enter Amari';
@@ -97,17 +101,17 @@ function run({intentional=false,direction='entry',onFinish}={}){
   if(finished||!start||buffering)return;
   paused=!paused;
   pauseButton.textContent=paused?'Resume':'Pause';pauseButton.setAttribute('aria-label',paused?'Resume doorway':'Pause doorway');controls.dataset.paused=String(paused);
-  if(paused){clearTimeout(watchdog);cancelAnimationFrame(frame);q.v?.pause();lastOutcome='paused'}
-  else{lastFrame=performance.now();lastOutcome=exiting?'leaving':'playing';if(q.v)q.v.play().catch(e=>finish('media-play-'+(e?.name||'rejected')));frame=requestAnimationFrame(draw);armWatchdog()}
+  if(paused){clearTimeout(watchdog);cancelFrame();q.v?.pause();lastOutcome='paused'}
+  else{lastFrame=performance.now();lastOutcome=exiting?'leaving':'playing';if(q.v)q.v.play().catch(e=>finish('media-play-'+(e?.name||'rejected')));nextFrame();armWatchdog()}
  }
  // Replay is a real visitor gesture: restart both the picture and its embedded voice.
  function replayOpening(){
   if(finished||!started)return;
   awaitingSound=false;buffering=true;const attempt=++playGeneration;start=performance.now();clearTimeout(loadWatchdog);clearTimeout(watchdog);q.v.pause();q.v.muted=false;q.v.defaultMuted=false;q.v.volume=1;if(q.v.readyState>0&&q.v.currentTime>0)q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
   pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';controls.dataset.speed='1';lastFrame=performance.now();
-  cancelAnimationFrame(frame);paint(0);syncReplayButton();
+  cancelFrame();paint(0);syncReplayButton();delete q.o.dataset.firstVideoFrame;
   lastOutcome='buffering';replayButton.textContent='Opening…';replayButton.disabled=true;pauseButton.disabled=true;armWatchdog();
-  q.v.play().then(()=>{if(finished||attempt!==playGeneration)return;buffering=false;q.v.classList.add('is-ready');replayButton.disabled=false;syncReplayButton();lastOutcome='playing';lastFrame=performance.now();frame=requestAnimationFrame(draw);armWatchdog()}).catch(()=>{if(finished||attempt!==playGeneration)return;buffering=false;replayButton.disabled=false;showSoundGate()});
+  q.v.play().then(()=>{if(finished||attempt!==playGeneration)return;buffering=false;if(q.v.readyState>=2&&q.v.videoWidth>0)q.v.classList.add('is-ready');replayButton.disabled=false;syncReplayButton();lastOutcome='playing';lastFrame=performance.now();nextFrame();armWatchdog()}).catch(()=>{if(finished||attempt!==playGeneration)return;buffering=false;replayButton.disabled=false;showSoundGate()});
  }
  replayButton?.addEventListener('click',replayOpening);
  pauseButton.addEventListener('click',togglePause);continueButton.addEventListener('click',()=>finish('skipped'));
@@ -122,7 +126,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
   q.o.style.setProperty('--slogan-bottom',sloganBottom+'px');
  }
  function resize(){
-  w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(w<=900?1.15:1.5,devicePixelRatio||1);
+  w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(w<=900?1:1.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   const portrait=h>=w,dw=portrait?w:h,dh=portrait?h:w,boardHeight=Math.max(dh,dw*1672/941),processorY=Math.max(0,dh-.095*boardHeight);chip=portrait?[dw*.50,processorY]:[processorY,dw*.50];
   // The original 720×1280 held-gaze frame has its between-brows landmark at (387,337).
@@ -132,14 +136,14 @@ function run({intentional=false,direction='entry',onFinish}={}){
   geo=browSpiral(golden(w,h),w,h,facePole);geo.pts.push(facePole);
   q.o.style.setProperty('--rx',facePole[0]+'px');q.o.style.setProperty('--ry',facePole[1]+'px');if(start&&paused)paint(timeline());positionReadouts();
  }
- const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);clearTimeout(gateTimer);playGeneration++;cancelAnimationFrame(frame);q.v?.pause();q.o.remove();releaseBoot();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',positionReadouts);window.visualViewport?.removeEventListener('scroll',positionReadouts);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();if(!countryNoExit&&!clubVideo)setTimeout(preloadClub,150);};
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);clearTimeout(gateTimer);playGeneration++;cancelFrame();q.v?.pause();q.o.remove();releaseBoot();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',positionReadouts);window.visualViewport?.removeEventListener('scroll',positionReadouts);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();if(!countryNoExit&&!clubVideo)setTimeout(preloadClub,150);};
  const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused||awaitingSound||buffering)return;finish('skipped')};
  resize();window.addEventListener('resize',resize,{passive:true});window.visualViewport?.addEventListener('resize',positionReadouts,{passive:true});window.visualViewport?.addEventListener('scroll',positionReadouts,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
  if(intentional)track('landing_view','replay','website');
  q.o.dataset.direction=direction;q.o.dataset.speaking=String(speaking);
  // The portrait and intentional Enter button are available even when video is slow.
  // Do not silently discard an opening simply because a cellular asset took >2.45s.
- function showSoundGate(){if(finished)return;awaitingSound=true;buffering=false;clearTimeout(loadWatchdog);clearTimeout(watchdog);cancelAnimationFrame(frame);q.v.pause();q.v.muted=false;if(q.v.readyState>0&&q.v.currentTime>0)q.v.currentTime=0;elapsed=0;q.o.style.opacity='1';q.v.classList.toggle('is-ready',q.v.readyState>=2&&q.v.videoWidth>0);lastOutcome='awaiting-gesture';controls.hidden=false;controls.dataset.paused='false';controls.dataset.speed='1';paint(0);q.o.dataset.stage='awaiting-sound';releaseBoot();replayButton.disabled=false;syncReplayButton();positionReadouts();}
+ function showSoundGate(){if(finished)return;awaitingSound=true;buffering=false;clearTimeout(loadWatchdog);clearTimeout(watchdog);cancelFrame();q.v.pause();q.v.muted=false;if(q.v.readyState>0&&q.v.currentTime>0)q.v.currentTime=0;elapsed=0;q.o.style.opacity='1';q.v.classList.toggle('is-ready',q.v.readyState>=2&&q.v.videoWidth>0);lastOutcome='awaiting-gesture';controls.hidden=false;controls.dataset.paused='false';controls.dataset.speed='1';paint(0);q.o.dataset.stage='awaiting-sound';releaseBoot();replayButton.disabled=false;syncReplayButton();positionReadouts();}
  const startMotion=()=>{if(finished)return;const decoded=q.v.readyState>=2&&q.v.videoWidth>0;
   if(decoded)q.v.classList.add('is-ready');
   if(!started&&decoded&&q.poster.complete&&q.poster.naturalWidth&&q.hardware.complete&&q.hardware.naturalWidth&&(countryMode||(q.signal.complete&&q.signal.naturalWidth))){started=true;clearTimeout(gateTimer);showSoundGate()}
@@ -148,14 +152,19 @@ function run({intentional=false,direction='entry',onFinish}={}){
  // Opening is always served as one synchronized audiovisual asset. A failed codec is
  // retried once using the other container, never switching to a muted or independent voice.
  let formatFallback=false;
- q.v.addEventListener('error',()=>{if(finished)return;if(!formatFallback){formatFallback=true;playGeneration++;clearTimeout(watchdog);q.v.classList.remove('is-ready');q.v.src=mediaRoot+'amari-screen-speaking-continuous.'+(q.v.src.endsWith('.mp4')?'webm':'mp4');q.v.load();started=true;showSoundGate();return}finish('video-error-'+(q.v.error?.code||'unknown'))});
+ q.v.addEventListener('error',()=>{if(finished)return;if(!formatFallback){formatFallback=true;playGeneration++;clearTimeout(watchdog);q.v.classList.remove('is-ready');q.v.src=mediaRoot+'amari-screen-speaking-aligned.'+(q.v.src.endsWith('.mp4')?'webm':'mp4');q.v.load();started=true;showSoundGate();return}finish('video-error-'+(q.v.error?.code||'unknown'))});
  q.v.addEventListener('ended',()=>finish('complete'),{once:true});
  gateTimer=setTimeout(()=>{if(!started&&!finished){started=true;showSoundGate()}},900);
  startMotion();
- function draw(now){
+ function draw(now,meta){
   if(finished||paused||awaitingSound)return;if(document.hidden){if(!paused)togglePause();return}
-  elapsed=q.v?Math.max(0,q.v.currentTime):elapsed+Math.max(0,(now-lastFrame)/1000)*rate;if(now-lastFrame<1000/30){frame=requestAnimationFrame(draw);return}lastFrame=now;if(elapsed>=duration){finish();return}
-  paint(timeline());frame=requestAnimationFrame(draw);
+  // mediaTime is the timestamp of the frame the compositor is actually presenting.
+  // On older browsers the native media clock is the fallback.
+  elapsed=Math.max(0,meta?.mediaTime??q.v.currentTime);
+  if(q.o.dataset.firstVideoFrame===undefined)q.o.dataset.firstVideoFrame=elapsed.toFixed(3);
+  if(!videoClock&&now-lastFrame<1000/24){nextFrame();return}lastFrame=now;
+  if(elapsed>=duration){finish();return}
+  paint(timeline());nextFrame();
  }
  function paint(t){
   const holding=!exiting&&elapsed>=SPIRAL_READY&&elapsed<SPIRAL_HOLD_END;
@@ -170,10 +179,10 @@ function run({intentional=false,direction='entry',onFinish}={}){
   ctx.globalAlpha=1;
   // The signal rises from the actual lower processor into the spiral, then travels from its inner coil outward to the eyes.
   const pointCount=geo.pts.length,up=ease((t-.12)/1.85),lead=Math.min(pointCount-1,Math.floor((pointCount-1)*up)),trailStart=Math.max(0,lead-Math.max(25,Math.floor(pointCount*.32))),trailEnd=Math.min(pointCount,lead+1);
-  function path(begin,end,width,color,blur){ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]);if(j===begin)ctx.moveTo(...p);else ctx.lineTo(...p)}ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=width;ctx.strokeStyle=color;ctx.shadowColor='#ff9714';ctx.shadowBlur=blur;ctx.stroke();ctx.shadowBlur=0}
+  function path(begin,end,width,color,blur){ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]);if(j===begin)ctx.moveTo(...p);else ctx.lineTo(...p)}ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=width;ctx.strokeStyle=color;ctx.shadowColor='#ff9714';ctx.shadowBlur=w<=900?blur*.50:blur;ctx.stroke();ctx.shadowBlur=0}
   const glow=intro*(1-ease((t-2.92)/.40)),feed=ease(t/.34),p0=chip,p1=h>=w?[chip[0],chip[1]-h*.08]:[chip[0]-w*.08,chip[1]],p2=geo.pts[0];
   const feedPoint=k=>k<.5?[p0[0]+(p1[0]-p0[0])*k*2,p0[1]+(p1[1]-p0[1])*k*2]:[p1[0]+(p2[0]-p1[0])*(k-.5)*2,p1[1]+(p2[1]-p1[1])*(k-.5)*2];
-  ctx.beginPath();for(let i=0;i<=24;i++){const p=feedPoint(feed*i/24);if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p)}ctx.strokeStyle='rgba(242,156,34,'+(.65*intro*(1-ease((t-1.8)/.85)))+')';ctx.lineWidth=1.6;ctx.shadowColor='#ff9714';ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;
+  ctx.beginPath();for(let i=0;i<=24;i++){const p=feedPoint(feed*i/24);if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p)}ctx.strokeStyle='rgba(242,156,34,'+(.65*intro*(1-ease((t-1.8)/.85)))+')';ctx.lineWidth=1.6;ctx.shadowColor='#ff9714';ctx.shadowBlur=w<=900?4:8;ctx.stroke();ctx.shadowBlur=0;
   path(0,pointCount,Math.max(.7,1.0*sc),'rgba(192,122,30,'+(.21*ga)+')',0);
   path(0,trailEnd,Math.max(1,3.0*sc),'rgba(232,57,4,'+(.72*glow)+')',12);
   path(trailStart,trailEnd,Math.max(1.3,4.8*sc),'rgba(255,94,10,'+(.88*glow)+')',16);
@@ -188,7 +197,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
     ctx.beginPath();ctx.moveTo(p[0]-base,p[1]);ctx.quadraticCurveTo(p[0]+drift-base,p[1]-len*.48,p[0]+drift,p[1]-len);ctx.quadraticCurveTo(p[0]+drift+base*2,p[1]-len*.38,p[0]+base,p[1]);ctx.closePath();ctx.fillStyle=gr;ctx.fill();
   }}
   // Localized fine fire filaments trace the rising conductor without a strobe.
-  for(let k=0;k<5;k++){const begin=trailStart,end=trailEnd;ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*2.8)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.17+elapsed*5+k*2)*amp,py=p[1]-Math.abs(Math.cos(j0*.12+elapsed*5+k*2))*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle=(k%2?'rgba(255,159,30,':'rgba(232,57,7,')+(.58*glow)+')';ctx.lineWidth=Math.max(.7,(1.8-k*.20)*sc);ctx.shadowColor='#ff7811';ctx.shadowBlur=6;ctx.stroke();ctx.shadowBlur=0}
+  for(let k=0;k<5;k++){const begin=trailStart,end=trailEnd;ctx.beginPath();for(let j=begin;j<end;j++){const p=T(geo.pts[j]),j0=j-begin,amp=(3+k*2.8)*Math.sin(Math.PI*j0/Math.max(1,end-begin-1))*sc,px=p[0]+Math.sin(j0*.17+elapsed*5+k*2)*amp,py=p[1]-Math.abs(Math.cos(j0*.12+elapsed*5+k*2))*amp;if(j===begin)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.strokeStyle=(k%2?'rgba(255,159,30,':'rgba(232,57,7,')+(.58*glow)+')';ctx.lineWidth=Math.max(.7,(1.8-k*.20)*sc);ctx.shadowColor='#ff7811';ctx.shadowBlur=w<=900?3:6;ctx.stroke();ctx.shadowBlur=0}
   const spark=holding||contraction>.2?geo.pole:t<.25?feedPoint(feed):T(geo.pts[lead]);q.o.dataset.spiralDirection='inward';q.o.dataset.spiralProgress=String(up.toFixed(3));
   q.o.style.setProperty('--signal-x',(100*spark[0]/w).toFixed(2)+'%');q.o.style.setProperty('--signal-y',(100*spark[1]/h).toFixed(2)+'%');
   q.o.style.setProperty('--signal-opacity',.29*intro*(1-ease((t-2.88)/.48)));
