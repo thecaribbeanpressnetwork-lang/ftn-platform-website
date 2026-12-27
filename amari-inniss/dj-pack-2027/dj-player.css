@@ -194,3 +194,47 @@ footer{border-top-color:#f1c59b25}
 
 /* Keep DJ artwork with gear at the end; the music and artist momentum lead the page. */
 .booth .gear-stage{margin:0 0 12px}.reach-proof{margin-top:9px;margin-bottom:13px}.reach-note{margin-top:7px}@media(min-width:641px){.reach-proof{padding:10px 12px}.reach-proof-head{margin-bottom:6px}.reach-stat{padding:8px 10px}.reach-stat strong{font-size:2rem}.reach-stat small{font-size:.68rem}.reach-note{font-size:.64rem}}
+
+/* BOSS smoked glass: translucent polished plates, visible ambient reflections, no floating player. */
+:root{
+ --glass-edge:rgba(237,209,175,.37);
+ --glass-fill:linear-gradient(146deg,rgba(109,76,86,.46) 0%,rgba(36,25,42,.57) 38%,rgba(15,17,25,.64) 74%,rgba(71,32,42,.42) 100%);
+}
+body{
+ background:radial-gradient(ellipse at 90% 0%,rgba(145,48,69,.48),transparent 44rem),
+ radial-gradient(ellipse at 4% 31rem,rgba(175,103,52,.26),transparent 31rem),
+ radial-gradient(ellipse at 82% 60rem,rgba(51,73,88,.21),transparent 44rem),
+ radial-gradient(ellipse at 4% 102rem,rgba(128,29,47,.31),transparent 52rem),
+ #0b0b10;
+}
+.hero,.momentum,.reach-proof,.resources,.nye-special,.booth,.fete-radar,.full-site-cta{
+ border-color:var(--glass-edge);
+ backdrop-filter:blur(18px) saturate(130%);
+ -webkit-backdrop-filter:blur(18px) saturate(130%);
+ box-shadow:inset 0 1px 0 rgba(255,234,214,.22),inset 1px 0 0 rgba(255,216,186,.08),inset 0 -1px 0 #05050bcc,0 14px 38px #0006;
+}
+.hero,.momentum,.reach-proof,.resources,.nye-special,.booth,.fete-radar{
+ background:linear-gradient(131deg,rgba(225,182,153,.09),transparent 19%,transparent 76%,rgba(178,131,113,.06)),var(--glass-fill);
+}
+.now{
+ position:relative;top:auto;z-index:auto;
+ background:linear-gradient(132deg,rgba(139,86,100,.47),rgba(22,19,31,.65) 30%,rgba(21,17,26,.72) 68%,rgba(95,48,51,.46));
+ border-color:rgba(241,199,167,.62);
+ box-shadow:inset 0 1px 0 #fff4db4d,inset 0 -1px 0 #000a,0 14px 36px #0009,0 0 24px #8a283d25;
+ backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);
+}
+.now-head{
+ border:1px solid #e2b49d35;
+ box-shadow:inset 0 1px 0 rgba(255,224,195,.18),inset 0 -12px 20px #1b0c1966;
+}
+.now-head::before{opacity:.88;background-image:linear-gradient(90deg,rgba(16,9,16,.95) 0%,rgba(16,9,16,.8) 38%,rgba(38,13,29,.18) 68%,rgba(26,9,16,.11) 100%),url('/assets/amari-inniss/enter/enter-amari-eyes.webp')}
+.signature-host{border-color:#e3b6ab40;box-shadow:inset 0 1px #f7d7b41a,inset 0 0 14px #10060c}
+.reach-stat,.momentum-grid>div,.radar-event{
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ border-color:#dfbba74a;
+}
+.genre,.booth,.fete-radar{scroll-margin-top:12px}
+.genre-heading .genre-head-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.genre-player-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;text-decoration:none;border:1px solid #e4ba9560;border-radius:10px;color:#f5dcc2;font-size:.77rem;font-weight:700;background:linear-gradient(145deg,#77504345,#27233377)}
+.genre-player-link:hover{border-color:#ffe1a8;box-shadow:inset 0 1px #ffffff33}
+@media(max-width:640px){.genre-heading .genre-head-actions{max-width:120px;flex-direction:column;align-items:stretch}.genre-player-link{padding:7px 8px;font-size:.72rem;min-height:44px}.hero,.momentum,.reach-proof,.resources,.nye-special,.booth,.fete-radar{backdrop-filter:blur(12px) saturate(125%);-webkit-backdrop-filter:blur(12px) saturate(125%)}}
