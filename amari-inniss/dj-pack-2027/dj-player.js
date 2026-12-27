@@ -1,4 +1,4 @@
-import {tracks} from './tracks.js?v=20261227.2';
+import {tracks} from './tracks.js?v=20261227.3';
 import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.1';
 const $=id=>document.getElementById(id), panel=$('now'), consolePanel=panel.querySelector('.twin-console');
 const toggle=$('toggle'),seek=$('seek'),clock=$('clock'),status=$('status'),previous=$('previous'),next=$('next'),nowArt=$('nowArt');
@@ -55,11 +55,14 @@ function buttons(){
   const g=groupOf(current),i=g.findIndex(t=>t.id===current.id);previous.disabled=i===0;
   renderDecks();
 }
-function writeDjData(el,t){el.replaceChildren();const labels=[];if(Number.isFinite(t.bpm))labels.push((t.bpmApprox?'≈ ':'')+t.bpm+' BPM');if(t.key)labels.push((t.keyApprox?'≈ ':'')+t.key+(t.camelot?' · '+t.camelot:''));for(const label of labels){const x=document.createElement('span');x.textContent=label;el.append(x)}el.hidden=!labels.length;el.title=labels.length?'Audio-analysis estimates; check by ear before beatmatching. '+(t.bpm?'Tempo confidence: '+t.bpmConfidence+'. ':'')+(t.key?'Key confidence: '+t.keyConfidence+'.':''):''}
+function writeDjData(el,t){el.replaceChildren();const labels=[];if(Number.isFinite(t.bpm))labels.push((t.bpmApprox?'≈ ':'')+t.bpm+' BPM');if(t.key)labels.push((t.keyApprox?'≈ ':'')+t.key+(t.camelot?' · '+t.camelot:''));for(const label of labels){const x=document.createElement('span');x.textContent=label;el.append(x)}el.hidden=!labels.length;el.title=labels.length?'Audio-analysis estimates; check by ear before beatmatching. '+(t.bpm?'Tempo confidence: '+t.bpmConfidence+'. ':'')+(t.key?'Key confidence: '+t.keyConfidence+'.':'')+(t.tempoRange?' Tempo range: '+t.tempoRange.join('–')+' BPM (variable).':''):''}
 function show(t){
-  $('nowTitle').textContent=t.title;$('nowMeta').textContent=t.genre+(t.isrc?' · ISRC '+t.isrc:' · NYE listening special');nowArt.src=t.art;nowArt.alt=t.title+' cover';writeDjData($('nowDjMeta'),t);
-  const dl=$('nowDownload'),sp=$('nowSpotify');dl.hidden=!t.downloadId;sp.hidden=!t.spotify;
-  if(t.downloadId){dl.href='https://drive.google.com/uc?export=download&id='+t.downloadId;dl.dataset.track=t.id}else dl.removeAttribute('href');
+  $('nowTitle').textContent=t.title;$('nowMeta').textContent=t.genre+(t.isrc?' · ISRC '+t.isrc:' · Promo MP3 · ISRC not verified');nowArt.src=t.art;nowArt.alt=t.title+' cover';writeDjData($('nowDjMeta'),t);
+  const dl=$('nowDownload'),sp=$('nowSpotify');dl.hidden=!(t.downloadId||t.downloadPath);sp.hidden=!t.spotify;
+  dl.removeAttribute('download');dl.removeAttribute('target');
+  if(t.downloadId){dl.href='https://drive.google.com/uc?export=download&id='+t.downloadId;dl.target='_blank';dl.dataset.track=t.id}
+  else if(t.downloadPath){dl.href=t.downloadPath;dl.download=t.downloadName;dl.dataset.track=t.id}
+  else dl.removeAttribute('href');
   if(t.spotify){sp.href=t.spotify;sp.dataset.track=t.id}else sp.removeAttribute('href');
   clock.textContent='0:00 / '+(Number.isFinite(t.duration)?fmt(t.duration):'—');seek.value='0';syncSeekFill();
   active().signature.setTrack(t.id);buttons();
@@ -130,8 +133,8 @@ $('crossfadeToggle').addEventListener('click',()=>{crossfade=!crossfade;if(!cros
 $('masterVolume').addEventListener('input',setVolume);
 seek.addEventListener('input',()=>{seeking=true;syncSeekFill();const a=active().audio;if(Number.isFinite(a.duration))clock.textContent=fmt(a.duration*Number(seek.value)/1000)+' / '+fmt(a.duration)});
 seek.addEventListener('change',()=>{const a=active().audio;if(Number.isFinite(a.duration))a.currentTime=a.duration*Number(seek.value)/1000;seeking=false;deckArm()});
-document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('click',()=>{const id=a.closest('.track')?.dataset.track;if(a.href.includes('spotify.com'))analytics('streaming_link_click',id,'stream','spotify');else analytics('track_view',id,'download','google-drive')}));
-$('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download','google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));
+document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('click',()=>{const id=a.closest('.track')?.dataset.track;if(a.href.includes('spotify.com'))analytics('streaming_link_click',id,'stream','spotify');else analytics('track_view',id,'download',a.hasAttribute('download')?'website':'google-drive')}));
+$('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download',current.downloadPath?'website':'google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));
 try{if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pauseAll);navigator.mediaSession.setActionHandler('nexttrack',playCue);navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}}catch(e){}
 decks[0].track=current;decks[0].audio.dataset.id=current.id;queued=nextDefault(current);setMediaIds();setVolume();$('controls').hidden=false;show(current);status.textContent='Choose any track to play • Queue on the standby deck • No autoplay.';
 // Measure the actual sticky dock so all genre anchors land underneath it.
@@ -153,7 +156,7 @@ new MutationObserver(()=>{if(viewer.open)syncCover()}).observe(nowArt,{attribute
 const trackSearch=$('trackSearch'),byId=new Map(tracks.map(t=>[t.id,t]));
 function normal(s){return String(s??'').normalize('NFKD').toLowerCase().replace(/\p{Diacritic}/gu,'')}
 function selectedTracks(){const terms=normal(trackSearch.value).trim().split(/\s+/).filter(Boolean);return tracks.filter(t=>terms.every(q=>normal([t.title,t.genre,t.group,t.isrc,t.bpm,Number.isFinite(t.bpm)?Math.round(t.bpm):'',t.key,t.camelot,'Amari Inniss'].join(' ')).includes(q)))}
-function applySearch(){const matched=selectedTracks(),ids=new Set(matched.map(t=>t.id));document.querySelectorAll('article.track[data-track]').forEach(row=>row.hidden=!ids.has(row.dataset.track));document.querySelectorAll('.cover-tile[data-play]').forEach(tile=>tile.hidden=!ids.has(tile.dataset.play));for(const id of ['soca','urban','reggae','nye']){const group=$(id),empty=![...group.querySelectorAll('article.track')].some(row=>!row.hidden);group.hidden=empty;document.querySelector('.genre-nav a[href="#'+id+'"]').hidden=empty}const downloadable=matched.filter(t=>t.downloadId&&t.localPath);$('searchResult').textContent=matched.length+' matching track'+(matched.length===1?'':'s')+' · '+downloadable.length+' downloadable master'+(downloadable.length===1?'':'s');$('exportPlaylist').disabled=!downloadable.length;$('exportCsv').disabled=!downloadable.length}
+function applySearch(){const matched=selectedTracks(),ids=new Set(matched.map(t=>t.id));document.querySelectorAll('article.track[data-track]').forEach(row=>row.hidden=!ids.has(row.dataset.track));document.querySelectorAll('.cover-tile[data-play]').forEach(tile=>tile.hidden=!ids.has(tile.dataset.play));for(const id of ['soca','urban','reggae','nye']){const group=$(id),empty=![...group.querySelectorAll('article.track')].some(row=>!row.hidden);group.hidden=empty;document.querySelector('.genre-nav a[href="#'+id+'"]').hidden=empty}const downloadable=matched.filter(t=>t.downloadId&&t.localPath),bonus=matched.filter(t=>t.downloadPath).length;$('searchResult').textContent=matched.length+' matching track'+(matched.length===1?'':'s')+' · '+downloadable.length+' downloadable master'+(downloadable.length===1?'':'s')+(bonus?' · '+bonus+' bonus MP3'+(bonus===1?'':'s'):'');$('exportPlaylist').disabled=!downloadable.length;$('exportCsv').disabled=!downloadable.length}
 for(const row of document.querySelectorAll('article.track[data-track]')){const t=byId.get(row.dataset.track);if(t){const el=document.createElement('p');el.className='dj-data';writeDjData(el,t);row.querySelector('.track-info').append(el)}}
 function exportFile(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
 function exportTracks(){return selectedTracks().filter(t=>t.downloadId&&t.localPath)}

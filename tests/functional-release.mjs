@@ -200,7 +200,9 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#nye [data-play="1157-fresh-lyrics"],#nye [data-play="midnight-auld-lang-syne"]').count(),0,'exclude alternate 11:57 and superseded Auld Lang Syne from DJ pack');
     assert((await page.locator('#nye article[data-track="new-year-song"]').innerText()).includes('Better Days (New Year Song)'),'identified recording uses founder-approved title');
     assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
-    assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
+    assert.equal(await page.locator('#nye article .track-actions a[download]').count(),2,'both authorized NYE promo downloads present');
+    assert.equal(await page.locator('#nye article .track-actions a:not([download])').count(),0,'no fabricated store links');
+    assert.equal(await page.locator('#reggae article[data-track="fire-under-the-skin"] a[download]').count(),1,'Fire promo download in Reggae');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
     assert.equal(await page.locator('.reach-stat').count(),3,'three verified credibility figures without invented playlist totals');
     assert((await page.locator('.reach-proof').innerText()).includes('49+')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine invitation'),'documented combined reach, radio and forthcoming magazine feature');
@@ -213,7 +215,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.route('**/assets/amari-inniss/studio/1157-ballad-full.mp3',route=>route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(1)}));
     await page.locator('#nye article[data-track="1157-ballad"] [data-play]').click();
     assert.equal(await page.locator('#nowTitle').innerText(),'11:57 (Original Ballad)','NYE original loads into signature player');
-    assert.equal(await page.locator('#nowDownload').isHidden(),true,'unverified download link hidden');
+    assert.equal(await page.locator('#nowDownload').isHidden(),false,'authorized 11:57 promo download visible');
+    assert((await page.locator('#nowDownload').getAttribute('href')).includes('/1157-ballad-full.mp3'));
     assert.equal(await page.locator('#nowSpotify').isHidden(),true,'unverified store link hidden');
     await page.locator('#djAudio').evaluate(a=>a.pause());
     await page.route('**/assets/amari-inniss/studio/new-year-song-full.mp3',route=>route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(1)}));
@@ -221,7 +224,9 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#nowTitle').innerText(),'Better Days (New Year Song)','correct identified New Year recording is selected');
     assert((await page.locator('#djAudio').getAttribute('src')).includes('/new-year-song-full.mp3'),'correct original audio asset');
     assert((await page.locator('#nowArt').getAttribute('src')).includes('/new-year-song.webp'),'correct original cover asset');
-    assert.equal(await page.locator('#nowDownload').isHidden(),true,'seasonal recording remains listening-only');
+    assert.equal(await page.locator('#nowDownload').isHidden(),false,'Better Days promo download visible');
+    assert((await page.locator('#nowDownload').getAttribute('href')).includes('/new-year-song-full.mp3'));
+    assert((await page.locator('#nowDownload').getAttribute('download')).includes('Better Days'));
     await page.locator('#djAudio').evaluate(a=>a.pause());
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload({waitUntil:'domcontentloaded'});
@@ -281,7 +286,7 @@ await scenario('amari-twin-deck-handoff',async page=>{
   const [csv]=await Promise.all([page.waitForEvent('download'),page.locator('#exportCsv').click()]);
   assert((await readFile(await csv.path(),'utf8')).includes('QTAJQ2622180'),'CSV contains exact ISRC');
   await page.locator('#clearSearch').click();
-  assert.equal(await page.locator('article.track:visible').count(),21);
+  assert.equal(await page.locator('article.track:visible').count(),22);
 
   await page.locator('.deck-body').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
   await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-idle.png'});
@@ -325,6 +330,13 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'pause stops all playback after fade');
 
   assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'all original DJ MP3s intact');
+  await page.locator('#reggae article[data-track="fire-under-the-skin"] [data-play]').click();
+  assert.equal(await page.locator('#nowTitle').innerText(),'Fire Under the Skin');
+  assert((await page.locator('#djAudio').getAttribute('src')).includes('fire-under-the-skin-site.mp3?v=20261226.2'));
+  assert((await page.locator('#nowArt').getAttribute('src')).includes('fire-under-the-skin-pan-workshop-640.webp'));
+  assert((await page.locator('#nowDownload').getAttribute('download')).includes('Fire Under the Skin'));
+  assert((await page.locator('#nowDjMeta').innerText()).includes('131.5 BPM')&&(await page.locator('#nowDjMeta').innerText()).includes('6A'));
+  await page.locator('#djAudio').evaluate(a=>a.pause());
 },{width:1280,height:900});
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.
 await scenario('amari-world-entry-and-exit-links', async page=>{
