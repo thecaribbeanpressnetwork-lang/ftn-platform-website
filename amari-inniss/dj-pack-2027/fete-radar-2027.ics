@@ -79,8 +79,9 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:South Oman Must Look Good
-LOCATION:Trinidad & Tobago
-DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
+LOCATION:Creative Arts Centre\, 97C Circular Road\, San Fernando\, Trinidad & Tobago
+X-FTN-START-TIME:9:00 PM AST (organizer-confirmed)
+DESCRIPTION:Starts at 9:00 PM Trinidad time; end time not confirmed. Check the official ticket link for availability. Date-only calendar entry.
 URL:https://frontlineticketing.com/index.php/event/SOUTHOMAN/tickets
 END:VEVENT
 BEGIN:VEVENT

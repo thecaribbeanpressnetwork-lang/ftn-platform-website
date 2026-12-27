@@ -104,6 +104,9 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
       return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-linger.'),soundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
+    const bounds=await page.locator('.amari-screen-reveal').evaluate(o=>{const r=o.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight};});
+    assert(bounds.left<=1&&bounds.top<=1&&bounds.right>=bounds.width-1&&bounds.bottom>=bounds.height-1,'doorway automatically covers viewport: '+JSON.stringify(bounds));
+    assert.equal(await page.locator('.amari-door-fullscreen').count(),0,'no separate Full screen button');
     assert(sample.hw&&sample.signal&&sample.opening&&sample.soundControl&&sample.trackSilent&&!sample.loop&&sample.realPage&&sample.readouts===3,'opening voice has its own one-shot video with controls; songs stay silent');
     // The extended doorway reaches full face opacity later than the original 3.9 s sequence.
     // Sample the visible fully developed rising stage, not an obsolete fixed wall-clock offset.
@@ -132,6 +135,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('gradient'),null,{timeout:5000});
     const layout=await page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect(),p=document.querySelector('.now'),t=document.querySelector('.track-actions .button'),h=document.querySelector('.hero img');return {left:m.left,right:m.right,viewport:innerWidth,glass:getComputedStyle(p).backdropFilter,button:t.getBoundingClientRect().height,heroRatio:h.getBoundingClientRect().width/h.getBoundingClientRect().height}});
     assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
+    assert.equal(await page.locator('#now').evaluate(el=>getComputedStyle(el).position),'relative','signature player is inline, not floating');
+    assert.equal(await page.locator('.genre-player-link[href="#now"]').count(),4,'each music section has an inline return-to-player control');
     await page.waitForFunction(()=>{const i=document.querySelector('.gear-stage img');return i?.naturalWidth>0&&i.getBoundingClientRect().width>200},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
     await page.locator('.reach-proof').screenshot({path:'test-artifacts/amari-reach-'+viewport.width+'x'+viewport.height+'.png'});
@@ -209,10 +214,10 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:3000});
   await page.screenshot({path:'test-artifacts/amari-pack-player-1280x900.png'});
   await page.locator('.genre-nav a[href="#soca"]').click();
-  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55},null,{timeout:3000});
+  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return s.top>=-2&&s.top<55&&getComputedStyle(document.querySelector('#now')).position==='relative'},null,{timeout:3000});
   await page.screenshot({path:'test-artifacts/amari-pack-soca-1280x900.png'});
   await page.locator('.genre-nav .booth-nav').click();
-  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55},null,{timeout:3000});
+  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return s.top>=-2&&s.top<55&&getComputedStyle(document.querySelector('#now')).position==='relative'},null,{timeout:3000});
   await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
   assert.equal(await page.locator('.booth-card').count(),6);
   await page.screenshot({path:'test-artifacts/amari-pack-booth-1280x900.png'});
@@ -396,9 +401,28 @@ await scenario('ftn-live-satellite', async page=>{
 
 await scenario('events-workflow', async page=>{
   await open(page,'/events/');
-  await page.waitForSelector('.events-public-card',{timeout:10000});
-  assert.equal(await page.locator('.events-public-card').count(),5,'official-source event discovery records missing');
-  assert.match(await page.locator('.events-public-card').first().innerText(),/Checked 2026-08-10/i);
+  const cal=await page.request.get(BASE+'/amari-inniss/dj-pack-2027/fete-radar-2027.ics');
+  assert(cal.ok(),'shared event calendar must be reachable');
+  const raw=await cal.text(), todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Port_of_Spain',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const today=['year','month','day'].map(k=>todayParts.find(p=>p.type===k).value).join('');
+  const calendarEvents=raw.split('BEGIN:VEVENT').slice(1).filter(entry=>{const end=entry.match(/DTEND;VALUE=DATE:(\d{8})/);return end&&end[1]>today});
+  await page.waitForFunction(()=>{const list=document.querySelector('#events-public-list');return list&&!list.textContent.includes('Loading the shared event calendar')},null,{timeout:10000});
+  assert.equal(await page.locator('.events-public-card').count(),calendarEvents.length,'shared source-listed upcoming event records missing');
+  assert.equal(await page.locator('.events-public-card').filter({hasText:'Trinbago Knight Riders'}).count(),0,'expired 2026 CPL listing reappeared');
+  if(today<='20270203'){
+    const south=page.locator('.events-public-card').filter({hasText:'South Oman Must Look Good'});
+    assert.equal(await south.count(),1,'South Oman must be listed once');
+    assert.match(await south.innerText(),/3 Feb 2027.*9:00 PM AST/i,'organizer-confirmed start time missing');
+    assert.match(await south.innerText(),/Creative Arts Centre.*San Fernando/i,'correct event venue missing');
+    assert.match(await south.locator('a').first().getAttribute('href'),/frontlineticketing\.com\/index\.php\/event\/SOUTHOMAN\/tickets/i);
+    await south.locator('[data-event-save]').click();
+    assert.equal(await south.locator('[data-event-save]').innerText(),'Saved','event saving still works');
+    await south.locator('[data-event-save]').click();
+    assert.equal(await south.locator('[data-event-save]').innerText(),'Save','event unsaving still works');
+  }
+  assert.equal(await page.locator('#events-submit-form').count(),1,'event moderation form preserved');
+  assert.equal(await page.locator('#events-submit-form [data-turnstile-mount]').count(),0,'closed moderation form must not load external verification until opened');
+  assert(await page.locator('#events-submit-form button[type=submit]').isDisabled(),'secure submission disabled until verification');
   await page.fill('#events-prompt','I need a 700 person outdoor soca concert in San Fernando with a TT$250,000 working budget and security, sound and lights.');
   await page.click('#events-interpret');
   assert.equal(await page.locator('#events-form input[name="guestCount"]').inputValue(),'700','event brief did not interpret attendance');
