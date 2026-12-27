@@ -178,7 +178,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     const boothFit=await page.evaluate(()=>{const g=document.querySelector('.booth-grid'),r=g.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&g.scrollWidth>g.clientWidth&&[...g.children].every(e=>e.getBoundingClientRect().width<=g.clientWidth+1)});
     assert(boothFit,'gear ribbon scrolls inside its responsive container');
     await page.locator('#gear-next').click();await page.waitForFunction(()=>document.querySelector('#booth-ribbon').scrollLeft>20,null,{timeout:2500});
-    assert.equal(await page.locator('.booth-tool a[href="/events/"]').count(),1,'existing FTN Events planner linked in ribbon');
+    assert.equal(await page.locator('.booth-tool a[href="/amari-inniss/dj-pack-2027/planner/"]').count(),1,'DJ-branded FTN Events planner linked in ribbon');
     await page.locator('#gear-prev').click();await page.waitForFunction(()=>document.querySelector('#booth-ribbon').scrollLeft<3,null,{timeout:2500});
     await page.screenshot({path:'test-artifacts/amari-pack-booth-'+viewport.width+'x'+viewport.height+'.png'});
 
@@ -538,6 +538,7 @@ await scenario('events-workflow', async page=>{
     assert.equal(await south.locator('[data-event-save]').innerText(),'Save','event unsaving still works');
   }
   assert.equal(await page.locator('#events-submit-form').count(),1,'event moderation form preserved');
+  assert(await page.evaluate(()=>document.querySelector('.workspace__content').lastElementChild.id==='events-public-discovery'),'public calendar follows all planning tools');
   assert.equal(await page.locator('#events-submit-form [data-turnstile-mount]').count(),0,'closed moderation form must not load external verification until opened');
   assert(await page.locator('#events-submit-form button[type=submit]').isDisabled(),'secure submission disabled until verification');
   await page.fill('#events-prompt','I need a 700 person outdoor soca concert in San Fernando with a TT$250,000 working budget and security, sound and lights.');
@@ -551,6 +552,41 @@ await scenario('events-workflow', async page=>{
   assert((await page.locator('#events-rfq-text').inputValue()).length>200,'RFQ not generated');
   assert.match(await page.locator('#events-maps').getAttribute('href'),/google\.com\/maps/);
 });
+
+
+// The DJ-facing view uses the real FTN generator but gets planning onto the first screen.
+for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
+  await scenario('amari-dj-event-planner-'+viewport.width,async page=>{
+    await page.goto(BASE+'/amari-inniss/dj-pack-2027/planner/',{waitUntil:'domcontentloaded'});
+    await page.waitForSelector('#events-form',{timeout:10000});
+    await page.waitForSelector('.events-public-card',{timeout:10000});
+    const initial=await page.evaluate(()=>({title:document.querySelector('.workspace__title').textContent,first:document.querySelector('.workspace__content').firstElementChild.id,last:document.querySelector('.workspace__content').lastElementChild.id,fieldTop:document.querySelector('#event-field-name').getBoundingClientRect().top,fieldBottom:document.querySelector('#event-field-name').getBoundingClientRect().bottom,width:document.documentElement.scrollWidth,screenWidth:innerWidth,screenHeight:innerHeight,back:document.querySelector('.workspace__back').getAttribute('href')}));
+    assert.equal(initial.title,'Plan your event');
+    assert.equal(initial.first,'event-facts');assert.equal(initial.last,'events-public-discovery');
+    assert(initial.fieldTop>=0&&initial.fieldBottom<initial.screenHeight*.8&&initial.width<=initial.screenWidth+1,'planner starts with visible editable fields: '+JSON.stringify(initial));
+    assert.equal(initial.back,'/amari-inniss/dj-pack-2027/');
+    assert.equal(await page.locator('#events-public-discovery h2').innerText(),'Fete Radar 2027');
+    assert.equal(await page.locator('#events-public-discovery a[download="fete-radar-2027.ics"]').count(),1);
+    const raw=await (await page.request.get(BASE+'/amari-inniss/dj-pack-2027/fete-radar-2027.ics')).text();
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Port_of_Spain',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();const today=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('');
+    const count=raw.split('BEGIN:VEVENT').slice(1).filter(e=>{const m=e.match(/DTEND;VALUE=DATE:(\d{8})/);return m&&m[1]>today}).length;
+    assert.equal(await page.locator('.events-public-card').count(),count);
+    await page.screenshot({path:'test-artifacts/amari-dj-planner-'+viewport.width+'.png'});
+    await page.locator('#event-field-name').fill('DJ Pack Test Fete');
+    await page.locator('#event-field-type').selectOption('Carnival / Fete');
+    await page.locator('#event-field-guestCount').fill('500');
+    await page.locator('#event-field-city').fill('San Fernando');
+    await page.locator('#event-field-venueType').selectOption('Outdoor');
+    await page.locator('#event-field-budgetTier').selectOption('Standard');
+    await page.locator('#events-form button[type="submit"]').click();
+    await page.waitForSelector('#events-output .workspace-output',{timeout:8000});
+    assert.match(await page.locator('#events-output').innerText(),/DJ Pack Test Fete/i);
+    assert((await page.locator('#events-rfq-text').inputValue()).length>200);
+    assert(await page.locator('#events-submit-form button[type=submit]').isDisabled());
+    await page.locator('#events-public-discovery').scrollIntoViewIfNeeded();
+    await page.screenshot({path:'test-artifacts/amari-dj-calendar-'+viewport.width+'.png'});
+  },viewport);
+}
 
 await scenario('opportunities-live', async page=>{
   await open(page,'/opportunities/');

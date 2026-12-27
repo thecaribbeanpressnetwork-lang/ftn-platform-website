@@ -1,0 +1,54 @@
+/* BOSS DJ Pack event-planning desk — reuse the FTN generator, storage, provider and source data. */
+:root{color-scheme:dark;--pack-gold:#f3d0aa;--pack-ink:#f8f0e9;--pack-muted:#d7c7c8;--pack-edge:#b88c744f;--pack-panel:#17161f;--pack-red:#d43a47}
+body.dj-planner{margin:0;min-width:0;background:radial-gradient(ellipse at 93% 8%,#38212f 0,transparent 43rem),radial-gradient(ellipse at 4% 55%,#351b23 0,transparent 38rem),#111117;color:var(--pack-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.dj-planner main{padding:0!important;margin:0;min-width:0}
+.dj-planner .workspace,.dj-planner .workspace[data-workspace-bg]{background:transparent;overflow:hidden;--workspace-accent:#ef625e!important;--workspace-accent-small:var(--pack-gold)!important;color:var(--pack-ink);min-width:0}
+.dj-planner .workspace__atmosphere,.dj-planner .workspace__hero-art,.dj-planner .workspace__hero-glow,.dj-planner .workspace__status{display:none!important}
+.dj-planner .workspace__header,.dj-planner .workspace[data-surface-mode="approved-image"] .workspace__header{display:block;min-height:0;margin:0;padding:12px 0 15px;border-bottom:1px solid var(--pack-edge);background:linear-gradient(90deg,#21141ff5 0%,#281a26ef 55%,#19151dea 81%),url('/assets/amari-inniss/studio/twin-deck-1100.webp') right 45%/min(46%,480px) auto no-repeat}
+.dj-planner .workspace[data-surface-mode="approved-image"] .workspace__header:after{display:none}
+.dj-planner .workspace__header-top,.dj-planner .workspace__hero,.dj-planner .workspace__content{width:min(1080px,calc(100% - 32px));margin:auto}
+.dj-planner .workspace__header-top{margin-bottom:9px}
+.dj-planner .workspace__back{font-size:.78rem;color:var(--pack-gold);font-weight:800}
+.dj-planner .workspace__hero,.dj-planner .workspace[data-surface-mode="approved-image"] .workspace__hero{display:block}
+.dj-planner .workspace__identity,.dj-planner .workspace[data-surface-mode="approved-image"] .workspace__identity{max-width:900px;text-shadow:0 2px 14px #0007}
+.dj-planner .workspace__eyebrow{font-family:inherit;font-size:.66rem;letter-spacing:.13em;color:var(--pack-gold)!important;font-weight:850}
+.dj-planner .workspace__title,.dj-planner .workspace[data-surface-mode="approved-image"] .workspace__title{font-family:inherit;font-size:clamp(1.8rem,4vw,2.65rem);margin:3px 0 4px;line-height:1.05;max-width:none;text-wrap:balance;color:var(--pack-ink)}
+.dj-planner .workspace__tagline,.dj-planner .workspace[data-surface-mode="approved-image"] .workspace__tagline{font-size:.86rem;line-height:1.4;color:var(--pack-muted);margin:0;max-width:70ch}
+.dj-planner .workspace__content{padding:12px 0 25px;min-width:0}
+.dj-planner .workspace__content>section,.dj-planner .workspace__content>section+section{margin:0 0 14px!important}
+.dj-planner .workspace-card,.dj-planner .events-tool,.dj-planner .events-public-card,.dj-planner .events-saved article{border:1px solid var(--pack-edge);border-radius:14px;padding:15px;background:linear-gradient(145deg,#3c2936bb,#1a1922 48%,#211722);box-shadow:inset 0 1px #ffe3c522,0 8px 24px #0006;color:var(--pack-ink);min-width:0}
+.dj-planner .workspace-card h2,.dj-planner .events-tool h3,.dj-planner .events-public-card h3{color:var(--pack-ink);font-family:inherit;font-size:1.25rem;line-height:1.2;margin:0 0 7px;text-wrap:balance}
+.dj-planner .workspace-card p,.dj-planner .workspace-field__hint,.dj-planner .workspace-muted,.dj-planner .events-public-card p{color:var(--pack-muted);font-size:.83rem;line-height:1.4}
+.dj-planner .planner-quick-brief{margin:0 0 9px}
+.dj-planner a:not(.btn){color:var(--pack-gold);text-underline-offset:3px}
+.dj-planner .events-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+.dj-planner .workspace-field{margin:0 0 5px;min-width:0}
+.dj-planner .workspace-field label{color:var(--pack-gold);font-size:.75rem;font-weight:750;margin:0 0 4px}
+.dj-planner input:not([type=checkbox]):not([type=radio]),.dj-planner select,.dj-planner textarea{color:var(--pack-ink);background:#11111a;border:1px solid #d3b49a55;border-radius:8px;min-width:0;max-width:100%;padding:8px 10px;font-size:16px;min-height:44px;box-shadow:inset 0 2px 4px #0007}
+.dj-planner .workspace-field input:focus,.dj-planner .workspace-field select:focus,.dj-planner .workspace-field textarea:focus,.dj-planner input:focus-visible,.dj-planner button:focus-visible,.dj-planner a:focus-visible{outline:2px solid var(--pack-gold);outline-offset:2px;border-color:var(--pack-gold)}
+.dj-planner select option{background:#19151d;color:var(--pack-ink)}
+.dj-planner .workspace-field textarea{min-height:66px}
+.dj-planner .events-command textarea{min-height:100px}
+.dj-planner .events-ops{margin-top:12px}
+.dj-planner .events-rfq textarea{min-height:160px}
+.dj-planner .events-prompt-result{background:#241c29;border:1px solid var(--pack-edge);color:var(--pack-ink)}
+.dj-planner .btn,.dj-planner .events-public-actions a,.dj-planner .events-public-actions button{min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:5px;padding:8px 12px;border:1px solid #d8ab9077;border-radius:8px;font-size:.78rem;line-height:1.2;font-weight:800;color:var(--pack-ink);background:linear-gradient(#56505a,#292735 53%,#211f29);box-shadow:inset 0 1px #ffe6cb33,0 3px 7px #0008;text-decoration:none;white-space:normal;text-align:center}
+.dj-planner .btn.btn-primary{background:linear-gradient(#f35759,#b91e32 52%,#85172c);color:#fff5e9;border-color:#ffafa9a0}
+.dj-planner .btn:active,.dj-planner .events-public-actions button:active{transform:translateY(1px);box-shadow:inset 0 3px 5px #0008}
+.dj-planner .btn:disabled,.dj-planner .btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.dj-planner #events-form button[type=submit]{margin-top:8px;min-height:46px;width:auto}
+.dj-planner .workspace-output{margin-top:0;background:#16151e;border-color:var(--pack-edge);padding:14px;color:var(--pack-ink)}
+.dj-planner .workspace-output ul{color:var(--pack-muted)}
+.dj-planner .events-public{padding:16px}
+.dj-planner .events-public-head{align-items:flex-start}
+.dj-planner .planner-calendar-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dj-planner .events-public-card{padding:12px}
+.dj-planner .events-public-card h3{font-size:1rem}
+.dj-planner .events-public-meta span{border:1px solid #caad7b66;color:var(--pack-gold);background:#2b222a}
+.dj-planner .events-submit{border-top-color:var(--pack-edge)}
+.dj-planner .events-submit summary{cursor:pointer;color:var(--pack-gold);font-size:.85rem;min-height:44px;display:flex;align-items:center}
+.dj-planner .workspace__footer{padding:12px;color:var(--pack-muted);font-size:.76rem;border-top:1px solid var(--pack-edge)}
+@media(max-width:800px){.dj-planner .events-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dj-planner .events-grid .wide{grid-column:1/-1}.dj-planner .events-command,.dj-planner .events-ops{grid-template-columns:1fr}.dj-planner .events-provider-form{grid-template-columns:1fr}}
+@media(max-width:520px){.dj-planner .workspace__header-top,.dj-planner .workspace__hero,.dj-planner .workspace__content{width:calc(100% - 18px)}.dj-planner .workspace-card,.dj-planner .events-tool{padding:11px;border-radius:11px}.dj-planner .workspace__header{padding-top:9px}.dj-planner .events-grid{gap:5px 8px}.dj-planner .events-grid .workspace-field:nth-child(1),.dj-planner .events-grid .wide{grid-column:1/-1}.dj-planner .workspace-field label{font-size:.72rem}.dj-planner #events-form button[type=submit]{width:100%}.dj-planner .planner-calendar-actions{justify-content:flex-start}.dj-planner .events-public-actions{gap:4px}.dj-planner .events-public-actions a,.dj-planner .events-public-actions button{font-size:.74rem;padding:6px 8px}}
+@media(max-width:345px){.dj-planner .events-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.dj-planner{color-scheme:light;background:white!important;color:#111!important}.dj-planner .workspace__header,.dj-planner .workspace__footer,.dj-planner .events-command,.dj-planner .events-ops,.dj-planner #events-public-discovery{display:none!important}.dj-planner .workspace-output,.dj-planner .workspace-card{background:white!important;color:#111!important;box-shadow:none!important}.dj-planner .workspace-output h2,.dj-planner .workspace-output h3,.dj-planner .workspace-output ul{color:#111!important}}
