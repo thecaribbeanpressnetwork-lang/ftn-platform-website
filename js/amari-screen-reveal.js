@@ -226,14 +226,14 @@ function preloadClub(){if(countryNoExit)return;clubPoster=new Image();clubPoster
  const format=clubVideo.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';clubVideo.src=mediaRoot+'club-exit-realistic.'+format;clubVideo.volume=.82;clubVideo.muted=false;clubVideo.defaultMuted=false;}
 function clubExit(done){
  if(countryNoExit||REDUCE.matches||document.hidden||navigator.connection?.saveData){done();return}if(!clubVideo)preloadClub();
- let closed=false,timer,overlay;const v=clubVideo;
- const finish=()=>{if(closed)return;closed=true;clearTimeout(timer);v?.pause();overlay?.remove();document.removeEventListener('keydown',escape);done()};
+ let closed=false,timer,overlay,frameTick;const v=clubVideo;
+ const finish=()=>{if(closed)return;closed=true;clearTimeout(timer);cancelAnimationFrame(frameTick);v?.pause();overlay?.remove();document.removeEventListener('keydown',escape);done()};
  const escape=e=>{if(e.key==='Escape')finish()};
  overlay=document.createElement('div');overlay.className='amari-club-exit';overlay.setAttribute('aria-hidden','true');overlay.dataset.stage='closing';
  const frame=document.createElement('div');frame.className='amari-club-exit__frame';frame.append(v);overlay.append(frame);document.body.append(overlay);
  v.muted=false;v.defaultMuted=false;v.playbackRate=1;v.currentTime=0;v.volume=.82;
- let closedFrame=false;const monitor=()=>{if(closed)return;if(v.currentTime>=1.79&&!closedFrame){closedFrame=true;overlay.dataset.stage='closed';}};
- v.addEventListener('timeupdate',monitor);v.addEventListener('ended',finish,{once:true});v.addEventListener('error',finish,{once:true});
+ let closedFrame=false;const monitor=()=>{if(closed)return;if(v.currentTime>=1.79&&!closedFrame){closedFrame=true;overlay.dataset.stage='closed';}frameTick=requestAnimationFrame(monitor)};frameTick=requestAnimationFrame(monitor);
+ v.addEventListener('ended',()=>{if(closed)return;overlay.dataset.stage='closed';clearTimeout(timer);timer=setTimeout(finish,300)},{once:true});v.addEventListener('error',finish,{once:true});
  document.addEventListener('keydown',escape);timer=setTimeout(finish,4500);
  // A trusted navigation click starts both film and Foley together. Browser policies may
  // restrict new-tab autoplay, in which case preserve the seamless visual exit without blocking navigation.
