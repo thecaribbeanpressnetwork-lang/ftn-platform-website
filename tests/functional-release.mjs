@@ -144,7 +144,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('.genre-player-link[href="#now"]').count(),4,'each music section has an inline return-to-player control');
     await page.waitForFunction(()=>{const i=document.querySelector('.gear-stage img');return i?.naturalWidth>0&&i.getBoundingClientRect().width>200},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
-    await page.locator('.reach-proof').screenshot({path:'test-artifacts/amari-reach-'+viewport.width+'x'+viewport.height+'.png'});
+    await page.locator('.artist-proof').screenshot({path:'test-artifacts/amari-reach-'+viewport.width+'x'+viewport.height+'.png'});
     await page.locator('.browse-link').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect();return p.top>=-1&&p.top<36},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-player-'+viewport.width+'x'+viewport.height+'.png'});
@@ -207,6 +207,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#nye article .track-actions a:not([download])').count(),0,'no fabricated store links');
     assert.equal(await page.locator('#reggae article[data-track="fire-under-the-skin"] a[download]').count(),1,'Fire promo download in Reggae');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
+    assert.equal(await page.locator('.artist-proof .momentum-grid').count(),1,'artist momentum and reach share one dashboard');
+    assert.equal(await page.locator('.artist-proof .reach-proof-grid').count(),1);
     assert.equal(await page.locator('.reach-stat').count(),3,'three verified credibility figures without invented playlist totals');
     assert((await page.locator('.reach-proof').innerText()).includes('49+')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine invitation'),'documented combined reach, radio and forthcoming magazine feature');
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
@@ -284,12 +286,7 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert.equal(await page.locator('article.track:visible').count(),2);
   assert.equal(await page.locator('.cover-tile:visible').count(),2);
   assert((await page.locator('#searchResult').innerText()).includes('2 downloadable masters'));
-  const [playlist]=await Promise.all([page.waitForEvent('download'),page.locator('#exportPlaylist').click()]);
-  assert(playlist.suggestedFilename().endsWith('.m3u8'));
-  const list=await readFile(await playlist.path(),'utf8');
-  assert(list.includes('02 — Urban (R&B & Hip-Hop)/Amari Inniss - My Boo (R&B).mp3')&&list.includes('02 — Urban (R&B & Hip-Hop)/Amari Inniss - My Boo (Rap).mp3')&&!list.includes('ELEVATE.mp3'),'playlist contains exact relative Drive paths, no unrelated tracks');
-  const [csv]=await Promise.all([page.waitForEvent('download'),page.locator('#exportCsv').click()]);
-  assert((await readFile(await csv.path(),'utf8')).includes('QTAJQ2622180'),'CSV contains exact ISRC');
+  assert.equal(await page.locator('#exportPlaylist,#exportCsv,.dj-exports').count(),0,'unnecessary export controls removed, track search remains');
   await page.locator('#clearSearch').click();
   assert.equal(await page.locator('article.track:visible').count(),22);
 
@@ -439,10 +436,8 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.waitForFunction(()=>!document.querySelector('#coverViewer').open);
   await page.locator('#trackSearch').fill('Country');
   assert.equal(await page.locator('article.track:visible').count(),8);
-  const [playlist]=await Promise.all([page.waitForEvent('download'),page.locator('#exportPlaylist').click()]);
-  const list=await readFile(await playlist.path(),'utf8');
-  assert(playlist.suggestedFilename().includes('US-DJ-Pack'));
-  assert(list.includes('01 — Country/Amari Inniss - Twenty Miles Past the Turnoff.mp3')&&!list.includes('01 — Soca/'));
+  assert.equal(await page.locator('#exportPlaylist,#exportCsv,.dj-exports').count(),0,'country pack has the same compact search without exports');
+  assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
   await page.locator('#clearSearch').click();
   assert.equal(await page.locator('article.track:visible').count(),23);
   await page.locator('.genre-nav a[href="#country"]').click();
