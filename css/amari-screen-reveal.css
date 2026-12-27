@@ -138,3 +138,9 @@
 .amari-screen-reveal__poster,.amari-screen-reveal__motion{filter:brightness(1.10) saturate(.92) contrast(1.025)}.amari-screen-reveal__hardware{filter:brightness(1.22) saturate(.92) contrast(1.03)}.amari-screen-reveal__shade{background:radial-gradient(ellipse at 49% 38%,transparent 35%,rgba(1,6,9,.08) 58%,rgba(3,7,10,.28) 95%)}
 /* Cinematic full-viewport club exit, a real synchronized video with original Foley. */
 .amari-club-exit{background:#0e090a;pointer-events:auto}.amari-club-exit:before{background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.10) 50%,rgba(0,0,0,.7)),url('/assets/amari-inniss/entrance/club-exit-closed.webp') center/cover;filter:blur(16px) brightness(.65)}.amari-club-exit__frame{aspect-ratio:9/16;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);max-height:100dvh;overflow:hidden;box-shadow:0 0 70px #0007}.amari-club-exit__video{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#150d09;pointer-events:none}.amari-club-exit__aperture,.amari-club-exit__leaf{display:none!important}
+
+/* Once real motion is decoded, do not ghost the still portrait through the moving face. */
+.amari-screen-reveal__glass:has(.amari-screen-reveal__motion.is-ready) .amari-screen-reveal__poster{opacity:0!important}
+
+/* Switch atomically once loadeddata has supplied a decoded video frame. A cross-fade here exposed a blank frame after the still was hidden. */
+.amari-screen-reveal__motion.is-ready{transition:none}

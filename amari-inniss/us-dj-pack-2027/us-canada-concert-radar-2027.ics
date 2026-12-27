@@ -1,0 +1,452 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BOSS Strategy & Political Consulting//Amari US Canada Concert Rad
+ ar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Amari Inniss — U.S. & Canada Concert Radar 2027
+BEGIN:VEVENT
+UID:na-concert-radar-20261230-1@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:HOT 97 Winter Fest
+LOCATION:Barclays Center\, Brooklyn\, NY\, United States
+DESCRIPTION:Announced: Mary J. Blige · French Montana · Beenie Man · Ser
+ ani · Rupee\nSource-listed time: 7 PM ET\nVerify official event details: 
+ https://www.barclayscenter.com/events/detail/hot-97-winter-fest-2026\nInde
+ pendent listing\; not an Amari performance.
+URL:https://www.barclayscenter.com/events/detail/hot-97-winter-fest-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20261231-2@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Nashville’s Big Bash
+LOCATION:Bicentennial Capitol Mall State Park\, Nashville\, TN\, United Sta
+ tes
+DESCRIPTION:Announced: Little Big Town · The Red Clay Strays · HARDY · R
+ ussell Dickerson\nSource-listed time: Live music 7 PM CT\nVerify official 
+ event details: https://www.visitmusiccity.com/newyearseve\nIndependent lis
+ ting\; not an Amari performance.
+URL:https://www.visitmusiccity.com/newyearseve
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20261231-3@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Flatland Cavalry — Work of Heart Tour
+LOCATION:Ariat Arena\, Fort Worth\, TX\, United States
+DESCRIPTION:Announced: Flatland Cavalry\nSource-listed time: 8:30 PM CT\nVe
+ rify official event details: https://ariatarena.com/event/2026-12-31-flatl
+ and-cavalry/\nIndependent listing\; not an Amari performance.
+URL:https://ariatarena.com/event/2026-12-31-flatland-cavalry/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270102-4@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:R&B ONLY LIVE
+LOCATION:Tabernacle\, Atlanta\, GA\, United States
+DESCRIPTION:Announced: DJ-led R&B dance and sing-along experience\nVerify o
+ fficial event details: https://atlanta.rnbonly.com/\nIndependent listing\;
+  not an Amari performance.
+URL:https://atlanta.rnbonly.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270115-5@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Opry Goes Dolly
+LOCATION:Grand Ole Opry House\, Nashville\, TN\, United States
+DESCRIPTION:Announced: Carrie Underwood · Linda Perry · Richie Owens · C
+ arly Pearce · Sara Evans\nSource-listed time: 7 PM CT\nVerify official ev
+ ent details: https://www.opry.com/show/2027-01-15-grand-ole-opry-at-7-pm\n
+ Independent listing\; not an Amari performance.
+URL:https://www.opry.com/show/2027-01-15-grand-ole-opry-at-7-pm
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270120-6@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Bigflo & Oli
+LOCATION:Place Bell\, Laval\, QC\, Canada
+DESCRIPTION:Announced: Bigflo & Oli\nSource-listed time: 7:30 PM ET\nVerify
+  official event details: https://evenko.ca/en/events/place-bell/bigflo-oli
+ ?code=e008645\nIndependent listing\; not an Amari performance.
+URL:https://evenko.ca/en/events/place-bell/bigflo-oli?code=e008645
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270129-7@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:The Band Perry
+LOCATION:River Cree Resort & Casino\, Enoch\, AB (Greater Edmonton)\, Canad
+ a
+DESCRIPTION:Announced: The Band Perry\nSource-listed time: 9 PM MT\nVerify 
+ official event details: https://www.rivercreeresort.com/event/the-band-per
+ ry/\nIndependent listing\; not an Amari performance.
+URL:https://www.rivercreeresort.com/event/the-band-perry/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270130-8@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Bumpin Uglies
+LOCATION:Jannus Live\, St. Petersburg\, FL\, United States
+DESCRIPTION:Announced: Bumpin Uglies · Shwayze · Kat Hall\nSource-listed 
+ time: 6:30 PM ET\nVerify official event details: https://reggaeriseup.com/
+ florida/florida-concerts/\nIndependent listing\; not an Amari performance.
+URL:https://reggaeriseup.com/florida/florida-concerts/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270206-9@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Annual Tribute to the King of Reggae
+LOCATION:Lee’s Palace\, Toronto\, ON\, Canada
+DESCRIPTION:Announced: Reggaddiction and Toronto roots-reggae musicians\nSo
+ urce-listed time: Doors 9 PM ET\nVerify official event details: https://ww
+ w.leespalace.com/event/king-of-reggae-lees\nIndependent listing\; not an A
+ mari performance.
+URL:https://www.leespalace.com/event/king-of-reggae-lees
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270206-10@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:GZA & The Phunky Nomads
+LOCATION:Phoenix Concert Theatre\, Toronto\, ON\, Canada
+DESCRIPTION:Announced: GZA & The Phunky Nomads\nSource-listed time: Doors 8
+  PM ET\nVerify official event details: https://www.destinationtoronto.com/
+ events/gza-and-the-phunky-nomads-6af75fb79bbe5c76ab223665\nIndependent lis
+ ting\; not an Amari performance.
+URL:https://www.destinationtoronto.com/events/gza-and-the-phunky-nomads-6af
+ 75fb79bbe5c76ab223665
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270212-11@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Motor City Blues Festival
+LOCATION:Fox Theatre\, Detroit\, MI\, United States
+DESCRIPTION:Announced: King George · Tucka · Sir Charles Jones · Pokey B
+ ear · Cecily Wilborn · Melvia “Chick” Rodgers\nSource-listed time: 8
+  PM ET\nVerify official event details: https://www.313presents.com/news/de
+ tail/motor-city-blues-festival-detroit-tour-2027\nIndependent listing\; no
+ t an Amari performance.
+URL:https://www.313presents.com/news/detail/motor-city-blues-festival-detro
+ it-tour-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270213-12@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Reggae Fest Lover’s Rock
+LOCATION:Barclays Center\, Brooklyn\, NY\, United States
+DESCRIPTION:Announced: Keith Sweat · Spragga Benz · Lady Lava · Mr. Vega
+ s · Christopher Martin · Wayne Wonder · Case\nSource-listed time: 8 PM 
+ ET\nVerify official event details: https://www.barclayscenter.com/events/d
+ etail/reggae-fest-lovers-rock-2027\nIndependent listing\; not an Amari per
+ formance.
+URL:https://www.barclayscenter.com/events/detail/reggae-fest-lovers-rock-20
+ 27
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270219-13@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:The LITuation Tour
+LOCATION:State Farm Arena\, Atlanta\, GA\, United States
+DESCRIPTION:Announced: Boosie · Webbie · Juvenile · Ying Yang Twins · W
+ aka Flocka Flame · Young Dro · Yung Joc · Lil Scrappy · Travis Porter 
+ · Hurricane Chris\nSource-listed time: 7:30 PM ET\nVerify official event 
+ details: https://www.statefarmarena.com/events/detail/lituation-tour-with-
+ boosie-webbie-tour-tickets-atlanta-georgia-2027-02-19\nIndependent listing
+ \; not an Amari performance.
+URL:https://www.statefarmarena.com/events/detail/lituation-tour-with-boosie
+ -webbie-tour-tickets-atlanta-georgia-2027-02-19
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270219-14@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270221
+SUMMARY:Cody Johnson
+LOCATION:Moody Center\, Austin\, TX\, United States
+DESCRIPTION:Announced: Cody Johnson\nSource-listed time: 7 PM CT each night
+ \nVerify official event details: https://moodycenteratx.com/event/cody-joh
+ nson-2027-2/\nIndependent listing\; not an Amari performance.
+URL:https://moodycenteratx.com/event/cody-johnson-2027-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270219-15@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270221
+SUMMARY:Billy Strings — Winter ’27
+LOCATION:Bridgestone Arena\, Nashville\, TN\, United States
+DESCRIPTION:Announced: Billy Strings\nSource-listed time: Feb 20\, 7:30 PM 
+ CT\nVerify official event details: https://www.bridgestonearena.com/events
+ /detail/billy-strings-5\nIndependent listing\; not an Amari performance.
+URL:https://www.bridgestonearena.com/events/detail/billy-strings-5
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270305-16@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270307
+SUMMARY:Ella Langley — Dandelion Tour
+LOCATION:American Airlines Center\, Dallas\, TX\, United States
+DESCRIPTION:Announced: Ella Langley\nSource-listed time: 7 PM CT\nVerify of
+ ficial event details: https://www.americanairlinescenter.com/events/detail
+ /ella-langley\nIndependent listing\; not an Amari performance.
+URL:https://www.americanairlinescenter.com/events/detail/ella-langley
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270306-17@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:R&B PERIOD.
+LOCATION:History Ottawa\, Ottawa\, ON\, Canada
+DESCRIPTION:Announced: MACE · RAWRAH · KAM & Friends\; hosted by Kid Kut 
+ and Prosper\nSource-listed time: 7 PM–midnight ET\nVerify official event
+  details: https://www.ticketmaster.ca/event/3100653801C6C1EB\nIndependent 
+ listing\; not an Amari performance.
+URL:https://www.ticketmaster.ca/event/3100653801C6C1EB
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270311-18@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270315
+SUMMARY:Reggae Rise Up Florida Festival
+LOCATION:Vinoy Park\, St. Petersburg\, FL\, United States
+DESCRIPTION:Announced: Slightly Stoopid · The Elovaters · Stick Figure ·
+  Dirty Heads and more\nVerify official event details: https://reggaeriseup
+ .com/florida/\nIndependent listing\; not an Amari performance.
+URL:https://reggaeriseup.com/florida/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270312-19@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Tamar Braxton
+LOCATION:The Fillmore Miami Beach\, Miami Beach\, FL\, United States
+DESCRIPTION:Announced: Tamar Braxton\nSource-listed time: 8 PM ET\nVerify o
+ fficial event details: https://www.livenation.com/event/vvG1VZ_9rPs02Y/tam
+ ar-braxton\nIndependent listing\; not an Amari performance.
+URL:https://www.livenation.com/event/vvG1VZ_9rPs02Y/tamar-braxton
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270312-20@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:The Red Clay Strays — Grateful Tour
+LOCATION:Rogers Place\, Edmonton\, AB\, Canada
+DESCRIPTION:Announced: The Red Clay Strays\nSource-listed time: 7 PM MT\nVe
+ rify official event details: https://www.rogersplace.com/the-red-clay-stra
+ ys-march-12-2027/\nIndependent listing\; not an Amari performance.
+URL:https://www.rogersplace.com/the-red-clay-strays-march-12-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270318-21@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Ella Langley
+LOCATION:Rogers Arena\, Vancouver\, BC\, Canada
+DESCRIPTION:Announced: Ella Langley\nSource-listed time: 7 PM PT\nVerify of
+ ficial event details: https://rogersarena.com/events/category/events/conce
+ rts/list/?tribe-bar-date=2027-01-01\nIndependent listing\; not an Amari pe
+ rformance.
+URL:https://rogersarena.com/events/category/events/concerts/list/?tribe-bar
+ -date=2027-01-01
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270324-22@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:Jhené Aiko
+LOCATION:Scotiabank Arena\, Toronto\, ON\, Canada
+DESCRIPTION:Announced: Jhené Aiko\nVerify official event details: https://
+ www.scotiabankarena.com/events/detail/jhene-aiko-1\nIndependent listing\; 
+ not an Amari performance.
+URL:https://www.scotiabankarena.com/events/detail/jhene-aiko-1
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270326-23@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Jhené Aiko — Ark to Agartha
+LOCATION:Barclays Center\, Brooklyn\, NY\, United States
+DESCRIPTION:Announced: Jhené Aiko · H.E.R. · Swae Lee · Karri\nSource-l
+ isted time: 7:30 PM ET\nVerify official event details: https://www.barclay
+ scenter.com/events/detail/jhene-aiko-2027\nIndependent listing\; not an Am
+ ari performance.
+URL:https://www.barclayscenter.com/events/detail/jhene-aiko-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270330-24@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:Ayra Starr — StarrGirl World Tour
+LOCATION:MTELUS\, Montréal\, QC\, Canada
+DESCRIPTION:Announced: Ayra Starr\nSource-listed time: 8 PM ET\nVerify offi
+ cial event details: https://www.greenland.ca/event/view/ayrastarr2027\nInd
+ ependent listing\; not an Amari performance.
+URL:https://www.greenland.ca/event/view/ayrastarr2027
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270408-25@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270411
+SUMMARY:Cattle Country Festival
+LOCATION:Cattle Country Festival ranch\, Gonzales\, TX\, United States
+DESCRIPTION:Verify official event details: https://cattlecountryfesttx.com/
+ \nIndependent listing\; not an Amari performance.
+URL:https://cattlecountryfesttx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270409-26@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Riley Green — That’s Just Me Tour
+LOCATION:Scotiabank Saddledome\, Calgary\, AB\, Canada
+DESCRIPTION:Announced: Riley Green · Muscadine Bloodline · Jake Worthingt
+ on · Hannah McFarland\nSource-listed time: 7 PM MT\nVerify official event
+  details: https://scotiabanksaddledome.com/events/riley-green-thats-just-m
+ e-tour-2027-04-09-700-pm/\nIndependent listing\; not an Amari performance.
+URL:https://scotiabanksaddledome.com/events/riley-green-thats-just-me-tour-
+ 2027-04-09-700-pm/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270417-27@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Love of Soul Tour
+LOCATION:Hard Rock Live\, Hollywood\, FL\, United States
+DESCRIPTION:Announced: Fantasia · Anthony Hamilton · October London\nSour
+ ce-listed time: 8 PM ET\nVerify official event details: https://www.livena
+ tion.com/event/vvG1VZ_K9lSiLT/fantasia-anthony-hamilton-october-london-the
+ -love-of-soul-tour\nIndependent listing\; not an Amari performance.
+URL:https://www.livenation.com/event/vvG1VZ_K9lSiLT/fantasia-anthony-hamilt
+ on-october-london-the-love-of-soul-tour
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270418-28@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:BigXthaPlug — Better Over Time Tour
+LOCATION:History Ottawa\, Ottawa\, ON\, Canada
+DESCRIPTION:Announced: BigXthaPlug\nSource-listed time: 7 PM ET\nVerify off
+ icial event details: https://www.ticketmaster.ca/bigxthaplug-tickets/artis
+ t/2973822\nIndependent listing\; not an Amari performance.
+URL:https://www.ticketmaster.ca/bigxthaplug-tickets/artist/2973822
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270423-29@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270426
+SUMMARY:Stagecoach
+LOCATION:Empire Polo Club\, Indio\, CA\, United States
+DESCRIPTION:Announced: Riley Green · Zach Top · Garth Brooks · Florida G
+ eorgia Line\nVerify official event details: https://goldenvoice.com/shows/
+ details/?id=248613\nIndependent listing\; not an Amari performance.
+URL:https://goldenvoice.com/shows/details/?id=248613
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270429-30@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:The Wailers — Exodus 2027 World Tour
+LOCATION:The Opera House\, Toronto\, ON\, Canada
+DESCRIPTION:Announced: The Wailers\nSource-listed time: Doors 7 PM\, show 8
+  PM ET\nVerify official event details: https://www.thewailers.com/tour/\nI
+ ndependent listing\; not an Amari performance.
+URL:https://www.thewailers.com/tour/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270610-31@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270614
+SUMMARY:CMA Fest
+LOCATION:Downtown Nashville\, Nashville\, TN\, United States
+DESCRIPTION:Verify official event details: https://cmafest.com/tickets/\nIn
+ dependent listing\; not an Amari performance.
+URL:https://cmafest.com/tickets/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270619-32@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Earth\, Wind & Fire
+LOCATION:Fox Theatre\, Detroit\, MI\, United States
+DESCRIPTION:Announced: Earth\, Wind & Fire\nSource-listed time: 8 PM ET\nVe
+ rify official event details: https://www.313presents.com/events/detail/ear
+ th-wind-and-fire\nIndependent listing\; not an Amari performance.
+URL:https://www.313presents.com/events/detail/earth-wind-and-fire
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270708-33@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270712
+SUMMARY:Taste of the Caribbean
+LOCATION:Old-Port\, Montréal\, QC\, Canada
+DESCRIPTION:Verify official event details: https://totc.ca/\nIndependent li
+ sting\; not an Amari performance.
+URL:https://totc.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270713-34@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:Megan Moroney — Calgary Stampede Concert Series
+LOCATION:Scotiabank Saddledome\, Calgary\, AB\, Canada
+DESCRIPTION:Announced: Megan Moroney\nVerify official event details: https:
+ //news.calgarystampede.com/releases/get-ready-for-cloud-9-megan-moroney-co
+ ming-to-stampede-2027\nIndependent listing\; not an Amari performance.
+URL:https://news.calgarystampede.com/releases/get-ready-for-cloud-9-megan-m
+ oroney-coming-to-stampede-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-20270807-35@ftnplatform.org
+DTSTAMP:20261227T154500Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:Treaty Oak Revival — Best Behavior World Tour
+LOCATION:Canadian Tire Centre\, Ottawa\, ON\, Canada
+DESCRIPTION:Announced: Treaty Oak Revival\nSource-listed time: 7 PM ET\nVer
+ ify official event details: https://www.canadiantirecentre.com/events/deta
+ il/treaty-oak-revival\nIndependent listing\; not an Amari performance.
+URL:https://www.canadiantirecentre.com/events/detail/treaty-oak-revival
+END:VEVENT
+END:VCALENDAR

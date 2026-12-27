@@ -6,6 +6,7 @@ const REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.querySelector('meta[name="amari-screen-reveal"]');
 if(!root||/[?&]amari-gate-preview\b/.test(location.search))return;
 const mediaRoot='/assets/amari-inniss/entrance/';
+const countryMode=document.documentElement.dataset.amariDoorTheme==='country';
 const SEG={
 '0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg'
 };
@@ -55,14 +56,14 @@ function track(name,action,destination){
 const releaseBoot=()=>window.__amariDoorBootRelease?.();
 let active=false,lastOutcome='idle',departing=false;
 function createOverlay(speaking){
- const o=document.createElement('div');o.className='amari-screen-reveal';o.setAttribute('aria-hidden','true');o.style.opacity='0';
+ const o=document.createElement('div');o.className='amari-screen-reveal';if(countryMode)o.dataset.theme='country';o.setAttribute('aria-hidden','true');o.style.opacity='0';
  const glass=document.createElement('div');glass.className='amari-screen-reveal__glass';
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=speaking?document.createElement('video'):null;
  if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-smooth.'+format;v.volume=1;v.playbackRate=1;}
+  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-continuous.'+format;v.volume=1;v.playbackRate=1;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
- const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
+ const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+(countryMode?'us-radio-studio-frame.webp':'amari-screen-hardware.webp');
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
  const signalWrap=document.createElement('div');signalWrap.className='amari-screen-reveal__signal-wrap';
  const signal=document.createElement('img');signal.className='amari-screen-reveal__signal-board';signal.alt='';signal.src=mediaRoot+'amari-screen-signal-board.webp';signalWrap.append(signal);
@@ -73,6 +74,7 @@ function createOverlay(speaking){
  const f=document.createElement('div');f.className='amari-screen-reveal__third amari-screen-reveal__display';f.innerHTML='<label>Golden ratio inverse · 0.618034</label><div class="amari-screen-reveal__fib-label">Fibonacci sequence</div><div class="amari-screen-reveal__fib">03 05 08 13 21 34 55</div>';
  const slogan=document.createElement('div');slogan.className='amari-screen-reveal__slogan';slogan.textContent='ELEVATE YOUR MIND';
  const edge=document.createElement('div');edge.className='amari-screen-reveal__edge';
+ if(countryMode){const brand=document.createElement('div');brand.className='amari-country-door-brand';brand.textContent='AMARI INNISS  •  U.S. RADIO';const genres=document.createElement('small');genres.textContent='COUNTRY  ·  R&B  ·  HIP-HOP  ·  REGGAE';brand.append(genres);glass.append(brand);}
  o.append(glass,canvas,r,f,slogan,edge);document.body.append(o);
  return{o,poster,v,hardware,staticSignal,signal,signalWrap,canvas,r,f,slogan,edge,glass};
 }
@@ -119,7 +121,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
   q.o.style.setProperty('--slogan-bottom',sloganBottom+'px');
  }
  function resize(){
-  w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(2.5,devicePixelRatio||1);
+  w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(1.75,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   const portrait=h>=w,dw=portrait?w:h,dh=portrait?h:w,boardHeight=Math.max(dh,dw*1672/941),processorY=Math.max(0,dh-.095*boardHeight);chip=portrait?[dw*.50,processorY]:[processorY,dw*.50];
   // The original 720×1280 held-gaze frame has its between-brows landmark at (387,337).
@@ -145,7 +147,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
  loadWatchdog=setTimeout(()=>{if(!started&&!finished)finish('asset-timeout-portrait='+(q.v?q.v.readyState:q.poster.naturalWidth)+'-hardware='+q.hardware.naturalWidth+'-signal='+q.signal.naturalWidth)},maxLoad+150);startMotion();
  function draw(now){
   if(finished||paused||awaitingSound)return;if(document.hidden){finish();return}
-  elapsed=q.v?Math.max(0,q.v.currentTime):elapsed+Math.max(0,(now-lastFrame)/1000)*rate;lastFrame=now;if(elapsed>=duration){finish();return}
+  elapsed=q.v?Math.max(0,q.v.currentTime):elapsed+Math.max(0,(now-lastFrame)/1000)*rate;if(now-lastFrame<1000/30){frame=requestAnimationFrame(draw);return}lastFrame=now;if(elapsed>=duration){finish();return}
   paint(timeline());frame=requestAnimationFrame(draw);
  }
  function paint(t){
