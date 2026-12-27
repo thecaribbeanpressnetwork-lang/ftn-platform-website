@@ -188,7 +188,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.deepEqual(await page.locator('.momentum-grid strong').allTextContents(),values,'decorative motion cannot change statistics');
     // Playwright uses a generated one-second fixture in place of the real track, never a real music stream.
     await page.route('**/assets/amari-inniss/studio/1157-ballad-full.mp3',route=>route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(1)}));
-    await page.locator('#nye article[data-track="1157-ballad"] button').click();
+    await page.locator('#nye article[data-track="1157-ballad"] [data-play]').click();
     assert.equal(await page.locator('#nowTitle').innerText(),'11:57 (Original Ballad)','NYE original loads into signature player');
     assert.equal(await page.locator('#nowDownload').isHidden(),true,'unverified download link hidden');
     assert.equal(await page.locator('#nowSpotify').isHidden(),true,'unverified store link hidden');
@@ -224,6 +224,47 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
 
 },{width:1280,height:900});
 
+// Twin deck: independent audio elements alternate with an explicit cue and optional auto handoff.
+await scenario('amari-twin-deck-handoff',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/*',route=>{const u=route.request().url();if(!u.startsWith(BASE))return route.abort('blockedbyclient');if(/\.mp3(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(20)});return route.continue()});
+  await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&[...document.querySelectorAll('.deck-body')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:6000});
+  assert.equal(await page.locator('.twin-deck').count(),2,'two independent deck panels');
+  assert.equal(await page.locator('audio[data-audio-deck]').count(),2,'two actual media elements');
+  assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'no song starts on page load');
+  assert.equal(await page.locator('#now').getAttribute('data-active-deck'),'A');
+  assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Right Dey');
+  assert.equal(await page.locator('#autoHandoff').getAttribute('aria-pressed'),'false','auto handoff requires opt-in');
+  await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-idle.png'});
+  await page.locator('#toggle').click();
+  await page.waitForFunction(()=>!document.querySelector('audio[data-audio-deck=A]').paused,null,{timeout:4000});
+  assert.equal(await page.locator('[data-deck-panel="A"]').getAttribute('data-playing'),'true');
+  await page.locator('article.track[data-track="right-dey"] [data-play]').click();
+  await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&!document.querySelector('audio[data-audio-deck=B]').paused,null,{timeout:4000});
+  assert(await page.locator('audio[data-audio-deck="A"]').evaluate(a=>a.paused),'old deck stops before next plays');
+  assert.equal(await page.locator('#nowTitle').innerText(),'Right Dey');
+  assert.equal(await page.locator('#signature').getAttribute('data-signature-deck'),'B','spectrum follows real active audio');
+  await page.locator('article.track[data-track="one-for-the-road"] [data-queue]').click();
+  assert.equal(await page.locator('#nowTitle').innerText(),'Right Dey','queue selection does not interrupt the playing track');
+  assert.equal(await page.locator('[data-deck-title="A"]').innerText(),'One for the Road');
+  await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-cued.png'});
+  await page.locator('#playCue').click();
+  await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='A'&&!document.querySelector('audio[data-audio-deck=A]').paused,null,{timeout:4000});
+  assert.equal(await page.locator('#nowTitle').innerText(),'One for the Road');
+  assert(await page.locator('audio[data-audio-deck="B"]').evaluate(a=>a.paused),'deck B stops on/after handoff');
+  await page.locator('#masterVolume').evaluate(el=>{el.value=58;el.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await page.locator('#masterLevel').innerText(),'58%');
+  assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>Math.abs(x.volume-.58)<.01)),'master volume changes both actual audio elements');
+  await page.locator('article.track[data-track="no-behaviour"] [data-queue]').click();
+  await page.locator('#autoHandoff').click();
+  await page.locator('#djAudio').evaluate(a=>{a.currentTime=a.duration-.05});
+  await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&document.querySelector('#nowTitle').textContent==='No Behaviour'&&!document.querySelector('#djAudio').paused,null,{timeout:4500});
+  assert.equal(await page.locator('#signature').getAttribute('data-signature-deck'),'B');
+  await page.locator('#toggle').click();
+  assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'pause stops active deck without starting the other');
+  assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'all original DJ MP3s intact');
+},{width:1280,height:900});
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.
 await scenario('amari-world-entry-and-exit-links', async page=>{
   const context=page.context();let portalSeen=false;
