@@ -124,12 +124,12 @@ footer{border-top-color:#f1c59b25}
 @media(prefers-reduced-motion:reduce){.button{transition:none}.genre-nav a{transition:none}}
 
 /* Equipment portrait: independent photographic artwork, never a product endorsement. */
-.hero .gear-stage{grid-column:1/-1;position:relative;margin:0;min-width:0;border:1px solid #e4b18a55;border-radius:12px;overflow:hidden;background:#100c10;box-shadow:inset 0 1px #ffffff22,0 7px 16px #0009}
-.hero .gear-stage img{display:block;width:100%;height:clamp(110px,14vw,156px);object-fit:cover;object-position:50% 60%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+ .booth .gear-stage{grid-column:1/-1;position:relative;margin:0 0 12px;min-width:0;border:1px solid #e4b18a55;border-radius:12px;overflow:hidden;background:#100c10;box-shadow:inset 0 1px #ffffff22,0 7px 16px #0009}
+.booth .gear-stage img{display:block;width:100%;height:clamp(110px,14vw,156px);object-fit:cover;object-position:50% 60%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 .gear-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 52%,#070609b8 100%);border-radius:inherit}
 .gear-stage figcaption{display:flex;justify-content:space-between;position:absolute;z-index:1;bottom:9px;left:13px;right:13px;gap:10px;color:#ffe0c3;font-size:.67rem;font-weight:800;letter-spacing:.17em;text-shadow:0 1px 5px #000;pointer-events:none}
 .gear-stage figcaption span{padding:4px 8px;border:1px solid #ffccae44;background:#140e15ad;border-radius:20px;box-shadow:inset 0 1px #ffffff12}
-@media(max-width:640px){.hero .gear-stage{border-radius:10px}.hero .gear-stage img{height:auto;aspect-ratio:3/1;object-fit:contain;object-position:center}.gear-stage figcaption{font-size:.54rem;letter-spacing:.10em;left:5px;right:5px;bottom:5px}.gear-stage figcaption span{padding:3px 5px}}
+@media(max-width:640px){.booth .gear-stage{border-radius:10px}.booth .gear-stage img{height:auto;aspect-ratio:3/1;object-fit:contain;object-position:center}.gear-stage figcaption{font-size:.54rem;letter-spacing:.10em;left:5px;right:5px;bottom:5px}.gear-stage figcaption span{padding:3px 5px}}
 
 .partner-note{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:14px 16px;border:1px solid #edc5a33b;border-radius:12px;background:linear-gradient(145deg,#9f624720,#ffffff04);box-shadow:inset 0 1px #ffffff12}
 .partner-note strong{display:block;color:#fff0da;font-size:1.08rem;margin:3px 0}
@@ -191,3 +191,6 @@ footer{border-top-color:#f1c59b25}
 
 /* The artist and downloads are the reason to visit. Gear is an end-of-page discovery. */
 .full-site-cta{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-top:20px;padding:16px;border:1px solid #dca46b77;border-radius:13px;background:linear-gradient(110deg,#442331,#1b161b 55%,#65422f66);box-shadow:0 5px 14px #0006}.full-site-cta h2{color:#ffe2bd;font-size:clamp(1.3rem,4vw,1.9rem);margin:5px 0}.full-site-cta p{font-size:.8rem;color:#e5d3ce;margin:4px 0 0}.full-site-cta .button{min-height:44px;text-align:center}@media(max-width:640px){.full-site-cta{flex-direction:column;align-items:stretch;padding:13px}.full-site-cta .button{width:100%}}
+
+/* Keep DJ artwork with gear at the end; the music and artist momentum lead the page. */
+.booth .gear-stage{margin:0 0 12px}.reach-proof{margin-top:9px;margin-bottom:13px}.reach-note{margin-top:7px}@media(min-width:641px){.reach-proof{padding:10px 12px}.reach-proof-head{margin-bottom:6px}.reach-stat{padding:8px 10px}.reach-stat strong{font-size:2rem}.reach-stat small{font-size:.68rem}.reach-note{font-size:.64rem}}
