@@ -163,6 +163,8 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
     assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
+    assert.equal(await page.locator('.reach-stat').count(),2,'verified aggregate reach metrics without invented playlist totals');
+    assert((await page.locator('.reach-proof').innerText()).includes('45')&&(await page.locator('.reach-proof').innerText()).includes('5'),'documented audience markets and radio outlets');
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
     assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
     const values=await page.locator('.momentum-grid strong').allTextContents();
