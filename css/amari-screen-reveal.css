@@ -144,3 +144,6 @@
 
 /* Switch atomically once loadeddata has supplied a decoded video frame. A cross-fade here exposed a blank frame after the still was hidden. */
 .amari-screen-reveal__motion.is-ready{transition:none}
+
+/* Slow mobile connections: the initial portrait stays visible while the one-tap voice loads. */
+.amari-screen-reveal__glass{background:#090708 url('/assets/amari-inniss/entrance/amari-screen-speaking-poster.webp') center/cover no-repeat}.amari-screen-reveal__glass:has(.amari-screen-reveal__motion.is-ready){background:#090708}.amari-door-controls button:disabled{opacity:.78;cursor:wait}
