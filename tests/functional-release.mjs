@@ -73,7 +73,7 @@ await scenario('amari-doorway-first-paint', async page=>{
     await page.goto(BASE+dest,{waitUntil:'commit'});
     await page.waitForFunction(()=>document.documentElement.classList.contains('amari-door-boot'),null,{timeout:4000});
     const cover=await page.evaluate(()=>{const c=getComputedStyle(document.documentElement,'::before');return {position:c.position,z:Number(c.zIndex),image:c.backgroundImage,display:c.display}});
-    assert(cover.position==='fixed'&&cover.z>100000&&cover.image.includes('amari-screen-speaking-poster.webp')&&cover.display!=='none','Amari portrait is the very first paint, not an empty hardware aperture');
+    assert(cover.position==='fixed'&&cover.z>100000&&cover.image.includes('amari-portrait-caribbean-v1.webp')&&cover.display!=='none','Amari portrait is the very first paint, not an empty hardware aperture');
     await page.screenshot({path:'test-artifacts/amari-first-paint-'+(dest.includes('dj-pack')?'pack':'main')+'.png'});
     await page.waitForFunction(()=>!document.documentElement.classList.contains('amari-door-boot'),null,{timeout:11000});
     if(await page.locator('.amari-screen-reveal').count())assert.equal(await page.locator('.amari-screen-reveal').evaluate(n=>n.style.opacity),'1','curtain yields only to active doorway');
@@ -100,7 +100,7 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
  await scenario('amari-slow-entry-'+edition,async page=>{
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\\.mp3(?:\\?|$)|\\.wav(?:\\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   let delayed=false;
-  await page.route('**/amari-screen-speaking-aligned.*',async route=>{if(!delayed){delayed=true;await new Promise(r=>setTimeout(r,4200))}await route.continue()});
+  await page.route('**/amari-voice-driven-*-v1.*',async route=>{if(!delayed){delayed=true;await new Promise(r=>setTimeout(r,4200))}await route.continue()});
   await page.goto(BASE+'/amari-inniss/'+edition+'/',{waitUntil:'domcontentloaded'});
   const enter=page.locator('.amari-door-controls [data-action="replay"]');
   await enter.waitFor({state:'visible',timeout:3000});
@@ -114,7 +114,7 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
   assert(delayed,'opening video was actually delayed');
   await page.waitForFunction(()=>document.querySelector('.amari-screen-reveal')?.dataset.firstVideoFrame!==undefined,null,{timeout:2000});
   const first=await page.locator('.amari-screen-reveal').getAttribute('data-first-video-frame');
-  assert(Number(first)<.875,'a presented video frame precedes first spoken syllable: '+first);
+  assert(Number(first)<.932,'a presented video frame precedes first spoken syllable: '+first);
   await page.waitForSelector('.amari-screen-reveal',{state:'detached',timeout:12000});
   assert.equal(await page.locator('#djAudio').evaluate(a=>a.paused),true);
  },{width:390,height:844});
@@ -175,7 +175,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>{const g=document.querySelector('.amari-screen-reveal__glass');if(!g)return false;const i=g.querySelector('.amari-screen-reveal__poster'),v=g.querySelector('.amari-screen-reveal__motion');return i.complete&&i.naturalWidth>0&&v.readyState>=2&&v.videoWidth>0&&v.classList.contains('is-presented')&&parseFloat(getComputedStyle(v).opacity)===1&&parseFloat(getComputedStyle(i).opacity)===1},null,{timeout:2200}); // The opaque moving face covers a permanent opaque portrait underlay only after first presentation.
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
-      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-aligned.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-voice-driven-caribbean-v1.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
     const bounds=await page.locator('.amari-screen-reveal').evaluate(o=>{const r=o.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight};});
@@ -192,7 +192,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     const readout=await page.evaluate(()=>{const f=document.querySelector('.amari-screen-reveal__third'),a=f.getBoundingClientRect(),b=document.querySelector('.amari-door-controls').getBoundingClientRect(),overlap=a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;return {overlap,label:f.querySelector('.amari-screen-reveal__fib-label')?.textContent,terms:f.querySelector('.amari-screen-reveal__fib')?.textContent}});
     assert.equal(readout.overlap,false,'Fibonacci and inverse golden ratio never hidden by mobile controls');
     assert.equal(readout.label,'Fibonacci sequence');assert.equal(readout.terms,'03 05 08 13 21 34 55');
-    const anchor=await page.evaluate(()=>{const o=document.querySelector('.amari-screen-reveal'),v=o.querySelector('video'),b=v.getBoundingClientRect(),r=o.getBoundingClientRect(),s=Math.max(b.width/720,b.height/1280),x=b.left-r.left+(b.width-720*s)*.5+387*s,y=b.top-r.top+(b.height-1280*s)*(innerHeight>=innerWidth?.5:.26)+337*s;return {x,y,rx:parseFloat(o.style.getPropertyValue('--rx')),ry:parseFloat(o.style.getPropertyValue('--ry'))}});assert(Math.abs(anchor.x-anchor.rx)<2&&Math.abs(anchor.y-anchor.ry)<2,'golden spiral and actual page reveal are anchored to the between-brows landmark in both orientations');
+    const anchor=await page.evaluate(()=>{const o=document.querySelector('.amari-screen-reveal'),v=o.querySelector('video'),b=v.getBoundingClientRect(),r=o.getBoundingClientRect(),s=Math.max(b.width/720,b.height/1280),x=b.left-r.left+(b.width-720*s)*.5+412.77*s,y=b.top-r.top+(b.height-1280*s)*(innerHeight>=innerWidth?.5:.26)+405.14*s;return {x,y,rx:parseFloat(o.style.getPropertyValue('--rx')),ry:parseFloat(o.style.getPropertyValue('--ry'))}});assert(Math.abs(anchor.x-anchor.rx)<2&&Math.abs(anchor.y-anchor.ry)<2,'golden spiral and actual page reveal are anchored to the between-brows landmark in both orientations');
     await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
     await page.waitForSelector('.amari-screen-reveal[data-stage="hold"]',{timeout:5500});
     assert.equal(await page.locator('.amari-screen-reveal').getAttribute('data-spiral-direction'),'inward');
@@ -533,6 +533,7 @@ await scenario('amari-country-doorway',async page=>{
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   await page.goto(BASE+'/amari-inniss/us-dj-pack-2027/',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('.amari-screen-reveal[data-theme="country"] .amari-screen-reveal__motion.is-ready',{timeout:5250});
+  assert(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.src.includes('amari-voice-driven-us-canada-v1.')&&v.poster.includes('amari-portrait-us-canada-v1.webp')));
   assert.match(await page.locator('.amari-country-door-brand').innerText(),/AMARI INNISS\s*•\s*U\.S\. RADIO/);
   assert.match(await page.locator('.amari-country-door-brand small').innerText(),/COUNTRY.*R&B.*HIP-HOP.*REGGAE/);
   assert(await page.locator('.amari-screen-reveal__hardware').evaluate(h=>h.complete&&h.naturalWidth>0&&h.src.includes('us-radio-studio-frame.webp')));

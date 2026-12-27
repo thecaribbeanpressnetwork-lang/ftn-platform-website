@@ -146,7 +146,7 @@
 .amari-screen-reveal__motion.is-ready{transition:none}
 
 /* Slow mobile connections: the initial portrait stays visible while the one-tap voice loads. */
-.amari-screen-reveal__glass{background:#090708 url('/assets/amari-inniss/entrance/amari-screen-speaking-poster.webp') center/cover no-repeat}.amari-door-controls button:disabled{opacity:.78;cursor:wait}
+.amari-screen-reveal__glass{background:#090708}.amari-door-controls button:disabled{opacity:.78;cursor:wait}
 
 /* A visible native video layer precedes speech. Avoid full-viewport mask compositing until the actual reveal. */
 .amari-screen-reveal:not([data-stage="reveal"]) .amari-screen-reveal__glass{mask-image:none;-webkit-mask-image:none}
