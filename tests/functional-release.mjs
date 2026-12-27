@@ -76,6 +76,14 @@ await scenario('amari-doorway-first-paint', async page=>{
     await page.screenshot({path:'test-artifacts/amari-first-paint-'+(dest.includes('dj-pack')?'pack':'main')+'.png'});
     await page.waitForFunction(()=>!document.documentElement.classList.contains('amari-door-boot'),null,{timeout:11000});
     if(await page.locator('.amari-screen-reveal').count())assert.equal(await page.locator('.amari-screen-reveal').evaluate(n=>n.style.opacity),'1','curtain yields only to active doorway');
+    if(dest==='/amari-inniss/'){
+      await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal'),null,{timeout:11000});
+      const art=page.locator('.u-marquee--fire .u-marquee__art');
+      await page.waitForFunction(()=>document.querySelector('.u-marquee--fire .u-marquee__art')?.naturalWidth>0,null,{timeout:5000});
+      assert((await art.getAttribute('src')).includes('fire-under-the-skin-pan-workshop'),'Fire artwork depicts the new pan-workshop concept');
+      assert.equal(await page.locator('button[data-track="fire-under-the-skin"][data-src*="fire-under-the-skin-site.mp3?v=20261226.2"]').count(),2,'both main-site Fire players point to the updated vocal mix');
+      await art.screenshot({path:'test-artifacts/amari-fire-pan-workshop.png'});
+    }
     await page.unroute('**/js/amari-screen-reveal.js?*');
   }
 },{width:390,height:844});
