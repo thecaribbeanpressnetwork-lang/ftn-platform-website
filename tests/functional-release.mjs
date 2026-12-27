@@ -139,12 +139,23 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('.booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),6,'all gear links point to manufacturer details without affiliate tracking');
     assert((await page.locator('.booth-disclosure').innerText()).includes('no brand sponsorship or affiliate links'),'explicit truthful independence');
     await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
-    const boothFit=await page.evaluate(()=>{const g=document.querySelector('.booth-grid').getBoundingClientRect();return Array.from(document.querySelectorAll('.booth-card')).every(e=>{const r=e.getBoundingClientRect();return r.left>=g.left-1&&r.right<=g.right+1})});
-    assert(boothFit,'gear grid stays in its responsive container');
+    const boothFit=await page.evaluate(()=>{const g=document.querySelector('.booth-grid'),r=g.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&g.scrollWidth>g.clientWidth&&[...g.children].every(e=>e.getBoundingClientRect().width<=g.clientWidth+1)});
+    assert(boothFit,'gear ribbon scrolls inside its responsive container');
+    await page.locator('#gear-next').click();await page.waitForFunction(()=>document.querySelector('#booth-ribbon').scrollLeft>20,null,{timeout:2500});
+    assert.equal(await page.locator('.booth-tool a[href="/events/"]').count(),1,'existing FTN Events planner linked in ribbon');
+    await page.locator('#gear-prev').click();await page.waitForFunction(()=>document.querySelector('#booth-ribbon').scrollLeft<3,null,{timeout:2500});
     await page.screenshot({path:'test-artifacts/amari-pack-booth-'+viewport.width+'x'+viewport.height+'.png'});
 
     assert.equal(await page.locator('.tracklist').count(),4,'three DJ genres and NYE listening bonus');
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
+    assert.equal(await page.locator('.radar-event').count(),13,'curated sourced upcoming calendar');
+    assert.equal(await page.locator('#fete-radar a[href="fete-radar-2027.ics"][download]').count(),1);
+    await page.locator('.genre-nav a[href="#fete-radar"]').click();
+    await page.locator('#fete-radar [data-region-filter="regional"]').click();
+    assert.equal(await page.locator('#fete-radar .radar-event[data-region="tt"]:visible').count(),0,'regional filter excludes Trinidad dates');
+    await page.locator('#fete-radar [data-region-filter="all"]').click();
+    await page.screenshot({path:'test-artifacts/amari-fete-radar-'+viewport.width+'x'+viewport.height+'.png'});
+    assert(await page.evaluate(()=>!!(document.querySelector('#booth').compareDocumentPosition(document.querySelector('#fete-radar'))&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(document.querySelector('#fete-radar').compareDocumentPosition(document.querySelector('#nye'))&Node.DOCUMENT_POSITION_FOLLOWING)),'radar between gear and NYE');
     assert.equal(await page.locator('#nye article.nye-track').count(),2,'two New Year records');
     assert.equal(await page.locator('#nye article[data-track="1157-ballad"]').count(),1,'original archived ballad present');
     assert.equal(await page.locator('#nye article[data-track="midnight-auld-lang-syne"]').count(),1,'midnight Auld Lang Syne present');
