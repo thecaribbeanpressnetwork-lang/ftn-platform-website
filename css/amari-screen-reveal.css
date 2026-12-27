@@ -141,3 +141,6 @@
 
 /* Once real motion is decoded, do not ghost the still portrait through the moving face. */
 .amari-screen-reveal__glass:has(.amari-screen-reveal__motion.is-ready) .amari-screen-reveal__poster{opacity:0!important}
+
+/* Switch atomically once loadeddata has supplied a decoded video frame. A cross-fade here exposed a blank frame after the still was hidden. */
+.amari-screen-reveal__motion.is-ready{transition:none}
