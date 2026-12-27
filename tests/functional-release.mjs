@@ -165,7 +165,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
     assert.equal(await page.locator('.reach-stat').count(),3,'three verified credibility figures without invented playlist totals');
-    assert((await page.locator('.reach-proof').innerText()).includes('45+')&&(await page.locator('.reach-proof').innerText()).includes('5+')&&(await page.locator('.reach-proof').innerText()).includes('Magazine feature'),'documented follower geography, radio and forthcoming magazine feature');
+    assert((await page.locator('.reach-proof').innerText()).includes('49+')&&(await page.locator('.reach-proof').innerText()).includes('5+')&&(await page.locator('.reach-proof').innerText()).includes('Magazine feature'),'documented combined reach, radio and forthcoming magazine feature');
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
     assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
     const values=await page.locator('.momentum-grid strong').allTextContents();
