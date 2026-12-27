@@ -128,9 +128,6 @@ decks.forEach(d=>{
   d.el.querySelector('[data-deck-trigger]').addEventListener('click',()=>{if(d===active())choose(current.id);else playCue()});
 });
 document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.play)));
-document.querySelectorAll('article.track .track-actions').forEach(actions=>{
-  const track=actions.closest('article.track')?.dataset.track;if(!track)return;const cue=document.createElement('button');cue.type='button';cue.className='button cue-track';cue.dataset.queue=track;cue.setAttribute('aria-label','Queue '+(tracks.find(x=>x.id===track)?.title||'track'));cue.setAttribute('aria-pressed','false');cue.textContent='Cue';actions.append(cue);cue.addEventListener('click',()=>queueTrack(track));
-});
 toggle.addEventListener('click',()=>choose(current.id));previous.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));$('playCue').addEventListener('click',playCue);
 $('autoHandoff').addEventListener('click',()=>{auto=!auto;buttons();status.textContent=auto?'Auto handoff on. The cued deck will play when the current track ends.':'Auto handoff off. Playback stops when the track ends.'});
 $('crossfadeToggle').addEventListener('click',()=>{crossfade=!crossfade;if(!crossfade)finishFade();buttons();status.textContent=crossfade?'Three-second crossfade on · manual cue or auto handoff.':'Crossfade off · clean deck switching.'});
