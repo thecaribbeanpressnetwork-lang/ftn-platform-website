@@ -102,11 +102,11 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     const response=await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
     assert(response?.ok(),'DJ pack must remain reachable');
     try { await page.waitForFunction(()=>!!document.querySelector('.amari-screen-reveal__motion.is-ready'),null,{timeout:5250}); } catch(err) { const diagnostic=await page.evaluate(()=>({state:window.AmariReveal?.state,hidden:document.hidden,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,root:!!document.querySelector('meta[name="amari-screen-reveal"]'),media:document.createElement('video').canPlayType('video/webm; codecs="vp9"'),resources:performance.getEntriesByType('resource').filter(e=>e.name.includes('amari-screen')).map(e=>({name:e.name,duration:e.duration,bytes:e.transferSize}))})); throw Error('Entrance did not start: '+JSON.stringify(diagnostic)+'; '+err.message); }
-    if(await page.locator('.amari-door-controls').getAttribute('data-voice')==='awaiting-gesture'){assert.equal(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.muted),false,'autoplay restriction never silently mutes the opening');await page.locator('[data-action="replay"]').click();}
+    if(await page.locator('.amari-door-controls').getAttribute('data-voice')==='awaiting-gesture'){assert.equal(await page.locator('.amari-door-controls button:visible').count(),1,'only named entry button is visible');assert((await page.locator('[data-action="replay"]').innerText()).includes('Enter Amari'));assert.equal(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.muted),false,'autoplay restriction never silently mutes the opening');await page.locator('[data-action="replay"]').click();}
     assert(await page.locator('.amari-screen-reveal__poster').evaluate(i=>i.complete&&i.naturalWidth>0&&parseFloat(getComputedStyle(i).opacity)>.75),'first frame keeps Amari visible beneath decoding video');
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
-      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-linger.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-natural.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,rate:v.playbackRate,slowControl:!!document.querySelector('[data-action="slow"]'),loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
     const bounds=await page.locator('.amari-screen-reveal').evaluate(o=>{const r=o.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight};});
@@ -209,11 +209,11 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#nye article .track-actions a[download]').count(),2,'both authorized NYE promo downloads present');
     assert.equal(await page.locator('#nye article .track-actions a:not([download])').count(),0,'no fabricated store links');
     assert.equal(await page.locator('#reggae article[data-track="fire-under-the-skin"] a[download]').count(),1,'Fire promo download in Reggae');
-    assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
+    assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),8,'eight matching decorative green arrows');
     assert.equal(await page.locator('.artist-proof .momentum-grid').count(),1,'artist momentum and reach share one dashboard');
     assert.equal(await page.locator('.artist-proof .reach-proof-grid').count(),1);
-    assert.equal(await page.locator('.reach-stat').count(),3,'three verified credibility figures without invented playlist totals');
-    assert((await page.locator('.reach-proof').innerText()).includes('50+')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine invitation'),'documented combined reach, radio and forthcoming magazine feature');
+    assert.equal(await page.locator('.reach-stat').count(),4,'four verified credibility figures without invented playlist totals');
+    assert((await page.locator('.reach-proof').innerText()).includes('50+')&&(await page.locator('.reach-proof').innerText()).includes('Radio stations')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine invitation'),'documented combined reach, radio and forthcoming magazine feature');
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
     assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
     const values=await page.locator('.momentum-grid strong').allTextContents();
@@ -298,21 +298,18 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert(await page.locator('audio[data-audio-deck="A"]').evaluate(a=>a.paused),'old deck stops before next plays');
   assert.equal(await page.locator('#nowTitle').innerText(),'Right Dey');
   assert.equal(await page.locator('#signature').getAttribute('data-signature-deck'),'B','spectrum follows real active audio');
-  await page.locator('article.track[data-track="one-for-the-road"] [data-queue]').click();
-  assert.equal(await page.locator('#nowTitle').innerText(),'Right Dey','queue selection does not interrupt the playing track');
-  assert.equal(await page.locator('[data-deck-title="A"]').innerText(),'One for the Road');
-  await page.locator('#now').screenshot({path:'test-artifacts/amari-twin-deck-cued.png'});
-  await page.locator('#playCue').click();
+  assert.equal(await page.locator('article.track [data-queue]').count(),0,'no redundant per-song cue buttons');
+  await page.locator('article.track[data-track="one-for-the-road"] [data-play]').click();
   await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='A'&&!document.querySelector('audio[data-audio-deck=A]').paused,null,{timeout:4000});
   assert.equal(await page.locator('#nowTitle').innerText(),'One for the Road');
   assert(await page.locator('audio[data-audio-deck="B"]').evaluate(a=>a.paused),'deck B stops on/after handoff');
   await page.locator('#masterVolume').evaluate(el=>{el.value=58;el.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.equal(await page.locator('#masterLevel').innerText(),'58%');
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>Math.abs(x.volume-.58)<.01)),'master volume changes both actual audio elements');
-  await page.locator('article.track[data-track="no-behaviour"] [data-queue]').click();
+  assert.equal(await page.locator('#cueTrack').innerText(),'Pretty in Oil');
   await page.locator('#autoHandoff').click();
   // Let the real six-second fixture end naturally: the route fixture does not implement HTTP range seeking.
-  try{await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&document.querySelector('#nowTitle').textContent==='No Behaviour'&&!document.querySelector('#djAudio').paused,null,{timeout:12000});}
+  try{await page.waitForFunction(()=>document.querySelector('#now').dataset.activeDeck==='B'&&document.querySelector('#nowTitle').textContent==='Pretty in Oil'&&!document.querySelector('#djAudio').paused,null,{timeout:12000});}
   catch(err){throw Error('Natural auto handoff did not occur: '+JSON.stringify(await page.evaluate(()=>({status:document.querySelector('#status').textContent,active:document.querySelector('#now').dataset.activeDeck,auto:document.querySelector('#autoHandoff').getAttribute('aria-pressed'),cue:document.querySelector('#cueTrack').textContent,audios:[...document.querySelectorAll('audio[data-audio-deck]')].map(a=>({deck:a.dataset.audioDeck,paused:a.paused,ended:a.ended,time:a.currentTime,duration:a.duration,readyState:a.readyState,error:a.error?.message}))})))+'; '+err.message);}
   assert.equal(await page.locator('#signature').getAttribute('data-signature-deck'),'B');
   await page.locator('#toggle').click();
