@@ -1,4 +1,4 @@
-import {tracks} from './tracks.js?v=20261227.1';
+import {tracks} from './tracks.js?v=20261227.2';
 import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.1';
 const $=id=>document.getElementById(id), panel=$('now'), consolePanel=panel.querySelector('.twin-console');
 const toggle=$('toggle'),seek=$('seek'),clock=$('clock'),status=$('status'),previous=$('previous'),next=$('next'),nowArt=$('nowArt');

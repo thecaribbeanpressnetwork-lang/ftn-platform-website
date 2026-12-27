@@ -196,8 +196,9 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert(await page.evaluate(()=>!!(document.querySelector('.resources').compareDocumentPosition(document.querySelector('#booth'))&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(document.querySelector('#booth').compareDocumentPosition(document.querySelector('#fete-radar'))&Node.DOCUMENT_POSITION_FOLLOWING)),'gear and radar sit at the very end after download resources');
     assert.equal(await page.locator('#nye article.nye-track').count(),2,'two New Year records');
     assert.equal(await page.locator('#nye article[data-track="1157-ballad"]').count(),1,'original archived ballad present');
-    assert.equal(await page.locator('#nye article[data-track="midnight-auld-lang-syne"]').count(),1,'midnight Auld Lang Syne present');
-    assert.equal(await page.locator('#nye [data-play="1157-fresh-lyrics"],#nye [data-play="new-year-song"]').count(),0,'exclude alternate and after-midnight tracks');
+    assert.equal(await page.locator('#nye article[data-track="new-year-song"]').count(),1,'founder-confirmed Better Days (New Year Song) present');
+    assert.equal(await page.locator('#nye [data-play="1157-fresh-lyrics"],#nye [data-play="midnight-auld-lang-syne"]').count(),0,'exclude alternate 11:57 and superseded Auld Lang Syne from DJ pack');
+    assert((await page.locator('#nye article[data-track="new-year-song"]').innerText()).includes('Better Days (New Year Song)'),'identified recording uses founder-approved title');
     assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
     assert.equal(await page.locator('#nye article .track-actions a').count(),0,'no unverified ISRC/download/store links in seasonal bonus');
     assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),4,'four purely decorative green arrows');
@@ -214,6 +215,13 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#nowTitle').innerText(),'11:57 (Original Ballad)','NYE original loads into signature player');
     assert.equal(await page.locator('#nowDownload').isHidden(),true,'unverified download link hidden');
     assert.equal(await page.locator('#nowSpotify').isHidden(),true,'unverified store link hidden');
+    await page.locator('#djAudio').evaluate(a=>a.pause());
+    await page.route('**/assets/amari-inniss/studio/new-year-song-full.mp3',route=>route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(1)}));
+    await page.locator('#nye article[data-track="new-year-song"] [data-play]').click();
+    assert.equal(await page.locator('#nowTitle').innerText(),'Better Days (New Year Song)','correct identified New Year recording is selected');
+    assert((await page.locator('#djAudio').getAttribute('src')).includes('/new-year-song-full.mp3'),'correct original audio asset');
+    assert((await page.locator('#nowArt').getAttribute('src')).includes('/new-year-song.webp'),'correct original cover asset');
+    assert.equal(await page.locator('#nowDownload').isHidden(),true,'seasonal recording remains listening-only');
     await page.locator('#djAudio').evaluate(a=>a.pause());
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload({waitUntil:'domcontentloaded'});
