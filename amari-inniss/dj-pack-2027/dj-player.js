@@ -57,7 +57,7 @@ function buttons(){
 }
 function writeDjData(el,t){el.replaceChildren();const labels=[];if(Number.isFinite(t.bpm))labels.push((t.bpmApprox?'≈ ':'')+t.bpm+' BPM');if(t.key)labels.push((t.keyApprox?'≈ ':'')+t.key+(t.camelot?' · '+t.camelot:''));for(const label of labels){const x=document.createElement('span');x.textContent=label;el.append(x)}el.hidden=!labels.length;el.title=labels.length?'Audio-analysis estimates; check by ear before beatmatching. '+(t.bpm?'Tempo confidence: '+t.bpmConfidence+'. ':'')+(t.key?'Key confidence: '+t.keyConfidence+'.':'')+(t.tempoRange?' Tempo range: '+t.tempoRange.join('–')+' BPM (variable).':''):''}
 function show(t){
-  $('nowTitle').textContent=t.title;$('nowMeta').textContent=t.genre+(t.isrc?' · ISRC '+t.isrc:' · Promo MP3 · ISRC not verified');nowArt.src=t.art;nowArt.alt=t.title+' cover';writeDjData($('nowDjMeta'),t);
+  $('nowTitle').textContent=t.title;$('nowMeta').textContent=t.genre+(t.isrc?' · ISRC '+t.isrc:' · Bonus promo MP3');nowArt.src=t.art;nowArt.alt=t.title+' cover';writeDjData($('nowDjMeta'),t);
   const dl=$('nowDownload'),sp=$('nowSpotify');dl.hidden=!(t.downloadId||t.downloadPath);sp.hidden=!t.spotify;
   dl.removeAttribute('download');dl.removeAttribute('target');
   if(t.downloadId){dl.href='https://drive.google.com/uc?export=download&id='+t.downloadId;dl.target='_blank';dl.dataset.track=t.id}
