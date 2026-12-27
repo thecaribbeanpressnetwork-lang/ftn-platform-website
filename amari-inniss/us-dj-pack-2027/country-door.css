@@ -28,7 +28,7 @@ html[data-amari-door-theme="country"] .amari-door-controls{border-color:#97605a;
 html[data-amari-door-theme="country"] .amari-door-controls button{border-color:#52637c;background:#22314b;color:#fff0d5}
 html[data-amari-door-theme="country"] .amari-door-controls[data-voice="awaiting-gesture"] button[data-action="replay"]{background:linear-gradient(180deg,#fbf1db,#d9c9af);color:#1a273d;border:1px solid #af7969}
 @media(orientation:landscape){
- html[data-amari-door-theme="country"].amari-door-boot::before{background-size:auto 100%,auto 100%,auto 100%}
+ html[data-amari-door-theme="country"].amari-door-boot::before{background-color:#101620;background-size:auto 100%,auto 100%;background-position:right center,right center}
  html[data-amari-door-theme="country"] .amari-screen-reveal__hardware{inset:0;left:50%;width:auto;height:100%;aspect-ratio:9/16;transform:translateX(-50%);object-fit:contain}
  html[data-amari-door-theme="country"] .amari-screen-reveal__poster,html[data-amari-door-theme="country"] .amari-screen-reveal__motion{inset:0;left:50%;width:auto;height:100%;aspect-ratio:9/16;transform:translateX(-50%);object-fit:contain;object-position:center;mask-image:none;-webkit-mask-image:none}
  html[data-amari-door-theme="country"] .amari-screen-reveal__readouts{left:3%;right:3%;top:9%}
