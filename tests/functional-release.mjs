@@ -421,6 +421,8 @@ await scenario('events-workflow', async page=>{
     assert.equal(await south.locator('[data-event-save]').innerText(),'Save','event unsaving still works');
   }
   assert.equal(await page.locator('#events-submit-form').count(),1,'event moderation form preserved');
+  assert.equal(await page.locator('#events-submit-form [data-turnstile-mount]').count(),0,'closed moderation form must not load external verification until opened');
+  assert(await page.locator('#events-submit-form button[type=submit]').isDisabled(),'secure submission disabled until verification');
   await page.fill('#events-prompt','I need a 700 person outdoor soca concert in San Fernando with a TT$250,000 working budget and security, sound and lights.');
   await page.click('#events-interpret');
   assert.equal(await page.locator('#events-form input[name="guestCount"]').inputValue(),'700','event brief did not interpret attendance');
