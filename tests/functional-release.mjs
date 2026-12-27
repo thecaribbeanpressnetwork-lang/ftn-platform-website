@@ -304,9 +304,11 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   assert.equal(new URL(page.url()).hash,'#nye','same-page anchor never starts exit');
   assert.equal(await page.locator('.amari-screen-reveal').count(),0);
   await page.locator('.top a[href="/amari-inniss/"]').click();
-  await page.waitForSelector('.amari-screen-reveal[data-direction="exit"] .amari-screen-reveal__motion.is-ready',{timeout:2000});
+  await page.waitForSelector('.amari-screen-reveal[data-direction="exit"][data-stage="departure"]',{timeout:2000});
   assert.equal(await controls.locator('[data-action="sound"]').count(),0,'departure never offers speech');
-  assert(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.muted&&v.src.includes('amari-screen-motion.')),'departure uses original silent eye motion only');
+  assert.equal(await page.locator('.amari-screen-reveal[data-direction="exit"] video').count(),0,'departure uses a static photo, never moving lips or video');
+  const exitStill=await page.locator('.amari-screen-reveal__poster').evaluate(i=>({loaded:i.complete&&i.naturalWidth>0,src:i.getAttribute('src')}));
+  assert(exitStill.loaded&&exitStill.src.includes('amari-screen-poster.webp'),'approved static departure portrait loaded');
   await page.waitForTimeout(700);
   await controls.locator('[data-action="pause"]').click();
   await page.screenshot({path:'test-artifacts/amari-exit-portrait.png'});
@@ -314,7 +316,8 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   assert(new URL(page.url()).pathname.endsWith('/dj-pack-2027/'),'paused exit waits past the slower transition duration');
   assert.equal(await controls.getAttribute('data-paused'),'true');
   await controls.locator('[data-action="slow"]').click();
-  assert.equal(await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.playbackRate),.4);
+  assert.equal(await controls.getAttribute('data-speed'),'0.4','slow still animates only geometry, not the portrait');
+  assert.equal(await page.locator('.amari-screen-reveal[data-direction="exit"] video').count(),0);
   await controls.locator('[data-action="continue"]').click();
   await page.waitForURL(BASE+'/amari-inniss/',{timeout:6000});
   await page.waitForLoadState('domcontentloaded');
