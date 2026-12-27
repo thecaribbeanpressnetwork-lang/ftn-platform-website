@@ -61,7 +61,7 @@ function createOverlay(speaking){
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=speaking?document.createElement('video'):null;
  if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-continuous.'+format;v.volume=1;v.playbackRate=1;}
+  const format=v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')?'mp4':'webm';v.src=mediaRoot+'amari-screen-speaking-continuous.'+format;v.volume=1;v.playbackRate=1;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+(countryMode?'us-radio-studio-frame.webp':'amari-screen-hardware.webp');
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
@@ -79,9 +79,9 @@ function createOverlay(speaking){
  return{o,poster,v,hardware,staticSignal,signal,signalWrap,canvas,r,f,slogan,edge,glass};
 }
 function run({intentional=false,direction='entry',onFinish}={}){
- const exiting=false,speaking=true,maxLoad=2450;
- if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){releaseBoot();onFinish?.();return}
- active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();releaseBoot();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1;
+ const exiting=false,speaking=true,maxLoad=12000;
+ if(active||REDUCE.matches||document.hidden||(!exiting&&document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))){releaseBoot();onFinish?.();return}
+ active=true;lastOutcome='loading';const q=createOverlay(speaking);let w=0,h=0,geo,chip,facePole;const ctx=q.canvas.getContext('2d');if(!ctx){active=false;lastOutcome='canvas-unavailable';q.o.remove();releaseBoot();onFinish?.();return}let frame,finished=false,watchdog,loadWatchdog,gateTimer,start=0,started=false,elapsed=0,lastFrame=0,paused=false,rate=1,playGeneration=0,buffering=false;
  const duration=D;
  const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
  function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
@@ -92,9 +92,9 @@ function run({intentional=false,direction='entry',onFinish}={}){
  document.body.append(controls);const previousFocus=document.activeElement;
  // Voice stays at its natural tempo; golden geometry takes longer and holds as a readable diagram.
  function timeline(){if(elapsed<SPIRAL_READY)return 2.12*elapsed/SPIRAL_READY;if(elapsed<SPIRAL_HOLD_END)return 2.12;return 2.12+(VISUAL_D-2.12)*(elapsed-SPIRAL_HOLD_END)/(D-SPIRAL_HOLD_END)}
- function armWatchdog(){clearTimeout(watchdog);if(!paused&&!finished)watchdog=setTimeout(()=>finish('complete'),Math.max(0,(duration-elapsed)/rate)*1000+500)}
+ function armWatchdog(){clearTimeout(watchdog);if(paused||finished)return;const checkpoint=q.v.currentTime;watchdog=setTimeout(()=>{if(finished||paused)return;if(q.v.ended||q.v.currentTime>=duration){finish('complete');return}if(q.v.currentTime>checkpoint+.05){armWatchdog();return}finish('media-stalled')},maxLoad)}
  function togglePause(){
-  if(finished||!start)return;
+  if(finished||!start||buffering)return;
   paused=!paused;
   pauseButton.textContent=paused?'Resume':'Pause';pauseButton.setAttribute('aria-label',paused?'Resume doorway':'Pause doorway');controls.dataset.paused=String(paused);
   if(paused){clearTimeout(watchdog);cancelAnimationFrame(frame);q.v?.pause();lastOutcome='paused'}
@@ -103,10 +103,11 @@ function run({intentional=false,direction='entry',onFinish}={}){
  // Replay is a real visitor gesture: restart both the picture and its embedded voice.
  function replayOpening(){
   if(finished||!started)return;
-  awaitingSound=false;start=performance.now();clearTimeout(loadWatchdog);clearTimeout(watchdog);q.v.pause();q.v.muted=false;q.v.defaultMuted=false;q.v.volume=1;q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
+  awaitingSound=false;buffering=true;const attempt=++playGeneration;start=performance.now();clearTimeout(loadWatchdog);clearTimeout(watchdog);q.v.pause();q.v.muted=false;q.v.defaultMuted=false;q.v.volume=1;if(q.v.readyState>0&&q.v.currentTime>0)q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
   pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';controls.dataset.speed='1';lastFrame=performance.now();
   cancelAnimationFrame(frame);paint(0);syncReplayButton();
-  q.v.play().then(()=>{lastOutcome='playing';frame=requestAnimationFrame(draw);armWatchdog()}).catch(()=>showSoundGate());
+  lastOutcome='buffering';replayButton.textContent='Opening…';replayButton.disabled=true;pauseButton.disabled=true;armWatchdog();
+  q.v.play().then(()=>{if(finished||attempt!==playGeneration)return;buffering=false;q.v.classList.add('is-ready');replayButton.disabled=false;syncReplayButton();lastOutcome='playing';lastFrame=performance.now();frame=requestAnimationFrame(draw);armWatchdog()}).catch(()=>{if(finished||attempt!==playGeneration)return;buffering=false;replayButton.disabled=false;showSoundGate()});
  }
  replayButton?.addEventListener('click',replayOpening);
  pauseButton.addEventListener('click',togglePause);continueButton.addEventListener('click',()=>finish('skipped'));
@@ -121,7 +122,7 @@ function run({intentional=false,direction='entry',onFinish}={}){
   q.o.style.setProperty('--slogan-bottom',sloganBottom+'px');
  }
  function resize(){
-  w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(1.75,devicePixelRatio||1);
+  w=window.innerWidth;h=window.innerHeight;const dpr=Math.min(w<=900?1.15:1.5,devicePixelRatio||1);
   q.canvas.width=Math.round(w*dpr);q.canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   const portrait=h>=w,dw=portrait?w:h,dh=portrait?h:w,boardHeight=Math.max(dh,dw*1672/941),processorY=Math.max(0,dh-.095*boardHeight);chip=portrait?[dw*.50,processorY]:[processorY,dw*.50];
   // The original 720×1280 held-gaze frame has its between-brows landmark at (387,337).
@@ -131,22 +132,28 @@ function run({intentional=false,direction='entry',onFinish}={}){
   geo=browSpiral(golden(w,h),w,h,facePole);geo.pts.push(facePole);
   q.o.style.setProperty('--rx',facePole[0]+'px');q.o.style.setProperty('--ry',facePole[1]+'px');if(start&&paused)paint(timeline());positionReadouts();
  }
- const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);cancelAnimationFrame(frame);q.v?.pause();q.o.remove();releaseBoot();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',positionReadouts);window.visualViewport?.removeEventListener('scroll',positionReadouts);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();};
- const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused||awaitingSound)return;finish('skipped')};
+ const finish=(reason='complete')=>{if(finished)return;finished=true;active=false;lastOutcome=typeof reason==='string'?reason:'asset-error';clearTimeout(watchdog);clearTimeout(loadWatchdog);clearTimeout(gateTimer);playGeneration++;cancelAnimationFrame(frame);q.v?.pause();q.o.remove();releaseBoot();const returnFocus=controls.contains(document.activeElement);controls.remove();if(returnFocus&&!exiting&&previousFocus?.isConnected){try{previousFocus.focus({preventScroll:true})}catch(e){}}window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',positionReadouts);window.visualViewport?.removeEventListener('scroll',positionReadouts);document.removeEventListener('keydown',skip);document.removeEventListener('pointerdown',skipPointer,true);document.removeEventListener('focusin',skipFocus,true);onFinish?.();if(!countryNoExit&&!clubVideo)setTimeout(preloadClub,150);};
+ const skip=e=>{if(e.key==='Escape')finish('skipped')};const skipFocus=e=>{if(!exiting&&e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')};const skipPointer=e=>{if(e.target?.closest?.('.amari-door-controls')||paused||awaitingSound||buffering)return;finish('skipped')};
  resize();window.addEventListener('resize',resize,{passive:true});window.visualViewport?.addEventListener('resize',positionReadouts,{passive:true});window.visualViewport?.addEventListener('scroll',positionReadouts,{passive:true});document.addEventListener('keydown',skip);document.addEventListener('pointerdown',skipPointer,true);document.addEventListener('focusin',skipFocus,true);
  if(intentional)track('landing_view','replay','website');
  q.o.dataset.direction=direction;q.o.dataset.speaking=String(speaking);
- const loadStart=performance.now();
- function showSoundGate(){if(finished)return;awaitingSound=true;clearTimeout(loadWatchdog);clearTimeout(watchdog);cancelAnimationFrame(frame);q.v.pause();q.v.muted=false;q.v.currentTime=0;elapsed=0;q.o.style.opacity='1';q.v.classList.add('is-ready');lastOutcome='awaiting-gesture';controls.hidden=false;controls.dataset.paused='false';controls.dataset.speed='1';paint(0);q.o.dataset.stage='awaiting-sound';releaseBoot();syncReplayButton();positionReadouts();}
- const startMotion=()=>{if(finished||started||performance.now()-loadStart>maxLoad||(q.v?q.v.readyState<2:!q.poster.complete||!q.poster.naturalWidth)||!q.hardware.complete||!q.hardware.naturalWidth||!q.signal.complete||!q.signal.naturalWidth)return;
-  started=true;
-  q.v.muted=false;q.v.defaultMuted=false;q.v.volume=1;q.v.playbackRate=1;showSoundGate();
+ // The portrait and intentional Enter button are available even when video is slow.
+ // Do not silently discard an opening simply because a cellular asset took >2.45s.
+ function showSoundGate(){if(finished)return;awaitingSound=true;buffering=false;clearTimeout(loadWatchdog);clearTimeout(watchdog);cancelAnimationFrame(frame);q.v.pause();q.v.muted=false;if(q.v.readyState>0&&q.v.currentTime>0)q.v.currentTime=0;elapsed=0;q.o.style.opacity='1';q.v.classList.toggle('is-ready',q.v.readyState>=2&&q.v.videoWidth>0);lastOutcome='awaiting-gesture';controls.hidden=false;controls.dataset.paused='false';controls.dataset.speed='1';paint(0);q.o.dataset.stage='awaiting-sound';releaseBoot();replayButton.disabled=false;syncReplayButton();positionReadouts();}
+ const startMotion=()=>{if(finished)return;const decoded=q.v.readyState>=2&&q.v.videoWidth>0;
+  if(decoded)q.v.classList.add('is-ready');
+  if(!started&&decoded&&q.poster.complete&&q.poster.naturalWidth&&q.hardware.complete&&q.hardware.naturalWidth&&(countryMode||(q.signal.complete&&q.signal.naturalWidth))){started=true;clearTimeout(gateTimer);showSoundGate()}
  };
- q.v?.addEventListener('loadeddata',startMotion,{once:true});q.poster.addEventListener('load',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
- q.v?.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});q.signal.addEventListener('error',()=>finish('signal-layer-error'),{once:true});
- loadWatchdog=setTimeout(()=>{if(!started&&!finished)finish('asset-timeout-portrait='+(q.v?q.v.readyState:q.poster.naturalWidth)+'-hardware='+q.hardware.naturalWidth+'-signal='+q.signal.naturalWidth)},maxLoad+150);startMotion();
+ q.v.addEventListener('loadeddata',startMotion);q.poster.addEventListener('load',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
+ // Opening is always served as one synchronized audiovisual asset. A failed codec is
+ // retried once using the other container, never switching to a muted or independent voice.
+ let formatFallback=false;
+ q.v.addEventListener('error',()=>{if(finished)return;if(!formatFallback){formatFallback=true;playGeneration++;clearTimeout(watchdog);q.v.classList.remove('is-ready');q.v.src=mediaRoot+'amari-screen-speaking-continuous.'+(q.v.src.endsWith('.mp4')?'webm':'mp4');q.v.load();started=true;showSoundGate();return}finish('video-error-'+(q.v.error?.code||'unknown'))});
+ q.v.addEventListener('ended',()=>finish('complete'),{once:true});
+ gateTimer=setTimeout(()=>{if(!started&&!finished){started=true;showSoundGate()}},900);
+ startMotion();
  function draw(now){
-  if(finished||paused||awaitingSound)return;if(document.hidden){finish();return}
+  if(finished||paused||awaitingSound)return;if(document.hidden){if(!paused)togglePause();return}
   elapsed=q.v?Math.max(0,q.v.currentTime):elapsed+Math.max(0,(now-lastFrame)/1000)*rate;if(now-lastFrame<1000/30){frame=requestAnimationFrame(draw);return}lastFrame=now;if(elapsed>=duration){finish();return}
   paint(timeline());frame=requestAnimationFrame(draw);
  }
@@ -259,10 +266,10 @@ function doorway(){
  exitTo(u,true);
 }
 function initialize(){
- preloadClub();if(root.content==='exit'){doorway();return}
+ if(root.content==='exit'){doorway();return}
  // Direct arrivals get the full entrance; same-document anchors and internal door arrivals do not.
- if(location.hash.length<2&&!arrivalMarked())run();
- else{arrivalMarked();releaseBoot()}
+ if(location.hash.length<2&&!arrivalMarked()){if(document.hidden){const onVisible=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',onVisible);run()}};document.addEventListener('visibilitychange',onVisible)}else run()}
+ else{arrivalMarked();releaseBoot();if(!countryNoExit)setTimeout(preloadClub,150)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
 window.AmariReveal={get state(){return lastOutcome},replay:()=>{if(!active&&!REDUCE.matches){run({intentional:true})}}};

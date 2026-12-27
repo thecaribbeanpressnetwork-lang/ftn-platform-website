@@ -93,6 +93,27 @@ await scenario('amari-doorway-first-paint', async page=>{
   }
 },{width:390,height:844});
 
+
+// This regression holds the real video request > the former 2.45s deadline.
+// A visitor on mobile must see an entry button and need only one trusted tap.
+for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
+ await scenario('amari-slow-entry-'+edition,async page=>{
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\\.mp3(?:\\?|$)|\\.wav(?:\\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  let delayed=false;
+  await page.route('**/amari-screen-speaking-continuous.*',async route=>{if(!delayed){delayed=true;await new Promise(r=>setTimeout(r,4200))}await route.continue()});
+  await page.goto(BASE+'/amari-inniss/'+edition+'/',{waitUntil:'domcontentloaded'});
+  const enter=page.locator('.amari-door-controls [data-action="replay"]');
+  await enter.waitFor({state:'visible',timeout:3000});
+  assert.match(await enter.innerText(),/Enter Amari/);
+  assert(await page.locator('.amari-screen-reveal').count(),'no premature loss of opening');
+  await enter.click();
+  await page.waitForFunction(()=>{const v=document.querySelector('.amari-screen-reveal__motion');return v&&!v.paused&&!v.muted&&v.playbackRate===1&&v.currentTime>.12},null,{timeout:12000});
+  assert(delayed,'opening video was actually delayed');
+  await page.waitForSelector('.amari-screen-reveal',{state:'detached',timeout:12000});
+  assert.equal(await page.locator('#djAudio').evaluate(a=>a.paused),true);
+ },{width:390,height:844});
+}
+
 // Amari: the true web page is under the reveal; test only local visual assets, not streams or analytics.
 for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844,height:390}]) {
   await scenario('amari-entrance-'+viewport.width+'x'+viewport.height, async page=>{
