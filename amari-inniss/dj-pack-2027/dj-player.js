@@ -44,7 +44,7 @@ function renderDecks(){
     d.el.querySelector('.deck-transport-icon').textContent=isActive&&!a.paused?'Ⅱ':'▶';
   });
   $('cueTrack').textContent=queued?queued.title:'No track queued';$('playCue').disabled=!queued;next.disabled=!queued;
-  $('autoHandoff').setAttribute('aria-pressed',String(auto));$('handoffState').textContent=auto?'ON':'OFF';$('crossfadeToggle').setAttribute('aria-pressed',String(crossfade));$('crossfadeState').textContent=crossfade?(fade?'MIXING':'3 SEC'):'OFF';panel.dataset.crossfading=String(!!fade);deckArm();
+  $('autoHandoff').setAttribute('aria-pressed',String(auto));$('handoffState').textContent=auto?'ON':'OFF';$('crossfadeToggle').setAttribute('aria-pressed',String(crossfade));$('crossfadeState').textContent=crossfade?(fade?'MIXING':'3 SEC'):'OFF';panel.dataset.crossfading=String(!!fade);$('playerDetails').dataset.crossfading=String(!!fade);deckArm();
 }
 function buttons(){
   const a=active().audio;
@@ -137,10 +137,12 @@ seek.addEventListener('change',()=>{const a=active().audio;if(Number.isFinite(a.
 document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('click',()=>{const id=a.closest('.track')?.dataset.track;if(a.href.includes('spotify.com'))analytics('streaming_link_click',id,'stream','spotify');else if(a.href.includes('music.apple.com'))analytics('streaming_link_click',id,'stream','apple-music');else analytics('track_view',id,'download',a.hasAttribute('download')?'website':'google-drive')}));
 $('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download',current.downloadPath?'website':'google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));$('nowApple').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','apple-music'));
 try{if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pauseAll);navigator.mediaSession.setActionHandler('nexttrack',playCue);navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}}catch(e){}
-decks[0].track=current;decks[0].audio.dataset.id=current.id;decks[0].audio.src=current.audio;queued=nextDefault(current);setMediaIds();setVolume();$('controls').hidden=false;show(current);status.textContent='Choose any track to play • Queue on the standby deck • No autoplay.';
+decks[0].track=current;decks[0].audio.dataset.id=current.id;decks[0].audio.src=current.audio;queued=nextDefault(current);setMediaIds();setVolume();$('controls').hidden=false;show(current);status.textContent='Choose a track to play • Standby deck follows the next track.';
 // Measure the actual sticky dock so all genre anchors land underneath it.
 function updateClearance(){document.documentElement.style.setProperty('--player-clearance',Math.ceil(panel.getBoundingClientRect().height)+'px')}
 new ResizeObserver(updateClearance).observe(panel);updateClearance();
+// A sticky anchor may already be visible. Returning to the player must scroll to its real origin so the lower controls rejoin it.
+const playerOrigin=$('playerOrigin');document.addEventListener('click',e=>{const a=e.target.closest('a[href="#now"]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{history.replaceState(history.state,'','#now')}catch(_){}playerOrigin.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 const coverToggle=$('coverToggle'),viewer=$('coverViewer'),largeArt=$('coverLargeArt');
 function syncCover(){largeArt.src=nowArt.src;largeArt.alt=nowArt.alt;$('coverViewerTitle').textContent=current.title}
 coverToggle.addEventListener('click',()=>{syncCover();viewer.showModal();coverToggle.setAttribute('aria-expanded','true');$('coverReduce').focus()});
