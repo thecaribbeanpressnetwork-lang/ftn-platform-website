@@ -1,4 +1,4 @@
-const {tracks}=await import(new URL('tracks.js?v=20261227.5',location.href).href);
+const {tracks}=await import(new URL('tracks.js?v=20261227.6',location.href).href);
 const packRegion=document.body.dataset.packRegion==='us'?'us':'caribbean';
 import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.2';
 const $=id=>document.getElementById(id), panel=$('now'), consolePanel=panel.querySelector('.twin-console');

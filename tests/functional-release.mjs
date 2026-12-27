@@ -420,22 +420,25 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   await page.goto(BASE+'/amari-inniss/us-dj-pack-2027/',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&document.querySelector('#nowTitle').textContent==='Twenty Miles Past the Turnoff',null,{timeout:8000});
+  await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&document.querySelector('#nowTitle').textContent==="Trouble Don\'t Start Till Nine",null,{timeout:8000});
   assert.equal(await page.locator('#soca').count(),0);
+  assert.equal(await page.locator('#country article.track').first().getAttribute('data-track'),'trouble-dont-start-till-nine');
+  assert.equal(await page.locator('#country .ribbon .cover-tile').nth(1).getAttribute('data-play'),'fair-warning');
+  assert((await page.locator('#djAudio').getAttribute('src')).includes('trouble-dont-start-till-nine-full.mp3'));
   assert.equal(await page.locator('#country article.track').count(),8);
   assert.equal(await page.locator('#urban article.track').count(),8);
   assert.equal(await page.locator('#reggae article.track').count(),5);
   assert.equal(await page.locator('#nye article.track').count(),2);
   assert.equal(await page.locator('article.track .apple-music').count(),20);
   assert.equal(await page.locator('#country article.track .isrc').filter({hasText:'160 kbps promo MP3'}).count(),8);
-  assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'One More Plate on Sunday');
+  assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Fair Warning');
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'no autoplay in U.S. pack');
-  assert.equal(await page.locator('#nowApple').getAttribute('href'),'https://music.apple.com/us/album/twenty-miles-past-the-turnoff/6850951625?i=6850951626');
+  assert.equal(await page.locator('#nowApple').getAttribute('href'),'https://music.apple.com/us/album/trouble-dont-start-till-nine/6850962243?i=6850962244');
   assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute('content'),'1200');
   assert((await page.locator('meta[property="og:image"]').getAttribute('content')).includes('/us-dj-pack-2027/share-us-radio-country.jpg'));
   await page.locator('.browse-link').click();
   await page.locator('#coverToggle').click();
-  assert.equal(await page.locator('#coverViewerTitle').innerText(),'Twenty Miles Past the Turnoff');
+  assert.equal(await page.locator('#coverViewerTitle').innerText(),"Trouble Don\'t Start Till Nine");
   await page.locator('#coverViewerImage').click();
   await page.waitForFunction(()=>!document.querySelector('#coverViewer').open);
   assert.equal(await page.locator('#trackSearch,#clearSearch,#exportPlaylist,#exportCsv,.dj-library-tools').count(),0,'US pack also removes the search section');
@@ -447,6 +450,23 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.goto(BASE+'/amari-inniss/dj-pack-2027/planner/?edition=us',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#events-form',{timeout:8000});
   assert.equal(await page.locator('.workspace__back').getAttribute('href'),'/amari-inniss/us-dj-pack-2027/');
+},{width:390,height:844});
+
+// U.S. artwork is a market-specific country radio booth; preserve original voice and no exit.
+await scenario('amari-country-doorway',async page=>{
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/amari-inniss/us-dj-pack-2027/',{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('.amari-screen-reveal[data-theme="country"] .amari-screen-reveal__motion.is-ready',{timeout:5250});
+  assert.match(await page.locator('.amari-country-door-brand').innerText(),/AMARI INNISS\s*•\s*COUNTRY RADIO/);
+  assert(await page.locator('.amari-screen-reveal__hardware').evaluate(h=>h.complete&&h.naturalWidth>0&&h.src.includes('country-radio-frame.webp')));
+  assert.equal(await page.locator('.amari-screen-reveal__signal-wrap').evaluate(s=>getComputedStyle(s).display),'none');
+  await page.screenshot({path:'test-artifacts/amari-country-doorway-390.png'});
+  await page.locator('.amari-door-controls [data-action="replay"]').click();
+  await page.waitForFunction(()=>{const v=document.querySelector('.amari-screen-reveal__motion');return v&&!v.muted&&v.playbackRate===1&&v.currentTime>0},null,{timeout:3000});
+  assert(await page.locator('#djAudio').evaluate(a=>a.paused),'entrance never triggers a track stream');
+  await page.locator('.amari-door-controls [data-action="continue"]').click();
+  await page.waitForSelector('.amari-screen-reveal',{state:'detached',timeout:1200});
+  assert.equal(await page.locator('#nowTitle').innerText(),"Trouble Don't Start Till Nine");
 },{width:390,height:844});
 
 // The Amari doorway preserves the actual destinations, user navigation and audio-player semantics.
