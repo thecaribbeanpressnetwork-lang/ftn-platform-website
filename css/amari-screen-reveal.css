@@ -96,8 +96,8 @@
 }
 
 /* Voice controls exist on the opening only, not departure. Keep every control touch-sized. */
-.amari-door-controls:has([data-action=sound]){gap:4px;flex-wrap:nowrap}.amari-door-controls button[data-action=sound]{min-width:66px}.amari-door-controls button[data-action=sound][aria-pressed=true]{background:#3d2915;border-color:#fad18b}
-@media(max-width:380px){.amari-door-controls:has([data-action=sound]) button{min-width:44px;padding:6px 7px;font-size:11px}.amari-door-controls:has([data-action=sound]){gap:3px;padding:3px}}
+.amari-door-controls:has([data-action=replay]){gap:4px;flex-wrap:nowrap}.amari-door-controls button[data-action=replay]{min-width:66px}.amari-door-controls button[data-action=replay][aria-pressed=true]{background:#3d2915;border-color:#fad18b}
+@media(max-width:380px){.amari-door-controls:has([data-action=replay]) button{min-width:44px;padding:6px 7px;font-size:11px}.amari-door-controls:has([data-action=replay]){gap:3px;padding:3px}}
 
 /* Readouts must remain entirely visible above the real controls on short mobile viewports. */
 .amari-screen-reveal__third{bottom:var(--readout-bottom,18%)}

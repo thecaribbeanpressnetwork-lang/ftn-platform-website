@@ -484,3 +484,8 @@ body{
  .twin-player .twin-transport{padding:2px;gap:4px;margin:2px 0}
  .twin-player .status{margin:1px 0}
 }
+
+/* Official Apple Music destination alongside Spotify, with no invented links for bonus songs. */
+.apple-music{font-size:.77rem;color:#ffadb7;font-weight:750;padding:9px 3px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.now-links #nowApple{color:#ffb5bd}
+@media(max-width:640px){.apple-music{font-size:.72rem;padding:6px 2px}.twin-player .now-links{gap:2px}.twin-player .now-links a{line-height:1.3}}
+@media(max-height:540px) and (orientation:landscape){.twin-player .now-links{gap:3px;flex-wrap:wrap}.twin-player .now-links a{font-size:.55rem}}
