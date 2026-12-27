@@ -59,8 +59,8 @@ function createOverlay(speaking){
  const glass=document.createElement('div');glass.className='amari-screen-reveal__glass';
  const poster=document.createElement('img');poster.className='amari-screen-reveal__poster';poster.alt='';poster.src=mediaRoot+(speaking?'amari-screen-speaking-poster.webp':'amari-screen-poster.webp');
  const v=speaking?document.createElement('video'):null;
- if(v){v.className='amari-screen-reveal__motion';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-linger.'+format;}
+ if(v){v.className='amari-screen-reveal__motion';v.muted=false;v.defaultMuted=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+  const format=v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4';v.src=mediaRoot+'amari-screen-speaking-aligned-v3.'+format;}
  const shade=document.createElement('div');shade.className='amari-screen-reveal__shade';
  const hardware=document.createElement('img');hardware.className='amari-screen-reveal__hardware';hardware.alt='';hardware.src=mediaRoot+'amari-screen-hardware.webp';
  const staticSignal=document.createElement('img');staticSignal.className='amari-screen-reveal__signal-static';staticSignal.alt='';staticSignal.src=mediaRoot+'amari-screen-signal-board.webp';
@@ -83,9 +83,9 @@ function run({intentional=false,direction='entry',onFinish}={}){
  const duration=exiting?EXIT_D:D;
  const controls=document.createElement('div');controls.className='amari-door-controls';controls.hidden=true;controls.setAttribute('role','group');controls.setAttribute('aria-label','Doorway playback controls');
  function control(action,label){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;controls.append(button);return button}
- const pauseButton=control('pause','Pause'),slowButton=control('slow','Slow 0.4×'),soundButton=speaking?control('sound','Sound on'):null,continueButton=control('continue','Continue');
- function syncVoiceButton(){if(!soundButton)return;soundButton.textContent=q.v.muted?'Sound on':'Mute';soundButton.setAttribute('aria-label',q.v.muted?'Hear Amari’s opening voice':'Mute Amari’s opening voice');soundButton.setAttribute('aria-pressed',String(!q.v.muted));if(!controls.hidden)positionReadouts();}
- syncVoiceButton();
+ const pauseButton=control('pause','Pause'),slowButton=control('slow','Slow 0.4×'),replayButton=speaking?control('replay','Replay'):null,continueButton=control('continue','Continue');
+ function syncReplayButton(){if(!replayButton)return;replayButton.textContent='Replay';replayButton.setAttribute('aria-label','Replay Amari’s opening with sound');controls.dataset.voice=q.v.muted?'autoplay-muted':'on';replayButton.title=q.v.muted?'Replay with sound (browser muted autoplay)':'Replay from the beginning with sound';if(!controls.hidden)positionReadouts();}
+ syncReplayButton();
  pauseButton.setAttribute('aria-label','Pause doorway');slowButton.setAttribute('aria-pressed','false');continueButton.setAttribute('aria-label','Skip animation and continue');
  document.body.append(controls);const previousFocus=document.activeElement;
  // Voice stays at its natural tempo; golden geometry takes longer and holds as a readable diagram.
@@ -103,16 +103,16 @@ function run({intentional=false,direction='entry',onFinish}={}){
   rate=rate===1?.4:1;if(q.v)q.v.playbackRate=rate;slowButton.setAttribute('aria-pressed',String(rate!==1));slowButton.textContent=rate===1?'Slow 0.4×':'Normal 1×';controls.dataset.speed=String(rate);
   armWatchdog();
  }
- // A visitor gesture may enable voice only for this opening. Muted fallback remains fully usable.
- function toggleVoice(){
+ // Replay is a real visitor gesture: restart both the picture and its embedded voice.
+ function replayOpening(){
   if(!speaking||finished||!start)return;
-  if(!q.v.muted){q.v.muted=true;syncVoiceButton();return;}
-  q.v.muted=false;elapsed=0;q.v.currentTime=0;paused=false;pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';lastFrame=performance.now();
-  cancelAnimationFrame(frame);paint(0);syncVoiceButton();
-  q.v.play().catch(()=>{q.v.muted=true;syncVoiceButton();q.v.play().catch(()=>finish('media-play-rejected'))});
+  q.v.muted=false;q.v.defaultMuted=false;q.v.currentTime=0;q.v.playbackRate=1;rate=1;elapsed=0;paused=false;
+  pauseButton.textContent='Pause';pauseButton.setAttribute('aria-label','Pause doorway');controls.dataset.paused='false';slowButton.textContent='Slow 0.4×';slowButton.setAttribute('aria-pressed','false');controls.dataset.speed='1';lastFrame=performance.now();
+  cancelAnimationFrame(frame);paint(0);syncReplayButton();
+  q.v.play().catch(()=>{q.v.muted=true;syncReplayButton();q.v.play().catch(()=>finish('media-play-rejected'))});
   frame=requestAnimationFrame(draw);armWatchdog();
  }
- soundButton?.addEventListener('click',toggleVoice);
+ replayButton?.addEventListener('click',replayOpening);
  pauseButton.addEventListener('click',togglePause);slowButton.addEventListener('click',toggleSlow);continueButton.addEventListener('click',()=>finish('skipped'));
  // Keep the entire data panel above the real control bar, including mobile browser toolbars.
  function positionReadouts(){
@@ -145,14 +145,14 @@ function run({intentional=false,direction='entry',onFinish}={}){
   started=true;
   if(speaking)q.v.muted=false;
   const playback=q.v?q.v.play().catch(e=>{if(finished)throw e;q.v.muted=true;return q.v.play()}):Promise.resolve();
-  playback.then(()=>{if(finished)return;syncVoiceButton();q.v?.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';paint(timeline());releaseBoot();controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';positionReadouts();frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
+  playback.then(()=>{if(finished)return;syncReplayButton();q.v?.classList.add('is-ready');start=performance.now();lastFrame=start;clearTimeout(loadWatchdog);lastOutcome=exiting?'leaving':'playing';q.o.style.opacity='1';paint(timeline());releaseBoot();controls.hidden=false;controls.dataset.speed='1';controls.dataset.paused='false';positionReadouts();frame=requestAnimationFrame(draw);armWatchdog()}).catch(e=>finish('media-play-'+(e?.name||'rejected')));
  };
  q.v?.addEventListener('loadeddata',startMotion,{once:true});q.poster.addEventListener('load',startMotion,{once:true});q.hardware.addEventListener('load',startMotion,{once:true});q.signal.addEventListener('load',startMotion,{once:true});
  q.v?.addEventListener('error',()=>finish('video-error-'+(q.v.error?.code||'unknown')),{once:true});q.poster.addEventListener('error',()=>finish('poster-error'),{once:true});q.hardware.addEventListener('error',()=>finish('hardware-error'),{once:true});q.signal.addEventListener('error',()=>finish('signal-layer-error'),{once:true});
  startMotion();loadWatchdog=setTimeout(()=>{if(!start&&!finished)finish('asset-timeout-portrait='+(q.v?q.v.readyState:q.poster.naturalWidth)+'-hardware='+q.hardware.naturalWidth+'-signal='+q.signal.naturalWidth)},maxLoad+150);
  function draw(now){
   if(finished||paused)return;if(document.hidden){finish();return}
-  elapsed+=Math.max(0,(now-lastFrame)/1000)*rate;lastFrame=now;if(elapsed>=duration){finish();return}
+  elapsed=q.v?Math.max(0,q.v.currentTime):elapsed+Math.max(0,(now-lastFrame)/1000)*rate;lastFrame=now;if(elapsed>=duration){finish();return}
   paint(timeline());frame=requestAnimationFrame(draw);
  }
  function paint(t){

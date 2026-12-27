@@ -104,13 +104,13 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     try { await page.waitForFunction(()=>!!document.querySelector('.amari-screen-reveal__motion.is-ready'),null,{timeout:5250}); } catch(err) { const diagnostic=await page.evaluate(()=>({state:window.AmariReveal?.state,hidden:document.hidden,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,root:!!document.querySelector('meta[name="amari-screen-reveal"]'),media:document.createElement('video').canPlayType('video/webm; codecs="vp9"'),resources:performance.getEntriesByType('resource').filter(e=>e.name.includes('amari-screen')).map(e=>({name:e.name,duration:e.duration,bytes:e.transferSize}))})); throw Error('Entrance did not start: '+JSON.stringify(diagnostic)+'; '+err.message); }
     const sample=await page.evaluate(()=>{
       const o=document.querySelector('.amari-screen-reveal'),h=o.querySelector('.amari-screen-reveal__hardware'),b=o.querySelector('.amari-screen-reveal__signal-board'),v=o.querySelector('video');
-      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-linger.'),soundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
+      return {pointer:getComputedStyle(o).pointerEvents,hw:h.complete&&h.naturalWidth>0,signal:b.complete&&b.naturalWidth>0&&b.src!==h.src,muted:v.muted,opening:o.dataset.speaking==='true'&&v.src.includes('amari-screen-speaking-aligned-v3.'),replayControl:!!document.querySelector('[data-action="replay"]'),oldSoundControl:!!document.querySelector('[data-action="sound"]'),trackSilent:document.querySelector('#djAudio').paused,loop:v.loop,readouts:o.querySelectorAll('.amari-screen-reveal__display').length,realPage:!!document.querySelector('.tracklist')};
     });
     assert.equal(sample.pointer,'none','transition must never capture normal site clicks');
     const bounds=await page.locator('.amari-screen-reveal').evaluate(o=>{const r=o.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight};});
     assert(bounds.left<=1&&bounds.top<=1&&bounds.right>=bounds.width-1&&bounds.bottom>=bounds.height-1,'doorway automatically covers viewport: '+JSON.stringify(bounds));
     assert.equal(await page.locator('.amari-door-fullscreen').count(),0,'no separate Full screen button');
-    assert(sample.hw&&sample.signal&&sample.opening&&sample.soundControl&&sample.trackSilent&&!sample.loop&&sample.realPage&&sample.readouts===3,'opening voice has its own one-shot video with controls; songs stay silent');
+    assert(sample.hw&&sample.signal&&sample.opening&&sample.replayControl&&!sample.oldSoundControl&&sample.trackSilent&&!sample.loop&&sample.realPage&&sample.readouts===3,'opening voice has its own one-shot video with controls; songs stay silent');
     // The extended doorway reaches full face opacity later than the original 3.9 s sequence.
     // Sample the visible fully developed rising stage, not an obsolete fixed wall-clock offset.
     await page.waitForFunction(()=>{const o=document.querySelector('.amari-screen-reveal'),v=o?.querySelector('video'),f=o?.querySelector('.amari-screen-reveal__signal-wrap');return o?.dataset.stage==='rising'&&parseFloat(getComputedStyle(v).opacity)>.85&&parseFloat(getComputedStyle(f).opacity)>.15},null,{timeout:2700});
@@ -147,7 +147,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.screenshot({path:'test-artifacts/amari-pack-player-'+viewport.width+'x'+viewport.height+'.png'});
     await page.locator('#coverToggle').click();
     await page.waitForFunction(()=>document.querySelector('#coverViewer').open&&document.querySelector('#coverLargeArt').naturalWidth>0);
-    assert.equal(await page.locator('#coverViewerTitle').innerText(),'ELEVATE');
+    assert.equal(await page.locator('#coverViewerTitle').innerText(),'One for the Road');
     const zoom=await page.locator('#coverLargeArt').evaluate(el=>({w:el.getBoundingClientRect().width,h:el.getBoundingClientRect().height,small:document.querySelector('#nowArt').getBoundingClientRect().width}));
     assert(zoom.w>zoom.small&&Math.abs(zoom.w-zoom.h)<2,'centre cover expands uncropped');
     await page.screenshot({path:'test-artifacts/amari-cover-expanded-'+viewport.width+'x'+viewport.height+'.png'});
@@ -269,12 +269,13 @@ await scenario('amari-twin-deck-handoff',async page=>{
   assert.equal(await page.locator('audio[data-audio-deck]').count(),2,'two actual media elements');
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'no song starts on page load');
   assert.equal(await page.locator('#now').getAttribute('data-active-deck'),'A');
-  assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Right Dey');
+  assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Pretty in Oil');
+  assert.equal(await page.locator('#nowTitle').innerText(),'One for the Road');
   assert.equal(await page.locator('#autoHandoff').getAttribute('aria-pressed'),'false','auto handoff requires opt-in');
   assert.equal(await page.locator('#crossfadeToggle').getAttribute('aria-pressed'),'false','crossfade requires opt-in');
   // Filter both the ribbon and the music library, then export exact local filenames.
   assert.equal(await page.locator('article.track[data-recording-code] .dj-data:not([hidden])').count(),19,'all analyzed masters have at least one reliable metadata field');
-  assert((await page.locator('#nowDjMeta').innerText()).includes('144.9 BPM')&&(await page.locator('#nowDjMeta').innerText()).includes('4B'),'ELEVATE measured tempo and Camelot key');
+  assert((await page.locator('#nowDjMeta').innerText()).includes('111.4 BPM')&&(await page.locator('#nowDjMeta').innerText()).includes('6B'),'One for the Road measured tempo and Camelot key');
   await page.locator('#trackSearch').fill('My Boo');
   assert.equal(await page.locator('article.track:visible').count(),2);
   assert.equal(await page.locator('.cover-tile:visible').count(),2);
@@ -353,10 +354,10 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   await page.waitForSelector('.amari-screen-reveal__motion.is-ready',{timeout:5250});
   const controls=page.locator('.amari-door-controls');
   const speaking=page.locator('.amari-screen-reveal__motion');
-  if(await speaking.evaluate(v=>v.muted))await controls.locator('[data-action="sound"]').click();
-  await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal__motion').muted&&document.querySelector('[data-action="sound"]').getAttribute('aria-pressed')==='true',null,{timeout:2000});
-  assert.equal(await page.locator('#djAudio').evaluate(a=>a.paused),true,'enabling the spoken opening never starts a DJ track');
-  await controls.locator('[data-action="sound"]').click();assert.equal(await speaking.evaluate(v=>v.muted),true,'opening voice can be muted immediately');
+  assert.equal(await controls.locator('[data-action="sound"]').count(),0,'old sound toggle removed');
+  await controls.locator('[data-action="replay"]').click();
+  await page.waitForFunction(()=>!document.querySelector('.amari-screen-reveal__motion').muted&&document.querySelector('.amari-door-controls').dataset.voice==='on'&&document.querySelector('.amari-screen-reveal__motion').currentTime<1,null,{timeout:2000});
+  assert.equal(await page.locator('#djAudio').evaluate(a=>a.paused),true,'replaying the spoken opening never starts a DJ track');
   await controls.locator('[data-action="pause"]').click();
   const timeBefore=await page.locator('.amari-screen-reveal__motion').evaluate(v=>v.currentTime);
   await page.waitForTimeout(650);
@@ -376,7 +377,7 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   assert.equal(await page.locator('.amari-screen-reveal').count(),0);
   await page.locator('.top a[href="/amari-inniss/"]').click();
   await page.waitForSelector('.amari-screen-reveal[data-direction="exit"][data-stage="departure"]',{timeout:2000});
-  assert.equal(await controls.locator('[data-action="sound"]').count(),0,'departure never offers speech');
+  assert.equal(await controls.locator('[data-action="replay"]').count(),0,'departure never offers speech or replay');
   assert.equal(await page.locator('.amari-screen-reveal[data-direction="exit"] video').count(),0,'departure uses a static photo, never moving lips or video');
   const exitStill=await page.locator('.amari-screen-reveal__poster').evaluate(i=>({loaded:i.complete&&i.naturalWidth>0,src:i.getAttribute('src')}));
   assert(exitStill.loaded&&exitStill.src.includes('amari-screen-poster.webp'),'approved static departure portrait loaded');
