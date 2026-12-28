@@ -7,7 +7,8 @@ if(!root||/[?&]amari-gate-preview\b/.test(location.search))return;
 const mediaRoot='/assets/amari-inniss/entrance/';
 const countryMode=document.documentElement.dataset.amariDoorTheme==='country';
 const entryEdition=countryMode?'us-canada':'caribbean';
-const portraitFile='amari-portrait-'+entryEdition+'-v1.webp';
+const portraitFile='amari-portrait-'+entryEdition+'-v2.webp';
+const motionFile='amari-eye-open-'+entryEdition+'-v1.'+(document.createElement('video').canPlayType('video/webm; codecs="vp9"')?'webm':'mp4');
 const releaseBoot=()=>window.__amariDoorBootRelease?.();
 let active=false,lastOutcome='idle',departing=false;
 function track(name,action,destination){try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}}
@@ -16,16 +17,6 @@ function spiralPath(x,y){
  const phi=(1+Math.sqrt(5))/2,k=2*Math.log(phi)/Math.PI,points=[];
  for(let i=0;i<=360;i++){const a=i/360*3.5*Math.PI,r=445*Math.exp(-k*a),angle=1.05+a;points.push([x+r*Math.cos(angle),y+r*Math.sin(angle)])}
  points.push([x,y]);return points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
-}
-function startExistingPlayer(){
- const dj=document.getElementById('djAudio'),toggle=document.getElementById('toggle');
- if(dj&&toggle&&dj.src&&dj.paused){dj.muted=false;toggle.click();return}
- const audio=document.getElementById('upAudio');
- // Use the site's existing player and lead selection, never a second audio source.
- if(location.pathname==='/amari-inniss/'&&audio&&audio.paused){
-   const button=document.querySelector('#main .u-play[data-track="one-for-the-road"]');
-   if(button){audio.muted=false;button.click()}
- }
 }
 function run({intentional=false,onFinish}={}){
  if(active||REDUCE.matches||document.hidden||(!intentional&&window.__amariDoorBootExpired)||document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]')){releaseBoot();onFinish?.();return}
@@ -36,11 +27,12 @@ function run({intentional=false,onFinish}={}){
  o.setAttribute('role','dialog');o.setAttribute('aria-label','Enter Amari');
  const photo=document.createElement('div');photo.className='amari-first-look__photo';
  const p=document.createElement('img');p.alt='Amari Inniss in the recording studio';p.src=mediaRoot+portraitFile;p.className='amari-first-look__portrait';p.decoding='async';
+ const v=document.createElement('video');v.className='amari-first-look__motion';v.src=mediaRoot+motionFile;v.poster=p.src;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 720 1280');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('aria-hidden','true');svg.classList.add('amari-first-look__spiral');
  const [x,y]=countryMode?[389.73,405.91]:[412.77,405.14],d=spiralPath(x,y);
  const trace=document.createElementNS(ns,'path');trace.setAttribute('d',d);trace.setAttribute('pathLength','1');trace.setAttribute('class','amari-first-look__trace');
  const glow=document.createElementNS(ns,'path');glow.setAttribute('d',d);glow.setAttribute('pathLength','1');glow.setAttribute('class','amari-first-look__stroke');
- svg.append(trace,glow);photo.append(p,svg);
+ svg.append(trace,glow);photo.append(p,v,svg);
  const shade=document.createElement('div');shade.className='amari-first-look__shade';
  const copy=document.createElement('div');copy.className='amari-first-look__copy';
  const eyebrow=document.createElement('p');eyebrow.className='amari-first-look__eyebrow';eyebrow.textContent=pack?'2027  /  RADIO & LIVE':'THE OFFICIAL SITE';
@@ -51,7 +43,7 @@ function run({intentional=false,onFinish}={}){
  const signature=document.createElement('p');signature.className='amari-first-look__signature';signature.textContent='Elevate your mind';
  copy.append(eyebrow,name,subtitle,button,signature);o.append(photo,shade,copy);
  const previous=document.activeElement;let finished=false,entering=false,timeout,failSafe,readyTimer;
- function finish(reason='complete'){if(finished)return;finished=true;active=false;lastOutcome=reason;clearTimeout(timeout);clearTimeout(failSafe);clearTimeout(readyTimer);o.remove();document.documentElement.classList.remove('amari-first-look-open');document.removeEventListener('keydown',skip);document.removeEventListener('focusin',skipFocus,true);releaseBoot();if(previous?.isConnected&&previous!==document.body&&intentional){try{previous.focus({preventScroll:true})}catch(e){}}onFinish?.();if(!countryNoExit&&!clubVideo)setTimeout(preloadClub,150)}
+ function finish(reason='complete'){if(finished)return;finished=true;active=false;lastOutcome=reason;clearTimeout(timeout);clearTimeout(failSafe);clearTimeout(readyTimer);v.pause();o.remove();document.documentElement.classList.remove('amari-first-look-open');document.removeEventListener('keydown',skip);document.removeEventListener('focusin',skipFocus,true);releaseBoot();if(previous?.isConnected&&previous!==document.body&&intentional){try{previous.focus({preventScroll:true})}catch(e){}}onFinish?.();if(!countryNoExit&&!clubVideo)setTimeout(preloadClub,150)}
  function skip(e){if(e.key==='Escape')finish('skipped')}
  function skipFocus(e){if(e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')}
  function initReady(){if(finished)return;lastOutcome='awaiting-entry';o.dataset.portraitDecoded=String(p.naturalWidth>0);requestAnimationFrame(()=>requestAnimationFrame(()=>releaseBoot()))}
@@ -61,14 +53,21 @@ function run({intentional=false,onFinish}={}){
  if(p.complete&&p.naturalWidth)initReady();
  if(typeof p.decode==='function')p.decode().then(initReady).catch(()=>{});
  failSafe=setTimeout(()=>{if(!p.naturalWidth)finish('portrait-load-timeout')},5000);
- // If the DJ module is still initializing, wait briefly for its existing transport to be available.
- const control=document.getElementById('controls');
- if(!intentional&&pack&&control?.hidden){button.disabled=true;const deadline=performance.now()+3000;const wait=()=>{if(finished)return;if(!control.hidden||performance.now()>=deadline){button.disabled=false;return}readyTimer=setTimeout(wait,50)};wait()}
+ // This purely visual entrance never touches either player transport.
  button.addEventListener('click',()=>{
-  if(finished||entering)return;entering=true;button.disabled=true;lastOutcome='playing';o.dataset.stage='tracing';track('landing_view',intentional?'replay':'enter','website');
-  // Only a deliberate user click starts existing music. A replay never toggles or restarts a track.
-  if(!intentional)startExistingPlayer();
-  timeout=setTimeout(()=>{if(finished)return;o.dataset.stage='revealing';timeout=setTimeout(()=>finish(),530)},1050);
+  if(finished||entering)return;entering=true;button.disabled=true;lastOutcome='playing';
+  track('landing_view',intentional?'replay':'enter','website');
+  let began=false;
+  const begin=(motion)=>{if(finished||began)return;began=true;clearTimeout(readyTimer);
+   if(motion)o.dataset.motion='playing';else v.pause();
+   o.dataset.stage='tracing';
+   timeout=setTimeout(()=>{if(finished)return;o.dataset.stage='revealing';timeout=setTimeout(()=>finish(),530)},motion?2400:1050);
+  };
+  // Start the spiral only once a decoded moving frame is ready. A stalled clip never traps a visitor.
+  v.addEventListener('playing',()=>begin(true),{once:true});
+  v.addEventListener('error',()=>begin(false),{once:true});
+  readyTimer=setTimeout(()=>begin(false),800);
+  v.play().catch(()=>begin(false));
  });
  document.addEventListener('keydown',skip);document.addEventListener('focusin',skipFocus,true);
 }

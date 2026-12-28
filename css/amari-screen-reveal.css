@@ -166,13 +166,15 @@ html.amari-first-look-open{overflow:hidden}
 .amari-first-look{position:fixed;inset:0;z-index:2147483645;background:#150c0b;color:#f9eee0;isolation:isolate;overflow:hidden;font-family:Georgia,'Times New Roman',serif;transition:opacity .53s ease;pointer-events:auto}
 .amari-first-look[data-theme="country"]{background:#101620}
 .amari-first-look__photo{position:absolute;inset:0;overflow:hidden;background:#21140f}
-.amari-first-look__portrait,.amari-first-look__spiral{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.amari-first-look__portrait,.amari-first-look__motion,.amari-first-look__spiral{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .amari-first-look__portrait{opacity:1;filter:none}
+.amari-first-look__motion{opacity:0;pointer-events:none}
+.amari-first-look[data-motion="playing"] .amari-first-look__motion{opacity:1}
 .amari-first-look__spiral{z-index:1;pointer-events:none}
 .amari-first-look__trace,.amari-first-look__stroke{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .amari-first-look__trace{stroke:#d3ae72;stroke-width:.85;opacity:.43}
 .amari-first-look__stroke{stroke:#f5dda6;stroke-width:1.45;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #e7ba6d70)}
-.amari-first-look[data-stage="tracing"] .amari-first-look__stroke{opacity:.9;stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.25,.55,.38,1),opacity .2s ease}
+.amari-first-look[data-stage="tracing"] .amari-first-look__stroke{opacity:.9;stroke-dashoffset:0;transition:stroke-dashoffset 1.9s cubic-bezier(.25,.55,.38,1),opacity .2s ease}
 .amari-first-look[data-stage="revealing"]{opacity:0;pointer-events:none}
 .amari-first-look__shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0d060400 26%,#100a0707 48%,#100a08a3 70%,#0d0807f7 100%)}
 .amari-first-look[data-theme="country"] .amari-first-look__shade{background:linear-gradient(180deg,#10162000 25%,#10162005 48%,#101620b0 73%,#0b101cf7 100%)}
