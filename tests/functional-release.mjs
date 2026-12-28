@@ -88,6 +88,8 @@ await scenario('amari-doorway-first-paint', async page=>{
     await page.waitForSelector('.amari-first-look',{state:'detached',timeout:6000});
     if(dest==='/amari-inniss/'){
       assert(await page.locator('#upAudio').evaluate(a=>a.paused),'main site entry stays silent');
+      const mainMomentum=await page.locator('[data-amari-momentum]').innerText();
+      assert(mainMomentum.includes('≈169K')&&mainMomentum.includes('Social & video views')&&mainMomentum.includes('≈25.6K')&&mainMomentum.includes('Engagements & interactions'),'main artist momentum shares current verified totals');
       const art=page.locator('.u-marquee--fire .u-marquee__art');
       await page.waitForFunction(()=>document.querySelector('.u-marquee--fire .u-marquee__art')?.naturalWidth>0,null,{timeout:5000});
       assert((await art.getAttribute('src')).includes('fire-under-the-skin-pan-workshop'),'Fire artwork depicts the new pan-workshop concept');
@@ -272,7 +274,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await gate.locator('.amari-first-look__fibonacci-frame rect').count(),10);
     await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
     await gate.waitFor({state:'detached',timeout:6000});
-    assert.equal(await page.locator('.hero .artist-name').innerText(),'AMARI INNISS','artist name visible independently of image');
+    assert.equal((await page.locator('.hero .artist-name').innerText()).trim().toUpperCase(),'AMARI INNISS','artist name visible independently of image; approved calligraphic case is presentation only');
     await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('gradient'),null,{timeout:5000});
     const layout=await page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect(),p=document.querySelector('.now'),t=document.querySelector('.track-actions .button'),h=document.querySelector('.hero img');return {left:m.left,right:m.right,viewport:innerWidth,glass:getComputedStyle(p).backdropFilter,button:t.getBoundingClientRect().height,heroRatio:h.getBoundingClientRect().width/h.getBoundingClientRect().height}});
     assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
@@ -405,6 +407,11 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
    assert(colors.bodyContrast>=4.5&&colors.primaryContrast>=4.5,'WCAG normal text contrast across gold CTA gradient: '+JSON.stringify(colors));
    assert(colors.heroImage.includes('gradient')&&colors.proofImage.includes('gradient')&&colors.playerImage.includes('gradient')&&colors.glass.includes('blur'),'local gold highlights and black lacquer player retained');
    assert(colors.overflow<=3,'no horizontal overflow at target viewport');
+   const orientation=await page.locator('.deck-surface--oblique').first().evaluate(el=>{const b=el.getBoundingClientRect(),d=el.closest('.twin-deck');return{matrix:getComputedStyle(el).transform,width:b.width,height:b.height,title:getComputedStyle(d.querySelector('.deck-track-name')).transform,control:getComputedStyle(d.querySelector('.deck-transport')).transform,arm:getComputedStyle(el.querySelector('.deck-fixed-arm')).transform}});
+   assert(orientation.title==='none'&&orientation.control==='none'&&orientation.arm==='none','battle orientation rotates neither text nor fixed tonearm independently');
+   if(viewport.width===390){assert(orientation.height>orientation.width&&orientation.matrix!=='none','portrait turntable is actually vertical')}else{assert(orientation.width>orientation.height&&orientation.matrix==='none','desktop photograph stays horizontal and unchanged')}
+   assert.match(await page.locator('.momentum-grid').innerText(),/Social & video views/);assert.match(await page.locator('.momentum-grid').innerText(),/Engagements & interactions/);
+
    assert.equal(await page.locator('.hero [data-amari-share-love]').count(),1);
    await page.screenshot({path:'test-artifacts/amari-executive-top-'+edition+'-'+viewport.width+'.png'});
    await page.locator('.browse-link').click();await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:5000});
@@ -642,9 +649,9 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
   assert.equal(await page.locator('#radio-listening [data-kbd-counter]').count(),0,'no separate platform counter block');
   const combined=await page.locator('.momentum-grid').innerText();
-  assert(combined.includes('≈126K')&&combined.includes('Social views'));
+  assert(combined.includes('≈169K')&&combined.includes('Social & video views'));
   assert(combined.includes('≈75K')&&combined.includes('Music streams & platform plays'),'reported distribution streams plus distinct platform plays, not broadcast spins');
-  assert(combined.includes('23.5K+')&&combined.includes('Likes & interactions across platforms'),'selected social interactions plus KBD likes');
+  assert(combined.includes('≈25.6K')&&combined.includes('Engagements & interactions'),'native TikTok reactions, distinct selected social engagement, KBD likes and substantive inbound mail');
   assert((await page.locator('[data-kbd-milestone]').innerText()).includes('#1 KBD Radio Creator Ranking'));
   assert((await page.locator('[data-dizy-dash]').innerText()).includes('#5 Dizy Trap Weekly Chart'));
   assert((await page.locator('.chart-achievement--count').innerText()).includes('16')&&(await page.locator('.chart-achievement--count').innerText()).includes('Dizy genre-chart entries'));
