@@ -8,15 +8,29 @@ const mediaRoot='/assets/amari-inniss/entrance/';
 const countryMode=document.documentElement.dataset.amariDoorTheme==='country';
 const entryEdition=countryMode?'us-canada':'caribbean';
 const portraitFile='amari-portrait-'+entryEdition+'-v2.webp';
-const motionFile='amari-eye-open-'+entryEdition+'-v1.'+(document.createElement('video').canPlayType('video/webm; codecs="vp9"')?'webm':'mp4');
+const motionFile='amari-welcome-'+entryEdition+'-v1.'+(document.createElement('video').canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4');
 const releaseBoot=()=>window.__amariDoorBootRelease?.();
 let active=false,lastOutcome='idle',departing=false;
 function track(name,action,destination){try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}}
-function spiralPath(x,y){
- // The golden logarithmic spiral shrinks by phi on each inward quarter turn.
- const phi=(1+Math.sqrt(5))/2,k=2*Math.log(phi)/Math.PI,points=[];
- for(let i=0;i<=360;i++){const a=i/360*3.5*Math.PI,r=445*Math.exp(-k*a),angle=1.05+a;points.push([x+r*Math.cos(angle),y+r*Math.sin(angle)])}
- points.push([x,y]);return points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
+function fibonacciArtwork(svg,ns,x,y){
+ // Genuine Fibonacci square tiling (1,1,2,3,5,8,13,21,34,55). Quarter circles are an
+ // approximation to the golden logarithmic spiral; the last endpoint sits exactly at the brow.
+ const rects=[[0,0,1],[1,0,1],[0,-2,2],[-3,-2,3],[-3,1,5],[2,-2,8],[-3,-15,13],[-24,-15,21],[-24,6,34],[10,-15,55]];
+ const d='M65 -15 A55 55 0 0 1 10 40 A34 34 0 0 1 -24 6 A21 21 0 0 1 -3 -15 A13 13 0 0 1 10 -2 A8 8 0 0 1 2 6 A5 5 0 0 1 -3 1 A3 3 0 0 1 0 -2 A2 2 0 0 1 2 0 A1 1 0 0 1 1 1 A1 1 0 0 1 0 0';
+ const el=(name,attrs)=>{const a=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>a.setAttribute(k,String(v)));return a};
+ const defs=el('defs',{}),gradient=el('linearGradient',{id:'amari-fib-metal',gradientUnits:'userSpaceOnUse',x1:65,y1:-15,x2:-24,y2:40});
+ [[0,'#9d1c24'],[.12,'#ff7472'],[.25,'#f6ca6d'],[.38,'#fff2c2'],[.52,'#27855d'],[.64,'#8be0a9'],[.76,'#e0ac51'],[.9,'#c03a37'],[1,'#ffd994']].forEach(([offset,color])=>gradient.append(el('stop',{offset,'stop-color':color})));
+ defs.append(gradient);svg.append(defs);
+ const g=el('g',{transform:'translate('+x+' '+y+') rotate(90) scale(7.1)'});
+ const frame=el('g',{class:'amari-first-look__fibonacci-frame'});
+ rects.forEach(([rx,ry,n])=>frame.append(el('rect',{x:rx,y:ry,width:n,height:n,'data-fibonacci':n})));
+ g.append(frame);
+ const trace=el('path',{d,pathLength:1,class:'amari-first-look__trace'});
+ const halo=el('path',{d,pathLength:1,class:'amari-first-look__halo'});
+ const glow=el('path',{d,pathLength:1,class:'amari-first-look__stroke'});
+ const shine=el('circle',{r:.44,fill:'#fff8dc',class:'amari-first-look__glisten'});
+ const travel=el('animateMotion',{path:d,dur:'2.8s',begin:'indefinite',fill:'freeze',calcMode:'paced'});shine.append(travel);
+ g.append(trace,halo,glow,shine);svg.append(g);return travel;
 }
 function run({intentional=false,onFinish}={}){
  if(active||REDUCE.matches||document.hidden||(!intentional&&window.__amariDoorBootExpired)||document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]')){releaseBoot();onFinish?.();return}
@@ -29,10 +43,12 @@ function run({intentional=false,onFinish}={}){
  const p=document.createElement('img');p.alt='Amari Inniss in the recording studio';p.src=mediaRoot+portraitFile;p.className='amari-first-look__portrait';p.decoding='async';
  const v=document.createElement('video');v.className='amari-first-look__motion';v.src=mediaRoot+motionFile;v.poster=p.src;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 720 1280');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('aria-hidden','true');svg.classList.add('amari-first-look__spiral');
- const [x,y]=countryMode?[389.73,405.91]:[412.77,405.14],d=spiralPath(x,y);
- const trace=document.createElementNS(ns,'path');trace.setAttribute('d',d);trace.setAttribute('pathLength','1');trace.setAttribute('class','amari-first-look__trace');
- const glow=document.createElementNS(ns,'path');glow.setAttribute('d',d);glow.setAttribute('pathLength','1');glow.setAttribute('class','amari-first-look__stroke');
- svg.append(trace,glow);photo.append(p,v,svg);
+ const [x,y]=countryMode?[389.73,405.91]:[412.77,405.14];
+ const travel=fibonacciArtwork(svg,ns,x,y);photo.append(p,v,svg);
+ const geometry=document.createElement('div');geometry.className='amari-first-look__geometry';
+ const geometryTitle=document.createElement('span');geometryTitle.textContent='FIBONACCI  /  φ 1.618034';
+ const geometrySequence=document.createElement('span');geometrySequence.textContent='0 · 1 · 1 · 2 · 3 · 5 · 8 · 13 · 21 · 34 · 55';
+ geometry.append(geometryTitle,geometrySequence);
  const shade=document.createElement('div');shade.className='amari-first-look__shade';
  const copy=document.createElement('div');copy.className='amari-first-look__copy';
  const eyebrow=document.createElement('p');eyebrow.className='amari-first-look__eyebrow';eyebrow.textContent=pack?'2027  /  RADIO & LIVE':'THE OFFICIAL SITE';
@@ -41,7 +57,7 @@ function run({intentional=false,onFinish}={}){
  const button=document.createElement('button');button.type='button';button.className='amari-first-look__enter';button.textContent='Enter Amari';button.setAttribute('aria-label','Enter Amari'+(pack?' · '+title:''));
  const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');button.append(arrow);
  const signature=document.createElement('p');signature.className='amari-first-look__signature';signature.textContent='Elevate your mind';
- copy.append(eyebrow,name,subtitle,button,signature);o.append(photo,shade,copy);
+ copy.append(eyebrow,name,subtitle,button,signature);o.append(photo,shade,geometry,copy);
  const previous=document.activeElement;let finished=false,entering=false,timeout,failSafe,readyTimer;
  function finish(reason='complete'){if(finished)return;finished=true;active=false;lastOutcome=reason;clearTimeout(timeout);clearTimeout(failSafe);clearTimeout(readyTimer);v.pause();o.remove();document.documentElement.classList.remove('amari-first-look-open');document.removeEventListener('keydown',skip);document.removeEventListener('focusin',skipFocus,true);releaseBoot();if(previous?.isConnected&&previous!==document.body&&intentional){try{previous.focus({preventScroll:true})}catch(e){}}onFinish?.();if(!countryNoExit&&!clubVideo)setTimeout(preloadClub,150)}
  function skip(e){if(e.key==='Escape')finish('skipped')}
@@ -53,21 +69,24 @@ function run({intentional=false,onFinish}={}){
  if(p.complete&&p.naturalWidth)initReady();
  if(typeof p.decode==='function')p.decode().then(initReady).catch(()=>{});
  failSafe=setTimeout(()=>{if(!p.naturalWidth)finish('portrait-load-timeout')},5000);
- // This purely visual entrance never touches either player transport.
+ // The voice-over belongs only to the entrance film, never to the music transports.
  button.addEventListener('click',()=>{
   if(finished||entering)return;entering=true;button.disabled=true;lastOutcome='playing';
   track('landing_view',intentional?'replay':'enter','website');
   let began=false;
   const begin=(motion)=>{if(finished||began)return;began=true;clearTimeout(readyTimer);
    if(motion)o.dataset.motion='playing';else v.pause();
-   o.dataset.stage='tracing';
-   timeout=setTimeout(()=>{if(finished)return;o.dataset.stage='revealing';timeout=setTimeout(()=>finish(),530)},motion?2400:1050);
+   o.dataset.stage='tracing';try{travel.beginElement()}catch(e){}
+   timeout=setTimeout(()=>{if(finished)return;o.dataset.stage='revealing';timeout=setTimeout(()=>finish(),530)},motion?3380:1350);
   };
   // Start the spiral only once a decoded moving frame is ready. A stalled clip never traps a visitor.
   v.addEventListener('playing',()=>begin(true),{once:true});
   v.addEventListener('error',()=>begin(false),{once:true});
   readyTimer=setTimeout(()=>begin(false),800);
-  v.play().catch(()=>begin(false));
+  // A single trusted click enables her voice. Preserve an already playing track during replay.
+  const existingPlaying=['djAudio','upAudio'].some(id=>{const a=document.getElementById(id);return a&&!a.paused});
+  v.muted=!!(intentional&&existingPlaying);v.defaultMuted=v.muted;v.volume=.9;v.playbackRate=1;
+  v.play().catch(err=>{if(err?.name==='NotAllowedError'&&!began){v.muted=true;v.play().catch(()=>begin(false))}else begin(false)});
  });
  document.addEventListener('keydown',skip);document.addEventListener('focusin',skipFocus,true);
 }
