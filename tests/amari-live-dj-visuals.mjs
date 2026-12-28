@@ -1,0 +1,79 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const BASE='https://ftnplatform.org',OUT='test-artifacts/amari-live-ui';
+const packFile='amari-inniss/dj-pack-2027/index.html';
+const packHTML=await readFile(packFile,'utf8');
+const assetPath=expression=>{const match=packHTML.match(expression);assert(match,'Missing versioned shared DJ asset');const u=new URL(match[1],BASE+'/amari-inniss/dj-pack-2027/');return u.pathname+u.search};
+const bindings=[
+ ['/amari-inniss/dj-pack-2027/',packFile],
+ ['/amari-inniss/us-dj-pack-2027/','amari-inniss/us-dj-pack-2027/index.html'],
+ [assetPath(/href="([^"]*dj-player\.css(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/dj-player.css'],
+ [assetPath(/src="([^"]*dj-player\.js(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/dj-player.js']
+];
+const hash=b=>createHash('sha1').update(Buffer.from('blob '+b.length+'\0')).update(b).digest('hex');
+const expected=await Promise.all(bindings.map(async ([url,file])=>({url,file,sha:hash(await readFile(file))})));
+let deployed=[];
+for(let attempt=0;attempt<35;attempt++){
+ deployed=await Promise.all(expected.map(async entry=>{
+  try{const r=await fetch(BASE+entry.url,{headers:{'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'},signal:AbortSignal.timeout(15000)});return{...entry,actual:hash(Buffer.from(await r.arrayBuffer())),status:r.status}}catch(e){return{...entry,error:String(e)}}
+ }));
+ if(deployed.every(x=>x.status===200&&x.actual===x.sha))break;
+ await new Promise(r=>setTimeout(r,8000));
+}
+assert(deployed.every(x=>x.status===200&&x.actual===x.sha),'Production bytes do not match checkout: '+JSON.stringify(deployed));
+await mkdir(OUT,{recursive:true});
+function wave(seconds=12,sampleRate=8000){
+ const samples=seconds*sampleRate,b=Buffer.alloc(44+samples*2);
+ b.write('RIFF',0);b.writeUInt32LE(36+samples*2,4);b.write('WAVEfmt ',8);
+ b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(sampleRate,24);b.writeUInt32LE(sampleRate*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(samples*2,40);
+ for(let i=0;i<samples;i++)b.writeInt16LE(Math.round(Math.sin(2*Math.PI*440*i/sampleRate)*6000),44+i*2);return b;
+}
+const browser=await chromium.launch({headless:true}),records=[];
+try{
+ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
+  for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
+   const context=await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'no-preference'});
+   const page=await context.newPage();
+   // Live deployed HTML/CSS/JS and artwork; use deterministic synthetic local
+   // media to verify playback state without requesting any of the music files.
+   await page.route('**/*',route=>{
+    const u=route.request().url();
+    if(!u.startsWith(BASE))return route.abort('blockedbyclient');
+    if(/\.(mp3|wav)(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wave()});
+    return route.continue();
+   });
+   await page.goto(BASE+'/amari-inniss/'+edition+'/#now',{waitUntil:'domcontentloaded',timeout:30000});
+   await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&[...document.querySelectorAll('.deck-body')].every(i=>i.complete&&i.naturalWidth===640),null,{timeout:12000});
+   const prefix=OUT+'/'+edition+'-'+viewport.width;
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   await page.screenshot({path:prefix+'-header.png'});
+   await page.locator('.browse-link').click();
+   await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:5000});
+   const inspect=()=>page.evaluate(()=>[...document.querySelectorAll('.twin-deck')].map(d=>({deck:d.dataset.deckPanel,spinning:d.dataset.spinning,photo:d.querySelector('.deck-body').src,label:d.querySelector('[data-deck-art]').src,motion:getComputedStyle(d.querySelector('[data-deck-art]')).animationPlayState,arm:getComputedStyle(d.querySelector('.deck-fixed-arm')).transform,audio:document.querySelector('audio[data-audio-deck='+d.dataset.deckPanel+']').src})));
+   const idle=await inspect();assert(idle.every(d=>d.spinning==='false'&&d.motion==='paused'&&d.arm==='none'&&d.photo.endsWith('/booth-turntable.webp')));
+   await page.locator('#now').screenshot({path:prefix+'-idle.png'});
+   const results=[];
+   for(const letter of ['A','B']){
+    await page.locator('[data-deck-panel='+letter+'] [data-deck-trigger]').click();
+    await page.waitForFunction(l=>{const d=document.querySelector('[data-deck-panel='+l+']'),a=document.querySelector('audio[data-audio-deck='+l+']');return d.dataset.spinning==='true'&&!a.paused&&a.currentTime>.15},letter,{timeout:7000});
+    const state=await inspect(),active=state.find(d=>d.deck===letter),other=state.find(d=>d.deck!==letter);
+    assert(active.spinning==='true'&&active.motion==='running'&&active.arm==='none'&&other.spinning==='false','only real media deck spins');
+    assert.equal(active.label,await page.locator('#nowArt').evaluate(img=>img.src),'record label matches current cover');
+    assert(/\.(mp3|wav)(?:\?|$)/i.test(active.audio)&&active.audio.startsWith(BASE),'actual approved local track URL is selected');
+    await page.locator('#now').screenshot({path:prefix+'-'+letter+'-playing.png'});
+    await page.locator('[data-deck-panel='+letter+']').screenshot({path:prefix+'-'+letter+'-close.png'});
+    await page.locator('[data-deck-panel='+letter+'] [data-deck-trigger]').click();
+    await page.waitForFunction(()=>[...document.querySelectorAll('.twin-deck')].every(d=>d.dataset.spinning==='false'),null,{timeout:4000});
+    const paused=await inspect();assert(paused.every(d=>d.spinning==='false'&&d.motion==='paused'));
+    results.push({letter,active,paused:true});
+   }
+   records.push({edition,viewport,liveUrl:page.url(),results});
+   console.log('PASS live '+edition+' '+viewport.width+'x'+viewport.height+' actual deployed art and both deck play/pause');
+   await context.close();
+  }
+ }
+}finally{await browser.close()}
+await writeFile(OUT+'/verification.json',JSON.stringify({checkedAt:new Date().toISOString(),deployed,records,media:'synthetic fixture; actual track selections/URLs verified'},null,2));
