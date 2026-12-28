@@ -113,7 +113,7 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
   await page.screenshot({path:'test-artifacts/amari-welcome-geometry-'+edition+'.png'});
   await page.waitForSelector('.amari-first-look',{state:'detached',timeout:6000});
   assert(await page.locator('#djAudio').evaluate(a=>a.paused),'music remains paused after entry');
-  for(const kind of ['rnb','rap']){const art='/assets/amari-inniss/studio-covers/my-boo-'+kind+'.webp?v=20261227.2';assert(await page.locator('img[src*=+art+]').count()>0,'approved '+kind+' artwork displayed');assert((await page.request.get(BASE+art)).ok(),'approved cover available');}
+  for(const kind of ['rnb','rap']){const art='/assets/amari-inniss/studio-covers/my-boo-'+kind+'.webp?v=20261227.2';assert(await page.locator('img').evaluateAll((imgs,url)=>imgs.filter(i=>i.getAttribute('src')===url).length,art)>0,'approved '+kind+' artwork displayed');assert((await page.request.get(BASE+art)).ok(),'approved cover available');}
   await page.locator('#toggle').click();
   await page.waitForFunction(()=>{const a=document.getElementById('djAudio');return a&&!a.paused&&!a.muted&&a.playbackRate===1&&a.currentTime>.08},null,{timeout:5000});
   assert.deepEqual(forbidden,[],'obsolete video and phone assets not requested');
