@@ -74,7 +74,7 @@ await scenario('amari-doorway-first-paint', async page=>{
     await page.goto(BASE+dest,{waitUntil:'commit'});
     await page.waitForFunction(()=>document.documentElement.classList.contains('amari-door-boot'),null,{timeout:4000});
     const cover=await page.evaluate(()=>{const c=getComputedStyle(document.documentElement,'::before');return {position:c.position,z:Number(c.zIndex),image:c.backgroundImage,display:c.display}});
-    assert(cover.position==='fixed'&&cover.z>100000&&cover.image.includes('amari-portrait-')&&!cover.image.includes('frame.webp')&&cover.display!=='none','first paint is Amari, not hardware');
+    assert(cover.position==='fixed'&&cover.z>100000&&cover.image.includes(dest==='/amari-inniss/'?'amari-portrait-':'amari-flow-welcome-poster-v1.webp')&&!cover.image.includes('frame.webp')&&cover.display!=='none','first paint is Amari, not hardware');
     await page.waitForSelector('.amari-first-look__enter',{timeout:8000});
     await page.waitForFunction(()=>!document.documentElement.classList.contains('amari-door-boot'),null,{timeout:8000});
     const stage=page.locator('.amari-first-look');
@@ -217,10 +217,11 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
     assert.equal(await page.locator('.full-site-cta a[href="/amari-inniss/"]').count(),1,'prominent full artist website link before gear');
     assert(await page.evaluate(()=>['soca','urban','reggae','nye','booth','fete-radar'].every((id,i,ids)=>i===0||!!(document.querySelector('#'+ids[i-1]).compareDocumentPosition(document.querySelector('#'+id))&Node.DOCUMENT_POSITION_FOLLOWING))),'DJ music order before gear');
-    assert.equal(await page.locator('.radar-event').count(),18,'curated sourced upcoming calendar');
+    assert.equal(await page.locator('.radar-event').count(),22,'curated sourced upcoming calendar');
     assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Selecta Tifa'),'official cruise DJ lineup displayed');
     assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Hey Choppi'),'official cruise artist displayed');
-    for(const title of ['IZ WE 2027','Soca Startr:','Blue Range Cooler Fete','Soca Brainwash Music Festival','POWDA']) assert.equal(await page.locator('.radar-event').filter({hasText:title}).count(),1,'approved event '+title+' exists once');
+    for(const title of ['IZ WE 2027','Soca Startr:','Blue Range Cooler Fete','Soca Brainwash Music Festival','POWDA','Fete Yard 2027','VYBE: The Butterfly Effect','Jus’so Fete','SOLEIL All Inclusive 2027']) assert.equal(await page.locator('.radar-event').filter({hasText:title}).count(),1,'approved event '+title+' exists once');
+    assert.equal(await page.locator('.radar-event').filter({hasText:'Mical Teja: MAS The Festival'}).getAttribute('data-end'),'2027-01-11');
     assert((await page.locator('.radar-event').filter({hasText:'South Oman Must Look Good'}).locator('.radar-lineup').textContent()).includes('Scrunter'),'promoter-supplied lineup displayed');
     assert.equal(await page.locator('#fete-radar a[href="fete-radar-2027.ics"][download]').count(),1);
     await page.locator('.genre-nav a[href="#fete-radar"]').click();
