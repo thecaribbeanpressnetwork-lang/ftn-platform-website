@@ -306,10 +306,10 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#nye article .track-actions a[download]').count(),2,'both authorized NYE promo downloads present');
     assert.equal(await page.locator('#nye article .track-actions a:not([download])').count(),0,'no fabricated store links');
     assert.equal(await page.locator('#reggae article[data-track="fire-under-the-skin"] a[download]').count(),1,'Fire promo download in Reggae');
-    assert.equal(await page.locator('.momentum-arrow[aria-hidden=true]').count(),8,'eight matching decorative green arrows');
+    assert.equal(await page.locator('.momentum .momentum-arrow[aria-hidden=true],.reach-proof .momentum-arrow[aria-hidden=true]').count(),8,'eight matching decorative green arrows in original momentum and reach blocks');
     assert.equal(await page.locator('.artist-proof .momentum-grid').count(),1,'artist momentum and reach share one dashboard');
     assert.equal(await page.locator('.artist-proof .reach-proof-grid').count(),1);
-    assert.equal(await page.locator('.reach-stat').count(),4,'four verified credibility figures without invented playlist totals');
+    assert.equal(await page.locator('.reach-proof .reach-stat').count(),4,'four verified credibility figures without invented playlist totals');
     assert((await page.locator('.reach-proof').innerText()).includes('50+')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('45+')&&(await page.locator('.reach-proof').innerText()).includes('Cities identified')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine features'),'documented combined reach, radio and founder-confirmed magazine features');
     const press=page.locator('.reach-stat').filter({hasText:'Magazine features'});assert.equal(await press.locator('strong').innerText(),'2');assert.equal(await press.locator('small').count(),0);
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
@@ -532,6 +532,7 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.waitForFunction(()=>!document.querySelector('#coverViewer').open);
   assert.equal(await page.locator('#trackSearch,#clearSearch,#exportPlaylist,#exportCsv,.dj-library-tools').count(),0,'US pack also removes the search section');
   assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
+  assert.equal(await page.locator('#radio-listening .momentum-arrow[aria-hidden=true]').count(),2,'two matching decorative arrows for KBD-only counters');
   assert.equal(await page.locator('#radio-listening [data-kbd-counter="plays"]').innerText(),'24,359');
   assert.equal(await page.locator('#radio-listening [data-kbd-counter="likes"]').innerText(),'8,609');
   assert.equal(await page.locator('#radio-listening a[href="https://www.thunderstrikerecords.com/radio"]').count(),1);
