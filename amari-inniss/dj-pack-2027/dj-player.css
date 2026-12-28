@@ -725,3 +725,15 @@ body{background:#090909;color:var(--ink)}
 @media(max-width:640px){#now .deck-surface--oblique{width:min(100%,110px)}}
 @media(max-height:540px) and (orientation:landscape){#now .deck-surface--oblique{width:min(100%,82px)}}
 @media(prefers-reduced-motion:reduce){.deck-groove-spin,.deck-rim-glint,.deck-surface--oblique .deck-label-disc img{animation:none!important}}
+
+/* Portrait phone battle-deck orientation. Rotate the real hardware assembly
+   counterclockwise while keeping the central art upright at rest; external
+   titles, controls and desktop photographs are not transformed. */
+@media(max-width:640px) and (orientation:portrait){
+ #now .deck-surface--oblique{width:min(100%,104px);margin-block:17.5px;transform:rotate(-90deg)}
+ .deck-surface--oblique .deck-label-disc img{transform:rotate(90deg);animation-name:battleLabelSpin}
+}
+@keyframes battleLabelSpin{from{transform:rotate(90deg)}to{transform:rotate(450deg)}}
+
+/* Short portrait phones retain enough scrollable music below the sticky dock. */
+@media(max-width:640px) and (max-height:740px) and (orientation:portrait){#now .deck-surface--oblique{width:min(100%,76px);margin-block:13px}}
