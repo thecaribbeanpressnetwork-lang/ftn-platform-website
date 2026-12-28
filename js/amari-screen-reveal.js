@@ -58,7 +58,37 @@ function run({intentional=false,onFinish}={}){
  const button=document.createElement('button');button.type='button';button.className='amari-first-look__enter';button.textContent='Enter Amari';button.setAttribute('aria-label','Enter Amari'+(pack?' · '+title:''));
  const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');button.append(arrow);
  const signature=document.createElement('p');signature.className='amari-first-look__signature';signature.textContent='Elevate your mind';
- copy.append(eyebrow,name,subtitle,button,signature);o.append(photo,shade,geometry,copy);
+ // Sharing is a separate, deliberate gesture: it must not enter the pack or start any audio.
+ const shareUrl='https://ftnplatform.org/amari-inniss/'+(countryMode?'us-dj-pack-2027/':'dj-pack-2027/');
+ let shareButton=null;
+ if(flowMode&&pack){
+  const actions=document.createElement('div');actions.className='amari-first-look__actions';
+  shareButton=document.createElement('button');shareButton.type='button';shareButton.className='amari-first-look__share';shareButton.textContent='Share the Love';shareButton.setAttribute('aria-label','Share the Love');
+  const heart=document.createElement('span');heart.textContent='♡';heart.setAttribute('aria-hidden','true');shareButton.prepend(heart);
+  const status=document.createElement('p');status.className='amari-first-look__share-status';status.setAttribute('role','status');status.hidden=true;
+  const manual=document.createElement('input');manual.className='amari-first-look__share-link';manual.type='url';manual.readOnly=true;manual.value=shareUrl;manual.setAttribute('aria-label','Copy this link to share Amari');manual.hidden=true;
+  let sharing=false;
+  shareButton.addEventListener('click',async()=>{
+   if(sharing||finished||entering)return;
+   sharing=true;shareButton.disabled=true;status.hidden=true;manual.hidden=true;
+   track('share_click','share_the_love','native_share');
+   const data={title:'Amari Inniss · '+title,text:'Share the love. Discover Amari Inniss and music without borders.',url:shareUrl};
+   try{
+    if(typeof navigator.share==='function'&&(typeof navigator.canShare!=='function'||navigator.canShare(data))){
+     try{await navigator.share(data);return}catch(error){if(error?.name==='AbortError')return}
+    }
+    try{
+     if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+     await navigator.clipboard.writeText(shareUrl);status.textContent='Link copied. Share the love wherever you like.';status.hidden=false;
+    }catch(error){
+     status.textContent='Copy the link below to share the love.';status.hidden=false;manual.hidden=false;manual.focus();manual.select();
+    }
+   }finally{sharing=false;if(!finished&&!entering)shareButton.disabled=false}
+  });
+  actions.append(button,shareButton);
+  copy.append(eyebrow,name,subtitle,actions,status,manual,signature);
+ }else copy.append(eyebrow,name,subtitle,button,signature);
+ o.append(photo,shade,geometry,copy);
  const previous=document.activeElement;let finished=false,entering=false,timeout,failSafe,readyTimer;
  function finish(reason='complete'){if(finished)return;finished=true;active=false;lastOutcome=reason;clearTimeout(timeout);clearTimeout(failSafe);clearTimeout(readyTimer);v.pause();o.remove();document.documentElement.classList.remove('amari-first-look-open');document.removeEventListener('keydown',skip);document.removeEventListener('focusin',skipFocus,true);releaseBoot();if(previous?.isConnected&&previous!==document.body&&intentional){try{previous.focus({preventScroll:true})}catch(e){}}onFinish?.();if(!countryNoExit&&!clubVideo)setTimeout(preloadClub,150)}
  function skip(e){if(e.key==='Escape')finish('skipped')}
@@ -72,7 +102,7 @@ function run({intentional=false,onFinish}={}){
  failSafe=setTimeout(()=>{if(!p.naturalWidth)finish('portrait-load-timeout')},5000);
  // The voice-over belongs only to the entrance film, never to the music transports.
  button.addEventListener('click',()=>{
-  if(finished||entering)return;entering=true;button.disabled=true;lastOutcome='playing';
+  if(finished||entering)return;entering=true;button.disabled=true;if(shareButton)shareButton.disabled=true;lastOutcome='playing';
   track('landing_view',intentional?'replay':'enter','website');
   let began=false,revealing=false;
   const reveal=()=>{if(finished||revealing)return;revealing=true;clearTimeout(timeout);o.dataset.stage='revealing';timeout=setTimeout(()=>finish(),530)};
