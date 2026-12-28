@@ -33,94 +33,122 @@ function fibonacciArtwork(svg,ns,x,y){
  const travel=el('animateMotion',{path:d,dur:'2.8s',begin:'indefinite',fill:'freeze',calcMode:'paced'});shine.append(travel);
  g.append(trace,halo,glow,shine);svg.append(g);return travel;
 }
+// The pack's share action belongs to the revealed site, never to the automatic intro.
+function installShare(){
+ if(!flowMode)return;
+ const shareButton=document.querySelector('[data-amari-share-love]'),status=document.querySelector('[data-amari-share-status]'),manual=document.querySelector('[data-amari-share-link]');
+ if(!shareButton||!status||!manual)return;
+ const title=countryMode?'U.S. & Canada Radio & DJ Pack':'Caribbean Radio & DJ Pack';
+ const shareUrl='https://ftnplatform.org/amari-inniss/'+(countryMode?'us-dj-pack-2027/':'dj-pack-2027/');
+ manual.value=shareUrl;
+ let sharing=false;
+ shareButton.addEventListener('click',async()=>{
+  if(sharing)return;sharing=true;shareButton.disabled=true;status.hidden=true;manual.hidden=true;
+  track('share_click','share_the_love','native_share');
+  const data={title:'Amari Inniss · '+title,text:'Share the love. Discover Amari Inniss and music without borders.',url:shareUrl};
+  try{
+   if(typeof navigator.share==='function'&&(typeof navigator.canShare!=='function'||navigator.canShare(data))){
+    try{await navigator.share(data);return}catch(error){if(error?.name==='AbortError')return}
+   }
+   try{
+    if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(shareUrl);status.textContent='Link copied. Share the love wherever you like.';status.hidden=false;
+   }catch(error){
+    status.textContent='Copy the link below to share the love.';status.hidden=false;manual.hidden=false;manual.focus();manual.select();
+   }
+  }finally{sharing=false;shareButton.disabled=false}
+ });
+}
 function run({intentional=false,onFinish}={}){
- if(active||REDUCE.matches||document.hidden||(!intentional&&window.__amariDoorBootExpired)||document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]')){releaseBoot();onFinish?.();return}
+ if(active||REDUCE.matches||document.hidden||navigator.connection?.saveData||(!intentional&&window.__amariDoorBootExpired)||document.activeElement?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]')){releaseBoot();onFinish?.();return}
  active=true;lastOutcome='loading';
- const pack=location.pathname.includes('/dj-pack-2027/')||location.pathname.includes('/us-dj-pack-2027/');
+ const pack=flowMode;
  const title=countryMode?'U.S. & Canada Radio & DJ Pack':pack?'Caribbean Radio & DJ Pack':'Music without borders';
- const o=document.createElement('section');o.className='amari-first-look';o.dataset.theme=countryMode?'country':'caribbean';o.dataset.stage='awaiting-entry';
- o.setAttribute('role','dialog');o.setAttribute('aria-label','Enter Amari');
+ const o=document.createElement('section');o.className='amari-first-look';o.dataset.theme=countryMode?'country':'caribbean';o.dataset.stage='loading';
+ o.setAttribute('role','region');o.setAttribute('aria-label','Welcome to Amari');
  const photo=document.createElement('div');photo.className='amari-first-look__photo';
  const p=document.createElement('img');p.alt='Amari Inniss in the recording studio';p.src=mediaRoot+portraitFile;p.className='amari-first-look__portrait';p.decoding='async';
- const v=document.createElement('video');v.className='amari-first-look__motion';v.src=mediaRoot+motionFile;v.poster=p.src;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');
+ const v=document.createElement('video');v.className='amari-first-look__motion';v.src=mediaRoot+motionFile;v.poster=p.src;v.muted=false;v.defaultMuted=false;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 720 1280');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('aria-hidden','true');svg.classList.add('amari-first-look__spiral');
  const [x,y]=flowMode?[385,330]:countryMode?[389.73,405.91]:[412.77,405.14];
  const travel=fibonacciArtwork(svg,ns,x,y);photo.append(p,v,svg);
  const geometry=document.createElement('div');geometry.className='amari-first-look__geometry';
- const geometryTitle=document.createElement('span');geometryTitle.textContent='FIBONACCI  /  φ 1.618034';
+ const geometryTitle=document.createElement('span');geometryTitle.textContent='FIBONACCI / φ 1.618034';
  const geometrySequence=document.createElement('span');geometrySequence.textContent='0 · 1 · 1 · 2 · 3 · 5 · 8 · 13 · 21 · 34 · 55';
  geometry.append(geometryTitle,geometrySequence);
  const shade=document.createElement('div');shade.className='amari-first-look__shade';
  const copy=document.createElement('div');copy.className='amari-first-look__copy';
- const eyebrow=document.createElement('p');eyebrow.className='amari-first-look__eyebrow';eyebrow.textContent=pack?'2027  /  RADIO & LIVE':'THE OFFICIAL SITE';
+ const eyebrow=document.createElement('p');eyebrow.className='amari-first-look__eyebrow';eyebrow.textContent=pack?'2027 / RADIO & LIVE':'THE OFFICIAL SITE';
  const name=document.createElement('h1');name.textContent='Amari Inniss';
  const subtitle=document.createElement('p');subtitle.className='amari-first-look__title';subtitle.textContent=title;
- const button=document.createElement('button');button.type='button';button.className='amari-first-look__enter';button.textContent='Enter Amari';button.setAttribute('aria-label','Enter Amari'+(pack?' · '+title:''));
- const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');button.append(arrow);
+ // Native autoplay policy may require a gesture for sound; the visual never waits for one.
+ const soundButton=document.createElement('button');soundButton.type='button';soundButton.className='amari-first-look__sound';soundButton.textContent='Sound on';soundButton.setAttribute('aria-label','Enable welcome sound');soundButton.hidden=true;
  const signature=document.createElement('p');signature.className='amari-first-look__signature';signature.textContent='Elevate your mind';
- // Sharing is a separate, deliberate gesture: it must not enter the pack or start any audio.
- const shareUrl='https://ftnplatform.org/amari-inniss/'+(countryMode?'us-dj-pack-2027/':'dj-pack-2027/');
- let shareButton=null;
- if(flowMode&&pack){
-  const actions=document.createElement('div');actions.className='amari-first-look__actions';
-  shareButton=document.createElement('button');shareButton.type='button';shareButton.className='amari-first-look__share';shareButton.textContent='Share the Love';shareButton.setAttribute('aria-label','Share the Love');
-  const heart=document.createElement('span');heart.textContent='♡';heart.setAttribute('aria-hidden','true');shareButton.prepend(heart);
-  const status=document.createElement('p');status.className='amari-first-look__share-status';status.setAttribute('role','status');status.hidden=true;
-  const manual=document.createElement('input');manual.className='amari-first-look__share-link';manual.type='url';manual.readOnly=true;manual.value=shareUrl;manual.setAttribute('aria-label','Copy this link to share Amari');manual.hidden=true;
-  let sharing=false;
-  shareButton.addEventListener('click',async()=>{
-   if(sharing||finished||entering)return;
-   sharing=true;shareButton.disabled=true;status.hidden=true;manual.hidden=true;
-   track('share_click','share_the_love','native_share');
-   const data={title:'Amari Inniss · '+title,text:'Share the love. Discover Amari Inniss and music without borders.',url:shareUrl};
-   try{
-    if(typeof navigator.share==='function'&&(typeof navigator.canShare!=='function'||navigator.canShare(data))){
-     try{await navigator.share(data);return}catch(error){if(error?.name==='AbortError')return}
-    }
-    try{
-     if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
-     await navigator.clipboard.writeText(shareUrl);status.textContent='Link copied. Share the love wherever you like.';status.hidden=false;
-    }catch(error){
-     status.textContent='Copy the link below to share the love.';status.hidden=false;manual.hidden=false;manual.focus();manual.select();
-    }
-   }finally{sharing=false;if(!finished&&!entering)shareButton.disabled=false}
-  });
-  actions.append(button,shareButton);
-  copy.append(eyebrow,name,subtitle,actions,status,manual,signature);
- }else copy.append(eyebrow,name,subtitle,button,signature);
- o.append(photo,shade,geometry,copy);
- const previous=document.activeElement;let finished=false,entering=false,timeout,failSafe,readyTimer;
- function finish(reason='complete'){if(finished)return;finished=true;active=false;lastOutcome=reason;clearTimeout(timeout);clearTimeout(failSafe);clearTimeout(readyTimer);v.pause();o.remove();document.documentElement.classList.remove('amari-first-look-open');document.removeEventListener('keydown',skip);document.removeEventListener('focusin',skipFocus,true);releaseBoot();if(previous?.isConnected&&previous!==document.body&&intentional){try{previous.focus({preventScroll:true})}catch(e){}}onFinish?.();if(!countryNoExit&&!clubVideo)setTimeout(preloadClub,150)}
+ copy.append(eyebrow,name,subtitle,soundButton,signature);o.append(photo,shade,geometry,copy);
+ const previous=document.activeElement;let finished=false,started=false,began=false,revealing=false,timeout,failSafe,readyTimer,frame;
+ function finish(reason='complete'){if(finished)return;finished=true;active=false;lastOutcome=reason;clearTimeout(timeout);clearTimeout(failSafe);clearTimeout(readyTimer);cancelAnimationFrame(frame);v.pause();o.remove();document.documentElement.classList.remove('amari-first-look-open');document.removeEventListener('keydown',skip);document.removeEventListener('focusin',skipFocus,true);releaseBoot();if(previous?.isConnected&&previous!==document.body&&intentional){try{previous.focus({preventScroll:true})}catch(e){}}onFinish?.()}
  function skip(e){if(e.key==='Escape')finish('skipped')}
  function skipFocus(e){if(e.target?.matches?.('a.skip[href^="#"],a.skip-link[href^="#"]'))finish('keyboard-skip')}
- function initReady(){if(finished)return;lastOutcome='awaiting-entry';o.dataset.portraitDecoded=String(p.naturalWidth>0);requestAnimationFrame(()=>requestAnimationFrame(()=>releaseBoot()))}
- // The initial full-screen portrait remains visible until the decoded version is in place.
+ // Map the actual last point of the Fibonacci path from its SVG viewBox into
+ // viewport pixels. The centered slice/desktop photo crop is accounted for.
+ function spiralEndpoint(){
+  let point;try{const q=svg.createSVGPoint();q.x=x;q.y=y;point=q.matrixTransform(svg.getScreenCTM())}catch(e){}
+  if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)){
+   const r=svg.getBoundingClientRect(),scale=Math.max(r.width/720,r.height/1280);
+   point={x:r.left+(r.width-720*scale)/2+x*scale,y:r.top+(r.height-1280*scale)/2+y*scale};
+  }
+  return {x:Math.max(0,Math.min(innerWidth,point.x)),y:Math.max(0,Math.min(innerHeight,point.y))};
+ }
+ function reveal(){
+  if(finished||revealing)return;revealing=true;clearTimeout(timeout);soundButton.hidden=true;lastOutcome='revealing';
+  const end=spiralEndpoint(),radius=Math.hypot(Math.max(end.x,innerWidth-end.x),Math.max(end.y,innerHeight-end.y))+24;
+  o.style.setProperty('--amari-origin-x',end.x+'px');o.style.setProperty('--amari-origin-y',end.y+'px');o.style.setProperty('--amari-hole','0px');
+  o.dataset.revealOrigin=end.x.toFixed(1)+','+end.y.toFixed(1);o.dataset.stage='revealing';
+  const at=performance.now(),duration=650;
+  const tick=now=>{if(finished)return;const t=Math.min(1,(now-at)/duration);const ease=1-Math.pow(1-t,3);o.style.setProperty('--amari-hole',radius*ease+'px');if(t<1)frame=requestAnimationFrame(tick);else finish()};
+  frame=requestAnimationFrame(tick);timeout=setTimeout(()=>finish(),duration+250);
+ }
+ function begin(motion){
+  if(finished||began)return;began=true;clearTimeout(readyTimer);lastOutcome='playing';releaseBoot();
+  if(motion)o.dataset.motion='playing';else{v.pause();soundButton.hidden=true}
+  // The tracing endpoint and final frame coincide. If video is unavailable,
+  // continue the decorative trace on the already-decoded portrait.
+  const seconds=motion&&Number.isFinite(v.duration)?Math.max(.8,Math.min(8,v.duration)):2.8;
+  o.style.setProperty('--amari-trace-duration',seconds+'s');travel.setAttribute('dur',seconds+'s');
+  o.dataset.stage='tracing';try{travel.beginElement()}catch(e){}
+  timeout=setTimeout(reveal,Math.round(seconds*1000)+(motion?150:0));
+ }
+ function start(){
+  if(finished||started)return;started=true;lastOutcome='starting';o.dataset.portraitDecoded=String(p.naturalWidth>0);
+  releaseBoot();track('landing_view',intentional?'replay':'automatic_entry','website');
+  v.addEventListener('playing',()=>{if(began&&o.dataset.motion!=='playing'){v.pause();return}begin(true)},{once:true});
+  v.addEventListener('ended',()=>{if(began)reveal();else begin(false)},{once:true});
+  v.addEventListener('error',()=>{if(began)reveal();else begin(false)},{once:true});
+  readyTimer=setTimeout(()=>begin(false),flowMode?2500:1600);
+  const existingPlaying=['djAudio','upAudio'].some(id=>{const a=document.getElementById(id);return a&&!a.paused});
+  v.muted=!!(intentional&&existingPlaying);v.defaultMuted=v.muted;v.volume=.9;v.playbackRate=1;
+  // Attempt unmuted immediately. If the browser rejects autoplay with sound,
+  // switch to visual autoplay; this is never another entry gate.
+  v.play().catch(err=>{
+   if(finished||began)return;
+   if(err?.name==='NotAllowedError'){
+    v.muted=true;v.defaultMuted=true;soundButton.hidden=false;
+    v.play().catch(()=>begin(false))
+   }else begin(false)
+  });
+ }
+ soundButton.addEventListener('click',()=>{
+  if(finished||revealing)return;
+  v.muted=false;v.defaultMuted=false;
+  v.play().then(()=>{soundButton.hidden=true}).catch(()=>{v.muted=true;v.defaultMuted=true;v.play().catch(()=>{});});
+ });
+ function initReady(){if(finished||started||!p.naturalWidth)return;requestAnimationFrame(()=>{if(!finished)start()})}
+ // The initial fullscreen photo is already painted by the synchronous boot.
  document.documentElement.classList.add('amari-first-look-open');document.body.append(o);
  p.addEventListener('load',initReady,{once:true});p.addEventListener('error',()=>finish('portrait-error'),{once:true});
  if(p.complete&&p.naturalWidth)initReady();
  if(typeof p.decode==='function')p.decode().then(initReady).catch(()=>{});
- failSafe=setTimeout(()=>{if(!p.naturalWidth)finish('portrait-load-timeout')},5000);
- // The voice-over belongs only to the entrance film, never to the music transports.
- button.addEventListener('click',()=>{
-  if(finished||entering)return;entering=true;button.disabled=true;if(shareButton)shareButton.disabled=true;lastOutcome='playing';
-  track('landing_view',intentional?'replay':'enter','website');
-  let began=false,revealing=false;
-  const reveal=()=>{if(finished||revealing)return;revealing=true;clearTimeout(timeout);o.dataset.stage='revealing';timeout=setTimeout(()=>finish(),530)};
-  const begin=(motion)=>{if(finished||began)return;began=true;clearTimeout(readyTimer);
-   if(motion)o.dataset.motion='playing';else v.pause();
-   o.dataset.stage='tracing';try{travel.beginElement()}catch(e){}
-   timeout=setTimeout(reveal,motion?(flowMode?12000:3380):1350);
-  };
-  // Start the spiral only once a decoded moving frame is ready. A stalled clip never traps a visitor.
-  v.addEventListener('playing',()=>begin(true),{once:true});
-  v.addEventListener('ended',()=>{if(flowMode&&began)reveal()},{once:true});
-  v.addEventListener('error',()=>{if(flowMode&&began)reveal();else begin(false)},{once:true});
-  readyTimer=setTimeout(()=>begin(false),flowMode?3000:800);
-  // A single trusted click enables her voice. Preserve an already playing track during replay.
-  const existingPlaying=['djAudio','upAudio'].some(id=>{const a=document.getElementById(id);return a&&!a.paused});
-  v.muted=!!(intentional&&existingPlaying);v.defaultMuted=v.muted;v.volume=.9;v.playbackRate=1;
-  v.play().catch(err=>{if(err?.name==='NotAllowedError'&&!began){v.muted=true;v.play().catch(()=>begin(false))}else begin(false)});
- });
+ failSafe=setTimeout(()=>{if(!started)finish('portrait-load-timeout')},5000);
  document.addEventListener('keydown',skip);document.addEventListener('focusin',skipFocus,true);
 }
 // A same-origin departure marker avoids showing two full transitions for one click.
@@ -135,7 +163,7 @@ function arrivalMarker(u){
 function allowedDestination(value){
  try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&!(u.origin===location.origin&&u.pathname==='/amari-inniss/doorway/')?u:null}catch(e){return null}
 }
-const countryNoExit=location.pathname.startsWith('/amari-inniss/us-dj-pack-2027/')||document.body?.dataset.packRegion==='us';
+const countryNoExit=flowMode||location.pathname==='/amari-inniss/'||location.pathname.startsWith('/amari-inniss/us-dj-pack-2027/')||document.body?.dataset.packRegion==='us'||root.content==='exit';
 let clubVideo,clubPoster;
 function preloadClub(){if(countryNoExit)return;clubPoster=new Image();clubPoster.src=mediaRoot+'club-exit-open.webp';
  clubVideo=document.createElement('video');clubVideo.className='amari-club-exit__video';clubVideo.playsInline=true;clubVideo.setAttribute('playsinline','');clubVideo.preload='auto';clubVideo.poster=clubPoster.src;
@@ -174,6 +202,7 @@ function doorway(){
 }
 function initialize(){
  if(root.content==='exit'){doorway();return}
+ installShare();
  // Direct arrivals get the full entrance; same-document anchors and internal door arrivals do not.
  if(location.hash.length<2&&!arrivalMarked()){if(document.hidden){const onVisible=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',onVisible);run()}};document.addEventListener('visibilitychange',onVisible)}else run()}
  else{arrivalMarked();releaseBoot();if(!countryNoExit)setTimeout(preloadClub,150)}
@@ -185,6 +214,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)
  if(u.pathname==='/amari-inniss/'&&location.pathname.includes('dj-pack-2027/'))track('amari_enter','full_site','website');
  if(u.hostname==='wa.me')track('share_click','whatsapp','whatsapp');
  if(u.hostname==='drive.google.com'&&u.pathname.includes('/drive/folders/'))track('track_view','pack_folder_download','google_drive');
+ // Internal site navigation remains native, with no second decorative intro.
+ if(countryNoExit&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self')&&u.origin===location.origin&&u.pathname!==location.pathname&&!u.hash&&['/amari-inniss/','/amari-inniss/dj-pack-2027/','/amari-inniss/us-dj-pack-2027/'].includes(u.pathname))arrivalMarker(u);
 });
 document.addEventListener('click',e=>{
  if(countryNoExit||root.content==='exit'||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||REDUCE.matches||navigator.connection?.saveData)return;

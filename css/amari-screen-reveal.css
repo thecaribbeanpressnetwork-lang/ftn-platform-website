@@ -179,7 +179,7 @@ html.amari-first-look-open{overflow:hidden}
 .amari-first-look__trace{stroke:#d3ae72;stroke-width:1.0;opacity:.52}
 .amari-first-look__halo{stroke:url(#amari-fib-metal);stroke-width:5;filter:blur(2px);opacity:0;stroke-dasharray:1;stroke-dashoffset:1}
 .amari-first-look__stroke{stroke:url(#amari-fib-metal);stroke-width:2.1;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px #f6ca6d88)}
-.amari-first-look[data-stage="tracing"] .amari-first-look__stroke,.amari-first-look[data-stage="tracing"] .amari-first-look__halo{stroke-dashoffset:0;transition:stroke-dashoffset 2.8s linear,opacity .35s ease}
+.amari-first-look[data-stage="tracing"] .amari-first-look__stroke,.amari-first-look[data-stage="tracing"] .amari-first-look__halo{stroke-dashoffset:0;transition:stroke-dashoffset var(--amari-trace-duration,2.8s) linear,opacity .35s ease}
 .amari-first-look[data-stage="tracing"] .amari-first-look__stroke{opacity:1}
 .amari-first-look[data-stage="tracing"] .amari-first-look__halo{opacity:.38}
 .amari-first-look__glisten{opacity:0;filter:drop-shadow(0 0 .6px #ffe4a5);transition:opacity .3s ease}
@@ -187,7 +187,8 @@ html.amari-first-look-open{overflow:hidden}
 .amari-first-look__geometry{position:absolute;z-index:4;left:0;right:0;top:max(3.4%,env(safe-area-inset-top));pointer-events:none;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center;color:#f0d4a3;font:600 10px/1.25 system-ui,sans-serif;letter-spacing:.15em;text-shadow:0 1px 6px #140b07,0 1px 10px #000}
 .amari-first-look__geometry span+span{font:500 10px/1.3 ui-monospace,monospace;letter-spacing:.05em;color:#e2c5a6}
 @media(orientation:landscape) and (min-width:700px){.amari-first-look__geometry{left:8%;right:auto;top:8%;align-items:flex-start;text-align:left}}
-.amari-first-look[data-stage="revealing"]{opacity:0;pointer-events:none}
+.amari-first-look[data-stage="revealing"]{opacity:1;pointer-events:none;transition:none;mask-image:radial-gradient(circle at var(--amari-origin-x,50%) var(--amari-origin-y,50%),transparent 0,transparent max(0px,calc(var(--amari-hole,0px) - 12px)),#000 var(--amari-hole,0px));-webkit-mask-image:radial-gradient(circle at var(--amari-origin-x,50%) var(--amari-origin-y,50%),transparent 0,transparent max(0px,calc(var(--amari-hole,0px) - 12px)),#000 var(--amari-hole,0px))}
+@supports not (mask-image:radial-gradient(circle,#000,transparent)){.amari-first-look[data-stage="revealing"]{opacity:0;transition:opacity .65s ease}}
 .amari-first-look__shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0d060400 26%,#100a0707 48%,#100a08a3 70%,#0d0807f7 100%)}
 .amari-first-look[data-theme="country"] .amari-first-look__shade{background:linear-gradient(180deg,#10162000 25%,#10162005 48%,#101620b0 73%,#0b101cf7 100%)}
 .amari-first-look__copy{position:absolute;z-index:3;left:7%;right:7%;bottom:max(5.5%,env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -224,3 +225,7 @@ html.amari-first-look-open{overflow:hidden}
 .amari-first-look__share-status[hidden],.amari-first-look__share-link[hidden]{display:none}
 @media(max-width:335px){.amari-first-look__actions{gap:7px}.amari-first-look__actions .amari-first-look__enter,.amari-first-look__share{padding:0 6px;gap:5px}}
 @media(orientation:landscape) and (min-width:700px){.amari-first-look__actions{justify-content:flex-start;width:min(100%,420px)}}
+
+/* Optional audio only if native autoplay denies sound; entry always continues. */
+.amari-first-look__sound{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #edc88d;border-radius:3px;color:#f6dfb6;background:#120b0ae6;font:650 13px/1 system-ui,sans-serif;cursor:pointer}.amari-first-look__sound[hidden]{display:none}.amari-first-look__sound:focus-visible{outline:2px solid #fff5d6;outline-offset:4px}
+.amari-pack-share-status{font-size:.82rem;margin:8px 0 0}.amari-pack-share-link{width:min(100%,440px);min-height:44px;padding:8px 10px;border:1px solid #d7aa64;border-radius:6px;background:#171717;color:#f5f1e8}.amari-pack-share-status[hidden],.amari-pack-share-link[hidden]{display:none!important}
