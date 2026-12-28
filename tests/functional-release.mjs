@@ -193,6 +193,21 @@ await scenario('amari-unified-artist-message',async page=>{
  }
 },{width:390,height:844});
 
+// Every public artist entry point carries the same source-labelled radio links.
+await scenario('amari-radio-listening-links',async page=>{
+ const links=["https://www.thunderstrikerecords.com/radio","https://live365.com/station/Thunderstrike-Country-Radio-a02465","https://www.albertaradio.ca/post/drive-at-5-tune-of-the-day-december-23-2026-jd-thunder-50-stench-wab-kinew","https://www.radioguide.fm/internet-radio-india/abeeradio","https://www.radioguide.fm/artist/amari-inniss/airplay/2026-12","https://www.kbd-radio.com/listen-live","https://www.kbd-radio.com/u/amariinniss2027?tab=music","https://tuneria.fm/artiste/amari-inniss"];
+ for(const path of ['/amari-inniss/','/amari-inniss/ja/','/amari-inniss/dj-pack-2027/','/amari-inniss/us-dj-pack-2027/']){
+  const content=await (await page.request.get(BASE+path)).text();
+  const check=await page.evaluate(({content,links})=>{
+   const d=new DOMParser().parseFromString(content,'text/html');
+   const sections=d.querySelectorAll('#radio-listening');
+   return {sections:sections.length,links:links.map(href=>{const matches=sections[0]?.querySelectorAll('a[href="'+href+'"]')||[];return {count:matches.length,safe:matches.length===1&&matches[0].target==='_blank'&&matches[0].rel.includes('noopener')&&matches[0].rel.includes('noreferrer')}})};
+  },{content,links});
+  assert.equal(check.sections,1,path+' radio links section is unique');
+  assert(check.links.every(x=>x.count===1&&x.safe),path+' links are unique and safe');
+ }
+},{width:390,height:844});
+
 // Exact released-master lyrics: never expose the rejected alternate recording's text.
 await scenario('amari-released-master-lyric-repair',async page=>{
  const manifest=await (await page.request.get(BASE+'/assets/amari-inniss/lyrics/signature-lyrics.json?v=20261227.3')).json();
