@@ -114,7 +114,9 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
   assert(await page.locator('#djAudio').evaluate(a=>a.paused),'welcome voice must not start music');
   assert.equal(await page.locator('.amari-first-look__fibonacci-frame rect').count(),10);
   assert(await page.locator('.amari-first-look__motion').evaluate(v=>/amari-flow-wink-v2\.(mp4|webm)$/.test(v.src)&&v.duration>3.95&&v.duration<4.05),'approved Flow film is loaded on both packs');
-  assert.equal(await page.locator('.amari-first-look__geometry').innerText().then(t=>t.includes('FIBONACCI')),true);
+  const engraving=await page.locator('.amari-first-look__geometry--engraved').evaluate(el=>{const b=el.getBoundingClientRect(),s=getComputedStyle(el);return{text:el.textContent,w:b.width,left:b.left,right:b.right,viewport:innerWidth,opacity:Number(s.opacity),hidden:el.getAttribute('aria-hidden')}});
+  assert(engraving.text.includes('φ 1.6180339')&&!engraving.text.includes('FIBONACCI')&&engraving.hidden==='true'&&engraving.right<engraving.viewport*.12&&engraving.w<28&&engraving.opacity<.5,'subtle edge engraving never overlays face');
+  assert.equal(await page.locator('.amari-first-look__fibonacci-frame').evaluate(el=>getComputedStyle(el).opacity),'0','no rectangular measurement grid across face');
   await page.waitForFunction(()=>document.querySelector('.amari-first-look__motion')?.currentTime>2.2,null,{timeout:4000});
   await page.screenshot({path:'test-artifacts/amari-welcome-geometry-'+edition+'.png'});
   await page.waitForSelector('.amari-first-look[data-stage="revealing"]',{timeout:6000});

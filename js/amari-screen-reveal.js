@@ -74,8 +74,11 @@ function run({intentional=false,onFinish}={}){
  const [x,y]=silentWink?[385,318]:flowMode?[385,330]:countryMode?[389.73,405.91]:[412.77,405.14];
  const travel=fibonacciArtwork(svg,ns,x,y);photo.append(p,v,svg);
  const geometry=document.createElement('div');geometry.className='amari-first-look__geometry';
- const geometryTitle=document.createElement('span');geometryTitle.textContent='FIBONACCI / φ 1.618034';
- const geometrySequence=document.createElement('span');geometrySequence.textContent='0 · 1 · 1 · 2 · 3 · 5 · 8 · 13 · 21 · 34 · 55';
+ // Founder-directed hidden-in-plain-sight motif: the numbers live on the doorway rail,
+ // never as a caption over Amari's face. Old unrelated entrance versions stay unchanged.
+ if(silentWink){geometry.classList.add('amari-first-look__geometry--engraved');geometry.setAttribute('aria-hidden','true')}
+ const geometryTitle=document.createElement('span');geometryTitle.textContent=silentWink?'φ 1.6180339':'FIBONACCI / φ 1.618034';
+ const geometrySequence=document.createElement('span');geometrySequence.textContent=silentWink?'0 1 1 2 3 5 8 13 21 34 55':'0 · 1 · 1 · 2 · 3 · 5 · 8 · 13 · 21 · 34 · 55';
  geometry.append(geometryTitle,geometrySequence);
  const shade=document.createElement('div');shade.className='amari-first-look__shade';
  const copy=document.createElement('div');copy.className='amari-first-look__copy';

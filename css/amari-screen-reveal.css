@@ -229,3 +229,18 @@ html.amari-first-look-open{overflow:hidden}
 /* Optional audio only if native autoplay denies sound; entry always continues. */
 .amari-first-look__sound{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #edc88d;border-radius:3px;color:#f6dfb6;background:#120b0ae6;font:650 13px/1 system-ui,sans-serif;cursor:pointer}.amari-first-look__sound[hidden]{display:none}.amari-first-look__sound:focus-visible{outline:2px solid #fff5d6;outline-offset:4px}
 .amari-pack-share-status{font-size:.82rem;margin:8px 0 0}.amari-pack-share-link{width:min(100%,440px);min-height:44px;padding:8px 10px;border:1px solid #d7aa64;border-radius:6px;background:#171717;color:#f5f1e8}.amari-pack-share-status[hidden],.amari-pack-share-link[hidden]{display:none!important}
+
+/* Hidden-in-plain-sight golden-ratio engraving: no mathematical captions or rectangular
+   measuring grid over the approved wink portrait. The existing spiral path, glow,
+   actual brow endpoint and aperture timing remain unchanged. */
+html[data-amari-silent-wink] .amari-first-look__fibonacci-frame{opacity:0!important}
+html[data-amari-silent-wink] .amari-first-look__geometry--engraved{
+  top:50%;left:max(6px,env(safe-area-inset-left));right:auto;bottom:auto;z-index:4;
+  writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
+  display:flex;flex-direction:row;align-items:center;gap:9px;padding:5px 2px;
+  font:500 7px/1.1 ui-monospace,monospace;letter-spacing:.045em;text-align:start;
+  color:#c6a971;opacity:.43;text-shadow:0 1px #100d09,0 -1px #d0b78335;
+  border-inline-start:1px solid #b6975845;border-inline-end:1px solid #b6975845;
+}
+html[data-amari-silent-wink] .amari-first-look__geometry--engraved span+span{font:inherit;letter-spacing:inherit;color:inherit}
+@media(orientation:landscape) and (min-width:700px){html[data-amari-silent-wink] .amari-first-look__geometry--engraved{left:clamp(14px,2vw,32px)}}
