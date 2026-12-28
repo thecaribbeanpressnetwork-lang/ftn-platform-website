@@ -8,8 +8,9 @@ const mediaRoot='/assets/amari-inniss/entrance/';
 const countryMode=document.documentElement.dataset.amariDoorTheme==='country';
 const entryEdition=countryMode?'us-canada':'caribbean';
 const flowMode=document.documentElement.hasAttribute('data-amari-pack-flow');
-const portraitFile=flowMode?'amari-flow-welcome-poster-v1.webp':'amari-portrait-'+entryEdition+'-v2.webp';
-const motionFile=(flowMode?'amari-flow-welcome-v1.':'amari-welcome-'+entryEdition+'-v1.')+(document.createElement('video').canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4');
+const silentWink=document.documentElement.hasAttribute('data-amari-silent-wink');
+const portraitFile=silentWink?'amari-flow-wink-poster-v2.webp':flowMode?'amari-flow-welcome-poster-v1.webp':'amari-portrait-'+entryEdition+'-v2.webp';
+const motionFile=silentWink?('amari-flow-wink-v2.'+(document.createElement('video').canPlayType('video/webm; codecs="vp9"')?'webm':'mp4')):(flowMode?'amari-flow-welcome-v1.':'amari-welcome-'+entryEdition+'-v1.')+(document.createElement('video').canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4');
 const releaseBoot=()=>window.__amariDoorBootRelease?.();
 let active=false,lastOutcome='idle',departing=false;
 function track(name,action,destination){try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}}
@@ -68,9 +69,9 @@ function run({intentional=false,onFinish}={}){
  o.setAttribute('role','region');o.setAttribute('aria-label','Welcome to Amari');
  const photo=document.createElement('div');photo.className='amari-first-look__photo';
  const p=document.createElement('img');p.alt='Amari Inniss in the recording studio';p.src=mediaRoot+portraitFile;p.className='amari-first-look__portrait';p.decoding='async';
- const v=document.createElement('video');v.className='amari-first-look__motion';v.src=mediaRoot+motionFile;v.poster=p.src;v.muted=false;v.defaultMuted=false;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');
+ const v=document.createElement('video');v.className='amari-first-look__motion';v.src=mediaRoot+motionFile;v.poster=p.src;v.muted=silentWink;v.defaultMuted=silentWink;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 720 1280');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('aria-hidden','true');svg.classList.add('amari-first-look__spiral');
- const [x,y]=flowMode?[385,330]:countryMode?[389.73,405.91]:[412.77,405.14];
+ const [x,y]=silentWink?[385,318]:flowMode?[385,330]:countryMode?[389.73,405.91]:[412.77,405.14];
  const travel=fibonacciArtwork(svg,ns,x,y);photo.append(p,v,svg);
  const geometry=document.createElement('div');geometry.className='amari-first-look__geometry';
  const geometryTitle=document.createElement('span');geometryTitle.textContent='FIBONACCI / φ 1.618034';
@@ -125,6 +126,8 @@ function run({intentional=false,onFinish}={}){
   v.addEventListener('ended',()=>{if(began)reveal();else begin(false)},{once:true});
   v.addEventListener('error',()=>{if(began)reveal();else begin(false)},{once:true});
   readyTimer=setTimeout(()=>begin(false),flowMode?2500:1600);
+  // Interim approved silent Flow wink has no audio track. Never expose an unusable sound option.
+  if(silentWink){v.muted=true;v.defaultMuted=true;v.playbackRate=1;v.play().catch(()=>begin(false));return;}
   const existingPlaying=['djAudio','upAudio'].some(id=>{const a=document.getElementById(id);return a&&!a.paused});
   v.muted=!!(intentional&&existingPlaying);v.defaultMuted=v.muted;v.volume=.9;v.playbackRate=1;
   // Attempt unmuted immediately. If the browser rejects autoplay with sound,
@@ -138,7 +141,7 @@ function run({intentional=false,onFinish}={}){
   });
  }
  soundButton.addEventListener('click',()=>{
-  if(finished||revealing)return;
+  if(finished||revealing||silentWink)return;
   v.muted=false;v.defaultMuted=false;
   v.play().then(()=>{soundButton.hidden=true}).catch(()=>{v.muted=true;v.defaultMuted=true;v.play().catch(()=>{});});
  });
