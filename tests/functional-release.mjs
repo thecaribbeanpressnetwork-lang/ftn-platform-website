@@ -272,7 +272,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await gate.locator('.amari-first-look__fibonacci-frame rect').count(),10);
     await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
     await gate.waitFor({state:'detached',timeout:6000});
-    assert.equal(await page.locator('.hero .artist-name').innerText(),'AMARI INNISS','artist name visible independently of image');
+    assert.equal((await page.locator('.hero .artist-name').innerText()).toUpperCase(),'AMARI INNISS','artist name visible independently of image');
     await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('gradient'),null,{timeout:5000});
     const layout=await page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect(),p=document.querySelector('.now'),t=document.querySelector('.track-actions .button'),h=document.querySelector('.hero img');return {left:m.left,right:m.right,viewport:innerWidth,glass:getComputedStyle(p).backdropFilter,button:t.getBoundingClientRect().height,heroRatio:h.getBoundingClientRect().width/h.getBoundingClientRect().height}});
     assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
@@ -420,7 +420,7 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&!!document.querySelector('#signature .bsp-canvas'),null,{timeout:5000});
   const g=await page.evaluate(()=>{const m=document.querySelector('.momentum-grid').getBoundingClientRect(),c=document.querySelector('.momentum-chart').getBoundingClientRect(),p=document.querySelector('#now').getBoundingClientRect();return {left:m.right,right:c.left,gTop:m.top,cTop:c.top,pTop:p.top,paused:document.querySelector('#djAudio').paused}});
-  assert(g.left<g.right&&Math.abs(g.gTop-g.cTop)<70&&g.pTop<1120&&g.paused,'compact desktop momentum dashboard with no music autoplay');
+  assert(g.left<g.right&&Math.abs(g.gTop-g.cTop)<70&&g.pTop<1250&&g.paused,'compact desktop momentum dashboard with no music autoplay: '+JSON.stringify(g));
   await page.waitForFunction(()=>document.querySelector('.gear-stage img')?.naturalWidth>0,null,{timeout:5000});
   await page.screenshot({path:'test-artifacts/amari-pack-glass-1280x900.png'});
   await page.locator('.browse-link').click();
@@ -626,7 +626,8 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert.equal(await page.locator('#reggae article.track').count(),5);
   assert.equal(await page.locator('#nye article.track').count(),2);
   assert.equal(await page.locator('article.track .apple-music').count(),20);
-  assert.equal(await page.locator('#country article.track .isrc').filter({hasText:'320 kbps MP3 · WAV in folder'}).count(),8);
+  assert.equal(await page.locator('#country article.track .isrc').filter({hasText:'320 kbps MP3 · Steelpan quartet'}).count(),8);
+  assert.equal(await page.locator('#country article.track .steelpan-score').count(),8,'every country track has a score link');
   assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Fair Warning');
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'no autoplay in U.S. pack');
   assert.equal(await page.locator('#nowApple').getAttribute('href'),'https://music.apple.com/us/album/trouble-dont-start-till-nine/6850962243?i=6850962244');

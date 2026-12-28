@@ -92,7 +92,7 @@ try{
    assert(await page.locator('#compactPlayer').isHidden(),'unpin remains suppressed while browsing down');
    await page.screenshot({path:prefix+'-compact-unpinned.png'});
    await page.evaluate(()=>window.scrollTo({top:scrollY+document.querySelector('#playerOrigin').getBoundingClientRect().top,behavior:'instant'}));
-   await page.waitForFunction(()=>document.querySelector('#playerDetails').getBoundingClientRect().bottom>24&&document.querySelector('#compactPlayer').hidden);
+   await page.waitForFunction(()=>document.querySelector('#playerDetails').getBoundingClientRect().bottom>24&&document.querySelector('#compactPlayer').hidden&&parseFloat(document.documentElement.style.getPropertyValue('--player-clearance'))>0);
    await page.evaluate(()=>window.scrollTo({top:scrollY+document.querySelector('#playerDetails').getBoundingClientRect().bottom+80,behavior:'instant'}));
    await page.locator('#compactPlayer').waitFor({state:'visible',timeout:5000});
    await page.locator('#compactPlayer a[href="#now"]').click();
