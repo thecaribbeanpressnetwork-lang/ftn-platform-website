@@ -1,0 +1,62 @@
+/* Amari Inniss | Gold stationery lettering.
+   Cormorant Garamond Bold Italic, SIL OFL 1.1 (see OFL-Cormorant-Garamond.txt).
+   Calligraphic display type is reserved for large editorial headings; deck
+   readouts, metadata, track controls and album-cover artwork are unchanged. */
+@font-face {
+  font-family: "Amari Gold";
+  src: url("/amari-inniss/dj-pack-2027/amari-calligraphy.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --amari-lettering: "Amari Gold", "Cormorant Garamond", Georgia, serif;
+  --amari-lettering-gold: #f7d99a;
+  --amari-lettering-glow: 0 1px 0 #835522, 0 0 12px #e4b65e55, 0 0 30px #d9a34c30;
+}
+.hero .artist-name {
+  font: italic 700 clamp(2.45rem, 5.6vw, 4.5rem)/.95 var(--amari-lettering);
+  text-transform: none;
+  letter-spacing: -.025em;
+  color: var(--amari-lettering-gold);
+  text-shadow: var(--amari-lettering-glow);
+  margin: .4rem 0 .55rem;
+}
+.hero h1 {
+  font: italic 700 clamp(1.85rem, 3.3vw, 3.25rem)/1.03 var(--amari-lettering);
+  letter-spacing: -.015em;
+  color: #f8e4b9;
+  text-shadow: var(--amari-lettering-glow);
+}
+.proof-heading, .genre-heading h2, .booth-head h2, .radar-head h2,
+.resources h2, .full-site-cta h2, .nye-special .genre-heading h2 {
+  font-family: var(--amari-lettering);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--amari-lettering-gold);
+  text-shadow: var(--amari-lettering-glow);
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+.proof-heading {
+  font-size: clamp(1.25rem,2.4vw,1.8rem);
+  text-transform: none;
+}
+.genre-heading h2, .booth-head h2, .radar-head h2, .resources h2, .full-site-cta h2 {
+  font-size: clamp(1.65rem, 2.9vw, 2.35rem);
+}
+.hero {
+  background: radial-gradient(ellipse 26rem 11rem at 83% 8%,#b6813b22,transparent 95%),
+    radial-gradient(ellipse 14rem 5rem at 18% 0%,#e4b86d19,transparent 100%),var(--glass-fill);
+}
+@media(max-width:640px) {
+  .hero .artist-name {font-size:clamp(2.4rem,10.8vw,3.2rem)}
+  .hero h1 {font-size:clamp(1.8rem,7.2vw,2.3rem)}
+  .proof-heading {font-size:1.4rem}
+  .genre-heading h2,.booth-head h2,.radar-head h2,.resources h2,.full-site-cta h2 {font-size:1.7rem}
+}
+@media(prefers-contrast:more) {
+  .hero .artist-name,.hero h1,.proof-heading,.genre-heading h2,.booth-head h2,.radar-head h2,.resources h2,.full-site-cta h2 {
+    color:#ffe7b4;text-shadow:none;
+  }
+}
