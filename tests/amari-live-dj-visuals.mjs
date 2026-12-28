@@ -42,7 +42,7 @@ try{
    await page.route('**/*',route=>{
     const u=route.request().url();
     if(!u.startsWith(BASE))return route.abort('blockedbyclient');
-    if(/\.(mp3|wav)(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wave()});
+    if(/\.(mp3|wav)(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wave(40)});
     return route.continue();
    });
    await page.goto(BASE+'/amari-inniss/'+edition+'/#now',{waitUntil:'domcontentloaded',timeout:30000});
@@ -70,8 +70,37 @@ try{
     const paused=await inspect();assert(paused.every(d=>d.spinning==='false'&&d.motion==='paused'));
     results.push({letter,active,paused:true});
    }
-   records.push({edition,viewport,liveUrl:page.url(),results});
-   console.log('PASS live '+edition+' '+viewport.width+'x'+viewport.height+' actual deployed art and both deck play/pause');
+   // Compact dock keeps the same active audio playing; unpin suppresses it
+   // for the current scroll pass and the next crossing automatically rearms it.
+   await page.locator('#toggle').click();
+   await page.waitForFunction(()=>!document.querySelector('#djAudio').paused&&document.querySelector('#djAudio').currentTime>.15);
+   await page.evaluate(()=>window.scrollTo({top:scrollY+document.querySelector('#playerDetails').getBoundingClientRect().bottom+80,behavior:'instant'}));
+   await page.locator('#compactPlayer').waitFor({state:'visible',timeout:5000});
+   const mini=await page.locator('#compactPlayer').evaluate(el=>{
+    const r=el.getBoundingClientRect(),controls=[...el.querySelectorAll('button,a,input')].map(x=>{const b=x.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1&&b.top>=r.top-1&&b.bottom<=r.bottom+1});return{height:r.height,width:r.width,left:r.left,right:r.right,viewport:innerWidth,controls,deck:document.querySelector('#djAudio').dataset.audioDeck,playing:!document.querySelector('#djAudio').paused,art:document.querySelector('#compactArt').src,nowArt:document.querySelector('#nowArt').src}
+   });
+   assert(mini.height<=(viewport.width<=640?116:72)&&mini.left>=0&&mini.right<=mini.viewport+1&&mini.controls.every(Boolean)&&mini.playing&&mini.art===mini.nowArt,'compact dock fits and is linked to active audio: '+JSON.stringify(mini));
+   await page.screenshot({path:prefix+'-compact-pinned.png'});
+   await page.locator('#compactToggle').click();
+   await page.waitForFunction(()=>document.querySelector('#djAudio').paused);
+   await page.locator('#compactToggle').click();
+   await page.waitForFunction(()=>!document.querySelector('#djAudio').paused);
+   await page.locator('#compactUnpin').click();
+   await page.locator('#compactPlayer').waitFor({state:'hidden'});
+   assert(await page.locator('#djAudio').evaluate(a=>!a.paused&&a.dataset.audioDeck===mini.deck),'unpin leaves the same media playing');
+   await page.evaluate(()=>window.scrollBy({top:150,behavior:'instant'}));
+   assert(await page.locator('#compactPlayer').isHidden(),'unpin remains suppressed while browsing down');
+   await page.screenshot({path:prefix+'-compact-unpinned.png'});
+   await page.evaluate(()=>window.scrollTo({top:scrollY+document.querySelector('#playerOrigin').getBoundingClientRect().top,behavior:'instant'}));
+   await page.waitForFunction(()=>document.querySelector('#playerDetails').getBoundingClientRect().bottom>24&&document.querySelector('#compactPlayer').hidden);
+   await page.evaluate(()=>window.scrollTo({top:scrollY+document.querySelector('#playerDetails').getBoundingClientRect().bottom+80,behavior:'instant'}));
+   await page.locator('#compactPlayer').waitFor({state:'visible',timeout:5000});
+   await page.locator('#compactPlayer a[href="#now"]').click();
+   await page.waitForFunction(()=>document.querySelector('#compactPlayer').hidden&&Math.abs(document.querySelector('#now').getBoundingClientRect().top)<3,null,{timeout:5000});
+   assert(await page.locator('#djAudio').evaluate(a=>!a.paused),'return to mixer preserves playback');
+   await page.locator('#toggle').click();
+   records.push({edition,viewport,liveUrl:page.url(),results,compact:{...mini,unpin:true,rearmed:true,mixerReturn:true}});
+   console.log('PASS live '+edition+' '+viewport.width+'x'+viewport.height+' actual deployed art, both deck play/pause, compact pin/unpin/rearm');
    await context.close();
   }
  }

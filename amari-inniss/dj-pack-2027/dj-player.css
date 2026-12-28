@@ -725,3 +725,79 @@ body{background:#090909;color:var(--ink)}
 @media(max-width:640px){#now .deck-surface--oblique{width:min(100%,110px)}}
 @media(max-height:540px) and (orientation:landscape){#now .deck-surface--oblique{width:min(100%,82px)}}
 @media(prefers-reduced-motion:reduce){.deck-groove-spin,.deck-rim-glint,.deck-surface--oblique .deck-label-disc img{animation:none!important}}
+
+
+/* Full mixer in flow; small, accessible transport follows the listener only
+   while browsing below it. No duplicate audio elements or layout jumps. */
+#now.now.twin-player{position:relative;top:auto;z-index:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"title title" "decks info" "decks spectrum";gap:5px 7px}
+#now .twin-console-title{grid-area:title}
+#now .twin-console{grid-area:decks}
+#now .current-track-display{grid-area:info;align-self:stretch;display:flex;align-items:center}
+#now .signature-host{grid-area:spectrum;align-self:stretch}
+#now .deck-surface--oblique{width:min(100%,150px)}
+#now .deck-transport{min-height:44px}
+#now [hidden]{display:none!important}
+.compact-player[hidden]{display:none!important}
+.compact-player{
+  position:fixed;z-index:40;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);
+  width:min(1080px,calc(100% - 32px));min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(120px,.8fr) auto;gap:8px;
+  align-items:center;padding:6px 8px;
+  background:linear-gradient(145deg,#211d16,#10100f 60%,#19160f);
+  border:1px solid #b48a4f;border-top:0;border-radius:0 0 12px 12px;
+  box-shadow:0 7px 20px #000b,0 1px 0 #dab87c44,inset 0 1px 0 #ffe4ac1f;
+  color:#f9eedb;isolation:isolate;
+}
+.compact-track{display:flex;align-items:center;gap:8px;min-width:0}
+.compact-track img{width:42px;height:42px;flex:0 0 42px;object-fit:cover;border:1px solid #a68651;border-radius:6px;background:#131210}
+.compact-track-name{display:flex;flex-direction:column;min-width:0;gap:2px}
+.compact-deck{font-size:.61rem;font-weight:750;letter-spacing:.075em;color:#e6c58b;white-space:nowrap}
+.compact-track-name strong{font-size:.91rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compact-transport,.compact-actions{display:flex;align-items:center;gap:4px}
+.compact-player button,.compact-action{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:1px solid #77603f;border-radius:7px;background:linear-gradient(#2b261c,#191610);color:#f3dfba;text-decoration:none;font-size:.75rem;font-weight:700;white-space:nowrap}
+.compact-player button:focus-visible,.compact-action:focus-visible,.compact-player input:focus-visible{outline:3px solid #f3d6a0;outline-offset:2px}
+.compact-player .compact-play{background:linear-gradient(#bc3d48,#8c2532);border-color:#e18589;color:#fff7ed;font-size:1rem}
+.compact-player .compact-unpin{background:transparent;border-color:#6f5a3c;color:#e7c68d}
+.compact-progress{display:flex;gap:5px;align-items:center;min-width:0}
+.compact-progress input{width:100%;min-width:20px;min-height:34px;accent-color:#e7797c;cursor:pointer;touch-action:pan-y}
+.compact-clock{font-size:.66rem;font-variant-numeric:tabular-nums;color:#cdbfa9;white-space:nowrap}
+@media(max-width:640px){
+ #now.now.twin-player{display:flex;flex-direction:column;gap:3px}
+ #now .deck-surface--oblique{width:min(100%,82px)}
+ #now .current-track-display{display:block}
+ .compact-player{width:calc(100% - 18px);grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"track actions" "transport progress";gap:4px 6px;padding:5px 6px}
+ .compact-track{grid-area:track;gap:6px}
+ .compact-track img{width:38px;height:38px;flex-basis:38px}
+ .compact-track-name strong{font-size:.76rem}
+ .compact-deck{font-size:.53rem}
+ .compact-actions{grid-area:actions;justify-content:flex-end}
+ .compact-transport{grid-area:transport}
+ .compact-progress{grid-area:progress;gap:3px;min-width:0}
+ .compact-player button,.compact-action{min-height:44px;padding:0 7px;min-width:44px}
+ .compact-clock{font-size:.60rem}
+}
+@media(max-width:350px){
+ .compact-player{grid-template-columns:auto minmax(0,1fr)}
+ .compact-track{grid-column:1/2}
+ .compact-track img{width:32px;height:32px;flex-basis:32px}
+ .compact-track-name strong{max-width:112px}
+ .compact-clock{font-size:.58rem}
+ .compact-actions{gap:3px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #now.now.twin-player{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"title title" "decks info" "decks spectrum"}
+ #now .deck-surface--oblique{width:min(100%,72px)}
+}
+
+/* A miniature vinyl label retains the booth's mnemonic without the large photo. */
+.compact-record{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:50%;border:1px solid #a98a55;background:repeating-radial-gradient(circle,#25231f 0 1px,#10100e 1px 3px);box-shadow:0 0 9px #d5aa5726;overflow:hidden}
+.compact-record img{width:24px;height:24px;flex:none;object-fit:cover;border-radius:50%;border:1px solid #e6c58b;animation:deckSpin 1.8s linear infinite;animation-play-state:paused}
+.compact-player[data-spinning=true] .compact-record img{animation-play-state:running}
+@media(max-width:640px){
+ .compact-player{grid-template-columns:minmax(140px,1fr) minmax(0,1fr);grid-template-areas:"track actions" "transport progress"}
+ .compact-record{width:38px;height:38px;flex-basis:38px}
+ .compact-record img{width:22px;height:22px}
+ .compact-track{grid-column:auto}
+ .compact-track-name strong{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.compact-record img{animation:none!important}}

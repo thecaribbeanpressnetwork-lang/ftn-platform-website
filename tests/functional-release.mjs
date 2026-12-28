@@ -276,7 +276,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('gradient'),null,{timeout:5000});
     const layout=await page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect(),p=document.querySelector('.now'),t=document.querySelector('.track-actions .button'),h=document.querySelector('.hero img');return {left:m.left,right:m.right,viewport:innerWidth,glass:getComputedStyle(p).backdropFilter,button:t.getBoundingClientRect().height,heroRatio:h.getBoundingClientRect().width/h.getBoundingClientRect().height}});
     assert(layout.left>=0&&layout.right<=layout.viewport+1&&layout.glass.includes('blur')&&layout.button>=43&&Math.abs(layout.heroRatio-1200/630)<.1,'glass player, full cover art and touch-friendly buttons fit the viewport');
-    assert.equal(await page.locator('#now').evaluate(el=>getComputedStyle(el).position),'sticky','twin deck stays docked as tracks scroll underneath');
+    assert.equal(await page.locator('#now').evaluate(el=>getComputedStyle(el).position),'relative','full twin deck stays in normal document flow');assert.equal(await page.locator('#compactPlayer').evaluate(el=>getComputedStyle(el).position),'fixed','compact transport handles scroll pinning');
     assert.equal(await page.locator('.genre-player-link[href="#now"]').count(),4,'each music section has an inline return-to-player control');
     await page.waitForFunction(()=>{const i=document.querySelector('.gear-stage img');return i?.naturalWidth>0&&i.getBoundingClientRect().width>200},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
@@ -299,19 +299,18 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>!document.querySelector('#coverViewer').open&&document.querySelector('#coverToggle').getAttribute('aria-expanded')==='false'&&document.activeElement.id==='coverToggle');
 
     await page.locator('.genre-nav a[href="#soca"]').click();
-    await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#soca').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
+    await page.waitForFunction(()=>{const p=document.querySelector('#compactPlayer'),r=document.querySelector('#soca').getBoundingClientRect(),offset=p.getBoundingClientRect().bottom;return !p.hidden&&r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-soca-'+viewport.width+'x'+viewport.height+'.png'});
-    const dock=await page.locator('#now').evaluate(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height,viewport:innerHeight}));
-    assert(dock.top>=-2&&dock.top<3&&dock.height<dock.viewport*.48,'dock preserves room for scrolling music: '+JSON.stringify(dock));
-    await page.evaluate(()=>window.scrollBy(0,230));
-    await page.waitForTimeout(400);
-    assert(await page.locator('#now').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<3),'decks remain pinned during scrolling');
-    const split=await page.evaluate(()=>{const p=document.querySelector('#now'),d=document.querySelector('#playerDetails'),s=document.querySelector('#signature'),inf=document.querySelector('.current-track-display');return {sticky:getComputedStyle(p).position,detail:getComputedStyle(d).position,detailBottom:d.getBoundingClientRect().bottom,deckBottom:p.getBoundingClientRect().bottom,signatureInside:p.contains(s),infoInside:p.contains(inf),mixerInside:p.contains(document.querySelector('#masterVolume')),transportInside:p.contains(document.querySelector('#controls'))}});assert(split.sticky==='sticky'&&split.detail==='static'&&split.detailBottom<=split.deckBottom+2&&split.signatureInside&&split.infoInside&&!split.mixerInside&&!split.transportInside,'only decks, live spectrum and now-playing stay pinned: '+JSON.stringify(split));
+    const dock=await page.locator('#compactPlayer').evaluate(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height,viewport:innerHeight}));
+    assert(dock.top>=-2&&dock.top<3&&dock.height<=116&&dock.height<dock.viewport*.35,'compact dock preserves room for scrolling music: '+JSON.stringify(dock));
+    await page.evaluate(()=>window.scrollBy({top:230,behavior:'instant'}));
+    await page.waitForFunction(()=>!document.querySelector('#compactPlayer').hidden&&Math.abs(document.querySelector('#compactPlayer').getBoundingClientRect().top)<3);
+    const split=await page.evaluate(()=>{const p=document.querySelector('#now'),d=document.querySelector('#playerDetails'),mini=document.querySelector('#compactPlayer');return {full:getComputedStyle(p).position,detail:getComputedStyle(d).position,mini:getComputedStyle(mini).position,detailBottom:d.getBoundingClientRect().bottom,signatureInside:p.contains(document.querySelector('#signature')),mixerInside:d.contains(document.querySelector('#masterVolume')),transportInside:mini.contains(document.querySelector('#compactSeek')),audioCount:document.querySelectorAll('audio[data-audio-deck]').length}});assert(split.full==='relative'&&split.detail==='static'&&split.mini==='fixed'&&split.detailBottom<=0&&split.signatureInside&&split.mixerInside&&split.transportInside&&split.audioCount===2,'full mixer scrolls away; compact transport uses existing two media decks: '+JSON.stringify(split));
     await page.locator('#soca .genre-player-link[href="#now"]').evaluate(a=>a.scrollIntoView({block:'center'}));await page.locator('#soca .genre-player-link[href="#now"]').click();await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),d=document.querySelector('#playerDetails').getBoundingClientRect();return Math.abs(p.top)<3&&Math.abs(d.top-p.bottom)<3&&d.bottom<=innerHeight+3},null,{timeout:5000});
     await page.locator('.genre-nav a[href="#soca"]').click();
 
     await page.locator('.genre-nav .booth-nav').click();
-    await page.waitForFunction(()=>{const p=document.querySelector('#now'),r=document.querySelector('#booth').getBoundingClientRect(),offset=getComputedStyle(p).position==='sticky'?p.getBoundingClientRect().bottom:0;return r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
+    await page.waitForFunction(()=>{const p=document.querySelector('#compactPlayer'),r=document.querySelector('#booth').getBoundingClientRect(),offset=p.getBoundingClientRect().bottom;return !p.hidden&&r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     assert.equal(await page.locator('.booth-card').count(),6,'six independently illustrated equipment recommendations');
     assert(await page.evaluate(()=>!!(document.querySelector('#nye').compareDocumentPosition(document.querySelector('#booth'))&Node.DOCUMENT_POSITION_FOLLOWING)),'all music including New Year special precedes the DJ equipment section');
     assert.equal(await page.locator('.booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),6,'all gear links point to manufacturer details without affiliate tracking');
@@ -428,10 +427,10 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:3000});
   await page.screenshot({path:'test-artifacts/amari-pack-player-1280x900.png'});
   await page.locator('.genre-nav a[href="#soca"]').click();
-  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55&&getComputedStyle(document.querySelector('#now')).position==='sticky'},null,{timeout:3000});
+  await page.waitForFunction(()=>{const dock=document.querySelector('#compactPlayer'),p=dock.getBoundingClientRect(),s=document.querySelector('#soca').getBoundingClientRect();return !dock.hidden&&s.top>=p.bottom-2&&s.top<p.bottom+55&&getComputedStyle(dock).position==='fixed'},null,{timeout:3000});
   await page.screenshot({path:'test-artifacts/amari-pack-soca-1280x900.png'});
   await page.locator('.genre-nav .booth-nav').click();
-  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return s.top>=p.bottom-2&&s.top<p.bottom+55&&getComputedStyle(document.querySelector('#now')).position==='sticky'},null,{timeout:3000});
+  await page.waitForFunction(()=>{const dock=document.querySelector('#compactPlayer'),p=dock.getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return !dock.hidden&&s.top>=p.bottom-2&&s.top<p.bottom+55&&getComputedStyle(dock).position==='fixed'},null,{timeout:3000});
   await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
   assert.equal(await page.locator('.booth-card').count(),6);
   await page.screenshot({path:'test-artifacts/amari-pack-booth-1280x900.png'});
@@ -654,7 +653,7 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert(!(await page.locator('#radio-listening').innerText()).includes('KBD website activity'),'radio links and achievements have no redundant platform disclaimer');
   assert.equal(await page.locator('article.track:visible').count(),23);
   await page.locator('.genre-nav a[href="#country"]').click();
-  await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
+  await page.waitForFunction(()=>{const dock=document.querySelector('#compactPlayer'),p=dock.getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return !dock.hidden&&Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
   await page.screenshot({path:'test-artifacts/amari-us-country-dock.png'});
   assert.equal(await page.locator('#fete-radar').count(),0,'U.S. pack does not show Caribbean fete listings');
   assert.equal(await page.locator('#concert-radar .radar-event').count(),39);

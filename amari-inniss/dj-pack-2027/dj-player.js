@@ -3,6 +3,18 @@ const packRegion=document.body.dataset.packRegion==='us'?'us':'caribbean';
 import {mountSignature} from '/js/boss-signature-visualizer.js?v=20261227.3';
 const $=id=>document.getElementById(id), panel=$('now'), consolePanel=panel.querySelector('.twin-console');
 const toggle=$('toggle'),seek=$('seek'),clock=$('clock'),status=$('status'),previous=$('previous'),next=$('next'),nowArt=$('nowArt');
+const compact=$('compactPlayer'),compactToggle=$('compactToggle'),compactSeek=$('compactSeek'),compactClock=$('compactClock'),compactPrevious=$('compactPrevious'),compactNext=$('compactNext');
+function syncCompactTrack(){
+  const a=active().audio,playing=!a.paused&&!a.ended;
+  $('compactTitle').textContent=current.title;$('compactTitle').title=current.title;
+  const art=$('compactArt');if(art.getAttribute('src')!==current.art)art.src=current.art;
+  $('compactDeck').textContent='DECK '+active().letter+' · '+(playing?'PLAYING':a.ended?'ENDED':a.currentTime>0?'PAUSED':'READY');
+  compactToggle.textContent=playing?'Ⅱ':'▶';compactToggle.setAttribute('aria-label',(playing?'Pause ':'Play ')+current.title);
+  compactToggle.setAttribute('aria-pressed',String(playing));
+  compactPrevious.disabled=previous.disabled;compactNext.disabled=next.disabled;
+  compactSeek.value=seek.value;compactClock.textContent=clock.textContent;
+}
+function syncCompactTime(){compactSeek.value=seek.value;compactClock.textContent=clock.textContent;}
 const decks=['A','B'].map(letter=>{
   const audio=panel.querySelector('[data-audio-deck="'+letter+'"]'),host=panel.querySelector('[data-signature-deck="'+letter+'"]');
   const deck={letter,audio,host,el:panel.querySelector('[data-deck-panel="'+letter+'"]'),track:null,mediaMoving:false,lastMediaTime:0};
@@ -28,6 +40,7 @@ function syncVinylRotation(){
   const a=d.audio,eligible=d===active()||fade?.from===d;
   d.el.dataset.spinning=String(!!(eligible&&d.mediaMoving&&!a.paused&&!a.ended&&!a.seeking&&a.readyState>=2));
  });
+ compact.dataset.spinning=String(active().el.dataset.spinning==='true');
 }
 function renderDecks(){
   const a=active().audio;consolePanel.dataset.activeDeck=active().letter;$('activeDeckLabel').textContent='DECK '+active().letter;
@@ -55,7 +68,7 @@ function buttons(){
   document.querySelectorAll('.track').forEach(r=>r.classList.toggle('is-active',r.dataset.track===current.id));
   toggle.textContent=a.paused?'▶ Play':'Ⅱ Pause';toggle.setAttribute('aria-label',(a.paused?'Play ':'Pause ')+current.title);
   const g=groupOf(current),i=g.findIndex(t=>t.id===current.id);previous.disabled=i===0;
-  renderDecks();
+  renderDecks();syncCompactTrack();
 }
 function writeDjData(el,t){el.replaceChildren();const labels=[];if(Number.isFinite(t.bpm))labels.push((t.bpmApprox?'≈ ':'')+t.bpm+' BPM');if(t.key)labels.push((t.keyApprox?'≈ ':'')+t.key+(t.camelot?' · '+t.camelot:''));for(const label of labels){const x=document.createElement('span');x.textContent=label;el.append(x)}el.hidden=!labels.length;el.title=labels.length?'Audio-analysis estimates; check by ear before beatmatching. '+(t.bpm?'Tempo confidence: '+t.bpmConfidence+'. ':'')+(t.key?'Key confidence: '+t.keyConfidence+'.':'')+(t.tempoRange?' Tempo range: '+t.tempoRange.join('–')+' BPM (variable).':''):''}
 function show(t){
@@ -115,7 +128,7 @@ function queueTrack(id){
 }
 function playCue(){if(queued)choose(queued.id)}
 function step(delta){if(delta>0){playCue();return;}const g=groupOf(current),i=g.findIndex(t=>t.id===current.id)-1;if(i>=0)choose(g[i].id)}
-function updateClock(){const a=active().audio,d=Number.isFinite(a.duration)?a.duration:current.duration;if(!seeking){seek.value=d?Math.round(a.currentTime/d*1000):0;syncSeekFill();clock.textContent=fmt(a.currentTime)+' / '+(Number.isFinite(d)?fmt(d):'—')}syncVinylRotation()}
+function updateClock(){const a=active().audio,d=Number.isFinite(a.duration)?a.duration:current.duration;if(!seeking){seek.value=d?Math.round(a.currentTime/d*1000):0;syncSeekFill();clock.textContent=fmt(a.currentTime)+' / '+(Number.isFinite(d)?fmt(d):'—');syncCompactTime()}syncVinylRotation()}
 function setVolume(){const v=Math.max(0,Math.min(100,Number($('masterVolume').value)));decks.forEach(d=>{try{d.audio.volume=v/100}catch(e){}});$('masterLevel').textContent=v+'%';$('masterKnob').style.setProperty('--knob-angle',(-132+v*2.64)+'deg')}
 decks.forEach(d=>{
   let a=d.audio;a.controls=false;a.hidden=true;
@@ -139,20 +152,53 @@ decks.forEach(d=>{
 });
 document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.play)));
 toggle.addEventListener('click',()=>choose(current.id));previous.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));$('playCue').addEventListener('click',playCue);
+compactToggle.addEventListener('click',()=>choose(current.id));compactPrevious.addEventListener('click',()=>step(-1));compactNext.addEventListener('click',()=>step(1));
 $('autoHandoff').addEventListener('click',()=>{auto=!auto;buttons();status.textContent=auto?'Auto handoff on. The cued deck will play when the current track ends.':'Auto handoff off. Playback stops when the track ends.'});
 $('crossfadeToggle').addEventListener('click',()=>{crossfade=!crossfade;if(!crossfade)finishFade();buttons();status.textContent=crossfade?'Three-second crossfade on · manual cue or auto handoff.':'Crossfade off · clean deck switching.'});
 $('masterVolume').addEventListener('input',setVolume);
-seek.addEventListener('input',()=>{seeking=true;syncSeekFill();const a=active().audio;if(Number.isFinite(a.duration))clock.textContent=fmt(a.duration*Number(seek.value)/1000)+' / '+fmt(a.duration)});
-seek.addEventListener('change',()=>{const a=active().audio;if(Number.isFinite(a.duration))a.currentTime=a.duration*Number(seek.value)/1000;seeking=false;syncVinylRotation()});
+for(const input of [seek,compactSeek]){
+  input.addEventListener('input',()=>{seeking=true;seek.value=input.value;syncSeekFill();const a=active().audio;if(Number.isFinite(a.duration))clock.textContent=fmt(a.duration*Number(seek.value)/1000)+' / '+fmt(a.duration);syncCompactTime()});
+  input.addEventListener('change',()=>{seek.value=input.value;const a=active().audio;if(Number.isFinite(a.duration))a.currentTime=a.duration*Number(seek.value)/1000;seeking=false;syncSeekFill();syncCompactTime();syncVinylRotation()});
+}
 document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('click',()=>{const id=a.closest('.track')?.dataset.track;if(a.href.includes('spotify.com'))analytics('streaming_link_click',id,'stream','spotify');else if(a.href.includes('music.apple.com'))analytics('streaming_link_click',id,'stream','apple-music');else analytics('track_view',id,'download',a.hasAttribute('download')?'website':'google-drive')}));
 $('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download',current.downloadPath?'website':'google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));$('nowApple').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','apple-music'));
 try{if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pauseAll);navigator.mediaSession.setActionHandler('nexttrack',playCue);navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}}catch(e){}
 decks[0].track=current;decks[0].audio.dataset.id=current.id;decks[0].audio.src=current.audio;queued=nextDefault(current);setMediaIds();setVolume();$('controls').hidden=false;show(current);status.textContent='Choose a track to play • Standby deck follows the next track.';
-// Measure the actual sticky dock so all genre anchors land underneath it.
-function updateClearance(){document.documentElement.style.setProperty('--player-clearance',Math.ceil(panel.getBoundingClientRect().height)+'px')}
-new ResizeObserver(updateClearance).observe(panel);updateClearance();
-// A sticky anchor may already be visible. Returning to the player must scroll to its real origin so the lower controls rejoin it.
-const playerOrigin=$('playerOrigin');document.addEventListener('click',e=>{const a=e.target.closest('a[href="#now"]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{history.replaceState(history.state,'','#now')}catch(_){}playerOrigin.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+// The full mixer remains in document flow. When it leaves the viewport,
+ // show a small fixed transport without moving or replacing the live audio.
+const playerOrigin=$('playerOrigin'),playerDetails=$('playerDetails');
+let pinDismissed=false,pinVisible=false,pinFrame=0;
+const compactExpected=()=>matchMedia('(max-width: 640px)').matches?108:68;
+function updateClearance(){
+  const clearance=pinDismissed?0:pinVisible?Math.ceil(compact.getBoundingClientRect().height):compactExpected();
+  document.documentElement.style.setProperty('--player-clearance',clearance+'px');
+}
+function setCompactVisible(visible){
+  if(pinVisible===visible)return;
+  pinVisible=visible;compact.hidden=!visible;
+  if(visible)syncCompactTrack();
+  updateClearance();
+}
+function checkPin(){
+  pinFrame=0;
+  const edge=playerDetails.getBoundingClientRect().bottom;
+  // Rearm only after the real mixer returns into view; scrolling farther
+  // down after Unpin cannot immediately reopen the player.
+  if(edge>24&&pinDismissed){pinDismissed=false;updateClearance();}
+  setCompactVisible(edge<=0&&!pinDismissed);
+}
+function schedulePin(){if(!pinFrame)pinFrame=requestAnimationFrame(checkPin)}
+$('compactUnpin').addEventListener('click',()=>{
+  pinDismissed=true;setCompactVisible(false);updateClearance();
+});
+window.addEventListener('scroll',schedulePin,{passive:true});
+window.addEventListener('resize',()=>{updateClearance();schedulePin()},{passive:true});
+window.addEventListener('pageshow',schedulePin);
+new ResizeObserver(()=>{updateClearance();schedulePin()}).observe(playerDetails);
+new ResizeObserver(()=>{if(pinVisible)updateClearance()}).observe(compact);
+updateClearance();schedulePin();
+// The compact Mixer action and existing #now links return to the full console.
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#now"]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{history.replaceState(history.state,'','#now')}catch(_){}playerOrigin.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 const coverToggle=$('coverToggle'),viewer=$('coverViewer'),largeArt=$('coverLargeArt');
 function syncCover(){largeArt.src=nowArt.src;largeArt.alt=nowArt.alt;$('coverViewerTitle').textContent=current.title}
 coverToggle.addEventListener('click',()=>{syncCover();viewer.showModal();coverToggle.setAttribute('aria-expanded','true');$('coverReduce').focus()});
@@ -168,3 +214,4 @@ new MutationObserver(()=>{if(viewer.open)syncCover()}).observe(nowArt,{attribute
 // Display confidence-qualified DJ information on all track cards.
 const byId=new Map(tracks.map(t=>[t.id,t]));
 for(const row of document.querySelectorAll('article.track[data-track]')){const t=byId.get(row.dataset.track);if(t){const el=document.createElement('p');el.className='dj-data';writeDjData(el,t);row.querySelector('.track-info').append(el)}}
+
