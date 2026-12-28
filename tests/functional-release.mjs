@@ -205,6 +205,8 @@ await scenario('amari-radio-listening-links',async page=>{
   },{content,links});
   assert.equal(check.sections,1,path+' radio links section is unique');
   assert(check.links.every(x=>x.count===1&&x.safe),path+' links are unique and safe');
+  assert(content.includes('#1 KBD Radio Creator Ranking')&&content.includes('No. 1 of 271 creators • Verified Dec 28, 2026'),path+' dated KBD creator-ranking milestone');
+  assert(content.includes('href="https://www.kbd-radio.com/u/amariinniss2027"'),path+' links to public KBD profile');
  }
 },{width:390,height:844});
 
@@ -548,8 +550,8 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert.equal(await page.locator('#trackSearch,#clearSearch,#exportPlaylist,#exportCsv,.dj-library-tools').count(),0,'US pack also removes the search section');
   assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
   assert.equal(await page.locator('#radio-listening .momentum-arrow[aria-hidden=true]').count(),2,'two matching decorative arrows for KBD-only counters');
-  assert.equal(await page.locator('#radio-listening [data-kbd-counter="plays"]').innerText(),'24,359');
-  assert.equal(await page.locator('#radio-listening [data-kbd-counter="likes"]').innerText(),'8,609');
+  assert.equal(await page.locator('#radio-listening [data-kbd-counter="plays"]').innerText(),'24,649');
+  assert.equal(await page.locator('#radio-listening [data-kbd-counter="likes"]').innerText(),'8,726');
   assert.equal(await page.locator('#radio-listening a[href="https://www.thunderstrikerecords.com/radio"]').count(),1);
   assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/listen-live"]').count(),1);
   assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/u/amariinniss2027?tab=music"]').count(),1);
