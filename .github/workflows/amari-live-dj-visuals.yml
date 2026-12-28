@@ -1,0 +1,35 @@
+name: Amari Live DJ Visual Verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'amari-inniss/dj-pack-2027/dj-player.css'
+      - 'amari-inniss/dj-pack-2027/dj-player.js'
+      - 'amari-inniss/dj-pack-2027/index.html'
+      - 'amari-inniss/us-dj-pack-2027/index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-dj-visuals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium test harness
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verify exact deployed assets and real phone/desktop rendering
+        run: node tests/amari-live-dj-visuals.mjs
+      - name: Upload rendered live-deck evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amari-live-dj-visuals
+          path: test-artifacts/amari-live-ui
+          if-no-files-found: warn
+          retention-days: 14
