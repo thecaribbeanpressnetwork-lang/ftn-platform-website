@@ -177,6 +177,7 @@ await scenario('amari-unified-artist-message',async page=>{
   await page.goto(BASE+path,{waitUntil:'domcontentloaded'});
   const message=page.locator('#amari-unified-message');assert.equal(await message.count(),1);
   assert((await message.innerText()).includes(mins));assert((await message.innerText()).includes(mission));
+  assert((await message.innerText()).includes(path.includes('/ja/')?'数万語':'tens of thousands of words'));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'artist biography does not overflow mobile');
  }
  for(const [path,anchor] of [
