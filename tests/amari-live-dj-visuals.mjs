@@ -87,7 +87,7 @@ try{
    await page.waitForFunction(()=>!document.querySelector('#djAudio').paused);
    await page.locator('#compactUnpin').click();
    await page.locator('#compactPlayer').waitFor({state:'hidden'});
-   assert(await page.locator('#djAudio').evaluate(a=>!a.paused&&a.dataset.audioDeck===mini.deck),'unpin leaves the same media playing');
+   assert(await page.locator('#djAudio').evaluate((a,deck)=>!a.paused&&a.dataset.audioDeck===deck,mini.deck),'unpin leaves the same media playing');
    await page.evaluate(()=>window.scrollBy({top:150,behavior:'instant'}));
    assert(await page.locator('#compactPlayer').isHidden(),'unpin remains suppressed while browsing down');
    await page.screenshot({path:prefix+'-compact-unpinned.png'});
