@@ -519,7 +519,7 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert.equal(await page.locator('#reggae article.track').count(),5);
   assert.equal(await page.locator('#nye article.track').count(),2);
   assert.equal(await page.locator('article.track .apple-music').count(),20);
-  assert.equal(await page.locator('#country article.track .isrc').filter({hasText:'160 kbps promo MP3'}).count(),8);
+  assert.equal(await page.locator('#country article.track .isrc').filter({hasText:'320 kbps MP3 · WAV in folder'}).count(),8);
   assert.equal(await page.locator('[data-deck-title="B"]').innerText(),'Fair Warning');
   assert(await page.locator('audio[data-audio-deck]').evaluateAll(a=>a.every(x=>x.paused)),'no autoplay in U.S. pack');
   assert.equal(await page.locator('#nowApple').getAttribute('href'),'https://music.apple.com/us/album/trouble-dont-start-till-nine/6850962243?i=6850962244');
