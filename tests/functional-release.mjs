@@ -346,7 +346,14 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('#nye [data-play="1157-fresh-lyrics"],#nye [data-play="midnight-auld-lang-syne"]').count(),0,'exclude alternate 11:57 and superseded Auld Lang Syne from DJ pack');
     assert((await page.locator('#nye article[data-track="new-year-song"]').innerText()).includes('Better Days (New Year Song)'),'identified recording uses founder-approved title');
     assert((await page.locator('#nye').innerText()).includes('11:57 PM'),'explicit local countdown cue');
-    assert.equal(await page.locator('#nye article .track-actions a[download]').count(),2,'both authorized NYE promo downloads present');
+    const nyeAudio=page.locator('#nye article .track-actions a[download][href$=".mp3"]'),nyeScores=page.locator('#nye article .track-actions a[download][href$=".pdf"]');
+    assert.equal(await nyeAudio.count(),2,'both authorized NYE MP3 promo downloads present');
+    assert.equal(await nyeScores.count(),2,'both separately authorized NYE PDF rehearsal scores present');
+    assert.equal(await page.locator('#nye article .track-actions a[download]').count(),4,'only the two audio and two score downloads');
+    const audioLinks=await nyeAudio.evaluateAll(links=>links.map(a=>a.getAttribute('href')).sort()),scoreLinks=await nyeScores.evaluateAll(links=>links.map(a=>a.getAttribute('href')).sort());
+    assert.deepEqual(audioLinks,['/assets/amari-inniss/studio/1157-ballad-full.mp3','/assets/amari-inniss/studio/new-year-song-full.mp3'],'each NYE MP3 points to its distinct approved recording');
+    assert.deepEqual(scoreLinks,['/assets/amari-inniss/steelpan-scores-2027/1157-ballad-steelpan-score.pdf','/assets/amari-inniss/steelpan-scores-2027/new-year-song-steelpan-score.pdf'],'each NYE PDF points to its distinct approved rehearsal score');
+    for(const href of [...audioLinks,...scoreLinks]){const response=await page.request.head(BASE+href);assert(response.ok(),'authorized NYE download target resolves: '+href);}
     assert.equal(await page.locator('#nye article .track-actions a:not([download])').count(),0,'no fabricated store links');
     assert.equal(await page.locator('#reggae article[data-track="fire-under-the-skin"] a[download]').count(),1,'Fire promo download in Reggae');
     assert.equal(await page.locator('.momentum .momentum-arrow[aria-hidden=true],.reach-proof .momentum-arrow[aria-hidden=true]').count(),8,'eight matching decorative green arrows in original momentum and reach blocks');
@@ -642,9 +649,9 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
   assert.equal(await page.locator('#radio-listening [data-kbd-counter]').count(),0,'no separate platform counter block');
   const combined=await page.locator('.momentum-grid').innerText();
-  assert(combined.includes('≈126K')&&combined.includes('Social views'));
+  assert(combined.includes('≈169K')&&combined.includes('Social & video views'));
   assert(combined.includes('≈75K')&&combined.includes('Music streams & platform plays'),'reported distribution streams plus distinct platform plays, not broadcast spins');
-  assert(combined.includes('23.5K+')&&combined.includes('Likes & interactions across platforms'),'selected social interactions plus KBD likes');
+  assert(combined.includes('≈25.6K')&&combined.includes('Engagements & interactions'),'native TikTok and distinct selected engagement sources');
   assert((await page.locator('[data-kbd-milestone]').innerText()).includes('#1 KBD Radio Creator Ranking'));
   assert((await page.locator('[data-dizy-dash]').innerText()).includes('#5 Dizy Trap Weekly Chart'));
   assert((await page.locator('.chart-achievement--count').innerText()).includes('16')&&(await page.locator('.chart-achievement--count').innerText()).includes('Dizy genre-chart entries'));
