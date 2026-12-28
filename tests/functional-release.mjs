@@ -78,12 +78,14 @@ await scenario('amari-doorway-first-paint', async page=>{
     await page.waitForSelector('.amari-first-look__enter',{timeout:8000});
     await page.waitForFunction(()=>!document.documentElement.classList.contains('amari-door-boot'),null,{timeout:8000});
     const stage=page.locator('.amari-first-look');
-    assert.equal(await stage.locator('video').count(),0);
+    assert.equal(await stage.locator('video.amari-first-look__motion').count(),1);
+    assert(await stage.locator('video').evaluate(v=>v.paused&&v.muted),'silent visual waits for entry');
     assert.equal(await stage.locator('.amari-first-look__portrait').evaluate(p=>p.naturalWidth>0),true);
     await page.screenshot({path:'test-artifacts/amari-first-look-'+dest.split('/').filter(Boolean).at(-1)+'.png'});
     await page.locator('.amari-first-look__enter').click();
-    await page.waitForSelector('.amari-first-look',{state:'detached',timeout:4000});
+    await page.waitForSelector('.amari-first-look',{state:'detached',timeout:5000});
     if(dest==='/amari-inniss/'){
+      assert(await page.locator('#upAudio').evaluate(a=>a.paused),'main site entry stays silent');
       const art=page.locator('.u-marquee--fire .u-marquee__art');
       await page.waitForFunction(()=>document.querySelector('.u-marquee--fire .u-marquee__art')?.naturalWidth>0,null,{timeout:5000});
       assert((await art.getAttribute('src')).includes('fire-under-the-skin-pan-workshop'),'Fire artwork depicts the new pan-workshop concept');
@@ -93,7 +95,7 @@ await scenario('amari-doorway-first-paint', async page=>{
   }
 },{width:390,height:844});
 
-// One actual user gesture starts the existing DJ transport, with no introduction video or second audio source.
+// Entry is silent and manual playback stays intact; replay does not toggle existing tracks.
 for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
  await scenario('amari-first-look-music-'+edition,async page=>{
   await page.route(/\.mp3(?:\?|$)|\.wav(?:\?|$)/i,r=>r.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(15)}));
@@ -103,13 +105,17 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
   await page.waitForFunction(()=>!document.getElementById('controls').hidden);
   assert(await page.locator('#djAudio').evaluate(a=>a.paused),'no track before visitor enters');
   await enter.click();
+  await page.waitForFunction(()=>{const v=document.querySelector('.amari-first-look__motion');return v&&!v.paused&&v.muted&&v.currentTime>.1},null,{timeout:3000});
+  assert(await page.locator('#djAudio').evaluate(a=>a.paused),'eye opening must not start music');
+  await page.waitForSelector('.amari-first-look',{state:'detached',timeout:4500});
+  assert(await page.locator('#djAudio').evaluate(a=>a.paused),'music remains paused after entry');
+  await page.locator('#toggle').click();
   await page.waitForFunction(()=>{const a=document.getElementById('djAudio');return a&&!a.paused&&!a.muted&&a.playbackRate===1&&a.currentTime>.08},null,{timeout:5000});
-  await page.waitForSelector('.amari-first-look',{state:'detached',timeout:4000});
   assert.deepEqual(forbidden,[],'obsolete video and phone assets not requested');
   assert.equal(await page.locator('#nowTitle').innerText(),edition.startsWith('us-')?"Trouble Don't Start Till Nine":'One for the Road');
   await page.locator('[data-amari-reveal-replay]').click();
   await page.locator('.amari-first-look__enter').click();
-  await page.waitForSelector('.amari-first-look',{state:'detached',timeout:4000});
+  await page.waitForSelector('.amari-first-look',{state:'detached',timeout:5000});
   assert.equal(await page.locator('#djAudio').evaluate(a=>a.paused),false,'replaying First Look leaves music playing');
  },{width:390,height:844});
 }
@@ -143,11 +149,11 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     const bounds=await gate.evaluate(o=>{const r=o.getBoundingClientRect(),p=o.querySelector('img'),s=o.querySelector('svg');return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight,fit:getComputedStyle(p).objectFit,spiral:s.getAttribute('viewBox')}});
     assert(bounds.left<=1&&bounds.top<=1&&bounds.right>=bounds.width-1&&bounds.bottom>=bounds.height-1,'First Look covers viewport: '+JSON.stringify(bounds));
     assert.equal(bounds.fit,'cover');assert.equal(bounds.spiral,'0 0 720 1280');
-    assert.equal(await gate.locator('video').count(),0);assert.equal(await gate.locator('button:visible').count(),1);
+    assert.equal(await gate.locator('video.amari-first-look__motion').count(),1);assert.equal(await gate.locator('button:visible').count(),1);
     assert.equal(await gate.locator('.amari-first-look__stroke').getAttribute('pathLength'),'1');
     await page.screenshot({path:'test-artifacts/amari-entrance-'+viewport.width+'x'+viewport.height+'.png'});
     await gate.locator('button').click();
-    await gate.waitFor({state:'detached',timeout:4000});
+    await gate.waitFor({state:'detached',timeout:5000});
     assert.equal(await page.locator('.hero .artist-name').innerText(),'AMARI INNISS','artist name visible independently of image');
     await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('gradient'),null,{timeout:5000});
     const layout=await page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect(),p=document.querySelector('.now'),t=document.querySelector('.track-actions .button'),h=document.querySelector('.hero img');return {left:m.left,right:m.right,viewport:innerWidth,glass:getComputedStyle(p).backdropFilter,button:t.getBoundingClientRect().height,heroRatio:h.getBoundingClientRect().width/h.getBoundingClientRect().height}});
@@ -475,10 +481,10 @@ await scenario('amari-country-doorway',async page=>{
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   await page.goto(BASE+'/amari-inniss/us-dj-pack-2027/',{waitUntil:'domcontentloaded'});
   const gate=page.locator('.amari-first-look[data-theme="country"]');await gate.waitFor();
-  assert(await gate.locator('img').evaluate(p=>p.src.includes('amari-portrait-us-canada-v1.webp')));
+  assert(await gate.locator('img').evaluate(p=>p.src.includes('amari-portrait-us-canada-v2.webp')));
   assert.match(await gate.locator('.amari-first-look__title').innerText(),/U.S. & Canada Radio & DJ Pack/);
   await page.screenshot({path:'test-artifacts/amari-country-doorway-390.png'});
-  await gate.locator('button').click();await gate.waitFor({state:'detached',timeout:4000});
+  await gate.locator('button').click();await gate.waitFor({state:'detached',timeout:5000});
   assert.equal(await page.locator('#nowTitle').innerText(),"Trouble Don't Start Till Nine");
 },{width:390,height:844});
 
@@ -497,7 +503,7 @@ await scenario('amari-world-entry-and-exit-links', async page=>{
   const controls=page.locator('.amari-first-look');
   await controls.waitFor({timeout:5250});
   await controls.locator('button').click();
-  await controls.waitFor({state:'detached',timeout:4000});
+  await controls.waitFor({state:'detached',timeout:5000});
   await page.locator('.genre-nav a[href="#nye"]').click();
   assert.equal(new URL(page.url()).hash,'#nye','same-page anchor never starts exit');
   assert.equal(await page.locator('.amari-first-look').count(),0);
