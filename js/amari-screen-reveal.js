@@ -7,8 +7,9 @@ if(!root||/[?&]amari-gate-preview\b/.test(location.search))return;
 const mediaRoot='/assets/amari-inniss/entrance/';
 const countryMode=document.documentElement.dataset.amariDoorTheme==='country';
 const entryEdition=countryMode?'us-canada':'caribbean';
-const portraitFile='amari-portrait-'+entryEdition+'-v2.webp';
-const motionFile='amari-welcome-'+entryEdition+'-v1.'+(document.createElement('video').canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4');
+const flowMode=document.documentElement.hasAttribute('data-amari-pack-flow');
+const portraitFile=flowMode?'amari-flow-welcome-poster-v1.webp':'amari-portrait-'+entryEdition+'-v2.webp';
+const motionFile=(flowMode?'amari-flow-welcome-v1.':'amari-welcome-'+entryEdition+'-v1.')+(document.createElement('video').canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4');
 const releaseBoot=()=>window.__amariDoorBootRelease?.();
 let active=false,lastOutcome='idle',departing=false;
 function track(name,action,destination){try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}}
@@ -43,7 +44,7 @@ function run({intentional=false,onFinish}={}){
  const p=document.createElement('img');p.alt='Amari Inniss in the recording studio';p.src=mediaRoot+portraitFile;p.className='amari-first-look__portrait';p.decoding='async';
  const v=document.createElement('video');v.className='amari-first-look__motion';v.src=mediaRoot+motionFile;v.poster=p.src;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 720 1280');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('aria-hidden','true');svg.classList.add('amari-first-look__spiral');
- const [x,y]=countryMode?[389.73,405.91]:[412.77,405.14];
+ const [x,y]=flowMode?[385,330]:countryMode?[389.73,405.91]:[412.77,405.14];
  const travel=fibonacciArtwork(svg,ns,x,y);photo.append(p,v,svg);
  const geometry=document.createElement('div');geometry.className='amari-first-look__geometry';
  const geometryTitle=document.createElement('span');geometryTitle.textContent='FIBONACCI  /  φ 1.618034';
@@ -73,16 +74,18 @@ function run({intentional=false,onFinish}={}){
  button.addEventListener('click',()=>{
   if(finished||entering)return;entering=true;button.disabled=true;lastOutcome='playing';
   track('landing_view',intentional?'replay':'enter','website');
-  let began=false;
+  let began=false,revealing=false;
+  const reveal=()=>{if(finished||revealing)return;revealing=true;clearTimeout(timeout);o.dataset.stage='revealing';timeout=setTimeout(()=>finish(),530)};
   const begin=(motion)=>{if(finished||began)return;began=true;clearTimeout(readyTimer);
    if(motion)o.dataset.motion='playing';else v.pause();
    o.dataset.stage='tracing';try{travel.beginElement()}catch(e){}
-   timeout=setTimeout(()=>{if(finished)return;o.dataset.stage='revealing';timeout=setTimeout(()=>finish(),530)},motion?3380:1350);
+   timeout=setTimeout(reveal,motion?(flowMode?12000:3380):1350);
   };
   // Start the spiral only once a decoded moving frame is ready. A stalled clip never traps a visitor.
   v.addEventListener('playing',()=>begin(true),{once:true});
-  v.addEventListener('error',()=>begin(false),{once:true});
-  readyTimer=setTimeout(()=>begin(false),800);
+  v.addEventListener('ended',()=>{if(flowMode&&began)reveal()},{once:true});
+  v.addEventListener('error',()=>{if(flowMode&&began)reveal();else begin(false)},{once:true});
+  readyTimer=setTimeout(()=>begin(false),flowMode?3000:800);
   // A single trusted click enables her voice. Preserve an already playing track during replay.
   const existingPlaying=['djAudio','upAudio'].some(id=>{const a=document.getElementById(id);return a&&!a.paused});
   v.muted=!!(intentional&&existingPlaying);v.defaultMuted=v.muted;v.volume=.9;v.playbackRate=1;

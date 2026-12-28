@@ -45,6 +45,19 @@ DESCRIPTION:Announced: Flatland Cavalry\nSource-listed time: 8:30 PM CT\nVe
 URL:https://ariatarena.com/event/2026-12-31-flatland-cavalry/
 END:VEVENT
 BEGIN:VEVENT
+UID:na-concert-radar-nye-reggae-fest@ftnplatform.org
+DTSTAMP:20261228T130000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:NYE: Reggae Fest
+LOCATION:Brooklyn Paramount\, Brooklyn\, NY\, United States
+DESCRIPTION:Source-listed time: 10 PM ET\nVerify official event details: ht
+ tps://www.ticketmaster.com/nye-reggaefest-brooklyn-new-york-12-31-2026/eve
+ nt/00006565CAB0CD34\nIndependent listing\; not an Amari performance.
+URL:https://www.ticketmaster.com/nye-reggaefest-brooklyn-new-york-12-31-202
+ 6/event/00006565CAB0CD34
+END:VEVENT
+BEGIN:VEVENT
 UID:na-concert-radar-20270102-4@ftnplatform.org
 DTSTAMP:20261227T154500Z
 DTSTART;VALUE=DATE:20270102
@@ -55,6 +68,18 @@ DESCRIPTION:Announced: DJ-led R&B dance and sing-along experience\nVerify o
  fficial event details: https://atlanta.rnbonly.com/\nIndependent listing\;
   not an Amari performance.
 URL:https://atlanta.rnbonly.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-rnb-only-brooklyn@ftnplatform.org
+DTSTAMP:20261228T130000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:COLORS Presents: R&B ONLY
+LOCATION:Brooklyn Paramount\, Brooklyn\, NY\, United States
+DESCRIPTION:Source-listed time: 8 PM ET\nVerify official event details: htt
+ ps://www.brooklynparamount.com/shows/calendar/2027-01\nIndependent listing
+ \; not an Amari performance.
+URL:https://www.brooklynparamount.com/shows/calendar/2027-01
 END:VEVENT
 BEGIN:VEVENT
 UID:na-concert-radar-20270115-5@ftnplatform.org
@@ -80,6 +105,34 @@ DESCRIPTION:Announced: Bigflo & Oli\nSource-listed time: 7:30 PM ET\nVerify
   official event details: https://evenko.ca/en/events/place-bell/bigflo-oli
  ?code=e008645\nIndependent listing\; not an Amari performance.
 URL:https://evenko.ca/en/events/place-bell/bigflo-oli?code=e008645
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-dru-hill-pickering@ftnplatform.org
+DTSTAMP:20261228T130000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:The History of R&B Starring Dru Hill
+LOCATION:The Arena at Pickering Casino Resort\, Pickering\, ON\, Canada
+DESCRIPTION:Announced: Dru Hill\nSource-listed time: 8 PM ET\nVerify offici
+ al event details: https://www.ticketmaster.ca/the-arena-at-pickering-casin
+ o-resort-tickets-pickering/venue/132535\nIndependent listing\; not an Amar
+ i performance.
+URL:https://www.ticketmaster.ca/the-arena-at-pickering-casino-resort-ticket
+ s-pickering/venue/132535
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-womack-sisters@ftnplatform.org
+DTSTAMP:20261228T130000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:The Womack Sisters
+LOCATION:The Danforth Music Hall\, Toronto\, ON\, Canada
+DESCRIPTION:Announced: The Womack Sisters\nSource-listed time: Doors 7 PM\,
+  show 8 PM ET\nVerify official event details: https://www.destinationtoron
+ to.com/events/the-womack-sisters-6b06dd2d49299e356299a4b8\nIndependent lis
+ ting\; not an Amari performance.
+URL:https://www.destinationtoronto.com/events/the-womack-sisters-6b06dd2d49
+ 299e356299a4b8
 END:VEVENT
 BEGIN:VEVENT
 UID:na-concert-radar-20270129-7@ftnplatform.org
