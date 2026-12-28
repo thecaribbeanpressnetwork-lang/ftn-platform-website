@@ -10,7 +10,7 @@ const entryEdition=countryMode?'us-canada':'caribbean';
 const flowMode=document.documentElement.hasAttribute('data-amari-pack-flow');
 const silentWink=document.documentElement.hasAttribute('data-amari-silent-wink');
 const portraitFile=silentWink?'amari-flow-wink-poster-v2.webp':flowMode?'amari-flow-welcome-poster-v1.webp':'amari-portrait-'+entryEdition+'-v2.webp';
-const motionFile=silentWink?'amari-flow-wink-v2.mp4':(flowMode?'amari-flow-welcome-v1.':'amari-welcome-'+entryEdition+'-v1.')+(document.createElement('video').canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4');
+const motionFile=silentWink?('amari-flow-wink-v2.'+(document.createElement('video').canPlayType('video/webm; codecs="vp9"')?'webm':'mp4')):(flowMode?'amari-flow-welcome-v1.':'amari-welcome-'+entryEdition+'-v1.')+(document.createElement('video').canPlayType('video/webm; codecs="vp9, opus"')?'webm':'mp4');
 const releaseBoot=()=>window.__amariDoorBootRelease?.();
 let active=false,lastOutcome='idle',departing=false;
 function track(name,action,destination){try{window.FTN?.Analytics?.track(name,{product:'amari_dj_pack',action,destination,campaign:'dj-pack-2027'})}catch(e){}}

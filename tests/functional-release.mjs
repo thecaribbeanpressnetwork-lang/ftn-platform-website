@@ -82,7 +82,7 @@ await scenario('amari-doorway-first-paint', async page=>{
     assert.equal(await stage.locator('video.amari-first-look__motion').count(),1);
     assert.equal(await stage.locator('.amari-first-look__enter').count(),0,'no second entry confirmation');
     assert.equal(await page.evaluate(()=>window.__welcomeAttempts[0]),true,'silent wink autoplays without a sound prompt');
-    assert.equal(await stage.locator('video').evaluate(v=>v.src.includes('amari-flow-wink-v2.mp4')),true);
+    assert.equal(await stage.locator('video').evaluate(v=>/amari-flow-wink-v2\.(mp4|webm)$/.test(v.src)),true);
     assert.equal(await stage.locator('.amari-first-look__portrait').evaluate(p=>p.naturalWidth>0),true);
     await page.screenshot({path:'test-artifacts/amari-first-look-'+dest.split('/').filter(Boolean).at(-1)+'.png'});
     await page.waitForSelector('.amari-first-look',{state:'detached',timeout:6000});
@@ -113,7 +113,7 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
   assert(!(await page.getByRole('button',{name:'Enable welcome sound'}).isVisible()),'no audio controls for a silent source');
   assert(await page.locator('#djAudio').evaluate(a=>a.paused),'welcome voice must not start music');
   assert.equal(await page.locator('.amari-first-look__fibonacci-frame rect').count(),10);
-  assert(await page.locator('.amari-first-look__motion').evaluate(v=>v.src.includes('amari-flow-wink-v2.mp4')&&v.duration>3.95&&v.duration<4.05),'approved Flow film is loaded on both packs');
+  assert(await page.locator('.amari-first-look__motion').evaluate(v=>/amari-flow-wink-v2\.(mp4|webm)$/.test(v.src)&&v.duration>3.95&&v.duration<4.05),'approved Flow film is loaded on both packs');
   assert.equal(await page.locator('.amari-first-look__geometry').innerText().then(t=>t.includes('FIBONACCI')),true);
   await page.waitForFunction(()=>document.querySelector('.amari-first-look__motion')?.currentTime>2.2,null,{timeout:4000});
   await page.screenshot({path:'test-artifacts/amari-welcome-geometry-'+edition+'.png'});
