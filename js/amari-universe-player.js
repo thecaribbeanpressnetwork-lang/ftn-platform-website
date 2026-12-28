@@ -32,7 +32,7 @@
   }
   // The Infinity Ribbon is a catalogue-wide view, even on an individual song or realm page.
   const homePath = '/amari-inniss/' + (JA?'ja/':'');
-  const rapFallback = {id:'my-boo-rap',n:118,single:true,src:fullSources['my-boo-rap'],art:'/assets/amari-inniss/studio-covers/my-boo-rap.webp',w:960,h:960,title:'My Boo (Rap)',sub:T('Freestyle Rap','フリースタイル・ラップ'),url:homePath+'music/my-boo-rap/',dur:lengths['my-boo-rap']};
+  const rapFallback = {id:'my-boo-rap',n:118,single:true,src:fullSources['my-boo-rap'],art:'/assets/amari-inniss/studio-covers/my-boo-rap.webp?v=20261227.2',w:960,h:960,title:'My Boo (Rap)',sub:T('Freestyle Rap','フリースタイル・ラップ'),url:homePath+'music/my-boo-rap/',dur:lengths['my-boo-rap']};
   let libraryPromise;
   function libraryTracks(){
     if(location.pathname===homePath) return Promise.resolve(collect());

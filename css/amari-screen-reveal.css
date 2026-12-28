@@ -171,10 +171,22 @@ html.amari-first-look-open{overflow:hidden}
 .amari-first-look__motion{opacity:0;pointer-events:none}
 .amari-first-look[data-motion="playing"] .amari-first-look__motion{opacity:1}
 .amari-first-look__spiral{z-index:1;pointer-events:none}
-.amari-first-look__trace,.amari-first-look__stroke{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.amari-first-look__trace{stroke:#d3ae72;stroke-width:.85;opacity:.43}
-.amari-first-look__stroke{stroke:#f5dda6;stroke-width:1.45;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #e7ba6d70)}
-.amari-first-look[data-stage="tracing"] .amari-first-look__stroke{opacity:.9;stroke-dashoffset:0;transition:stroke-dashoffset 1.9s cubic-bezier(.25,.55,.38,1),opacity .2s ease}
+/* A warm metallic trace, true Fibonacci rectilinear frame, and moving specular glint. */
+.amari-first-look__fibonacci-frame rect{fill:none;stroke:#e4bd78;stroke-width:.65;opacity:.60;vector-effect:non-scaling-stroke}
+.amari-first-look__fibonacci-frame{opacity:.48;transition:opacity .65s ease}
+.amari-first-look[data-stage="tracing"] .amari-first-look__fibonacci-frame{opacity:.78}
+.amari-first-look__trace,.amari-first-look__stroke,.amari-first-look__halo{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.amari-first-look__trace{stroke:#d3ae72;stroke-width:1.0;opacity:.52}
+.amari-first-look__halo{stroke:url(#amari-fib-metal);stroke-width:5;filter:blur(2px);opacity:0;stroke-dasharray:1;stroke-dashoffset:1}
+.amari-first-look__stroke{stroke:url(#amari-fib-metal);stroke-width:2.1;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px #f6ca6d88)}
+.amari-first-look[data-stage="tracing"] .amari-first-look__stroke,.amari-first-look[data-stage="tracing"] .amari-first-look__halo{stroke-dashoffset:0;transition:stroke-dashoffset 2.8s linear,opacity .35s ease}
+.amari-first-look[data-stage="tracing"] .amari-first-look__stroke{opacity:1}
+.amari-first-look[data-stage="tracing"] .amari-first-look__halo{opacity:.38}
+.amari-first-look__glisten{opacity:0;filter:drop-shadow(0 0 .6px #ffe4a5);transition:opacity .3s ease}
+.amari-first-look[data-stage="tracing"] .amari-first-look__glisten{opacity:.86}
+.amari-first-look__geometry{position:absolute;z-index:4;left:0;right:0;top:max(3.4%,env(safe-area-inset-top));pointer-events:none;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center;color:#f0d4a3;font:600 10px/1.25 system-ui,sans-serif;letter-spacing:.15em;text-shadow:0 1px 6px #140b07,0 1px 10px #000}
+.amari-first-look__geometry span+span{font:500 10px/1.3 ui-monospace,monospace;letter-spacing:.05em;color:#e2c5a6}
+@media(orientation:landscape) and (min-width:700px){.amari-first-look__geometry{left:8%;right:auto;top:8%;align-items:flex-start;text-align:left}}
 .amari-first-look[data-stage="revealing"]{opacity:0;pointer-events:none}
 .amari-first-look__shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0d060400 26%,#100a0707 48%,#100a08a3 70%,#0d0807f7 100%)}
 .amari-first-look[data-theme="country"] .amari-first-look__shade{background:linear-gradient(180deg,#10162000 25%,#10162005 48%,#101620b0 73%,#0b101cf7 100%)}
