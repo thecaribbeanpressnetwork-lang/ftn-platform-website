@@ -355,7 +355,11 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.deepEqual(scoreLinks,['/assets/amari-inniss/steelpan-scores-2027/1157-ballad-steelpan-score.pdf','/assets/amari-inniss/steelpan-scores-2027/new-year-song-steelpan-score.pdf'],'each NYE PDF points to its distinct approved rehearsal score');
     for(const href of [...audioLinks,...scoreLinks]){const response=await page.request.head(BASE+href);assert(response.ok(),'authorized NYE download target resolves: '+href);}
     assert.equal(await page.locator('#nye article .track-actions a:not([download])').count(),0,'no fabricated store links');
-    assert.equal(await page.locator('#reggae article[data-track="fire-under-the-skin"] a[download]').count(),1,'Fire promo download in Reggae');
+    const fireDownloads=page.locator('#reggae article[data-track="fire-under-the-skin"] a[download]');
+    const fireHrefs=await fireDownloads.evaluateAll(links=>links.map(a=>a.getAttribute('href')).sort());
+    assert.equal(await fireDownloads.count(),2,'Fire has exactly one approved MP3 and one rehearsal PDF');
+    assert.deepEqual(fireHrefs,['/assets/amari-inniss/steelpan-scores-2027/fire-under-the-skin-steelpan-score.pdf','/assets/amari-inniss/studio/fire-under-the-skin-site.mp3?v=20261226.2'],'Fire retains its exact authorized score and versioned promo MP3');
+    for(const href of fireHrefs){const response=await page.request.head(BASE+href);assert(response.ok(),'authorized Fire download target resolves: '+href);}
     assert.equal(await page.locator('.momentum .momentum-arrow[aria-hidden=true],.reach-proof .momentum-arrow[aria-hidden=true]').count(),8,'eight matching decorative green arrows in original momentum and reach blocks');
     assert.equal(await page.locator('.artist-proof .momentum-grid').count(),1,'artist momentum and reach share one dashboard');
     assert.equal(await page.locator('.artist-proof .reach-proof-grid').count(),1);
