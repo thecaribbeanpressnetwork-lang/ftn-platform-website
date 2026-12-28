@@ -589,3 +589,139 @@ body{
  .player-detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .player-detail .status{grid-column:1/-1}
 }
+
+/* Executive night studio — shared by both DJ packs.
+   A black lacquer canvas and champagne accents; red denotes transport/live
+   actions, green denotes measured growth or cue readiness. No full-page color wash. */
+:root{
+ --base:#090909;--panel:#151411;--ink:#f7f2e9;--muted:#c9c1b5;--gold:#e6c58b;--line:#4e4536;
+ --glass-edge:#645339;--glass-fill:linear-gradient(145deg,#191713,#10100f 54%,#0e0e0d);
+ --executive-panel:linear-gradient(160deg,#1d1b17,#131210 44%,#10100f);
+ --executive-key:linear-gradient(180deg,#29251e,#191814 46%,#131210);
+ --executive-gold:linear-gradient(165deg,#f3deb0,#d8b77a 54%,#b68d50);
+ --executive-red:linear-gradient(175deg,#b43543,#8d202e 68%,#711a25);
+}
+body{background:#090909;color:var(--ink)}
+.top a,.artist-name,.eyebrow{color:var(--gold)}
+.top span,.muted,.momentum-date,.player-credit,.status,.booth-disclosure,footer{color:var(--muted)}
+.hero,.artist-proof,.resources,.nye-special,.booth,.fete-radar,.full-site-cta{
+ background:var(--glass-fill);border-color:var(--glass-edge);
+ box-shadow:inset 0 1px 0 #f3d6a512,inset 0 -1px 0 #0009,0 8px 22px #0008;
+}
+.hero{
+ background:radial-gradient(ellipse 16rem 6rem at 10% 0%,#d7aa641a,transparent 100%),var(--glass-fill);
+ border-color:#806744;
+}
+.hero img{border-color:#836c47;box-shadow:0 8px 17px #000a,0 0 12px #d9ae640d}
+.hero h1{color:#fbf4e7;text-shadow:none}
+.hero p,.track-info p,.booth-head p,.booth-card p,.radar-head p,.radar-note,.full-site-cta p,.partner-note p,.nye-intro,.nye-note{color:#d8d0c4}
+.proof-heading,.genre-heading h2,.booth-head h2,.radar-head h2,.resources h2,.full-site-cta h2{color:#eed7aa}
+.artist-proof .momentum-grid>div,.artist-proof .reach-stat{
+ background:linear-gradient(160deg,#191815,#11110f);border-color:#544832;
+ box-shadow:inset 0 1px 0 #f3d7a013,0 2px 4px #0005;
+}
+.artist-proof .momentum-grid strong,.artist-proof .reach-stat strong{color:#edcb90}
+.artist-proof .momentum-grid span,.artist-proof .reach-stat>span{color:#f0e9dc}
+.artist-proof .reach-stat small,.artist-proof .momentum-chart figcaption span{color:#c6bfb1}
+.artist-proof [data-kbd-milestone]{background:linear-gradient(150deg,#211b12,#13120e);box-shadow:inset 0 1px #f0d4a12a,0 0 11px #dbb06a1c}
+.momentum-chart{background:#0c100d;border-color:#3e4938}
+.momentum-chart figcaption{color:#e9d5ad}
+.momentum-chart svg .momentum-trend-line{filter:drop-shadow(0 0 2px #61ef9466)}
+/* Controls look like black lacquer and brushed champagne, not colored glass. */
+.button,.genre-player-link,.genre-nav a:not(.nye-nav),.booth-spec,.radar-filters button,.booth-scrollbar button,.controls button,.deck-transport,.board-control{
+ background:var(--executive-key);border-color:#6a573b;color:#f3e8d6;
+ box-shadow:inset 0 1px 0 #f5dfb619,inset 0 -2px 0 #0007,0 3px 6px #0008;
+}
+.button.secondary,.genre-player-link,.genre-nav a:not(.nye-nav),.booth-spec{background:var(--executive-key);border-color:#64533a;color:#f1d6a8}
+.button.primary,.genre-nav .nye-nav,.radar-filters button[aria-pressed=true]{
+ background:var(--executive-gold);border-color:#f1d4a0;color:#19120a;
+ box-shadow:inset 0 1px #fff1d899,inset 0 -1px #7b573c55,0 3px 9px #0008,0 0 9px #d9af681a;
+}
+.button.primary:hover,.genre-nav .nye-nav:hover,.radar-filters button[aria-pressed=true]:hover{background:linear-gradient(165deg,#fae9c5,#e6c78e);color:#17110a;border-color:#f5d6a0}
+.button.secondary:hover,.genre-player-link:hover,.genre-nav a:not(.nye-nav):hover,.booth-spec:hover{background:#252018;border-color:#c8a66d}
+.button:focus-visible,.genre-player-link:focus-visible,.genre-nav a:focus-visible,.track-actions a:focus-visible,.cover-tile:focus-visible,.deck-transport:focus-visible,.board-control:focus-visible,.radar-filters button:focus-visible{outline:3px solid #f3d6a0;outline-offset:3px}
+/* Red is a small local signal attached to playback, not an ambient page color. */
+.play-track{background:#231415;border-color:#a84b51;color:#ffe6e1;box-shadow:inset 0 1px #ffaaa51a,0 2px 5px #0008}
+.play-track:hover,.track.is-active .play-track{background:var(--executive-red);border-color:#f08e91;color:#fff4ec;box-shadow:inset 0 1px #ffe1da3d,0 0 10px #ed535132}
+.controls .play-toggle{background:var(--executive-red);border-color:#e38383;color:#fff5ec;box-shadow:inset 0 1px #ffd9d83d,inset 0 -2px #5a1520,0 0 10px #e8494633}
+.controls .play-toggle:hover{background:linear-gradient(165deg,#c74650,#8f202e);border-color:#f9b0aa}
+#now.now.twin-player{background:linear-gradient(145deg,#1d1b17,#10100f 62%,#13120f);border-color:#98764a;box-shadow:inset 0 1px 0 #f5d6a12b,inset 0 -1px #000a,0 10px 24px #000a;backdrop-filter:blur(18px) saturate(100%);-webkit-backdrop-filter:blur(18px) saturate(100%)}
+.twin-console-title{border-color:#5e4c32}.twin-console-title strong{color:#f2d5a0;text-shadow:none}.twin-console-title strong span{color:#f0c888}.console-model{color:#bdb09c}
+.twin-deck{background:linear-gradient(150deg,#28251f,#171613 42%,#111110);border-color:#5d513d;box-shadow:inset 0 1px #e9cfa126,0 4px 9px #000a}
+.twin-deck[data-active=true]{border-color:#c4a36d;box-shadow:inset 0 1px #f0d3a32a,0 0 8px #caa4611a}
+.twin-deck[data-playing=true]{border-color:#e56c6d;box-shadow:inset 0 1px #ffbb9425,0 0 13px #ec444234}
+.deck-display,.deck-track-name{color:#f5e9d5}
+.twin-deck[data-playing=true] .deck-transport{background:linear-gradient(180deg,#68252c,#3a151a);border-color:#da676c;color:#fff1e7;box-shadow:inset 0 1px #ffc2b124,0 0 9px #ee494533}
+.deck-surface{background:#10100f;border-color:#625542}
+.deck-transport-icon{color:#92e6aa;text-shadow:0 0 6px #56c87880}
+.twin-mixer.now-head{background:#151311;border-color:#8d744c;box-shadow:inset 0 1px #eed4a120,0 4px 10px #0009}
+#now .twin-mixer.now-head::before{background-image:linear-gradient(180deg,#0e0d0b8c,#0e0d0bd4 70%),url('/assets/amari-inniss/enter/enter-amari-eyes.webp');opacity:.5}
+.mixer-cover{background:#312719;border-color:#d7b57b;box-shadow:inset 0 1px #f2d69f50,0 3px 9px #000b}
+#now .current-track-display{background:linear-gradient(90deg,#10100ff5 0%,#13110ee6 54%,#0e0e0c70 100%),url('/assets/amari-inniss/enter/enter-amari-eyes-mobile.webp') right center/cover;border-color:#756043}
+#now .current-track-display h2,.now-info h2{color:#fff4e4}
+.now-info p,.isrc{color:#c9bfb1}
+#now .current-track-display .now-links a{color:#edd4a1;text-shadow:0 1px 4px #000}
+#now .current-track-display .now-links #nowApple,.apple-music{color:#ffb4b6}
+.player-detail{background:linear-gradient(150deg,#1b1916,#10100f 70%,#15130f);border-color:#98764a;box-shadow:inset 0 1px #ecd3aa13,0 8px 19px #0009}
+.twin-mix-controls,.twin-transport{background:#11110f;border-color:#5f5039;box-shadow:inset 0 1px #f2d89712}
+.master-output,.board-control{color:#eed8ad}
+.board-control small{color:#c9c1b5}
+.board-control[aria-pressed=true]{background:#172119;border-color:#538b61;color:#c7edcd}
+.master-knob span::after{background:#f0cf99;box-shadow:0 0 6px #e6bd7773}
+.controls #seek::-webkit-slider-runnable-track{background:linear-gradient(90deg,#e16b6d var(--seek-progress),#3e3426 var(--seek-progress));border-color:#6a563c}
+.controls #seek::-moz-range-track{background:linear-gradient(90deg,#e16b6d var(--seek-progress),#3e3426 var(--seek-progress));border-color:#6a563c}
+.now #signature.boss-signature,.now.twin-player .signature-host{background:#090909;border-color:#675332;box-shadow:inset 0 1px 0 #e4bf7415}
+.dj-data span{background:#1c1913;border-color:#665338;color:#efd39f}
+.genre:not(.nye-special){border-top-color:#4a3f2e}
+.cover-tile,.track,.booth-card,.radar-event{
+ background:var(--executive-panel);border-color:#534633;
+ box-shadow:inset 0 1px #efd4a014,0 3px 8px #0006;
+}
+.cover-tile img,.track>img{border-color:#5e4b32}
+.cover-tile.is-active,.track.is-active{background:linear-gradient(145deg,#211b12,#13120f);border-color:#c29d5f;box-shadow:inset 0 1px #f2d3a025,0 0 7px #d5a65823}
+.track-info h3,.cover-tile span,.booth-card h3,.radar-info h3{color:#f7eee0}
+.spotify{color:#8ce9ab}
+.booth-head,.booth-tool,.booth-fete,.booth-seal,.partner-note,.radar-next{background:var(--executive-panel);border-color:#6b563b;box-shadow:inset 0 1px #f2d4a217,0 3px 8px #0007}
+.booth-scrollbar,.booth-tag,.tool-glyph,.radar-date,.radar-source,.radar-head h2 span,.nye-cue{color:#e8c58c}
+.booth-photo,.booth .gear-stage{background:#0e0e0d;border-color:#7b6341}
+.booth-index,.gear-stage figcaption span{background:#15120ee6;color:#edc994;border-color:#9a794355}
+.radar-live,.radar-countdown,.radar-next>span:last-child{color:#a7eab7}
+.radar-date span,.radar-label{color:#c8bea9}
+.full-site-cta{background:radial-gradient(ellipse 14rem 5rem at 98% 0%,#cfa55f14,transparent 100%),var(--glass-fill)}
+@media(hover:hover){.button:hover,.genre-player-link:hover,.deck-transport:hover,.board-control:hover,.booth-spec:hover{filter:none;border-color:#ceaa73}}
+
+/* Compact achievement strip replaces separate platform-counter tiles. */
+.achievement-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1fr);gap:6px}
+.artist-proof .chart-achievement{min-width:0;text-decoration:none;border-color:#8b6f43;background:linear-gradient(150deg,#211b12,#13120e);box-shadow:inset 0 1px #f0d4a12a,0 0 9px #dbb06a16}
+.artist-proof .chart-achievement strong{display:block;white-space:normal;overflow-wrap:anywhere;font-size:clamp(.75rem,1.15vw,1.05rem);line-height:1.2;color:#ebc785}
+.artist-proof .chart-achievement span{font-size:.68rem;line-height:1.2;color:#e4dac7}
+.artist-proof .chart-achievement small{font-size:.62rem;color:#c7bca8}
+.artist-proof .chart-achievement--count strong{font-size:clamp(1.15rem,2vw,1.65rem)}
+@media(max-width:360px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artist-proof .chart-achievement--count{grid-column:1/-1}}
+
+/* The exact approved oblique turntable from Inside the Booth. The camera and
+   cartridge remain stationary; only the projected vinyl label, groove light
+   and strobe reflection move when this deck has genuinely started playback.
+   Coordinates are measured against the 640×427 source photo. */
+#now .deck-surface--oblique{aspect-ratio:640/427;width:min(100%,220px);background:#080807;isolation:isolate}
+.deck-surface--oblique .deck-body{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:none}
+.deck-vinyl-plane,.deck-fixed-arm,.deck-fixed-spindle,.deck-rim-glint{position:absolute;inset:0;pointer-events:none}
+.deck-vinyl-plane{z-index:1;overflow:hidden;clip-path:polygon(0% 23%,6% 19%,16% 15%,30% 13%,43% 14%,57% 18%,65% 23%,70% 30%,73% 36%,74% 43%,72% 49%,68% 55%,62% 61%,54% 66%,45% 69%,34% 71%,24% 70%,13% 67%,5% 63%,0% 59%)}
+.deck-groove-project{position:absolute;left:32.2%;top:35.5%;width:91%;aspect-ratio:1;transform:translate(-50%,-50%) scaleY(.48);transform-origin:center}
+.deck-groove-spin{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,#ffffff12 3px 3.5px,transparent 3.5px 7px),conic-gradient(from 0deg,transparent 0deg 24deg,#e9d9c829 27deg,transparent 34deg 92deg,#f3e6cf35 102deg,transparent 114deg 208deg,#ffc4a11c 219deg,transparent 228deg 320deg,#f0dfca22 333deg,transparent 341deg);opacity:.42;mix-blend-mode:screen;animation:deckSpin 1.8s linear infinite;animation-play-state:paused}
+.deck-surface--oblique .deck-label-disc{z-index:2;left:32.2%;top:35.5%;width:30.3%;aspect-ratio:1;transform:translate(-50%,-50%) scaleY(.45);transform-origin:center;box-shadow:0 0 0 1px #241b1480;border-radius:50%;overflow:hidden}
+.deck-surface--oblique .deck-label-disc img{width:100%;height:100%;object-fit:cover;filter:brightness(.87) saturate(.92);animation:deckSpin 1.8s linear infinite;animation-play-state:paused}
+.deck-surface--oblique .deck-label-disc img[hidden]{display:none}
+.deck-fixed-arm,.deck-fixed-spindle{z-index:4;background:url('/amari-inniss/dj-pack-2027/booth-turntable.webp') center/100% 100% no-repeat}
+.deck-fixed-arm{clip-path:polygon(74% 3%,95% 0%,96% 24%,85% 35%,77% 43%,66% 47%,57% 57%,47% 59%,44% 53%,46% 47%,55% 41%,62% 40%,69% 37%,73% 29%,74% 17%)}
+.deck-fixed-spindle{clip-path:polygon(31.7% 28.5%,32.7% 28.5%,33.1% 31.1%,33.1% 36.4%,31.5% 36.4%,31.5% 31.2%)}
+.deck-rim-glint{z-index:3;clip-path:polygon(0% 63%,10% 69%,25% 73%,41% 72%,56% 68%,67% 62%,74% 53%,78% 48%,78% 58%,73% 65%,64% 72%,51% 78%,36% 81%,20% 80%,8% 75%,0% 70%);background:linear-gradient(115deg,transparent 28%,#f1d9b62b 38%,transparent 49%);background-size:210% 100%;background-position:100% 50%;animation:obliqueRimGlint 1.8s linear infinite;animation-play-state:paused;mix-blend-mode:screen;opacity:.6}
+@keyframes obliqueRimGlint{to{background-position:-110% 50%}}
+.deck-surface--oblique .deck-led{z-index:5;left:7.45%;top:68.5%;width:3.6%;height:2%;aspect-ratio:auto;transform:translate(-50%,-50%);background:transparent;box-shadow:none;mix-blend-mode:screen}
+.twin-deck[data-playing] .deck-surface--oblique .deck-label-disc img,.twin-deck[data-playing] .deck-groove-spin,.twin-deck[data-playing] .deck-rim-glint{animation-play-state:paused}
+.twin-deck[data-playing] .deck-surface--oblique .deck-led{background:transparent;box-shadow:none}
+.twin-deck[data-spinning=true] .deck-surface--oblique .deck-label-disc img,.twin-deck[data-spinning=true] .deck-groove-spin,.twin-deck[data-spinning=true] .deck-rim-glint{animation-play-state:running}
+.twin-deck[data-spinning=true] .deck-surface--oblique .deck-led{background:#ff565b;box-shadow:0 0 5px #ff5c57,0 0 9px #ff433c77}
+@media(max-width:640px){#now .deck-surface--oblique{width:min(100%,110px)}}
+@media(max-height:540px) and (orientation:landscape){#now .deck-surface--oblique{width:min(100%,82px)}}
+@media(prefers-reduced-motion:reduce){.deck-groove-spin,.deck-rim-glint,.deck-surface--oblique .deck-label-disc img{animation:none!important}}
