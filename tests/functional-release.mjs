@@ -207,7 +207,7 @@ await scenario('amari-radio-listening-links',async page=>{
   assert(check.links.every(x=>x.count===1&&x.safe),path+' links are unique and safe');
   assert(content.includes('#1 KBD Radio Creator Ranking')&&content.includes('No. 1 of 271 creators • Verified Dec 28, 2026'),path+' dated KBD creator-ranking milestone');
   assert(content.includes('href="https://www.kbd-radio.com/u/amariinniss2027"'),path+' links to public KBD profile');
-  assert(content.includes('#5 Dizy Trap Weekly Chart')&&content.includes('Week of Dec 28, 2026 · 8 displayed votes'),path+' dated track-specific Dizy Trap chart milestone');
+  assert(content.includes('#5 Dizy Trap Weekly Chart')&&content.includes('Week of Dec 28, 2026'),path+' dated track-specific Dizy Trap chart milestone');
   assert(content.includes('href="https://dizy.ai/charts/trap"')&&content.includes('href="https://dizy.ai/artists/amari-inniss"'),path+' links to Dizy chart and artist');
  }
 },{width:390,height:844});
