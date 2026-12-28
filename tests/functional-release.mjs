@@ -168,6 +168,30 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
  },{width:390,height:844});
 }
 
+// The founder-approved artist message is consistent across the public English/Japanese biographies and both press packs.
+await scenario('amari-unified-artist-message',async page=>{
+ for(const [path,mins,mission] of [
+  ['/amari-inniss/about/','thousands of hours of human effort','underrepresented human artists'],
+  ['/amari-inniss/ja/about/','何千時間','人間のアーティスト']
+ ]){
+  await page.goto(BASE+path,{waitUntil:'domcontentloaded'});
+  const message=page.locator('#amari-unified-message');assert.equal(await message.count(),1);
+  assert((await message.innerText()).includes(mins));assert((await message.innerText()).includes(mission));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'artist biography does not overflow mobile');
+ }
+ for(const [path,anchor] of [
+  ['/amari-inniss/','/amari-inniss/about/#amari-unified-message'],
+  ['/amari-inniss/ja/','/amari-inniss/ja/about/#amari-unified-message']
+ ]){
+  const content=await (await page.request.get(BASE+path)).text();
+  assert(content.includes(anchor));assert(!content.includes('1SzO8mV6GQi0aMUkP0-eGMeFiTvFMzssgJ4_Di5nj_xs'),'EPK bio points to public biography, not private document');
+ }
+ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
+  const content=await (await page.request.get(BASE+'/amari-inniss/'+edition+'/')).text();
+  assert(content.includes('Human creativity. Shared opportunity.')&&content.includes('/amari-inniss/about/#amari-unified-message'));
+ }
+},{width:390,height:844});
+
 // Exact released-master lyrics: never expose the rejected alternate recording's text.
 await scenario('amari-released-master-lyric-repair',async page=>{
  const manifest=await (await page.request.get(BASE+'/assets/amari-inniss/lyrics/signature-lyrics.json?v=20261227.3')).json();
