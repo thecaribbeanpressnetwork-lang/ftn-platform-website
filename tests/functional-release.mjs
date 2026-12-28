@@ -532,6 +532,12 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.waitForFunction(()=>!document.querySelector('#coverViewer').open);
   assert.equal(await page.locator('#trackSearch,#clearSearch,#exportPlaylist,#exportCsv,.dj-library-tools').count(),0,'US pack also removes the search section');
   assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
+  assert.equal(await page.locator('#radio-listening [data-kbd-counter="plays"]').innerText(),'24,359');
+  assert.equal(await page.locator('#radio-listening [data-kbd-counter="likes"]').innerText(),'8,609');
+  assert.equal(await page.locator('#radio-listening a[href="https://www.thunderstrikerecords.com/radio"]').count(),1);
+  assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/listen-live"]').count(),1);
+  assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/u/amariinniss2027?tab=music"]').count(),1);
+  assert((await page.locator('#radio-listening').innerText()).includes('separate from verified listeners, broadcast spins and royalty streams'));
   assert.equal(await page.locator('article.track:visible').count(),23);
   await page.locator('.genre-nav a[href="#country"]').click();
   await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
