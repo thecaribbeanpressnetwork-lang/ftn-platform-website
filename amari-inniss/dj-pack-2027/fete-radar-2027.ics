@@ -19,11 +19,12 @@ BEGIN:VEVENT
 UID:fete-radar-2027-2@ftnplatform.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
 SUMMARY:Mical Teja: MAS The Festival
 X-FTN-LINEUP-LABEL:Featured artist (event billing)
 X-FTN-LINEUP:Mical Teja
-LOCATION:Trinidad & Tobago
+LOCATION:Queen’s Hall Gardens\, Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:5:00 PM – 1:00 AM AST (source-listed)
 DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability. Featured artist (event billing): Mical Teja.
 URL:https://islandetickets.com/event/micaltejamas2027
 END:VEVENT
@@ -36,6 +37,17 @@ SUMMARY:Hot Sun & Soca
 LOCATION:Trinidad & Tobago
 DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
 URL:https://islandetickets.com/event/HOTSUNSOCA27
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-fete-yard@ftnplatform.org
+DTSTAMP:20261228T130000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270124
+SUMMARY:Fete Yard 2027
+LOCATION:Venue TBA\, Trinidad & Tobago
+X-FTN-START-TIME:9:00 PM – 3:00 AM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/FETEYARD2027
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-4@ftnplatform.org
@@ -68,6 +80,17 @@ DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availab
 URL:https://islandetickets.com/event/Lavish2027
 END:VEVENT
 BEGIN:VEVENT
+UID:fete-radar-2027-vybe@ftnplatform.org
+DTSTAMP:20261228T130000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:VYBE: The Butterfly Effect
+LOCATION:5 Islands Courtyard\, Trinidad & Tobago
+X-FTN-START-TIME:2:00 PM – 8:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/VybeButterfly
+END:VEVENT
+BEGIN:VEVENT
 UID:fete-radar-2027-7@ftnplatform.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270202
@@ -89,6 +112,17 @@ LOCATION:Queen's Park Savannah\, Port of Spain\, Trinidad & Tobago
 X-FTN-START-TIME:6:00 PM AST (source-listed)
 DESCRIPTION:Source-listed date and time. Check organizer for current timing and availability. Date-only calendar entry. Headline artist: Kes The Band.
 URL:https://www.eventbrite.com/e/iz-we-2027-roots-rock-soca-we-coming-home-tickets-2000643943892?aff=ebdssbdestsearch
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-jusso@ftnplatform.org
+DTSTAMP:20261228T130000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270205
+SUMMARY:DJ JEL: Jus’so Fete — The Night Market
+LOCATION:Sound Forge\, Woodbrook\, Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:8:00 PM – 2:00 AM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/dj-jel-jusso-fete-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-8@ftnplatform.org
@@ -156,6 +190,17 @@ LOCATION:Port of Spain\, Trinidad & Tobago
 X-FTN-START-TIME:3:00 AM – 9:00 AM AST (source-listed)
 DESCRIPTION:Source-listed date and time. Check organizer for current timing and availability. Date-only calendar entry.
 URL:https://islandetickets.com/event/Powda
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-soleil@ftnplatform.org
+DTSTAMP:20261228T130000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:SOLEIL All Inclusive 2027
+LOCATION:Hilton Trinidad\, Poolside\, Trinidad & Tobago
+X-FTN-START-TIME:5:00 PM – 11:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/Soleil-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-10@ftnplatform.org

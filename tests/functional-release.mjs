@@ -74,7 +74,7 @@ await scenario('amari-doorway-first-paint', async page=>{
     await page.goto(BASE+dest,{waitUntil:'commit'});
     await page.waitForFunction(()=>document.documentElement.classList.contains('amari-door-boot'),null,{timeout:4000});
     const cover=await page.evaluate(()=>{const c=getComputedStyle(document.documentElement,'::before');return {position:c.position,z:Number(c.zIndex),image:c.backgroundImage,display:c.display}});
-    assert(cover.position==='fixed'&&cover.z>100000&&cover.image.includes('amari-portrait-')&&!cover.image.includes('frame.webp')&&cover.display!=='none','first paint is Amari, not hardware');
+    assert(cover.position==='fixed'&&cover.z>100000&&cover.image.includes(dest==='/amari-inniss/'?'amari-portrait-':'amari-flow-welcome-poster-v1.webp')&&!cover.image.includes('frame.webp')&&cover.display!=='none','first paint is Amari, not hardware');
     await page.waitForSelector('.amari-first-look__enter',{timeout:8000});
     await page.waitForFunction(()=>!document.documentElement.classList.contains('amari-door-boot'),null,{timeout:8000});
     const stage=page.locator('.amari-first-look');
@@ -108,6 +108,7 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
   await page.waitForFunction(()=>{const v=document.querySelector('.amari-first-look__motion');return v&&!v.paused&&!v.muted&&v.playbackRate===1&&v.currentTime>.1&&v.webkitAudioDecodedByteCount>0},null,{timeout:3000});
   assert(await page.locator('#djAudio').evaluate(a=>a.paused),'welcome voice must not start music');
   assert.equal(await page.locator('.amari-first-look__fibonacci-frame rect').count(),10);
+  assert(await page.locator('.amari-first-look__motion').evaluate(v=>v.src.includes('amari-flow-welcome-v1.')&&v.duration>3.4&&v.duration<3.7),'approved Flow film is loaded on both packs');
   assert.equal(await page.locator('.amari-first-look__geometry').innerText().then(t=>t.includes('FIBONACCI')),true);
   await page.waitForFunction(()=>document.querySelector('.amari-first-look__motion')?.currentTime>2.2,null,{timeout:4000});
   await page.screenshot({path:'test-artifacts/amari-welcome-geometry-'+edition+'.png'});
@@ -216,10 +217,11 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
     assert.equal(await page.locator('.full-site-cta a[href="/amari-inniss/"]').count(),1,'prominent full artist website link before gear');
     assert(await page.evaluate(()=>['soca','urban','reggae','nye','booth','fete-radar'].every((id,i,ids)=>i===0||!!(document.querySelector('#'+ids[i-1]).compareDocumentPosition(document.querySelector('#'+id))&Node.DOCUMENT_POSITION_FOLLOWING))),'DJ music order before gear');
-    assert.equal(await page.locator('.radar-event').count(),18,'curated sourced upcoming calendar');
+    assert.equal(await page.locator('.radar-event').count(),22,'curated sourced upcoming calendar');
     assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Selecta Tifa'),'official cruise DJ lineup displayed');
     assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Hey Choppi'),'official cruise artist displayed');
-    for(const title of ['IZ WE 2027','Soca Startr:','Blue Range Cooler Fete','Soca Brainwash Music Festival','POWDA']) assert.equal(await page.locator('.radar-event').filter({hasText:title}).count(),1,'approved event '+title+' exists once');
+    for(const title of ['IZ WE 2027','Soca Startr:','Blue Range Cooler Fete','Soca Brainwash Music Festival','POWDA','Fete Yard 2027','VYBE: The Butterfly Effect','Jus’so Fete','SOLEIL All Inclusive 2027']) assert.equal(await page.locator('.radar-event').filter({hasText:title}).count(),1,'approved event '+title+' exists once');
+    assert.equal(await page.locator('.radar-event').filter({hasText:'Mical Teja: MAS The Festival'}).getAttribute('data-end'),'2027-01-11');
     assert((await page.locator('.radar-event').filter({hasText:'South Oman Must Look Good'}).locator('.radar-lineup').textContent()).includes('Scrunter'),'promoter-supplied lineup displayed');
     assert.equal(await page.locator('#fete-radar a[href="fete-radar-2027.ics"][download]').count(),1);
     await page.locator('.genre-nav a[href="#fete-radar"]').click();
@@ -468,27 +470,27 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
   await page.screenshot({path:'test-artifacts/amari-us-country-dock.png'});
   assert.equal(await page.locator('#fete-radar').count(),0,'U.S. pack does not show Caribbean fete listings');
-  assert.equal(await page.locator('#concert-radar .radar-event').count(),35);
+  assert.equal(await page.locator('#concert-radar .radar-event').count(),39);
   assert.equal(await page.locator('#concert-radar a[href="us-canada-concert-radar-2027.ics"][download]').count(),1);
   await page.locator('.genre-nav a[href="#concert-radar"]').click();
   await page.locator('#concert-radar [data-region-filter="reggae"]').click();
   assert(await page.locator('#concert-radar .radar-event:visible').evaluateAll(el=>el.every(e=>e.dataset.genres.split(' ').includes('reggae'))),'reggae filter excludes other genres');
   const ics=await (await page.request.get(BASE+'/amari-inniss/us-dj-pack-2027/us-canada-concert-radar-2027.ics')).text();
-  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,35);
+  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,39);
   assert(!ics.includes('South Oman'),'U.S. calendar excludes Trinidad events');
   await page.locator('#concert-radar [data-region-filter="all"]').click();
   await page.locator('#concert-radar [data-market-filter="ca"]').click();
-  assert.equal(await page.locator('#concert-radar .radar-event[data-market="ca"]').count(),15);
+  assert.equal(await page.locator('#concert-radar .radar-event[data-market="ca"]').count(),17);
   assert(await page.locator('#concert-radar .radar-event:visible').evaluateAll(el=>el.length>0&&el.every(e=>e.dataset.market==='ca')),'Canada filter excludes U.S. concerts');
   await page.screenshot({path:'test-artifacts/amari-us-canada-concert-radar.png'});
 },{width:390,height:844});
 
-// The country-first edition keeps distinct approved photography.
+// Both pack editions use the founder-approved Flow opening; edition titles and content stay distinct.
 await scenario('amari-country-doorway',async page=>{
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   await page.goto(BASE+'/amari-inniss/us-dj-pack-2027/',{waitUntil:'domcontentloaded'});
   const gate=page.locator('.amari-first-look[data-theme="country"]');await gate.waitFor();
-  assert(await gate.locator('img').evaluate(p=>p.src.includes('amari-portrait-us-canada-v2.webp')));
+  assert(await gate.locator('img').evaluate(p=>p.src.includes('amari-flow-welcome-poster-v1.webp')));
   assert.match(await gate.locator('.amari-first-look__title').innerText(),/U.S. & Canada Radio & DJ Pack/);
   await page.screenshot({path:'test-artifacts/amari-country-doorway-390.png'});
   await gate.locator('button').click();await gate.waitFor({state:'detached',timeout:6000});
