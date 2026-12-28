@@ -1,0 +1,17 @@
+/* Amari Inniss: downloadable quartet rehearsal editions. */
+.track-actions .steelpan-score {
+  color:#ffe1a6;
+  border:1px solid #bb8e49;
+  background:linear-gradient(135deg,#38240e,#1a1209);
+  box-shadow:0 0 12px #c8953626;
+  white-space:nowrap;
+  font-weight:700;
+}
+.track-actions .steelpan-score:hover,.track-actions .steelpan-score:focus-visible {
+  color:#fff0ca;background:#483018;border-color:#ffe2a9;
+}
+.hero .steelpan-rehearsal-note {
+  color:#ead4ab;font-size:.83rem;line-height:1.45;
+  border-left:2px solid #ba8942;padding-left:.75rem;
+}
+.hero .steelpan-rehearsal-note strong {color:#ffe3ab}
