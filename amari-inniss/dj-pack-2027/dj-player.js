@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id), panel=$('now'), consolePanel=panel.quer
 const toggle=$('toggle'),seek=$('seek'),clock=$('clock'),status=$('status'),previous=$('previous'),next=$('next'),nowArt=$('nowArt');
 const decks=['A','B'].map(letter=>{
   const audio=panel.querySelector('[data-audio-deck="'+letter+'"]'),host=panel.querySelector('[data-signature-deck="'+letter+'"]');
-  const deck={letter,audio,host,el:panel.querySelector('[data-deck-panel="'+letter+'"]'),track:null};
+  const deck={letter,audio,host,el:panel.querySelector('[data-deck-panel="'+letter+'"]'),track:null,mediaMoving:false,lastMediaTime:0};
   deck.signature=mountSignature(audio,host,()=>deck.track?.id||'');return deck;
 });
 let activeIndex=0, current=tracks[0], queued=null, explicitQueue=false, hasStarted=false, seeking=false, auto=false, playToken=0, crossfade=false, fade=null;
@@ -21,12 +21,13 @@ function setMediaIds(){
   standby().audio.id='djAudioStandby';standby().host.id='signature-standby';standby().host.hidden=true;
   active().audio.id='djAudio';active().host.id='signature';active().host.hidden=false;
 }
-function deckArm(){
-  const a=active().audio,d=Number.isFinite(a.duration)?a.duration:current.duration;
-  let progress=d?Math.max(0,Math.min(1,a.currentTime/d)):0;
-  let onRecord=hasStarted&&!a.ended&&(!a.paused||a.currentTime>0);
-  active().el.style.setProperty('--arm-angle',(onRecord?17+progress*24:0)+'deg');
-  const other=standby(),od=other.audio.duration;other.el.style.setProperty('--arm-angle',fade&&other===fade.from&&!other.audio.paused&&Number.isFinite(od)?(17+Math.min(1,other.audio.currentTime/od)*24)+'deg':'0deg');
+// The photograph's cartridge and hardware stay fixed. Movement is keyed to
+// actual media progression, not active selection or a pending play() request.
+function syncVinylRotation(){
+ decks.forEach(d=>{
+  const a=d.audio,eligible=d===active()||fade?.from===d;
+  d.el.dataset.spinning=String(!!(eligible&&d.mediaMoving&&!a.paused&&!a.ended&&!a.seeking&&a.readyState>=2));
+ });
 }
 function renderDecks(){
   const a=active().audio;consolePanel.dataset.activeDeck=active().letter;$('activeDeckLabel').textContent='DECK '+active().letter;
@@ -44,7 +45,7 @@ function renderDecks(){
     d.el.querySelector('.deck-transport-icon').textContent=isActive&&!a.paused?'Ⅱ':'▶';
   });
   $('cueTrack').textContent=queued?queued.title:'No track queued';$('playCue').disabled=!queued;next.disabled=!queued;
-  $('autoHandoff').setAttribute('aria-pressed',String(auto));$('handoffState').textContent=auto?'ON':'OFF';$('crossfadeToggle').setAttribute('aria-pressed',String(crossfade));$('crossfadeState').textContent=crossfade?(fade?'MIXING':'3 SEC'):'OFF';panel.dataset.crossfading=String(!!fade);$('playerDetails').dataset.crossfading=String(!!fade);deckArm();
+  $('autoHandoff').setAttribute('aria-pressed',String(auto));$('handoffState').textContent=auto?'ON':'OFF';$('crossfadeToggle').setAttribute('aria-pressed',String(crossfade));$('crossfadeState').textContent=crossfade?(fade?'MIXING':'3 SEC'):'OFF';panel.dataset.crossfading=String(!!fade);$('playerDetails').dataset.crossfading=String(!!fade);syncVinylRotation();
 }
 function buttons(){
   const a=active().audio;
@@ -114,17 +115,26 @@ function queueTrack(id){
 }
 function playCue(){if(queued)choose(queued.id)}
 function step(delta){if(delta>0){playCue();return;}const g=groupOf(current),i=g.findIndex(t=>t.id===current.id)-1;if(i>=0)choose(g[i].id)}
-function updateClock(){const a=active().audio,d=Number.isFinite(a.duration)?a.duration:current.duration;if(!seeking){seek.value=d?Math.round(a.currentTime/d*1000):0;syncSeekFill();clock.textContent=fmt(a.currentTime)+' / '+(Number.isFinite(d)?fmt(d):'—')}deckArm()}
+function updateClock(){const a=active().audio,d=Number.isFinite(a.duration)?a.duration:current.duration;if(!seeking){seek.value=d?Math.round(a.currentTime/d*1000):0;syncSeekFill();clock.textContent=fmt(a.currentTime)+' / '+(Number.isFinite(d)?fmt(d):'—')}syncVinylRotation()}
 function setVolume(){const v=Math.max(0,Math.min(100,Number($('masterVolume').value)));decks.forEach(d=>{try{d.audio.volume=v/100}catch(e){}});$('masterLevel').textContent=v+'%';$('masterKnob').style.setProperty('--knob-angle',(-132+v*2.64)+'deg')}
 decks.forEach(d=>{
   let a=d.audio;a.controls=false;a.hidden=true;
-  a.addEventListener('timeupdate',()=>{if(d===active()){updateClock();if(auto&&crossfade&&!fade&&!seeking&&queued&&!a.paused&&Number.isFinite(a.duration)&&a.duration-a.currentTime>0&&a.duration-a.currentTime<=FADE_SEC)playCue()}});a.addEventListener('loadedmetadata',()=>{if(d===active())updateClock()});
-  a.addEventListener('play',()=>{if(d!==active()){if(fade?.from!==d)a.pause();return;}hasStarted=true;buttons();status.textContent='Playing '+current.title+' · Deck '+d.letter});
-  a.addEventListener('pause',()=>{if(d===active()){if(fade)finishFade();buttons();if(!a.ended)status.textContent='Paused · '+current.title+' · Deck '+d.letter}});
-  a.addEventListener('ended',()=>{if(d!==active())return;finishFade();buttons();status.textContent='Track ended on Deck '+d.letter+'. '+(queued?'Play cue to continue.':'Select another song.');if(auto&&queued)playCue()});
-  a.addEventListener('error',()=>{if(d===active()){if(fade){rollbackFade(fade);return}buttons();status.textContent='This song could not be loaded. Try again or choose another song.'}});
-  a.addEventListener('waiting',()=>{if(d===active()&&!a.paused)status.textContent='Buffering '+current.title+'…'});
-  a.addEventListener('playing',()=>{if(d===active()&&!fade)status.textContent='Playing '+current.title+' · Deck '+d.letter});
+  a.addEventListener('timeupdate',()=>{
+    // A true advancing media clock also recovers after a transient stall.
+    if(!a.paused&&!a.ended&&!a.seeking&&a.readyState>=3&&a.currentTime>d.lastMediaTime+.01)d.mediaMoving=true;
+    d.lastMediaTime=a.currentTime;syncVinylRotation();
+    if(d===active()){updateClock();if(auto&&crossfade&&!fade&&!seeking&&queued&&!a.paused&&Number.isFinite(a.duration)&&a.duration-a.currentTime>0&&a.duration-a.currentTime<=FADE_SEC)playCue()}
+  });
+  a.addEventListener('loadedmetadata',()=>{d.lastMediaTime=a.currentTime;if(d===active())updateClock()});
+  a.addEventListener('play',()=>{d.mediaMoving=false;syncVinylRotation();if(d!==active()){if(fade?.from!==d)a.pause();return;}hasStarted=true;buttons();status.textContent='Playing '+current.title+' · Deck '+d.letter});
+  a.addEventListener('pause',()=>{d.mediaMoving=false;syncVinylRotation();if(d===active()){if(fade)finishFade();buttons();if(!a.ended)status.textContent='Paused · '+current.title+' · Deck '+d.letter}});
+  a.addEventListener('ended',()=>{d.mediaMoving=false;syncVinylRotation();if(d!==active())return;finishFade();buttons();status.textContent='Track ended on Deck '+d.letter+'. '+(queued?'Play cue to continue.':'Select another song.');if(auto&&queued)playCue()});
+  a.addEventListener('error',()=>{d.mediaMoving=false;syncVinylRotation();if(d===active()){if(fade){rollbackFade(fade);return}buttons();status.textContent='This song could not be loaded. Try again or choose another song.'}});
+  a.addEventListener('waiting',()=>{d.mediaMoving=false;syncVinylRotation();if(d===active()&&!a.paused)status.textContent='Buffering '+current.title+'…'});
+  a.addEventListener('playing',()=>{d.mediaMoving=true;syncVinylRotation();if(d===active()&&!fade)status.textContent='Playing '+current.title+' · Deck '+d.letter});
+  for(const event of ['emptied','loadstart','seeking'])a.addEventListener(event,()=>{d.mediaMoving=false;d.lastMediaTime=a.currentTime;syncVinylRotation()});
+  a.addEventListener('seeked',()=>{d.lastMediaTime=a.currentTime;syncVinylRotation()});
+  a.addEventListener('stalled',()=>{if(a.readyState<3){d.mediaMoving=false;syncVinylRotation()}});
   d.el.querySelector('[data-deck-trigger]').addEventListener('click',()=>{if(d===active())choose(current.id);else playCue()});
 });
 document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.play)));
@@ -133,7 +143,7 @@ $('autoHandoff').addEventListener('click',()=>{auto=!auto;buttons();status.textC
 $('crossfadeToggle').addEventListener('click',()=>{crossfade=!crossfade;if(!crossfade)finishFade();buttons();status.textContent=crossfade?'Three-second crossfade on · manual cue or auto handoff.':'Crossfade off · clean deck switching.'});
 $('masterVolume').addEventListener('input',setVolume);
 seek.addEventListener('input',()=>{seeking=true;syncSeekFill();const a=active().audio;if(Number.isFinite(a.duration))clock.textContent=fmt(a.duration*Number(seek.value)/1000)+' / '+fmt(a.duration)});
-seek.addEventListener('change',()=>{const a=active().audio;if(Number.isFinite(a.duration))a.currentTime=a.duration*Number(seek.value)/1000;seeking=false;deckArm()});
+seek.addEventListener('change',()=>{const a=active().audio;if(Number.isFinite(a.duration))a.currentTime=a.duration*Number(seek.value)/1000;seeking=false;syncVinylRotation()});
 document.querySelectorAll('.track-actions a').forEach(a=>a.addEventListener('click',()=>{const id=a.closest('.track')?.dataset.track;if(a.href.includes('spotify.com'))analytics('streaming_link_click',id,'stream','spotify');else if(a.href.includes('music.apple.com'))analytics('streaming_link_click',id,'stream','apple-music');else analytics('track_view',id,'download',a.hasAttribute('download')?'website':'google-drive')}));
 $('nowDownload').addEventListener('click',()=>analytics('track_view',current.id,'download',current.downloadPath?'website':'google-drive'));$('nowSpotify').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','spotify'));$('nowApple').addEventListener('click',()=>analytics('streaming_link_click',current.id,'stream','apple-music'));
 try{if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pauseAll);navigator.mediaSession.setActionHandler('nexttrack',playCue);navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}}catch(e){}
