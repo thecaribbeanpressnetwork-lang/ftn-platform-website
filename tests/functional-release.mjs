@@ -230,7 +230,7 @@ await scenario('amari-radio-listening-links',async page=>{
   },{content,links});
   assert.equal(check.sections,1,path+' radio links section is unique');
   assert(check.links.every(x=>x.count===1&&x.safe),path+' links are unique and safe');
-  assert(content.includes('#1 KBD Radio Creator Ranking')&&content.includes('No. 1 of 271 creators • Verified Dec 28, 2026'),path+' dated KBD creator-ranking milestone');
+  assert(content.includes('#1 KBD Radio Creator Ranking')&&content.includes('Verified Dec 28, 2026'),path+' dated KBD creator-ranking milestone');
   assert(content.includes('href="https://www.kbd-radio.com/u/amariinniss2027"'),path+' links to public KBD profile');
   assert(content.includes('#5 Dizy Trap Weekly Chart')&&content.includes('Week of Dec 28, 2026'),path+' dated track-specific Dizy Trap chart milestone');
   assert(content.includes('href="https://dizy.ai/charts/trap"')&&content.includes('href="https://dizy.ai/artists/amari-inniss"'),path+' links to Dizy chart and artist');
@@ -353,7 +353,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('.artist-proof .momentum-grid').count(),1,'artist momentum and reach share one dashboard');
     assert.equal(await page.locator('.artist-proof .reach-proof-grid').count(),1);
     assert.equal(await page.locator('.reach-proof .reach-stat').count(),4,'four verified credibility figures without invented playlist totals');
-    assert((await page.locator('.reach-proof').innerText()).includes('50+')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('45+')&&(await page.locator('.reach-proof').innerText()).includes('Cities identified')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine features'),'documented combined reach, radio and founder-confirmed magazine features');
+    assert((await page.locator('.reach-proof').innerText()).includes('49')&&(await page.locator('.reach-proof').innerText()).includes('Countries reached')&&(await page.locator('.reach-proof').innerText()).includes('Social follows & radio plays')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('45+')&&(await page.locator('.reach-proof').innerText()).includes('Cities identified')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine features'),'documented combined reach, radio and founder-confirmed magazine features');
     const press=page.locator('.reach-stat').filter({hasText:'Magazine features'});assert.equal(await press.locator('strong').innerText(),'2');assert.equal(await press.locator('small').count(),0);
     assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
     assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
@@ -384,6 +384,35 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
   },viewport);
 }
 
+// Restrained executive palette: body is true near-black; gold is the primary
+// action, red/green remain meaningful local signals rather than broad color washes.
+for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
+ for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
+  await scenario('amari-executive-palette-'+edition+'-'+viewport.width,async page=>{
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+   await page.goto(BASE+'/amari-inniss/'+edition+'/',{waitUntil:'domcontentloaded'});
+   const colors=await page.evaluate(()=>{
+    const style=s=>getComputedStyle(document.querySelector(s)), rgb=s=>s.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number);
+    const lum=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+    const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+    const body=style('body'),primary=style('.hero .button.primary'),deck=style('#now .deck-transport');
+    const stops=[...primary.backgroundImage.matchAll(/rgb\(([^)]+)\)/g)].map(m=>rgb(m[1]));
+    return {body:body.backgroundColor,bodyImage:body.backgroundImage,bodyContrast:contrast(rgb(body.color),rgb(body.backgroundColor)),primaryImage:primary.backgroundImage,primaryContrast:Math.min(...stops.map(c=>contrast(c,rgb(primary.color)))),deckImage:deck.backgroundImage,heroImage:style('.hero').backgroundImage,proofImage:style('.artist-proof').backgroundImage,playerImage:style('#now').backgroundImage,glass:style('#now').backdropFilter,overflow:document.documentElement.scrollWidth-innerWidth};
+   });
+   assert.equal(colors.body,'rgb(9, 9, 9)');assert.equal(colors.bodyImage,'none','no broad page-wide two-tone diffusion');
+   assert(colors.bodyContrast>=4.5&&colors.primaryContrast>=4.5,'WCAG normal text contrast across gold CTA gradient: '+JSON.stringify(colors));
+   assert(colors.heroImage.includes('gradient')&&colors.proofImage.includes('gradient')&&colors.playerImage.includes('gradient')&&colors.glass.includes('blur'),'local gold highlights and black lacquer player retained');
+   assert(colors.overflow<=3,'no horizontal overflow at target viewport');
+   assert.equal(await page.locator('.hero [data-amari-share-love]').count(),1);
+   await page.screenshot({path:'test-artifacts/amari-executive-top-'+edition+'-'+viewport.width+'.png'});
+   await page.locator('.browse-link').click();await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:5000});
+   await page.screenshot({path:'test-artifacts/amari-executive-dock-'+edition+'-'+viewport.width+'.png'});
+   assert(await page.locator('#djAudio').evaluate(a=>a.paused),'style does not change the audio transport');
+  },viewport);
+ }
+}
+
 // Desktop layout keeps momentum compact and player prominent without autoplay.
 await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -407,6 +436,41 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.screenshot({path:'test-artifacts/amari-pack-booth-1280x900.png'});
 
 },{width:1280,height:900});
+
+// The approved oblique booth photograph, fixed cartridge and dynamic label.
+// Both actual deck media elements must control vinyl motion, never the selected cue.
+for(const [edition,viewport,choice] of [['dj-pack-2027',{width:390,height:844},'right-dey'],['us-dj-pack-2027',{width:1280,height:900},'fair-warning']]){
+ await scenario('amari-oblique-vinyl-'+edition,async page=>{
+  await page.route('**/*',route=>{const u=route.request().url();if(!u.startsWith(BASE))return route.abort('blockedbyclient');if(/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(5)});return route.continue()});
+  await page.goto(BASE+'/amari-inniss/'+edition+'/#now',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>[...document.querySelectorAll('.deck-body')].every(i=>i.complete&&i.naturalWidth===640)&&!!document.querySelector('#signature .bsp-canvas'),null,{timeout:6000});
+  assert.equal(await page.locator('.deck-surface--oblique').count(),2);
+  assert(await page.locator('.deck-body').evaluateAll(imgs=>imgs.every(i=>i.src.endsWith('/booth-turntable.webp'))),'exact oblique approved booth image is reused, not overhead artwork');
+  assert.equal(await page.locator('.deck-tonearm').count(),0,'no synthetic rotating tonearm');
+  const states=()=>page.evaluate(()=>[...document.querySelectorAll('.twin-deck')].map(d=>({deck:d.dataset.deckPanel,spinning:d.dataset.spinning,label:d.querySelector('[data-deck-art]').getAttribute('src'),labelMotion:getComputedStyle(d.querySelector('[data-deck-art]')).animationPlayState,groove:getComputedStyle(d.querySelector('.deck-groove-spin')).animationPlayState,arm:getComputedStyle(d.querySelector('.deck-fixed-arm')).transform})));
+  const initial=await states();assert(initial.every(d=>d.spinning==='false'&&d.labelMotion==='paused'&&d.groove==='paused'&&d.arm==='none'),'idle and queued decks do not spin');
+  await page.locator('#now').screenshot({path:'test-artifacts/amari-oblique-idle-'+edition+'.png'});
+  await page.locator('[data-deck-panel="A"] [data-deck-trigger]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-deck-panel=A]').dataset.spinning==='true'&&document.querySelector('audio[data-audio-deck=A]').currentTime>.1,null,{timeout:5000});
+  const first=await states();assert(first[0].spinning==='true'&&first[0].labelMotion==='running'&&first[0].groove==='running'&&first[1].spinning==='false'&&first[0].arm==='none','only the actual audible playing deck spins');
+  const matrix=await page.locator('[data-deck-art=A]').evaluate(i=>getComputedStyle(i).transform);
+  await page.waitForFunction(x=>getComputedStyle(document.querySelector('[data-deck-art=A]')).transform!==x,matrix,{timeout:1500});
+  await page.locator('#now').screenshot({path:'test-artifacts/amari-oblique-playing-'+edition+'.png'});
+  await page.locator('article.track[data-track="'+choice+'"] [data-play]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-deck-panel=B]').dataset.spinning==='true'&&document.querySelector('[data-deck-panel=A]').dataset.spinning==='false'&&document.querySelector('audio[data-audio-deck=B]').currentTime>.1,null,{timeout:5000});
+  const second=await states();assert(second[1].spinning==='true'&&second[1].labelMotion==='running'&&second[0].spinning==='false'&&second.every(d=>d.arm==='none'));
+  assert.equal(second[1].label,await page.locator('#nowArt').getAttribute('src'),'actual selected single artwork becomes the record label');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await page.locator('[data-deck-art=B]').evaluate(i=>getComputedStyle(i).animationName),'none','reduced motion disables visual rotation without changing audio');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.locator('#toggle').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.twin-deck')].every(d=>d.dataset.spinning==='false'),null,{timeout:3000});
+  assert((await states()).every(d=>d.spinning==='false'&&d.groove==='paused'),'pause freezes the current spin and cue');
+  await page.locator('#toggle').click();
+  await page.waitForFunction(()=>document.querySelector('#djAudio').ended&&[...document.querySelectorAll('.twin-deck')].every(d=>d.dataset.spinning==='false'),null,{timeout:9000});
+  assert((await states()).every(d=>d.spinning==='false'),'natural end stops rotation without fake cue activity');
+ },viewport);
+}
 
 // Twin deck: independent audio elements alternate with an explicit cue and optional auto handoff.
 await scenario('amari-twin-deck-handoff',async page=>{
@@ -575,13 +639,18 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.waitForFunction(()=>!document.querySelector('#coverViewer').open);
   assert.equal(await page.locator('#trackSearch,#clearSearch,#exportPlaylist,#exportCsv,.dj-library-tools').count(),0,'US pack also removes the search section');
   assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
-  assert.equal(await page.locator('#radio-listening .momentum-arrow[aria-hidden=true]').count(),2,'two matching decorative arrows for KBD-only counters');
-  assert.equal(await page.locator('#radio-listening [data-kbd-counter="plays"]').innerText(),'24,649');
-  assert.equal(await page.locator('#radio-listening [data-kbd-counter="likes"]').innerText(),'8,726');
+  assert.equal(await page.locator('#radio-listening [data-kbd-counter]').count(),0,'no separate platform counter block');
+  const combined=await page.locator('.momentum-grid').innerText();
+  assert(combined.includes('≈126K')&&combined.includes('Social views'));
+  assert(combined.includes('≈75K')&&combined.includes('Music streams & platform plays'),'reported distribution streams plus distinct platform plays, not broadcast spins');
+  assert(combined.includes('23.5K+')&&combined.includes('Likes & interactions across platforms'),'selected social interactions plus KBD likes');
+  assert((await page.locator('[data-kbd-milestone]').innerText()).includes('#1 KBD Radio Creator Ranking'));
+  assert((await page.locator('[data-dizy-dash]').innerText()).includes('#5 Dizy Trap Weekly Chart'));
+  assert((await page.locator('.chart-achievement--count').innerText()).includes('16')&&(await page.locator('.chart-achievement--count').innerText()).includes('Dizy genre-chart entries'));
   assert.equal(await page.locator('#radio-listening a[href="https://www.thunderstrikerecords.com/radio"]').count(),1);
   assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/listen-live"]').count(),1);
   assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/u/amariinniss2027?tab=music"]').count(),1);
-  assert((await page.locator('#radio-listening').innerText()).includes('separate from verified listeners, broadcast spins and royalty streams'));
+  assert(!(await page.locator('#radio-listening').innerText()).includes('KBD website activity'),'radio links and achievements have no redundant platform disclaimer');
   assert.equal(await page.locator('article.track:visible').count(),23);
   await page.locator('.genre-nav a[href="#country"]').click();
   await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
