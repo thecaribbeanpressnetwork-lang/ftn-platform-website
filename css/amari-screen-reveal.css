@@ -210,3 +210,17 @@ html.amari-first-look-open{overflow:hidden}
 }
 @media(max-height:610px) and (orientation:portrait){.amari-first-look__eyebrow{margin-bottom:8px}.amari-first-look__copy h1{font-size:clamp(34px,9vw,48px)}.amari-first-look__title{margin:8px 0 14px}.amari-first-look__signature{margin-top:9px}.amari-first-look__copy{bottom:4%}}
 @media(prefers-reduced-motion:reduce){.amari-first-look,.amari-first-look *{animation:none!important;transition:none!important}}
+
+/* Paired share and entry actions only on the two approved DJ-pack openings. */
+.amari-first-look__actions{display:flex;align-items:stretch;justify-content:center;gap:10px;width:min(100%,420px)}
+.amari-first-look__actions .amari-first-look__enter,.amari-first-look__share{flex:1 1 0;min-width:0;min-height:53px;padding:0 10px;gap:9px;white-space:nowrap;font:650 clamp(12px,3.2vw,14px)/1 system-ui,sans-serif;letter-spacing:.015em}
+.amari-first-look__share{display:inline-flex;align-items:center;justify-content:center;color:#f6dfb6;background:rgba(17,11,10,.82);border:1px solid #edc88d;border-radius:3px;cursor:pointer;box-shadow:0 6px 26px #0003;transition:background .18s,transform .18s}
+.amari-first-look__share span{font-size:19px;line-height:1;font-weight:500}
+.amari-first-look__share:hover{background:rgba(86,55,32,.9);transform:translateY(-1px)}
+.amari-first-look__share:focus-visible{outline:2px solid #fff5d6;outline-offset:4px}
+.amari-first-look__share:disabled{cursor:wait;opacity:.75}
+.amari-first-look__share-status{color:#f5dfb6;font:500 12px/1.4 system-ui,sans-serif;margin:8px 0 0}
+.amari-first-look__share-link{max-width:100%;width:100%;min-height:40px;border:1px solid #edc88d;border-radius:3px;background:#180d07;color:#fff3dd;padding:6px 9px;margin-top:6px;font:400 12px/1.3 system-ui,sans-serif}
+.amari-first-look__share-status[hidden],.amari-first-look__share-link[hidden]{display:none}
+@media(max-width:335px){.amari-first-look__actions{gap:7px}.amari-first-look__actions .amari-first-look__enter,.amari-first-look__share{padding:0 6px;gap:5px}}
+@media(orientation:landscape) and (min-width:700px){.amari-first-look__actions{justify-content:flex-start;width:min(100%,420px)}}
