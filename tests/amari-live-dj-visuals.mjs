@@ -48,11 +48,15 @@ try{
     if(/\.(mp3|wav)(?:\?|$)/i.test(u))return route.fulfill({status:200,contentType:'audio/wav',body:wave(40)});
     return route.continue();
    });
-   await page.goto(BASE+'/amari-inniss/'+edition+'/#now',{waitUntil:'domcontentloaded',timeout:30000});
+   // Capture a real canonical arrival, not a deep-linked #now page fighting
+   // its target anchor while the entrance assets and browser scroll settle.
+   await page.goto(BASE+'/amari-inniss/'+edition+'/',{waitUntil:'domcontentloaded',timeout:30000});
    await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&[...document.querySelectorAll('.deck-body')].every(i=>i.complete&&i.naturalWidth===640),null,{timeout:12000});
+   await page.locator('.amari-first-look').waitFor({state:'detached',timeout:15000});
+   await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0,null,{timeout:12000});
    const prefix=OUT+'/'+edition+'-'+viewport.width+'x'+viewport.height;
    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-   await page.waitForFunction(()=>scrollY<2);
+   await page.waitForFunction(()=>scrollY<2,null,{timeout:6000});
    await page.screenshot({path:prefix+'-header.png'});
    await page.locator('.hero').screenshot({path:prefix+'-hero.png'});
    await page.locator('.artist-proof').screenshot({path:prefix+'-momentum.png'});
