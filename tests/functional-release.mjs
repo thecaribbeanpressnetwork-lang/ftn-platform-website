@@ -315,7 +315,9 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     await page.waitForFunction(()=>{const p=document.querySelector('#compactPlayer'),r=document.querySelector('#booth').getBoundingClientRect(),offset=p.getBoundingClientRect().bottom;return !p.hidden&&r.top>=offset-2&&r.top<offset+55},null,{timeout:5000});
     assert.equal(await page.locator('.booth-card').count(),6,'six independently illustrated equipment recommendations');
     assert(await page.evaluate(()=>!!(document.querySelector('#nye').compareDocumentPosition(document.querySelector('#booth'))&Node.DOCUMENT_POSITION_FOLLOWING)),'all music including New Year special precedes the DJ equipment section');
-    assert.equal(await page.locator('.booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),6,'all gear links point to manufacturer details without affiliate tracking');
+    assert.equal(await page.locator('.booth-card .booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),6,'six original illustrated gear links remain direct manufacturer details');
+    assert.deepEqual(await page.locator('.rack-reference-card .booth-spec[target="_blank"][rel="noopener noreferrer"]').evaluateAll(links=>links.map(a=>a.href)),['https://dbxpro.com/en-US/products/286s/description','https://dbxpro.com/en-US/products/driverack-pa2/description','https://www.crownaudio.com/en-US/products/xti-6002'],'three additional verified direct rack equipment links without affiliate tracking');
+    assert.equal(await page.locator('.booth-spec[target="_blank"][rel="noopener noreferrer"]').count(),9,'all nine equipment links point to manufacturer details without affiliate tracking');
     assert((await page.locator('.booth-disclosure').innerText()).includes('no brand sponsorship or affiliate links'),'explicit truthful independence');
     await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
     const boothFit=await page.evaluate(()=>{const g=document.querySelector('.booth-grid'),r=g.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&g.scrollWidth>g.clientWidth&&[...g.children].every(e=>e.getBoundingClientRect().width<=g.clientWidth+1)});
@@ -456,6 +458,7 @@ await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.waitForFunction(()=>{const dock=document.querySelector('#compactPlayer'),p=dock.getBoundingClientRect(),s=document.querySelector('#booth').getBoundingClientRect();return !dock.hidden&&s.top>=p.bottom-2&&s.top<p.bottom+55&&getComputedStyle(dock).position==='fixed'},null,{timeout:3000});
   await page.waitForFunction(()=>document.querySelector('.booth-card img')?.naturalWidth>0,null,{timeout:5000});
   assert.equal(await page.locator('.booth-card').count(),6);
+  assert.deepEqual(await page.locator('.rack-reference-card .booth-spec[target="_blank"][rel="noopener noreferrer"]').evaluateAll(links=>links.map(a=>a.href)),['https://dbxpro.com/en-US/products/286s/description','https://dbxpro.com/en-US/products/driverack-pa2/description','https://www.crownaudio.com/en-US/products/xti-6002'],'U.S. pack has the same three verified professional rack references');
   await page.screenshot({path:'test-artifacts/amari-pack-booth-1280x900.png'});
 
 },{width:1280,height:900});
