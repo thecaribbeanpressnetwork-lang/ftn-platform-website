@@ -295,7 +295,7 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
    await page.locator('.genre-nav .booth-nav').click();
    await page.waitForFunction(()=>{const p=document.querySelector('#compactPlayer'),r=document.querySelector('#booth').getBoundingClientRect();return !p.hidden&&r.top>=p.getBoundingClientRect().bottom-2&&r.top<innerHeight},null,{timeout:7000});
    await page.screenshot({path:prefix+'-gear.png'});
-   await page.locator('#fete-radar').scrollIntoViewIfNeeded();
+   await page.locator(edition==='dj-pack-2027'?'#fete-radar':'#concert-radar').scrollIntoViewIfNeeded();
    await page.screenshot({path:prefix+'-radar.png'});
    console.log('Editorial geometry '+edition+' '+viewport.width+'x'+viewport.height+' '+JSON.stringify({layout,dock,touchCount:touch.length}));
   },viewport);

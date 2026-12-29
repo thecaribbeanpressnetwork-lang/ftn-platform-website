@@ -222,3 +222,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 /* Minimum touch targets including legacy compact landscape overrides. */
 #playerDetails .controls #previous,#playerDetails .controls #next{min-width:44px;min-height:44px}
 .genre-nav a{min-height:44px;min-width:44px}
+
+#compactPlayer #compactSeek{margin:0}
+@media(max-width:640px){
+ .artist-proof .kbd-radio-proof>.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch}
+ .artist-proof .kbd-radio-proof>.actions>.button,.artist-proof .kbd-radio-proof>.actions>details>summary{
+  display:flex;align-items:center;justify-content:center;width:100%;padding:6px 4px;text-align:center;white-space:normal;font-size:.72rem;line-height:1.2
+ }
+ .artist-proof .kbd-radio-proof>.actions:has(>details[open]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .artist-proof .kbd-radio-proof>.actions>details[open]{grid-column:1/-1}
+}
