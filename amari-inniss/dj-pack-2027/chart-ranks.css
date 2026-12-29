@@ -1,0 +1,6 @@
+/* Shared chart milestones: highlight the actual verified ranking, never vote totals. */
+.milestone-title{display:block;line-height:1.15}
+.milestone-title .rank-numeral,.artist-proof .chart-achievement .rank-numeral,[data-dizy-milestone] .rank-numeral,[data-kbd-milestone] .rank-numeral{display:block;width:max-content;max-width:100%;font-size:clamp(1.9rem,4vw,3.15rem);font-weight:850;line-height:1.02;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#f0cc82;text-shadow:0 0 12px #d6a44d35;margin:0 0 .22rem}
+.milestone-title .rank-caption,.artist-proof .chart-achievement .rank-caption{display:block;font-size:clamp(.68rem,1.25vw,.95rem);font-weight:650;line-height:1.25;color:#f0dfba;white-space:normal;overflow-wrap:normal}
+@supports (background-clip:text){.milestone-title .rank-numeral,.artist-proof .chart-achievement .rank-numeral,[data-dizy-milestone] .rank-numeral,[data-kbd-milestone] .rank-numeral{background:linear-gradient(160deg,#fff5d0 6%,#e6b863 40%,#ad792f 65%,#f6dda2 90%);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 4px #d6a44d30)}}
+@media(forced-colors:active){.milestone-title .rank-numeral,.artist-proof .chart-achievement .rank-numeral,[data-dizy-milestone] .rank-numeral,[data-kbd-milestone] .rank-numeral{background:none;color:CanvasText;filter:none}}
