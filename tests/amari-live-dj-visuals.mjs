@@ -11,7 +11,8 @@ const bindings=[
  ['/amari-inniss/dj-pack-2027/',packFile],
  ['/amari-inniss/us-dj-pack-2027/','amari-inniss/us-dj-pack-2027/index.html'],
  [assetPath(/href="([^"]*dj-player\.css(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/dj-player.css'],
- [assetPath(/src="([^"]*dj-player\.js(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/dj-player.js']
+ [assetPath(/src="([^"]*dj-player\.js(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/dj-player.js'],
+ [assetPath(/href="([^"]*rack-fascia\.css(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/rack-fascia.css']
 ];
 const hash=b=>createHash('sha1').update(Buffer.from('blob '+b.length+'\0')).update(b).digest('hex');
 const expected=await Promise.all(bindings.map(async ([url,file])=>({url,file,sha:hash(await readFile(file))})));
@@ -99,7 +100,19 @@ try{
    await page.waitForFunction(()=>document.querySelector('#compactPlayer').hidden&&Math.abs(document.querySelector('#now').getBoundingClientRect().top)<3,null,{timeout:5000});
    assert(await page.locator('#djAudio').evaluate(a=>!a.paused),'return to mixer preserves playback');
    await page.locator('#toggle').click();
-   records.push({edition,viewport,liveUrl:page.url(),results,compact:{...mini,unpin:true,rearmed:true,mixerReturn:true}});
+   const rack=await page.locator('#playerDetails').evaluate(el=>{
+    const rect=el.getBoundingClientRect();
+    const controls=[...el.querySelectorAll('button,input,a')].filter(x=>x.getClientRects().length).map(x=>{
+      const b=x.getBoundingClientRect();
+      return {id:x.id||x.textContent.trim(),width:b.width,height:b.height,fits:b.left>=rect.left-1&&b.right<=rect.right+1};
+    });
+    return {width:rect.width,height:rect.height,left:rect.left,right:rect.right,viewport:innerWidth,controls,rackFace:getComputedStyle(el.querySelector('.twin-mix-controls')).backgroundImage};
+   });
+   assert(rack.left>=0&&rack.right<=rack.viewport+1&&rack.controls.every(c=>c.fits)&&rack.rackFace.includes('repeating-linear-gradient'),'Rack fascia and native controls stay in viewport: '+JSON.stringify(rack));
+   const referenceLinks=await page.locator('.rack-reference-card .booth-spec').evaluateAll(links=>links.map(a=>a.href));
+   assert.deepEqual(referenceLinks,['https://dbxpro.com/en-US/products/286s/description','https://dbxpro.com/en-US/products/driverack-pa2/description','https://www.crownaudio.com/en-US/products/xti-6002']);
+   await page.locator('#playerDetails').screenshot({path:prefix+'-rack-fascia.png'});
+   records.push({edition,viewport,liveUrl:page.url(),results,rack,referenceLinks,compact:{...mini,unpin:true,rearmed:true,mixerReturn:true}});
    console.log('PASS live '+edition+' '+viewport.width+'x'+viewport.height+' actual deployed art, both deck play/pause, compact pin/unpin/rearm');
    await context.close();
   }
