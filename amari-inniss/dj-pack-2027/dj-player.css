@@ -801,13 +801,3 @@ body{background:#090909;color:var(--ink)}
  .compact-track-name strong{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){.compact-record img{animation:none!important}}
-
-/* Portrait phone battle orientation applies only to the full, in-flow mixer.
-   The independent compact/unpinnable player and desktop hardware stay unchanged.
-   Preserve the actual photograph and fixed stylus; cover starts upright and
-   rotates only under the existing truthful play state. */
-@media(max-width:640px) and (orientation:portrait){
- #now .deck-surface--oblique{transform:rotate(-90deg);margin-block:14px}
- #now .deck-surface--oblique .deck-label-disc img{transform:rotate(90deg);animation-name:battleLabelSpin}
-}
-@keyframes battleLabelSpin{from{transform:rotate(90deg)}to{transform:rotate(450deg)}}
