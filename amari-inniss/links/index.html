@@ -133,6 +133,35 @@ h1 span{background:linear-gradient(180deg,#fff0cb 2%,#e4be7a 42%,#b98644 95%);ba
 
 .production-directory{display:grid;gap:10px;margin-top:9px;padding-top:12px;border-top:1px solid #755d3d65}.production-directory h4{font-family:Georgia,serif;font-size:1rem;color:var(--gold);margin:0}.production-country{display:grid;gap:7px}.production-country h5{margin:0;color:var(--sub);font-size:.75rem;letter-spacing:.07em;text-transform:uppercase}.production-card{display:flex;align-items:center;gap:10px;min-height:55px;background:linear-gradient(120deg,#242226,#171518);padding:6px 10px 6px 6px;border:1px solid #a9906d4a;border-radius:9px;color:var(--fg);text-decoration:none}.production-card:hover,.production-card:focus-visible{border-color:var(--gold)}.production-logo{display:grid;place-items:center;flex:0 0 100px;height:40px;background:#fdfcfb;border-radius:5px;overflow:hidden;padding:4px;color:#111}.production-logo.dark{background:#15151a}.production-logo img{width:100%;height:100%;object-fit:contain;max-height:32px}.production-label{min-width:0;flex:1;display:grid;gap:2px}.production-label strong{font-size:.82rem;color:var(--gold);line-height:1.15}.production-label small{font-size:.68rem;color:var(--sub);line-height:1.35}.production-arrow{font-size:1rem;color:var(--gold)}
 @media(min-width:580px){.production-directory .provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.production-logo{flex-basis:94px}.production-card{gap:8px}}
+/* Compact player: keep actual album art and touch targets, remove empty chrome. */
+.listening{padding:10px 10px 7px}
+.listening h2{margin:0 0 3px}
+.genre-rail{padding:2px 0 6px;gap:5px;scrollbar-width:none}
+.genre-rail::-webkit-scrollbar{display:none}
+.chip{padding:6px 10px}
+.ribbon-header{padding:6px 9px 0}
+.infinity-stage{height:clamp(130px,34vw,188px);touch-action:pan-y;overscroll-behavior-x:contain;-webkit-tap-highlight-color:transparent}
+.ribbon-tile{touch-action:pan-y;-webkit-touch-callout:none}
+.ribbon-help{margin:0 0 5px;font-size:.65rem}
+.player-main{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:3px}
+.ribbon-info{flex:1;min-width:0;position:static;text-align:left;margin:0;padding:3px 0;z-index:auto}
+.ribbon-info h3{font-size:clamp(.96rem,3.5vw,1.28rem);line-height:1.15;margin:0 0 3px;overflow-wrap:anywhere;text-wrap:initial}
+.ribbon-info p{font-size:.66rem;line-height:1.18}
+.transport{flex:0 0 auto;gap:4px;margin:0}
+.transport button,.transport .play-button{width:44px;min-width:44px;height:44px;padding:0;font-size:1rem;display:grid;place-items:center}
+.transport .play-button{font-size:1.1rem}
+.now-strip{margin:4px 0 0;padding:4px 7px}
+.timebar{margin:0;gap:6px}.timebar input{height:24px}
+.player-extras{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.track-links{gap:10px;justify-content:flex-start;font-size:.69rem;min-width:0;flex:1}
+.track-links a{min-height:44px;white-space:nowrap}
+.wheel-bottom{padding:0;margin:0;border:0}
+.wheel-btn{padding:5px 8px;white-space:nowrap;font-size:.68rem}
+.track-browse{margin:0}.track-browse summary{padding-block:5px}
+.player-status:empty{display:none}.player-status{min-height:0;margin:4px 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:370px){.listening{padding:8px}.infinity-stage{height:128px}.transport{gap:3px}.track-links{gap:7px}.wheel-btn{padding-inline:6px}.ribbon-info h3{font-size:.95rem}}
+@media(min-width:660px){.infinity-stage{height:188px}.listening{padding:12px}.player-main{padding:0 3px}.ribbon-info h3{font-size:1.35rem}.transport .play-button{width:62px}}
 </style>
 </head>
 <body>
@@ -150,15 +179,18 @@ h1 span{background:linear-gradient(180deg,#fff0cb 2%,#e4be7a 42%,#b98644 95%);ba
 <div class="genre-rail" role="group" aria-label="Browse by genre"><button type="button" class="chip" data-genre="All" aria-pressed="true">All</button><button type="button" class="chip" data-genre="Soca" aria-pressed="false">Soca</button><button type="button" class="chip" data-genre="Urban" aria-pressed="false">R&amp;B / Hip-Hop</button><button type="button" class="chip" data-genre="Reggae &amp; Dancehall" aria-pressed="false">Reggae / Dancehall</button><button type="button" class="chip" data-genre="Country" aria-pressed="false">Country</button><button type="button" class="chip" data-genre="NYE" aria-pressed="false">New Year</button></div>
 <div class="ribbon-room"><div class="ribbon-header"><span id="ribbon-room-name">Soca</span><span id="ribbon-position">01 / 30</span></div>
 <div class="infinity-stage" id="wheel" tabindex="0" role="group" aria-label="Infinity Ribbon, swipe or use arrow keys to browse songs"></div>
-<div class="ribbon-info"><h3 id="now-title">One for the Road</h3><p id="now-genre">Groovy Soca</p></div>
-<p class="ribbon-help">Swipe to browse · tap a cover to play</p>
+<p class="ribbon-help">Swipe left or right · tap a cover to play</p>
 </div>
-<div class="transport"><button id="prev" type="button" aria-label="Previous cover">❮</button><button id="toggle-play" class="play-button" type="button" aria-label="Play One for the Road">▶ Play</button><button id="next" type="button" aria-label="Next cover">❯</button></div>
+<div class="player-main">
+<div class="ribbon-info"><h3 id="now-title">One for the Road</h3><p id="now-genre">Groovy Soca</p></div>
+<div class="transport"><button id="prev" type="button" aria-label="Previous cover">❮</button><button id="toggle-play" class="play-button" type="button" aria-label="Play One for the Road">▶</button><button id="next" type="button" aria-label="Next cover">❯</button></div>
+</div>
 <div class="now-strip" id="now-strip" hidden><span><span class="now-label" id="now-state">Now playing</span> · <span id="playing-title">One for the Road</span></span><button id="pause-live" type="button" aria-label="Pause the current recording" hidden>Ⅱ Pause</button></div>
-<div class="timebar"><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek current track" disabled><span id="time">0:00 / 3:25</span></div>
-<div class="track-links"><a id="trackSpotify" href="https://open.spotify.com/track/0fP9756JXfvIObyQyXWOYD" target="_blank" rel="noopener">Spotify ↗</a><a id="trackApple" href="https://music.apple.com/us/album/one-for-the-road/6816052091?i=6816052092" target="_blank" rel="noopener">Apple ↗</a><a id="trackCover" href="/assets/amari-inniss/locked/01-one-for-the-road-tile.webp" download>Cover ↓</a></div>
+<div class="timebar" id="timebar" hidden><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek current track" disabled><span id="time">0:00 / 3:25</span></div>
+<div class="player-extras"><div class="track-links"><a id="trackSpotify" href="https://open.spotify.com/track/0fP9756JXfvIObyQyXWOYD" target="_blank" rel="noopener">Spotify ↗</a><a id="trackApple" href="https://music.apple.com/us/album/one-for-the-road/6816052091?i=6816052092" target="_blank" rel="noopener">Apple ↗</a><a id="trackCover" href="/assets/amari-inniss/locked/01-one-for-the-road-tile.webp" download>Cover ↓</a></div>
+<div class="wheel-bottom"><p id="wheel-caption" class="sr-only">30 songs · scroll through the genres</p><button id="spin" class="wheel-btn" type="button" aria-label="Surprise me">⟳ Shuffle</button></div></div>
 <audio id="audio" preload="none" src="/assets/amari-inniss/audio/01-one-for-the-road.mp3"></audio>
-<div class="wheel-bottom"><p id="wheel-caption">30 songs · scroll through the genres</p><button id="spin" class="wheel-btn" type="button">⟳ Surprise me</button></div><p id="player-status" class="player-status" role="status" aria-live="polite"></p>
+<p id="player-status" class="player-status" role="status" aria-live="polite"></p>
 <details class="track-browse"><summary>Browse all songs in this selection</summary><div class="song-list" id="song-list"></div></details><noscript><p>Enable JavaScript for the player. Use the official music links below to listen.</p></noscript></section>
 <section class="group" aria-labelledby="press-kit"><h2 id="press-kit">Artist · Press · Radio &amp; DJs</h2>
 <div class="action-list">
@@ -187,6 +219,6 @@ h1 span{background:linear-gradient(180deg,#fff0cb 2%,#e4be7a 42%,#b98644 95%);ba
 </main>
 
 
-<script src="/amari-inniss/links/player.js?v=20261229.3" defer></script>
+<script src="/amari-inniss/links/player.js?v=20261229.4" defer></script>
 </body>
 </html>
