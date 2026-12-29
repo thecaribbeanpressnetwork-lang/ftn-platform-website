@@ -13,9 +13,10 @@ function sync(){
   const playing=!audio.paused&&!audio.ended;
   const isCurrent=selected.id===current.id;
   panel.dataset.playing=String(playing&&moving&&!audio.seeking&&audio.readyState>=2);
-  $('toggle-play').textContent=playing&&isCurrent?'Ⅱ Pause':'▶ Play';
+  $('toggle-play').textContent=playing&&isCurrent?'Ⅱ':'▶';
   $('toggle-play').setAttribute('aria-label',(playing&&isCurrent?'Pause ':'Play ')+selected.title);
-  $('now-strip').hidden=!started;
+  $('now-strip').hidden=!(started&&!isCurrent);
+  $('timebar').hidden=!started;
   $('now-state').textContent=playing?'Now playing':audio.ended?'Track complete':'Paused';
   $('playing-title').textContent=current.title;
   $('pause-live').hidden=!(playing&&!isCurrent);
@@ -50,7 +51,7 @@ function selectAt(i){
 }
 function draw(){
   if(!collection.length||!stage.clientWidth)return;
-  const size=Math.min(stage.clientWidth*.52,stage.clientHeight*.64);
+  const size=Math.min(stage.clientWidth*.48,stage.clientHeight*.77);
   stage.style.setProperty('--size',size+'px');
   const n=collection.length,idx=center();
   // The same edge-projection and reflection geometry as the established Amari Infinity Ribbon.
@@ -135,41 +136,71 @@ document.querySelectorAll('[data-genre]').forEach(b=>b.addEventListener('click',
   pos=group==='All'?Math.max(0,collection.findIndex(t=>t.id===prior)):0;
   buildRibbon();
 }));
-stage.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  cancelAnimationFrame(frame);frame=0;
-  drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastT:e.timeStamp,velocity:0,moved:false};
-});
-stage.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
-  const horizontal=Math.abs(e.clientX-drag.startX),vertical=Math.abs(e.clientY-drag.startY);
+// Keep touch input separate from mouse/pen. Mobile browsers implicitly capture
+// touch pointers on the changing cover; transferring that capture can emit
+// lostpointercapture from the old child and terminate a real finger swipe.
+const pixelsPerCover=()=>Math.max(62,Math.min(120,stage.clientWidth*.25));
+function beginDrag(kind,id,x,y,t){
+  cancelAnimationFrame(frame);frame=0;clearTimeout(wheelTimer);
+  drag={kind,id,startX:x,startY:y,lastX:x,lastT:t,velocity:0,moved:false};
+}
+function moveDrag(kind,id,x,y,t){
+  if(!drag||drag.kind!==kind||drag.id!==id)return false;
+  const horizontal=Math.abs(x-drag.startX),vertical=Math.abs(y-drag.startY);
   if(!drag.moved){
-    if(horizontal<7)return;
-    if(vertical>horizontal*1.2){drag=null;return}
+    if(vertical>8&&vertical>horizontal*1.12){drag=null;return false}
+    if(horizontal<6||horizontal<vertical)return false;
     drag.moved=true;stage.classList.add('is-dragging');
-    try{stage.setPointerCapture(e.pointerId)}catch{}
   }
-  const delta=(drag.lastX-e.clientX)/Math.max(90,stage.clientWidth*.33);
-  pos+=delta;drag.velocity=delta/Math.max(10,e.timeStamp-drag.lastT);
-  drag.lastX=e.clientX;drag.lastT=e.timeStamp;draw();
-});
-function endDrag(e,cancelled=false){
-  if(!drag||e.pointerId!==drag.id)return;
+  const delta=(drag.lastX-x)/pixelsPerCover();
+  pos+=delta;
+  drag.velocity=drag.velocity*.3+delta/Math.max(8,t-drag.lastT)*.7;
+  drag.lastX=x;drag.lastT=t;draw();return true;
+}
+function finishDrag(kind,id,t,cancelled=false){
+  if(!drag||drag.kind!==kind||drag.id!==id)return;
   const d=drag;drag=null;stage.classList.remove('is-dragging');
   if(d.moved){
-    suppressClick=performance.now()+380;
-    const inertia=!cancelled&&e.timeStamp-d.lastT<90?Math.max(-4,Math.min(4,d.velocity*115)):0;
+    suppressClick=performance.now()+520;
+    const inertia=!cancelled&&t-d.lastT<100?Math.max(-3,Math.min(3,d.velocity*95)):0;
     glide(Math.round(pos+inertia));
   }
 }
-stage.addEventListener('pointerup',e=>endDrag(e));
-stage.addEventListener('pointercancel',e=>endDrag(e,true));
-stage.addEventListener('lostpointercapture',e=>endDrag(e,true));
+stage.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){if(drag?.kind==='touch')finishDrag('touch',drag.id,e.timeStamp,true);return}
+  const t=e.changedTouches[0];beginDrag('touch',t.identifier,t.clientX,t.clientY,e.timeStamp);
+},{passive:true});
+stage.addEventListener('touchmove',e=>{
+  if(drag?.kind!=='touch')return;
+  const t=Array.from(e.touches).find(t=>t.identifier===drag.id);
+  if(t&&moveDrag('touch',t.identifier,t.clientX,t.clientY,e.timeStamp)&&e.cancelable)e.preventDefault();
+},{passive:false});
+for(const name of ['touchend','touchcancel'])stage.addEventListener(name,e=>{
+  if(drag?.kind!=='touch')return;
+  const t=Array.from(e.changedTouches).find(t=>t.identifier===drag.id);
+  if(t)finishDrag('touch',t.identifier,e.timeStamp,name==='touchcancel');
+},{passive:true});
+stage.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||!e.isPrimary||e.button!==0)return;
+  beginDrag('pointer',e.pointerId,e.clientX,e.clientY,e.timeStamp);
+});
+stage.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||drag?.kind!=='pointer')return;
+  if(moveDrag('pointer',e.pointerId,e.clientX,e.clientY,e.timeStamp)){
+    try{if(!stage.hasPointerCapture(e.pointerId))stage.setPointerCapture(e.pointerId)}catch{}
+  }
+});
+stage.addEventListener('pointerup',e=>finishDrag('pointer',e.pointerId,e.timeStamp));
+stage.addEventListener('pointercancel',e=>finishDrag('pointer',e.pointerId,e.timeStamp,true));
+stage.addEventListener('lostpointercapture',e=>{if(e.target===stage)finishDrag('pointer',e.pointerId,e.timeStamp,true)});
+stage.addEventListener('click',e=>{
+  if(e.detail&&performance.now()<suppressClick){e.preventDefault();e.stopImmediatePropagation()}
+},true);
 let wheelTimer=0;
 stage.addEventListener('wheel',e=>{
   if(Math.abs(e.deltaX)<3&&!e.shiftKey)return;
   e.preventDefault();cancelAnimationFrame(frame);frame=0;
-  pos+=(e.deltaX||e.deltaY)/Math.max(90,stage.clientWidth*.33);draw();
+  pos+=(e.deltaX||e.deltaY)/pixelsPerCover();draw();
   clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>glide(Math.round(pos)),100);
 },{passive:false});
 stage.addEventListener('keydown',e=>{
