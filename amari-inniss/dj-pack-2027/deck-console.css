@@ -1,0 +1,59 @@
+/* The full, non-sticky console is a listening surface, not a thumbnail strip.
+   All projected vinyl/cover coordinates live in the existing 640:427 photo plane.
+   No changes to compact dock, real audio events, spindle or fixed tonearm. */
+#now.now.twin-player{
+ grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);
+ gap:6px 8px;
+}
+#now .twin-console{
+ grid-template-columns:minmax(0,1fr) minmax(0,.52fr) minmax(0,1fr);
+ align-items:stretch;gap:6px;
+}
+#now .twin-deck{
+ padding:4px;gap:3px;justify-content:flex-start;
+ border-radius:7px;
+ background:linear-gradient(180deg,#25231d,#11120f 45%,#171611);
+}
+#now .deck-display{margin:0 2px 1px;min-height:20px}
+#now .deck-surface--oblique{
+ width:100%;max-width:none;aspect-ratio:640/427;flex:0 0 auto;align-self:center;
+ margin:0;border-radius:4px;border-color:#655541;
+ box-shadow:inset 0 0 0 1px #12100d,0 2px 5px #0007;
+}
+#now .deck-track-name{margin:1px 2px;line-height:1.2;min-height:1.2em;font-size:.78rem}
+#now .deck-transport{margin-top:auto;min-height:44px;border-radius:4px}
+#now .twin-mixer.now-head{padding:5px;gap:3px;border-radius:7px;background:linear-gradient(#211e17,#11110e)}
+#now .twin-mixer.now-head::before{opacity:.24}
+#now .mixer-cover{width:calc(100% - 6px);max-width:142px;min-width:44px;margin:auto;padding:2px;border-radius:5px}
+#now .current-track-display .now-info{padding:7px 8px;gap:3px 8px}
+#now .current-track-display h2{font-size:1rem}
+#now .current-track-display #nowMeta{font-size:.67rem}
+#now .current-track-display .now-links a{font-size:.68rem}
+#now .signature-host .bsp-canvas{height:clamp(28px,4vw,46px)}
+@media(max-width:640px){
+ #now.now.twin-player{display:flex;flex-direction:column;gap:4px}
+ #now .twin-console{grid-template-columns:minmax(0,1fr) minmax(0,.47fr) minmax(0,1fr);gap:4px}
+ #now .twin-deck{padding:3px;gap:2px}
+ #now .deck-display{min-height:16px}
+ #now .deck-track-name{font-size:.66rem}
+ #now .twin-mixer.now-head{padding:3px}
+ #now .mixer-cover{width:calc(100% - 2px);min-width:38px}
+ #now .current-track-display .now-info{padding:4px 5px;gap:1px 5px}
+ #now .current-track-display h2{font-size:.78rem}
+ #now .current-track-display #nowMeta{font-size:.55rem}
+ #now .current-track-display .now-links a{font-size:.60rem}
+ #now .signature-host .bsp-canvas{height:22px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #now.now.twin-player{
+  display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  grid-template-areas:"title title" "decks info" "decks spectrum";
+ }
+ #now .twin-console{grid-template-columns:minmax(0,1fr) minmax(0,.5fr) minmax(0,1fr)}
+ #now .deck-track-name{font-size:.72rem}
+ #now .current-track-display .now-info{padding:4px 6px;gap:2px 6px}
+ #now .current-track-display h2{font-size:.82rem}
+ #now .current-track-display #nowMeta{font-size:.60rem}
+ #now .current-track-display .now-links a{font-size:.59rem}
+ #now .signature-host .bsp-canvas{height:30px}
+}

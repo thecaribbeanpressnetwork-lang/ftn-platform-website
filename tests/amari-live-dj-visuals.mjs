@@ -12,7 +12,8 @@ const bindings=[
  ['/amari-inniss/us-dj-pack-2027/','amari-inniss/us-dj-pack-2027/index.html'],
  [assetPath(/href="([^"]*dj-player\.css(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/dj-player.css'],
  [assetPath(/src="([^"]*dj-player\.js(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/dj-player.js'],
- [assetPath(/href="([^"]*rack-fascia\.css(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/rack-fascia.css']
+ [assetPath(/href="([^"]*rack-fascia\.css(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/rack-fascia.css'],
+ [assetPath(/href="([^"]*deck-console\.css(?:\?[^"]*)?)"/),'amari-inniss/dj-pack-2027/deck-console.css']
 ];
 const hash=b=>createHash('sha1').update(Buffer.from('blob '+b.length+'\0')).update(b).digest('hex');
 const expected=await Promise.all(bindings.map(async ([url,file])=>({url,file,sha:hash(await readFile(file))})));
@@ -35,7 +36,7 @@ function wave(seconds=12,sampleRate=8000){
 const browser=await chromium.launch({headless:true}),records=[];
 try{
  for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
-  for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
+  for(const viewport of [{width:390,height:844},{width:1280,height:500},{width:1280,height:900},{width:1920,height:1080}]){
    const context=await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'no-preference'});
    const page=await context.newPage();
    // Live deployed HTML/CSS/JS and artwork; use deterministic synthetic local
@@ -48,14 +49,23 @@ try{
    });
    await page.goto(BASE+'/amari-inniss/'+edition+'/#now',{waitUntil:'domcontentloaded',timeout:30000});
    await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&[...document.querySelectorAll('.deck-body')].every(i=>i.complete&&i.naturalWidth===640),null,{timeout:12000});
-   const prefix=OUT+'/'+edition+'-'+viewport.width;
+   const prefix=OUT+'/'+edition+'-'+viewport.width+'x'+viewport.height;
    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
    await page.screenshot({path:prefix+'-header.png'});
    await page.locator('.browse-link').click();
    await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:5000});
    const inspect=()=>page.evaluate(()=>[...document.querySelectorAll('.twin-deck')].map(d=>({deck:d.dataset.deckPanel,spinning:d.dataset.spinning,photo:d.querySelector('.deck-body').src,label:d.querySelector('[data-deck-art]').src,motion:getComputedStyle(d.querySelector('[data-deck-art]')).animationPlayState,arm:getComputedStyle(d.querySelector('.deck-fixed-arm')).transform,audio:document.querySelector('audio[data-audio-deck='+d.dataset.deckPanel+']').src})));
+   const deckGeometry=await page.locator('#now').evaluate(el=>{
+    const consoleRect=el.getBoundingClientRect(),mixer=el.querySelector('.twin-console').getBoundingClientRect();
+    return {console:{width:consoleRect.width,left:consoleRect.left,right:consoleRect.right},viewport:innerWidth,deckSectionWidth:mixer.width,coverWidth:el.querySelector('#nowArt').getBoundingClientRect().width,decks:[...el.querySelectorAll('.twin-deck')].map(d=>{
+      const card=d.getBoundingClientRect(),photo=d.querySelector('.deck-surface--oblique').getBoundingClientRect(),art=d.querySelector('.deck-body'),control=d.querySelector('.deck-transport').getBoundingClientRect();
+      return{deck:d.dataset.deckPanel,cardWidth:card.width,cardHeight:card.height,photoWidth:photo.width,photoHeight:photo.height,ratio:photo.width/card.width,aspect:photo.width/photo.height,fits:photo.left>=card.left&&photo.right<=card.right&&control.height>=43,source:art.src,naturalWidth:art.naturalWidth};
+    })};
+   });
+   assert(deckGeometry.console.left>=0&&deckGeometry.console.right<=deckGeometry.viewport+1&&deckGeometry.decks.every(d=>d.ratio>=.84&&d.ratio<=1&&Math.abs(d.aspect-640/427)<.045&&d.fits&&d.naturalWidth===640&&d.source.endsWith('/booth-turntable.webp')),'Original oblique decks occupy at least 84% of each card without distortion or overflow: '+JSON.stringify(deckGeometry));
    const idle=await inspect();assert(idle.every(d=>d.spinning==='false'&&d.motion==='paused'&&d.arm==='none'&&d.photo.endsWith('/booth-turntable.webp')));
    await page.locator('#now').screenshot({path:prefix+'-idle.png'});
+   await page.screenshot({path:prefix+'-full-console.png'});
    const results=[];
    for(const letter of ['A','B']){
     await page.locator('[data-deck-panel='+letter+'] [data-deck-trigger]').click();
@@ -112,7 +122,7 @@ try{
    const referenceLinks=await page.locator('.rack-reference-card .booth-spec').evaluateAll(links=>links.map(a=>a.href));
    assert.deepEqual(referenceLinks,['https://dbxpro.com/en-US/products/286s/description','https://dbxpro.com/en-US/products/driverack-pa2/description','https://www.crownaudio.com/en-US/products/xti-6002']);
    await page.locator('#playerDetails').screenshot({path:prefix+'-rack-fascia.png'});
-   records.push({edition,viewport,liveUrl:page.url(),results,rack,referenceLinks,compact:{...mini,unpin:true,rearmed:true,mixerReturn:true}});
+   records.push({edition,viewport,liveUrl:page.url(),results,deckGeometry,rack,referenceLinks,compact:{...mini,unpin:true,rearmed:true,mixerReturn:true}});
    console.log('PASS live '+edition+' '+viewport.width+'x'+viewport.height+' actual deployed art, both deck play/pause, compact pin/unpin/rearm');
    await context.close();
   }
