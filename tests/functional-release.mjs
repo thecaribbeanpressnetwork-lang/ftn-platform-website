@@ -418,9 +418,9 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
    assert(colors.heroImage.includes('gradient')&&colors.proofImage.includes('gradient')&&colors.playerImage.includes('gradient')&&colors.glass.includes('blur'),'local gold highlights and black lacquer player retained');
    assert(colors.overflow<=3,'no horizontal overflow at target viewport');
    const orientation=await page.locator('#now .deck-surface--oblique').first().evaluate(el=>{const b=el.getBoundingClientRect(),d=el.closest('.twin-deck'),mini=document.querySelector('#compactPlayer');return {matrix:getComputedStyle(el).transform,width:b.width,height:b.height,title:getComputedStyle(d.querySelector('.deck-track-name')).transform,control:getComputedStyle(d.querySelector('.deck-transport')).transform,arm:getComputedStyle(el.querySelector('.deck-fixed-arm')).transform,full:getComputedStyle(document.querySelector('#now')).position,compact:getComputedStyle(mini).position}});
-   assert(orientation.title==='none'&&orientation.control==='none'&&orientation.arm==='none','rotating hardware does not rotate external artist labels or independently move fixed stylus');
+   assert(orientation.title==='none'&&orientation.control==='none'&&orientation.arm==='none','horizontal hardware does not rotate external artist labels or independently move fixed stylus');
    assert(orientation.full==='relative'&&orientation.compact==='fixed','full battle deck remains in flow, compact transport retains its independent position');
-   if(viewport.width===390){assert(orientation.height>orientation.width&&orientation.matrix!=='none','portrait full turntable is vertically oriented')}else{assert(orientation.width>orientation.height&&orientation.matrix==='none','desktop photograph remains horizontal')}
+   assert(orientation.width>orientation.height&&orientation.matrix==='none','actual oblique turntable stays horizontal at both portrait phone and desktop widths');
    assert.equal(await page.locator('.hero [data-amari-share-love]').count(),1);
    await page.screenshot({path:'test-artifacts/amari-executive-top-'+edition+'-'+viewport.width+'.png'});
    await page.locator('.browse-link').click();await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:5000});
