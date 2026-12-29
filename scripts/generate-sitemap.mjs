@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const AMARI_PAGES = (() => {
   const c = JSON.parse(readFileSync(resolve(root, 'assets/amari-inniss/catalogue.json'), 'utf8'));
   return ['/amari-inniss/', '/amari-inniss/worlds/', ...c.realms.map((r) => `/amari-inniss/worlds/${r.id}/`),
-    '/amari-inniss/music/', ...c.tracks.map((t) => `/amari-inniss/music/${t.id}/`), '/amari-inniss/videos/', '/amari-inniss/about/'];
+    '/amari-inniss/music/', ...c.tracks.map((t) => `/amari-inniss/music/${t.id}/`), '/amari-inniss/videos/', '/amari-inniss/about/', '/amari-inniss/links/', '/amari-inniss/press/'];
 })();
 const UTILITY_PAGES = [
   '/index/',
