@@ -257,6 +257,30 @@ await scenario('amari-released-master-lyric-repair',async page=>{
  assert(component.includes('signature-lyrics.json?v=20261227.3'),'current player reloads the corrected manifest');
 },{width:390,height:844});
 
+// Full-size physical DJ console: inspect both packs at every requested screen size, no media played.
+for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
+ for(const viewport of [{width:390,height:844},{width:1280,height:500},{width:1280,height:900},{width:1920,height:1080}]){
+  await scenario('amari-deck-scale-'+edition+'-'+viewport.width+'x'+viewport.height,async page=>{
+   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.(mp3|wav)(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+   await page.goto(BASE+'/amari-inniss/'+edition+'/#now',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>document.querySelector('#signature .bsp-canvas')&&[...document.querySelectorAll('.deck-body')].every(i=>i.complete&&i.naturalWidth===640),null,{timeout:12000});
+   await page.locator('.browse-link').click();
+   await page.waitForFunction(()=>Math.abs(document.querySelector('#now').getBoundingClientRect().top)<36,null,{timeout:6000});
+   const deckGeometry=await page.locator('#now').evaluate(el=>{
+    const consoleRect=el.getBoundingClientRect(),mixer=el.querySelector('.twin-console').getBoundingClientRect();
+    return {console:{width:consoleRect.width,left:consoleRect.left,right:consoleRect.right},viewport:innerWidth,deckSectionWidth:mixer.width,coverWidth:el.querySelector('#nowArt').getBoundingClientRect().width,decks:[...el.querySelectorAll('.twin-deck')].map(d=>{
+      const card=d.getBoundingClientRect(),photo=d.querySelector('.deck-surface--oblique').getBoundingClientRect(),art=d.querySelector('.deck-body'),control=d.querySelector('.deck-transport').getBoundingClientRect();
+      return{deck:d.dataset.deckPanel,cardWidth:card.width,cardHeight:card.height,photoWidth:photo.width,photoHeight:photo.height,ratio:photo.width/card.width,aspect:photo.width/photo.height,fits:photo.left>=card.left&&photo.right<=card.right&&control.height>=43,source:art.src,naturalWidth:art.naturalWidth};
+    })};
+   });
+   assert(deckGeometry.console.left>=0&&deckGeometry.console.right<=deckGeometry.viewport+1&&deckGeometry.decks.every(d=>d.ratio>=.84&&d.ratio<=1&&Math.abs(d.aspect-640/427)<.045&&d.fits&&d.naturalWidth===640&&d.source.endsWith('/booth-turntable.webp')),'Original oblique decks occupy at least 84% of each card without distortion or overflow: '+JSON.stringify(deckGeometry));
+   console.log('Deck geometry '+edition+' '+viewport.width+'x'+viewport.height+' '+JSON.stringify(deckGeometry));
+   await page.locator('#now').screenshot({path:'test-artifacts/amari-deck-scale-'+edition+'-'+viewport.width+'x'+viewport.height+'.png'});
+   await page.screenshot({path:'test-artifacts/amari-console-'+edition+'-'+viewport.width+'x'+viewport.height+'.png'});
+  },viewport);
+ }
+}
+
 // Amari: the true web page is under the reveal; test only local visual assets, not streams or analytics.
 for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844,height:390}]) {
   await scenario('amari-entrance-'+viewport.width+'x'+viewport.height, async page=>{
