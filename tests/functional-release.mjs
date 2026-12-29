@@ -400,7 +400,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('article.track[data-recording-code]').count(),19,'nineteen original DJ masters preserved');
     assert.equal(await page.locator('.full-site-cta a[href="/amari-inniss/"]').count(),1,'prominent full artist website link before gear');
     assert(await page.evaluate(()=>['soca','urban','reggae','nye','booth','fete-radar'].every((id,i,ids)=>i===0||!!(document.querySelector('#'+ids[i-1]).compareDocumentPosition(document.querySelector('#'+id))&Node.DOCUMENT_POSITION_FOLLOWING))),'DJ music order before gear');
-    assert.equal(await page.locator('.radar-event').count(),22,'curated sourced upcoming calendar');
+    assert.equal(await page.locator('.radar-event').count(),28,'curated sourced upcoming calendar');
     assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Selecta Tifa'),'official cruise DJ lineup displayed');
     assert((await page.locator('.radar-event').filter({hasText:'CIAO:'}).locator('.radar-lineup').innerText()).includes('Hey Choppi'),'official cruise artist displayed');
     for(const title of ['IZ WE 2027','Soca Startr:','Blue Range Cooler Fete','Soca Brainwash Music Festival','POWDA','Fete Yard 2027','VYBE: The Butterfly Effect','Jus’so Fete','SOLEIL All Inclusive 2027']) assert.equal(await page.locator('.radar-event').filter({hasText:title}).count(),1,'approved event '+title+' exists once');
@@ -758,13 +758,13 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.waitForFunction(()=>{const dock=document.querySelector('#compactPlayer'),p=dock.getBoundingClientRect(),c=document.querySelector('#country').getBoundingClientRect();return !dock.hidden&&Math.abs(p.top)<3&&c.top>=p.bottom-2&&c.top<p.bottom+55},null,{timeout:5000});
   await page.screenshot({path:'test-artifacts/amari-us-country-dock.png'});
   assert.equal(await page.locator('#fete-radar').count(),0,'U.S. pack does not show Caribbean fete listings');
-  assert.equal(await page.locator('#concert-radar .radar-event').count(),39);
+  assert.equal(await page.locator('#concert-radar .radar-event').count(),41);
   assert.equal(await page.locator('#concert-radar a[href="us-canada-concert-radar-2027.ics"][download]').count(),1);
   await page.locator('.genre-nav a[href="#concert-radar"]').click();
   await page.locator('#concert-radar [data-region-filter="reggae"]').click();
   assert(await page.locator('#concert-radar .radar-event:visible').evaluateAll(el=>el.every(e=>e.dataset.genres.split(' ').includes('reggae'))),'reggae filter excludes other genres');
   const ics=await (await page.request.get(BASE+'/amari-inniss/us-dj-pack-2027/us-canada-concert-radar-2027.ics')).text();
-  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,39);
+  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,41);
   assert(!ics.includes('South Oman'),'U.S. calendar excludes Trinidad events');
   await page.locator('#concert-radar [data-region-filter="all"]').click();
   await page.locator('#concert-radar [data-market-filter="ca"]').click();

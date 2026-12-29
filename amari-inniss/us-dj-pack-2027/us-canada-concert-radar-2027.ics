@@ -82,6 +82,19 @@ DESCRIPTION:Source-listed time: 8 PM ET\nVerify official event details: htt
 URL:https://www.brooklynparamount.com/shows/calendar/2027-01
 END:VEVENT
 BEGIN:VEVENT
+UID:na-concert-radar-late-development-live@ftnplatform.org
+DTSTAMP:20261229T125500Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Late Development Live: A Classic R&B Concert
+LOCATION:Sony Hall\, New York\, NY\, United States
+DESCRIPTION:Announced: Strafe · Jeff Redd · Fonda Rae · Michael Walker 
+ · John Fever of Surface · DJ Goldfinger · live R&B band\nSource-listed 
+ time: 8 PM ET\nVerify official event details: https://sonyhall.com/shows/?
+ eid=TWL9901776\nIndependent listing\; not an Amari performance.
+URL:https://sonyhall.com/shows/?eid=TWL9901776
+END:VEVENT
+BEGIN:VEVENT
 UID:na-concert-radar-20270115-5@ftnplatform.org
 DTSTAMP:20261227T154500Z
 DTSTART;VALUE=DATE:20270115
@@ -119,6 +132,18 @@ DESCRIPTION:Announced: Dru Hill\nSource-listed time: 8 PM ET\nVerify offici
  i performance.
 URL:https://www.ticketmaster.ca/the-arena-at-pickering-casino-resort-ticket
  s-pickering/venue/132535
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-dynamicduo@ftnplatform.org
+DTSTAMP:20261229T125500Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Dynamicduo 2027 US Tour — DUO DECADES
+LOCATION:Palladium Times Square\, New York\, NY\, United States
+DESCRIPTION:Announced: Dynamicduo\nSource-listed time: 7:30 PM ET\nVerify o
+ fficial event details: https://www.palladiumtimessquare.com/event/dynamicd
+ uo-2027-us-tour-nyc/\nIndependent listing\; not an Amari performance.
+URL:https://www.palladiumtimessquare.com/event/dynamicduo-2027-us-tour-nyc/
 END:VEVENT
 BEGIN:VEVENT
 UID:na-concert-radar-womack-sisters@ftnplatform.org

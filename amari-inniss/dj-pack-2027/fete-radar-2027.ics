@@ -16,6 +16,17 @@ DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availab
 URL:https://islandetickets.com/event/ciao27
 END:VEVENT
 BEGIN:VEVENT
+UID:fete-radar-2027-fiore@ftnplatform.org
+DTSTAMP:20261229T125500Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:FIORÈ — Garden of Desire
+LOCATION:Brentwood\, Trinidad & Tobago
+X-FTN-START-TIME:4:00 PM – 10:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/FIORE2027
+END:VEVENT
+BEGIN:VEVENT
 UID:fete-radar-2027-2@ftnplatform.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -29,6 +40,17 @@ DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availab
 URL:https://islandetickets.com/event/micaltejamas2027
 END:VEVENT
 BEGIN:VEVENT
+UID:fete-radar-2027-freedom@ftnplatform.org
+DTSTAMP:20261229T125500Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270117
+SUMMARY:FREEdom Carnival: Is We Fete
+LOCATION:SoundForge\, Trinidad & Tobago
+X-FTN-START-TIME:9:00 PM – 3:00 AM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/FreedomCarnival27
+END:VEVENT
+BEGIN:VEVENT
 UID:fete-radar-2027-3@ftnplatform.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270117
@@ -37,6 +59,19 @@ SUMMARY:Hot Sun & Soca
 LOCATION:Trinidad & Tobago
 DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
 URL:https://islandetickets.com/event/HOTSUNSOCA27
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-sol-of-soca@ftnplatform.org
+DTSTAMP:20261229T125500Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:GBM Nutron: Sol of Soca
+X-FTN-LINEUP-LABEL:Featured artist (event billing)
+X-FTN-LINEUP:GBM Nutron
+LOCATION:SoundForge\, Trinidad & Tobago
+X-FTN-START-TIME:5:00 PM – 11:59 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability. Featured artist (event billing): GBM Nutron.
+URL:https://islandetickets.com/event/SolOfSoca2027
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-fete-yard@ftnplatform.org
@@ -60,6 +95,17 @@ DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availab
 URL:https://islandetickets.com/event/FeteLovers2027
 END:VEVENT
 BEGIN:VEVENT
+UID:fete-radar-2027-panorama-semi-finals@ftnplatform.org
+DTSTAMP:20261229T125500Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Panorama: Medium & Large Band Semi-Finals (Savannah Party)
+LOCATION:Queen’s Park Savannah\, Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:1:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://www.pantrinbago.co.tt/Media/NewsArticles/TabId/182/ArtMID/723/ArticleID/8754/Medium-Large-Band-Semi-Finals-Savannah-Party.aspx
+END:VEVENT
+BEGIN:VEVENT
 UID:fete-radar-2027-5@ftnplatform.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270129
@@ -68,6 +114,17 @@ SUMMARY:Army Fete
 LOCATION:Trinidad & Tobago
 DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
 URL:https://islandetickets.com/event/Army-Fete-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-embrace@ftnplatform.org
+DTSTAMP:20261229T125500Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270131
+SUMMARY:EMBRACE Carnival
+LOCATION:Arazzi Restaurant & Lounge\, Trinidad & Tobago
+X-FTN-START-TIME:8:00 PM – 1:00 AM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/EMBRACECARNIVAL
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-6@ftnplatform.org
@@ -89,6 +146,17 @@ LOCATION:5 Islands Courtyard\, Trinidad & Tobago
 X-FTN-START-TIME:2:00 PM – 8:00 PM AST (source-listed)
 DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
 URL:https://islandetickets.com/event/VybeButterfly
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-panorama-medium-finals@ftnplatform.org
+DTSTAMP:20261229T125500Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Panorama: Medium Conventional Band Finals
+LOCATION:Queen’s Park Savannah\, Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:7:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://www.pantrinbago.co.tt/Events/TabId/140/ArtMID/776/ArticleID/8755/Medium-Conventional-Band-Finals.aspx
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-7@ftnplatform.org
