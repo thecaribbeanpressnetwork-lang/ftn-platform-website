@@ -364,6 +364,12 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     for(const href of fireHrefs){const response=await page.request.head(BASE+href);assert(response.ok(),'authorized Fire download target resolves: '+href);}
     assert.equal(await page.locator('.momentum .momentum-arrow[aria-hidden=true],.reach-proof .momentum-arrow[aria-hidden=true]').count(),8,'eight matching decorative green arrows in original momentum and reach blocks');
     assert.equal(await page.locator('.artist-proof .momentum-grid').count(),1,'artist momentum and reach share one dashboard');
+    const chart=await page.locator('.momentum-chart').evaluate(el=>({total:Number(el.dataset.viewsTotal),max:Number(el.dataset.chartMax),marker:Number(el.querySelector('.momentum-latest').dataset.value),label:el.querySelector('.momentum-latest text').textContent,headline:el.parentElement.querySelector('.momentum-grid strong').textContent.trim(),y:Number(el.querySelector('.momentum-latest').getAttribute('transform').match(/translate\(\d+(?:\.\d+)? (\d+(?:\.\d+)?)\)/)[1])}));
+    assert(chart.total>0&&chart.max>=chart.total&&chart.total===chart.marker,'chart uses the combined reported total');
+    assert.equal(chart.label,chart.headline,'chart endpoint and social views headline match');
+    assert.equal(chart.label,'≈'+Math.round(chart.total/1000)+'K','rounded chart label matches recorded total');
+    assert(Math.abs(chart.y-(128-chart.total/chart.max*116))<.02,'chart endpoint is scaled to its actual total');
+    for(const selector of ['[data-kbd-milestone]','[data-dizy-dash]']){const rank=await page.locator(selector+' .rank-numeral').evaluate(el=>({text:el.textContent,rankSize:parseFloat(getComputedStyle(el).fontSize),nameSize:parseFloat(getComputedStyle(el.nextElementSibling).fontSize),display:getComputedStyle(el).display}));assert.equal(rank.text,selector.includes('kbd')?'#1':'#5');assert(rank.rankSize>rank.nameSize*1.6&&rank.rankSize>=28&&rank.display==='block','gold achievement number stands above descriptive name');}
     assert.equal(await page.locator('.artist-proof .reach-proof-grid').count(),1);
     assert.equal(await page.locator('.reach-proof .reach-stat').count(),4,'four verified credibility figures without invented playlist totals');
     assert((await page.locator('.reach-proof').innerText()).includes('49')&&(await page.locator('.reach-proof').innerText()).includes('Countries reached')&&(await page.locator('.reach-proof').innerText()).includes('Social follows & radio plays')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('45+')&&(await page.locator('.reach-proof').innerText()).includes('Cities identified')&&(await page.locator('.reach-proof').innerText()).includes('27')&&(await page.locator('.reach-proof').innerText()).includes('Magazine features'),'documented combined reach, radio and founder-confirmed magazine features');
@@ -660,10 +666,16 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert.equal(await page.locator('#radio-listening [data-kbd-counter]').count(),0,'no separate platform counter block');
   const combined=await page.locator('.momentum-grid').innerText();
   assert(combined.includes('≈169K')&&combined.includes('Social & video views'));
+  const chart=await page.locator('.momentum-chart').evaluate(el=>({total:Number(el.dataset.viewsTotal),max:Number(el.dataset.chartMax),marker:Number(el.querySelector('.momentum-latest').dataset.value),label:el.querySelector('.momentum-latest text').textContent,headline:el.parentElement.querySelector('.momentum-grid strong').textContent.trim(),y:Number(el.querySelector('.momentum-latest').getAttribute('transform').match(/translate\(\d+(?:\.\d+)? (\d+(?:\.\d+)?)\)/)[1])}));
+  assert(chart.total>0&&chart.max>=chart.total&&chart.total===chart.marker,'chart uses the combined reported total');
+  assert.equal(chart.label,chart.headline,'chart endpoint and social views headline match');
+  assert.equal(chart.label,'≈'+Math.round(chart.total/1000)+'K','rounded chart label matches recorded total');
+  assert(Math.abs(chart.y-(128-chart.total/chart.max*116))<.02,'chart endpoint is scaled to its actual total');
+  for(const selector of ['[data-kbd-milestone]','[data-dizy-dash]']){const rank=await page.locator(selector+' .rank-numeral').evaluate(el=>({text:el.textContent,rankSize:parseFloat(getComputedStyle(el).fontSize),nameSize:parseFloat(getComputedStyle(el.nextElementSibling).fontSize),display:getComputedStyle(el).display}));assert.equal(rank.text,selector.includes('kbd')?'#1':'#5');assert(rank.rankSize>rank.nameSize*1.6&&rank.rankSize>=28&&rank.display==='block','gold achievement number stands above descriptive name');}
   assert(combined.includes('≈75K')&&combined.includes('Music streams & platform plays'),'reported distribution streams plus distinct platform plays, not broadcast spins');
   assert(combined.includes('≈25.6K')&&combined.includes('Engagements & interactions'),'native TikTok and distinct selected engagement sources');
-  assert((await page.locator('[data-kbd-milestone]').innerText()).includes('#1 KBD Radio Creator Ranking'));
-  assert((await page.locator('[data-dizy-dash]').innerText()).includes('#5 Dizy Trap Weekly Chart'));
+  assert((await page.locator('[data-kbd-milestone]').textContent()).includes('#1 KBD Radio Creator Ranking'));
+  assert((await page.locator('[data-dizy-dash]').textContent()).includes('#5 Dizy Trap Weekly Chart'));
   assert((await page.locator('.chart-achievement--count').innerText()).includes('16')&&(await page.locator('.chart-achievement--count').innerText()).includes('Dizy genre-chart entries'));
   assert.equal(await page.locator('#radio-listening a[href="https://www.thunderstrikerecords.com/radio"]').count(),1);
   assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/listen-live"]').count(),1);
