@@ -257,6 +257,51 @@ await scenario('amari-released-master-lyric-repair',async page=>{
  assert(component.includes('signature-lyrics.json?v=20261227.3'),'current player reloads the corrected manifest');
 },{width:390,height:844});
 
+// Editorial redesign: actual rendered views, source content and target dimensions.
+for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
+ for(const viewport of [{width:390,height:844},{width:393,height:700},{width:844,height:390},{width:1280,height:500},{width:1280,height:900},{width:1920,height:1080}]){
+  await scenario('amari-editorial-'+edition+'-'+viewport.width+'x'+viewport.height,async page=>{
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.(mp3|wav)(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+   await page.goto(BASE+'/amari-inniss/'+edition+'/',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>document.querySelector('.hero img').naturalWidth&&document.querySelector('#signature .bsp-canvas'),null,{timeout:12000});
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   await page.waitForFunction(()=>scrollY<2);
+   const prefix='test-artifacts/editorial-'+edition+'-'+viewport.width+'x'+viewport.height;
+   await page.screenshot({path:prefix+'-arrival.png'});
+   await page.locator('.hero').screenshot({path:prefix+'-hero.png'});
+   await page.locator('.artist-proof').screenshot({path:prefix+'-momentum.png'});
+   await page.locator('.browse-link').click();
+   await page.waitForFunction(()=>Math.abs(document.querySelector('#now').getBoundingClientRect().top)<36,null,{timeout:6000});
+   await page.screenshot({path:prefix+'-console.png'});
+   assert.equal(await page.locator('.player-credit').count(),1);
+   assert(await page.locator('footer .player-credit').count()===1,'legal attribution preserved in footer');
+   assert(await page.locator('.rack-readout #status[role=status]').count()===1,'existing live status still exposed in console');
+   assert.equal(await page.locator('.hero .actions .button').count(),4,'all four existing hero actions retained');
+   const layout=await page.evaluate(()=>{const h=document.querySelector('.hero').getBoundingClientRect(),t=document.querySelector('.top').getBoundingClientRect(),m=document.querySelector('.artist-proof').getBoundingClientRect(),g=document.querySelector('.momentum-chart').getBoundingClientRect(),a=document.querySelector('.achievement-grid').getBoundingClientRect();return{heroHeight:h.height,navHeight:t.height,proofHeight:m.height,graphWidth:g.width,graphHeight:g.height,awardsWidth:a.width,awardsHeight:a.height,overflow:document.documentElement.scrollWidth-innerWidth,navFits:[...document.querySelectorAll('.top>a,.top span')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1})}});
+   assert(layout.overflow<=3&&layout.navFits,'complete navigation and editorial page fit viewport: '+JSON.stringify(layout));
+   const touch=await page.evaluate(()=>{
+    const selectors=['.top>a','.top span a','.hero .button','.artist-proof .kbd-radio-proof>.actions>.button','.artist-proof .kbd-radio-proof summary','#now .deck-transport','#now #coverToggle','#now .current-track-display .now-links a','#playerDetails button','#playerDetails input','#playerDetails .rack-reference>a','.genre-nav a','.genre article.track:first-of-type .track-actions button','.genre article.track:first-of-type .track-actions a'];
+    return [...document.querySelectorAll(selectors.join(','))].filter(e=>e.getClientRects().length&&!e.hidden).map(e=>{const r=e.getBoundingClientRect();return {label:(e.getAttribute('aria-label')||e.textContent.trim()||e.id).slice(0,80),w:r.width,h:r.height,left:r.left,right:r.right}}).filter(e=>e.w>0&&e.h>0);
+   });
+   assert(touch.every(e=>e.h>=43&&e.w>=43),'Primary interactive targets at least 44 CSS pixels: '+JSON.stringify(touch.filter(e=>e.h<43||e.w<43)));
+   const genre=edition==='dj-pack-2027'?'soca':'country';
+   await page.locator('.genre-nav a[href="#'+genre+'"]').click();
+   await page.waitForFunction(()=>!document.querySelector('#compactPlayer').hidden);
+   await page.locator('#'+genre+' article.track').first().scrollIntoViewIfNeeded();
+   await page.screenshot({path:prefix+'-catalogue.png'});
+   const dock=await page.locator('#compactPlayer').evaluate(el=>{const r=el.getBoundingClientRect();return {height:r.height,viewport:innerHeight,touches:[...el.querySelectorAll('button,a,input')].map(e=>{const b=e.getBoundingClientRect();return [e.id||e.textContent.trim(),b.width,b.height,b.left>=r.left-1&&b.right<=r.right+1]})}});
+   assert(dock.height<=116&&dock.height<dock.viewport*.35&&dock.touches.every(t=>t[1]>=43&&t[2]>=43&&t[3]),'compact dock remains accessible, no larger scrolling footprint: '+JSON.stringify(dock));
+   await page.locator('.genre-nav .booth-nav').click();
+   await page.waitForFunction(()=>{const p=document.querySelector('#compactPlayer'),r=document.querySelector('#booth').getBoundingClientRect();return !p.hidden&&r.top>=p.getBoundingClientRect().bottom-2&&r.top<innerHeight},null,{timeout:7000});
+   await page.screenshot({path:prefix+'-gear.png'});
+   await page.locator('#fete-radar').scrollIntoViewIfNeeded();
+   await page.screenshot({path:prefix+'-radar.png'});
+   console.log('Editorial geometry '+edition+' '+viewport.width+'x'+viewport.height+' '+JSON.stringify({layout,dock,touchCount:touch.length}));
+  },viewport);
+ }
+}
+
 // Full-size physical DJ console: inspect both packs at every requested screen size, no media played.
 for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
  for(const viewport of [{width:390,height:844},{width:1280,height:500},{width:1280,height:900},{width:1920,height:1080}]){
