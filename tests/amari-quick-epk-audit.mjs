@@ -22,6 +22,9 @@ try{
   await page.waitForFunction(()=>document.querySelector('.portrait').naturalWidth>0&&document.querySelector('.featured-cover img')?.naturalWidth>0);
   const result=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,count:document.querySelectorAll('#song-list button').length,covers:document.querySelectorAll('#wheel .ribbon-tile').length,featured:document.querySelectorAll('#wheel .featured-cover').length,short:[...document.querySelectorAll('.transport button,.chip,.control')].filter(e=>e.getBoundingClientRect().height<43).length,links:document.querySelectorAll('a[href]').length,previousDeck:!!document.querySelector('.deck-surface'),room:document.querySelector('#listen-player').dataset.room}));
   assert(result.scrollWidth<=width,JSON.stringify(result));assert.equal(result.count,30);assert.equal(result.covers,30);assert.equal(result.featured,1);assert.equal(result.short,0);assert(result.links>30);assert.equal(result.previousDeck,false);assert.equal(result.room,'soca');
+  const compact=await page.locator('#listen-player').boundingBox(),stageBox=await page.locator('#wheel').boundingBox();
+  if(width<=390){assert(compact.height<=420,'phone idle player exceeds 420px: '+compact.height);assert(stageBox.height<=145,'phone ribbon exceeds 145px: '+stageBox.height)}
+  else assert(stageBox.height<=190,'desktop/tablet ribbon exceeds 190px: '+stageBox.height);
   const grouped=await page.locator('#wheel .ribbon-tile').evaluateAll(nodes=>nodes.map(n=>n.dataset.group));
   assert.deepEqual([...new Set(grouped)],['Soca','Urban','Reggae & Dancehall','Country','NYE']);
   for (const g of new Set(grouped)) assert(grouped.lastIndexOf(g)-grouped.indexOf(g)+1===grouped.filter(x=>x===g).length);
@@ -88,5 +91,53 @@ try{
   assert.equal(errors.length,0,errors.join('\n'));
   await page.screenshot({path:'test-artifacts/amari-press-'+width+'.png',fullPage:true});console.log('PASS '+width+'px EPK and newsroom: 30 title catalogue, continuous 3D ribbon, 5 genre room themes, actual local audio, swipe, keyboard, shuffle, copy, mobile width, official releases');
   await context.close();
+ }
+ // Real Android-style Chromium touch dispatch, not a mouse drag.
+ for(const width of [320,390]){
+   const context=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+   const page=await context.newPage();
+   try{
+     await page.goto(base+'/amari-inniss/links/',{waitUntil:'domcontentloaded'});
+     await page.locator('#wheel .featured-cover').waitFor();
+     const cdp=await context.newCDPSession(page);
+     async function swipe(dx,dy){
+       await page.locator('#wheel').scrollIntoViewIfNeeded();
+       const r=await page.locator('#wheel').boundingBox();
+       const x=r.x+r.width*(dx<0?.73:.27),y=r.y+r.height*(dy<0?.72:.30);
+       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});
+       for(let i=1;i<=10;i++){
+         await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/10,y:y+dy*i/10,id:1}]});
+         await page.waitForTimeout(18);
+       }
+       await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+       await page.waitForTimeout(600);
+     }
+     // Start at the end of the contiguous catalogue, cross into the next
+     // genre with an actual finger swipe, and verify no media is triggered.
+     await page.locator('#wheel').focus();await page.keyboard.press('End');
+     await page.waitForFunction(()=>document.querySelector('#listen-player').dataset.room==='nye');
+     await swipe(-width*.46,0);
+     const first=await page.locator('#now-title').innerText();
+     assert.notEqual(first,'Better Days (New Year Song)');
+     assert.equal(await page.locator('#listen-player').getAttribute('data-room'),'soca');
+     assert(await page.locator('#audio').evaluate(a=>a.paused),'swipe must not play');
+     await swipe(width*.36,0);
+     assert.notEqual(await page.locator('#now-title').innerText(),first,'reverse touch swipe must move');
+     assert(await page.locator('#audio').evaluate(a=>a.paused));
+     // Vertical drags should continue the document scroll rather than select music.
+     await page.locator('#wheel').scrollIntoViewIfNeeded();
+     const yBefore=await page.evaluate(()=>scrollY),titleBefore=await page.locator('#now-title').innerText();
+     await swipe(0,-84);
+     assert.equal(await page.locator('#now-title').innerText(),titleBefore,'vertical swipe must not move the ribbon');
+     assert(await page.evaluate(()=>scrollY)>yBefore+10,'vertical touch should scroll page');
+     // Ordinary finger tap on a cover still plays the selected track.
+     await page.locator('#wheel .featured-cover').scrollIntoViewIfNeeded();
+     await page.locator('#wheel .featured-cover').tap();
+     await page.waitForFunction(()=>document.querySelector('#audio').currentTime>.35,{},{timeout:10000});
+     assert(await page.locator('#timebar').isVisible());
+     await page.locator('#toggle-play').tap();assert(await page.locator('#audio').evaluate(a=>a.paused));
+     await page.screenshot({path:'test-artifacts/amari-bossbook-touch-'+width+'.png',fullPage:true});
+     console.log('PASS '+width+'px genuine touch: both directions, genre transition, vertical page scroll, tap playback, compact controls');
+   }finally{await context.close()}
  }
 }finally{await browser.close()}
