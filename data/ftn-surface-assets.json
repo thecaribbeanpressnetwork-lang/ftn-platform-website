@@ -777,6 +777,18 @@
       "fileHashSha256": "1a5427781a8a34e7be3d74eddb46cc7a6be116a029912a2c458f31fcf56496cb",
       "approvedForProduction": true,
       "provenanceNote": "assets/amari-inniss/enter/PROVENANCE.md"
+    },
+    {
+      "productId": "vyleri-golden-ribbon-award",
+      "productionAsset": "/assets/vyleri/golden-ribbon-award.webp",
+      "source": "VYLERI golden ribbon award with integrated V and Fibonacci frame, founder-approved brand artwork from 2026-12-30; resized from the approved PNG without any visual reinterpretation.",
+      "license": "Founder-approved VYLERI brand artwork for FTN public product promotion",
+      "dimensions": "360x640 WebP",
+      "fileHashSha256": "71dc5eb4d8d6bdb52f21c4f2fbc6796010218c201c1ae2c6ae3f96993f05a76d",
+      "desktopFocalPoint": "50% 50%",
+      "mobileFocalPoint": "50% 50%",
+      "safeArea": "Preserve full gold ribbon, V, frame and VYLERI wordmark on base.",
+      "approvedForProduction": true
     }
   ]
 }
