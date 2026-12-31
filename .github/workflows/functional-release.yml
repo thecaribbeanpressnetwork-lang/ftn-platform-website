@@ -178,6 +178,9 @@ jobs:
           cat /tmp/ftn-server.log
           exit 1
 
+      - name: Verify Amari shop links match the store
+        run: node tests/amari-shop-links-audit.mjs
+
       - name: Verify Amari quick-share EPK and press newsroom
         run: node tests/amari-quick-epk-audit.mjs
 
