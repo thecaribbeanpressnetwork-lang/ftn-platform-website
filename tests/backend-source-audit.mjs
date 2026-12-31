@@ -81,6 +81,10 @@ for (const name of ['YOUTUBE_DATA_API_KEY','TURNSTILE_SECRET_KEY','GMAIL_CLIENT_
 const transaction = fs.readFileSync('supabase/functions/ftn-transactions/index.ts','utf8');
 assert.match(transaction,/gmail\/v1\/users\/me\/drafts/,'POE transaction function must use Gmail draft creation');
 assert(!/gmail\/v1\/users\/me\/messages\/send/.test(transaction),'POE transaction function must never send Gmail automatically');
+const requestAlert = fs.readFileSync('supabase/functions/ftn-transactions/alert.ts','utf8');
+assert.match(transaction,/sendRequestAlert\(record\)/,'New transactions must raise an internal request alert');
+assert.match(requestAlert,/env\("FTN_TRANSACTION_ALERT_RESEND_API_KEY"\)/,'Request alert key must come from the Edge environment');
+assert(!/client_email|creator_name|work_title|country/.test(requestAlert),'Request alerts must not carry personal details to the email provider');
 assert.match(transaction,/TURNSTILE_SECRET_KEY/,'Consequential transactions must retain server-side human verification');
 assert.match(transaction,/TURNSTILE_ACTION\s*=\s*["']ftn_transaction["']/,'Turnstile action binding must remain explicit');
 assert.match(transaction,/ALLOWED_TURNSTILE_HOSTS/,'Turnstile hostname validation must remain explicit');
