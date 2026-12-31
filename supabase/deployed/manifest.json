@@ -36,10 +36,10 @@
     },
     {
       "slug": "ftn-transactions",
-      "version": 6,
+      "version": 23,
       "verify_jwt": false,
-      "ezbr_sha256": "8e9241f2271a71f632f6753b0b8e5aa8eed5932fd0227003eee77b3d36ccefbf",
-      "updated_at": 1786325133679,
+      "ezbr_sha256": "4f9f1be4ab836699317b6e614fd1fbb3f64786d191c9adaa6b076acdcc67c7ee",
+      "updated_at": 1798734136444,
       "status": "ACTIVE"
     },
     {
