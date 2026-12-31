@@ -1,0 +1,153 @@
+/* STEAM color themes. Obsidian Flame remains the original default.
+   The toggle and blue palette do not alter navigation or content layout. */
+.theme-toggle {
+  position:absolute;top:12px;right:5.5%;z-index:6;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:36px;padding:5px 11px 5px 7px;border-radius:30px;
+  border:1px solid #dfb57c66;background:linear-gradient(150deg,#31221de8,#110d0deb);
+  color:#fff0db;font-size:11px;font-weight:750;letter-spacing:.2px;
+  box-shadow:inset 0 1px 0 #fff3d522,0 4px 18px #0007;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.theme-toggle:hover{border-color:#f5d18e}
+.theme-track {
+  position:relative;display:block;width:37px;height:21px;border-radius:20px;
+  border:1px solid #ffffff39;background:linear-gradient(110deg,#8b2d28,#263d58);
+  box-shadow:inset 0 1px 4px #0007;flex-shrink:0;
+}
+.theme-track::after {
+  content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;
+  background:linear-gradient(145deg,#fff6de,#bf8751);box-shadow:0 0 7px #ff875b80;
+  transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.theme-toggle[aria-pressed="true"] .theme-track::after {
+  transform:translateX(16px);background:linear-gradient(145deg,#efffff,#64cfff);
+  box-shadow:0 0 10px #51c9ffbf;
+}
+@media(max-width:650px){.theme-toggle{top:7px;right:4%;min-height:32px;padding:4px 9px 4px 6px;font-size:10px;gap:6px}}
+@media(max-width:365px){.theme-toggle{font-size:9.5px;right:3%;gap:4px}}
+@media(prefers-reduced-motion:reduce){.theme-track::after{transition:none}}
+
+/* Liquid Blue Glass: midnight sapphire, ice highlights, and translucent glass.
+   Semantic aliases retain the original component APIs and interaction states. */
+:root[data-steam-theme="blue"] {
+  --bg:#06121f;--glass:rgba(17,55,84,.72);--gold:#93dfff;--gold2:#338dc3;
+  --red:#52c7fb;--text:#f0faff;--muted:#b6cfe2;--edge:#77c5f34d;
+  --blue-panel:linear-gradient(140deg,#174a6dbc 0%,#0d263ddf 64%,#081a2b);
+  --blue-card:linear-gradient(138deg,#123b5bcb,#091d31e8);
+  --blue-button:linear-gradient(145deg,#e6faff 0%,#8edcff 36%,#4dafe4 76%,#92e5ff 100%);
+  --blue-shine:inset 0 1px 0 #d9f5ff37,inset 0 -1px 0 #52b4ef20,0 12px 32px #0005;
+  --blue-ink:#061c30;--blue-outline:#79cfff79;
+}
+[data-steam-theme="blue"] body{
+  background:radial-gradient(ellipse at 83% 8%,#114a7280 0,transparent 38%),
+    radial-gradient(ellipse at 9% 64%,#0a3f6a50 0,transparent 46%),#06121f;
+}
+[data-steam-theme="blue"] .top {background:linear-gradient(100deg,#0d2845ad,#071a2a65);border-color:var(--edge)}
+[data-steam-theme="blue"] .theme-toggle{border-color:#94e1ff9e;background:linear-gradient(150deg,#1f5976e8,#092538f0);color:#edfcff;box-shadow:var(--blue-shine),0 0 12px #61caff2c}
+[data-steam-theme="blue"] .branddot,[data-steam-theme="blue"] .footbrand span{color:#6bd8ff}
+[data-steam-theme="blue"] .brandmark{box-shadow:inset 0 0 12px #27a6e557;background:#07111a}
+[data-steam-theme="blue"] .hero{
+  background:radial-gradient(ellipse at 70% 50%,#135b8aab 0,transparent 56%),linear-gradient(128deg,#05111f 0%,#102c46 54%,#071624 100%);
+  border-color:#86d3ff4a;
+}
+[data-steam-theme="blue"] .hero:before{background:radial-gradient(ellipse at 64% 42%,#0a203199 0,transparent 45%),radial-gradient(ellipse at 82% 57%,#5cb8ed48 0,transparent 55%)}
+[data-steam-theme="blue"] .hero:after{background:repeating-linear-gradient(105deg,transparent 0 97px,#b8eaff0b 100px 101px,transparent 104px 180px)}
+[data-steam-theme="blue"] .smoke1{background:radial-gradient(ellipse at 56% 40%,#317bbf 0,transparent 45%)}
+[data-steam-theme="blue"] .smoke2{background:radial-gradient(ellipse at 65% 50%,#73c7ef,transparent 34%)}
+[data-steam-theme="blue"] .smoke3{background:radial-gradient(ellipse at 50% 50%,#1466c1,transparent 45%)}
+[data-steam-theme="blue"] .hero h1{color:#f3faff;text-shadow:0 6px 35px #000b}
+[data-steam-theme="blue"] .hero h1 em{background-image:linear-gradient(175deg,#f6fdff 6%,#a6e5ff 38%,#4c9cd6 60%,#d7f5ff 85%);filter:drop-shadow(0 0 18px #76d7ff3b)}
+[data-steam-theme="blue"] .hero-emblem img,[data-steam-theme="blue"] .brandmark img{filter:hue-rotate(188deg) saturate(.9)}
+[data-steam-theme="blue"] .hero-emblem span{color:#b4e7ff;border-color:var(--edge);background:#071d2ba6;text-shadow:0 0 10px #58b8ec}
+[data-steam-theme="blue"] .live-dot{background:#79dcff;box-shadow:0 0 12px #4da9ff}
+[data-steam-theme="blue"] .primary,[data-steam-theme="blue"] .small-cta{background:var(--blue-button);color:var(--blue-ink);border-color:#dffaffb0;box-shadow:inset 0 1px 0 #fff9,0 6px 25px #23a6eb30}
+[data-steam-theme="blue"] :is(.glass,.feature,.booking-card,.steam-promise,.media-tile,.ticket-handoff,dialog){background:var(--blue-panel);border-color:var(--edge);box-shadow:var(--blue-shine);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-steam-theme="blue"] .feature-date{background:linear-gradient(150deg,#2873ae,#0b2f50);border-color:var(--blue-outline);color:#e5f9ff}
+[data-steam-theme="blue"] .feature small,[data-steam-theme="blue"] .feature p{color:#bce5f8}
+[data-steam-theme="blue"] :is(.booking-button,.ride-top,.advertise-top,.advertise-here,.event-ticket,.ride-options a,.ribbon-tile){
+  background:var(--blue-card);color:var(--text);border-color:var(--edge);box-shadow:inset 0 1px 0 #d9f5ff23,0 5px 14px #0003
+}
+[data-steam-theme="blue"] :is(.booking-button small,.booking-card p,.eventbutton p,.ride-options a span,.ribbon-tile small,.ticket-handoff p,.event-ticket small,.promo-content p,.promo-heading p:not(.eyebrow),.steam-promise p,.footer-note,.calhint,.commercial-note,.ribbon-note,dialog p,.trip-panel p,.map-note,.map-unavailable){color:var(--muted)}
+[data-steam-theme="blue"] :is(.booking-card .booking-number,.steam-promise strong,.media-label,.media-channel,.promo-label,.promo-content small,.film-channel,.artist-tool-inquiry,.ticket-url,.map-venue,.footbrand,.heart,.ad-placement){color:var(--gold)}
+[data-steam-theme="blue"] .ghost{color:#dff5ff}
+[data-steam-theme="blue"] .ghost b{background:#7ac8ef;color:#071b29}
+[data-steam-theme="blue"] .ghost[aria-pressed=true], [data-steam-theme="blue"] .map-toggle[aria-pressed=true]{background:#235d82;color:#f2fbff}
+[data-steam-theme="blue"] .markets{background:#0b253cc7;border-color:var(--edge)}
+[data-steam-theme="blue"] .market{color:#bad5ec}
+[data-steam-theme="blue"] .market.active{background:linear-gradient(135deg,#174d75,#102d49);color:#effaff;border-color:var(--blue-outline);box-shadow:var(--blue-shine)}
+[data-steam-theme="blue"] .market small{color:#c0ddf0}
+[data-steam-theme="blue"] :is(.search,.filter,.format-select,select,.ribbon-controls button,#advertiseForm input,#advertiseForm textarea){background:#0d2840e8;color:#e8f8ff;border-color:var(--edge)}
+[data-steam-theme="blue"] .format{color:#b7d0e3}
+[data-steam-theme="blue"] .format.active{background:#205b84;color:#f2fbff;border-color:var(--blue-outline)}
+[data-steam-theme="blue"] .outline{color:var(--gold);border-color:var(--blue-outline)}
+[data-steam-theme="blue"] .day{background:#0a2237;color:#e1f1fc;border-color:#99d3ff15}
+[data-steam-theme="blue"] .day.has{background:linear-gradient(150deg,#245c81,#14354e);border-color:#72cbf752;color:#e3f9ff}
+[data-steam-theme="blue"] .day.has:after,[data-steam-theme="blue"] .calfoot i{background:#9ce6ff;box-shadow:0 0 7px #67d0ff}
+[data-steam-theme="blue"] .day.current{border-color:#71d3ff}
+[data-steam-theme="blue"] .day.selected{background:var(--blue-button);color:#061e32;border-color:#e4fbff}
+[data-steam-theme="blue"] .day.selected:after{background:#15466a;box-shadow:none}
+[data-steam-theme="blue"] .day:empty{background:none;border:0}
+[data-steam-theme="blue"] .eventlist,[data-steam-theme="blue"] .steam-ribbon{scrollbar-color:#428bb9 #0a2237}
+[data-steam-theme="blue"] .event{background:var(--blue-card);border-color:#7bcfff30}
+[data-steam-theme="blue"] .event:hover{border-color:var(--blue-outline)}
+[data-steam-theme="blue"] .datebox{background:linear-gradient(150deg,#174e76,#0d2a46);border-color:#75c4fb55;color:#b8e4ff}
+[data-steam-theme="blue"] .datebox strong{color:#f7fcff}
+[data-steam-theme="blue"] .event-meta span{background:#22527b8c;border-color:#7ecaff36;color:#c8eaff}
+[data-steam-theme="blue"] .heart[aria-pressed=true]{color:#8ae0ff;text-shadow:0 0 13px #47bcfc}
+[data-steam-theme="blue"] .event-ticket:hover,[data-steam-theme="blue"] .event-ticket:focus-visible,[data-steam-theme="blue"] .advertise-top:hover{background:#205a80;border-color:#9fe7ff;color:#f5fdff}
+[data-steam-theme="blue"] dialog::backdrop{background:#041122cc}
+[data-steam-theme="blue"] .media-thumb{background:#0a2438;border-color:var(--edge)}
+[data-steam-theme="blue"] .media-title{color:#ecf8ff}
+[data-steam-theme="blue"] .media-tile:after{background:linear-gradient(108deg,transparent 44%,#92e1ff1d 49%,transparent 54%)}
+[data-steam-theme="blue"] .media-label i{background:#61cbff;box-shadow:0 0 10px #68c7ff;animation-name:blue-pulse}
+@keyframes blue-pulse{to{box-shadow:0 0 14px #9ee9ff;opacity:.64}}
+[data-steam-theme="blue"] :is(.play-glyph,.promise-mark,.coupon-icon){background:#0d3551c9;color:#d2f3ff;border-color:var(--blue-outline);box-shadow:0 0 18px #65b9f329}
+[data-steam-theme="blue"] .promo-card{background:radial-gradient(ellipse at 87% 0,#337cad66,transparent 65%),linear-gradient(145deg,#14334c,#081b2c);border-color:var(--edge);box-shadow:var(--blue-shine)}
+[data-steam-theme="blue"] .promo-card:before{background:linear-gradient(125deg,transparent 70%,#8fd3ff1f)}
+[data-steam-theme="blue"] .amari-promo{background:linear-gradient(92deg,#092437f2 5%,#123b53d4 47%,#0b2e4722 100%),url('/assets/amari-inniss/night/hero-20261221-mobile.webp') 81% 31%/auto 100% no-repeat,#071b2c}
+[data-steam-theme="blue"] .boss-promo{background:linear-gradient(105deg,#092237dc 12%,#173d55d9 63%,#081d2cb8),url('/assets/boss-consulting/boss-consulting-marble-logo.webp') center 38%/cover no-repeat}
+[data-steam-theme="blue"] .south-promo:after{color:#92d9ff1a}
+[data-steam-theme="blue"] .local-brand{background:linear-gradient(145deg,#d6f4ff1c,#071c2e);border-color:#a0d9ff30;box-shadow:inset 0 1px 0 #d5f4ff26}
+[data-steam-theme="blue"] .omega-title,[data-steam-theme="blue"] .omega-title span{color:#b3e6ff;text-shadow:0 0 15px #479cda5c}
+[data-steam-theme="blue"] .ad-placement{border-top-color:#8acfff39}
+[data-steam-theme="blue"] .ad-placement:hover{color:#f3fcff}
+[data-steam-theme="blue"] .artist-tool-mark,[data-steam-theme="blue"] .ribbon-emblem{background:linear-gradient(145deg,#3b759a,#0b263f);color:#e2f7ff;border-color:#92d8ff63;box-shadow:inset 0 1px 0 #edfaff30,0 4px 14px #0006}
+[data-steam-theme="blue"] .ribbon-emblem.red{background:linear-gradient(140deg,#346ab2,#102b59);color:#e0f4ff}
+[data-steam-theme="blue"] .ribbon-emblem.gold{background:var(--blue-button);color:#061c30}
+[data-steam-theme="blue"] .ribbon-ad{border-color:#91d8ffaa}
+[data-steam-theme="blue"] #advertiseForm label{color:#d2eefa}
+/* Keep the original black/red ignition sequence, its red spark and sound as the brand opening. */
+
+/* New rounded glass S: keep the real transparent smoke, avoid a flame silhouette. */
+.brandmark{background:transparent;box-shadow:none}
+.brandmark img{object-fit:contain;transform:scale(1.02);mix-blend-mode:normal}
+.hero-emblem{mix-blend-mode:normal}
+.hero-emblem img{object-fit:contain;mask-image:none;mix-blend-mode:normal;filter:drop-shadow(0 14px 24px #0007)}
+.ignite-emblem{filter:drop-shadow(0 0 32px #d8ebfc30)}
+.ignite-emblem img{mask-image:none;mix-blend-mode:normal}
+.ignite-word{background-image:linear-gradient(170deg,#f8fbff 3%,#f1e2c0 46%,#b4a38b 58%,#fff7ea 95%);text-shadow:0 0 22px #cad9e32e}
+.ignite-word span{color:#d8c3a5}
+.ignite-enter{background:linear-gradient(130deg,#f4efe4,#b9bdc6 70%,#e4dac9);border-color:#fbf3e5;box-shadow:0 9px 40px #d5e6fe22,inset 0 2px 2px #fff9;color:#111821}
+[data-steam-theme="blue"] .brandmark{background:transparent;box-shadow:none}
+[data-steam-theme="blue"] .hero-emblem img{filter:hue-rotate(188deg) saturate(.86) drop-shadow(0 8px 20px #3dacdb33)}
+
+/* House-product brand marks and clear direct product/film destinations. */
+.boss-book-wordmark{height:61px;width:76px;font-family:Inter,system-ui,sans-serif;font-size:13px;letter-spacing:1px;font-weight:950;line-height:.96;align-content:center;position:relative;padding:6px;text-align:center}
+.boss-book-wordmark sup{position:absolute;right:5px;top:5px;font-size:8px;line-height:1}
+.vyleri-mark{width:76px;height:61px;padding:3px}
+.vyleri-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.steam-film-link{display:inline-block;color:var(--gold);font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+@media(max-width:650px){.boss-book-wordmark,.vyleri-mark{height:50px;width:64px}.boss-book-wordmark{font-size:11px}.steam-film-link{font-size:12px}}
+.vyleri-mark{width:76px;height:83px}
+[data-steam-theme="blue"] input::placeholder{color:#9dbbd1;opacity:1}
+@media(max-width:650px){
+ .hero-art{top:7%;right:-6%;width:49%;opacity:.39}
+ .hero{padding-bottom:122px}
+ .vyleri-mark{width:63px;height:73px}
+}
+@media(max-width:365px){
+ .filter select,.extra-filters .filter select{min-width:0;max-width:100%;flex:1 1 0}
+ .filter span{flex-shrink:0}
+ .extra-filters .filter{min-width:0;overflow:hidden}
+}
