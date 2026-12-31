@@ -182,6 +182,19 @@ DESCRIPTION:Source-listed date and time. Check organizer for current timing and 
 URL:https://www.eventbrite.com/e/iz-we-2027-roots-rock-soca-we-coming-home-tickets-2000643943892?aff=ebdssbdestsearch
 END:VEVENT
 BEGIN:VEVENT
+UID:fete-radar-2027-k-paya@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:K-Paya Cooler Cruise
+LOCATION:Harbour Master\, Trinidad & Tobago
+X-FTN-START-TIME:4:00 PM – 8:00 PM AST (source-listed)
+X-FTN-LINEUP-LABEL:Announced DJs
+X-FTN-LINEUP:Sinistar & Tony X · Kevin Crown · Brandan Duke · Riggo Suave · Jr Cruiza & JB
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability. Announced DJs: Sinistar & Tony X · Kevin Crown · Brandan Duke · Riggo Suave · Jr Cruiza & JB.
+URL:https://islandetickets.com/event/Kpayacooler
+END:VEVENT
+BEGIN:VEVENT
 UID:fete-radar-2027-jusso@ftnplatform.org
 DTSTAMP:20261228T130000Z
 DTSTART;VALUE=DATE:20270203
@@ -191,6 +204,17 @@ LOCATION:Sound Forge\, Woodbrook\, Port of Spain\, Trinidad & Tobago
 X-FTN-START-TIME:8:00 PM – 2:00 AM AST (source-listed)
 DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
 URL:https://islandetickets.com/event/dj-jel-jusso-fete-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-fun-district@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270205
+SUMMARY:Fete Nation: The Fun District
+LOCATION:Fatima Grounds\, Trinidad & Tobago
+X-FTN-START-TIME:9:00 PM – 3:00 AM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/FunDistrict
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-8@ftnplatform.org
@@ -215,6 +239,19 @@ LOCATION:Trinidad & Tobago (venue TBA)
 X-FTN-START-TIME:8:00 AM – 1:00 PM AST (source-listed)
 DESCRIPTION:Source-listed date and time. Check organizer for current timing and availability. Date-only calendar entry.
 URL:https://islandetickets.com/event/Socastartr
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-soca-loveboat@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Soca Loveboat: Wonderland of the Sea
+LOCATION:The Anchorage\, Trinidad & Tobago
+X-FTN-START-TIME:6:00 PM – 11:15 PM AST (source-listed)
+X-FTN-LINEUP-LABEL:Announced DJs
+X-FTN-LINEUP:DJ Kidane · DJ TNT · Sonic Boom
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability. Announced DJs: DJ Kidane · DJ TNT · Sonic Boom.
+URL:https://islandetickets.com/event/socaloveboat2027
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-16@ftnplatform.org
@@ -249,6 +286,28 @@ DESCRIPTION:Source-listed date and time. Check organizer for current timing and 
 URL:https://www.eventbrite.com/e/soca-brainwash-music-festival-a-pirates-tale-tickets-1988933894820?aff=oddtdtcreator
 END:VEVENT
 BEGIN:VEVENT
+UID:fete-radar-2027-we-jammin@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:WE JAMMIN’ — Privé Carnival Boat Cruise
+LOCATION:Hart’s Cut\, Chaguaramas / Ocean Pelican\, Trinidad & Tobago
+X-FTN-START-TIME:3:00 PM – 7:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/PRIVE-WEJAMMIN
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-fete-by-d-sea@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Westmoorings Fete by D Sea
+LOCATION:Windsurf Park\, Westmoorings\, Trinidad & Tobago
+X-FTN-START-TIME:5:00 PM – 11:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/FETE-BY-D-SEA-2027
+END:VEVENT
+BEGIN:VEVENT
 UID:fete-radar-2027-18@ftnplatform.org
 DTSTAMP:20261227T130000Z
 DTSTART;VALUE=DATE:20270207
@@ -271,6 +330,19 @@ DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organiz
 URL:https://islandetickets.com/event/Soleil-2027
 END:VEVENT
 BEGIN:VEVENT
+UID:fete-radar-2027-frantic-trinis@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Frantic Trinis All Inclusive
+LOCATION:RockBack on the Bay\, Chaguaramas\, Trinidad & Tobago
+X-FTN-START-TIME:3:00 PM – 10:00 PM AST (source-listed)
+X-FTN-LINEUP-LABEL:Announced artist & DJs
+X-FTN-LINEUP:Chris Garcia · 2nd To Non · Laurence
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability. Announced artist & DJs: Chris Garcia · 2nd To Non · Laurence.
+URL:https://islandetickets.com/event/Frantic
+END:VEVENT
+BEGIN:VEVENT
 UID:fete-radar-2027-10@ftnplatform.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270208
@@ -289,6 +361,17 @@ SUMMARY:Carnival Lagniappe
 LOCATION:Trinidad & Tobago
 DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
 URL:https://ipv4.pantrinbago.co.tt/PanInthe21stCenturyPanDownMemoryLane2023/TabId/279/ArtMID/1036/ArticleID/8757/Carnival-2027-Lagniappe.aspx
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-las-jam@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:TRIBE Las Jam Carnival 2027
+LOCATION:Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:4:30 PM – 11:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Date-only calendar entry. Check organizer for current timing and availability.
+URL:https://islandetickets.com/event/LasJam2027
 END:VEVENT
 BEGIN:VEVENT
 UID:fete-radar-2027-12@ftnplatform.org

@@ -108,6 +108,33 @@ DESCRIPTION:Announced: Carrie Underwood · Linda Perry · Richie Owens · C
 URL:https://www.opry.com/show/2027-01-15-grand-ole-opry-at-7-pm
 END:VEVENT
 BEGIN:VEVENT
+UID:na-concert-radar-tanika-charles@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Tanika Charles — Burning Hearts Soul Club
+LOCATION:The Pearl\, Vancouver\, BC\, Canada
+DESCRIPTION:Announced: Tanika Charles · AHSIA · DJ Keith McCafferty\nSour
+ ce-listed time: Doors 6 PM\, show 7 PM PT\nVerify official event details: 
+ https://thepearlvancouver.com/tm-event/tanika-charles-with-special-guests/
+ \nIndependent listing\; not an Amari performance.
+URL:https://thepearlvancouver.com/tm-event/tanika-charles-with-special-gues
+ ts/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-rich-amiri@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:SAMU's Winter Fest feat. Rich Amiri
+LOCATION:The Starlite Room\, Edmonton\, AB\, Canada
+DESCRIPTION:Announced: Rich Amiri · Chxrry · Arden Jones · Reysha Rami 
+ · Alicia Love · Tomi Lumiere\nSource-listed time: 7 PM MT\nVerify offici
+ al event details: https://www.starliteroom.ca/tm-event/samus-winter-fest-f
+ eat-rich-amiri/\nIndependent listing\; not an Amari performance.
+URL:https://www.starliteroom.ca/tm-event/samus-winter-fest-feat-rich-amiri/
+END:VEVENT
+BEGIN:VEVENT
 UID:na-concert-radar-20270120-6@ftnplatform.org
 DTSTAMP:20261227T154500Z
 DTSTART;VALUE=DATE:20270120
@@ -144,6 +171,19 @@ DESCRIPTION:Announced: Dynamicduo\nSource-listed time: 7:30 PM ET\nVerify o
  fficial event details: https://www.palladiumtimessquare.com/event/dynamicd
  uo-2027-us-tour-nyc/\nIndependent listing\; not an Amari performance.
 URL:https://www.palladiumtimessquare.com/event/dynamicduo-2027-us-tour-nyc/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-julian-marley@ftnplatform.org
+DTSTAMP:20261231T130000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Julian Marley & The Uprising
+LOCATION:Miami Beach Bandshell\, Miami Beach\, FL\, United States
+DESCRIPTION:Announced: Julian Marley & The Uprising\nSource-listed time: 7:
+ 30 PM ET\nVerify official event details: https://miamibeachbandshell.com/e
+ vent/julian-marley-the-uprising/\nIndependent listing\; not an Amari perfo
+ rmance.
+URL:https://miamibeachbandshell.com/event/julian-marley-the-uprising/
 END:VEVENT
 BEGIN:VEVENT
 UID:na-concert-radar-womack-sisters@ftnplatform.org
