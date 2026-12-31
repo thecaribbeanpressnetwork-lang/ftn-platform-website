@@ -151,3 +151,15 @@
  .filter span{flex-shrink:0}
  .extra-filters .filter{min-width:0;overflow:hidden}
 }
+
+/* Community support: the same glass system, both color themes. */
+.steam-energy{margin:22px auto;padding:24px;max-width:1200px;width:calc(100% - 32px);display:grid;grid-template-columns:100px minmax(0,1fr);gap:18px;align-items:center;border:1px solid #d4ab6552;border-radius:22px;background:linear-gradient(125deg,#39221e77,#130f14);box-shadow:inset 0 1px 0 #ffffff15}
+.energy-mark img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 3px 14px #ba633444)}
+.energy-copy h2{font-size:clamp(22px,3.2vw,36px);margin:6px 0 10px;line-height:1.12}
+.energy-copy p{line-height:1.55;margin-bottom:12px}
+.energy-actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 12px}
+.energy-actions a,.energy-actions button{min-height:44px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.energy-copy small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+[data-steam-theme="blue"] .steam-energy{background:linear-gradient(125deg,#1c44678c,#101f32);border-color:#68b6e65c;box-shadow:inset 0 1px 0 #c9edff25,0 0 28px #1c8ee411}
+[data-steam-theme="blue"] .energy-mark img{filter:hue-rotate(188deg) saturate(.85) drop-shadow(0 3px 14px #69c8ff55)}
+@media(max-width:600px){.steam-energy{grid-template-columns:54px minmax(0,1fr);padding:15px;gap:10px;align-items:start;margin-top:16px}.energy-actions{display:grid;grid-template-columns:1fr}.energy-mark{padding-top:12px}.energy-copy p{font-size:14px}}
