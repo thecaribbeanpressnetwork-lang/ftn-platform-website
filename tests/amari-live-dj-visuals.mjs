@@ -59,7 +59,8 @@ try{
    await page.waitForFunction(()=>scrollY<2,null,{timeout:6000});
    await page.screenshot({path:prefix+'-header.png'});
    await page.locator('.hero').screenshot({path:prefix+'-hero.png'});
-   await page.locator('.artist-proof').screenshot({path:prefix+'-momentum.png'});
+   assert.equal(await page.locator('.artist-proof,.momentum,.reach-proof,.achievement-grid').count(),0,'artist momentum is absent');
+   assert(await page.evaluate(()=>document.querySelector('#now').getBoundingClientRect().top+scrollY<180&&(document.querySelector('#now').compareDocumentPosition(document.querySelector('.hero'))&Node.DOCUMENT_POSITION_FOLLOWING)!==0),'music-first console');
    await page.locator('.browse-link').click();
    await page.waitForFunction(()=>document.querySelector('#now').getBoundingClientRect().top<36,null,{timeout:5000});
    const inspect=()=>page.evaluate(()=>[...document.querySelectorAll('.twin-deck')].map(d=>({deck:d.dataset.deckPanel,spinning:d.dataset.spinning,photo:d.querySelector('.deck-body').src,label:d.querySelector('[data-deck-art]').src,motion:getComputedStyle(d.querySelector('[data-deck-art]')).animationPlayState,arm:getComputedStyle(d.querySelector('.deck-fixed-arm')).transform,audio:document.querySelector('audio[data-audio-deck='+d.dataset.deckPanel+']').src})));
@@ -72,7 +73,7 @@ try{
    });
    assert(deckGeometry.console.left>=0&&deckGeometry.console.right<=deckGeometry.viewport+1&&deckGeometry.decks.every(d=>d.ratio>=.84&&d.ratio<=1&&Math.abs(d.aspect-640/427)<.045&&d.fits&&d.naturalWidth===640&&d.source.endsWith('/booth-turntable.webp')),'Original oblique decks occupy at least 84% of each card without distortion or overflow: '+JSON.stringify(deckGeometry));
    const touch=await page.evaluate(()=>{
-    const selectors=['.top>a','.top span a','.hero .button','.artist-proof .kbd-radio-proof>.actions>.button','.artist-proof .kbd-radio-proof summary','#now .deck-transport','#now #coverToggle','#now .current-track-display .now-links a','#playerDetails button','#playerDetails input','#playerDetails .rack-reference>a','.genre-nav a','.genre article.track:first-of-type .track-actions button','.genre article.track:first-of-type .track-actions a'];
+    const selectors=['.top>a','.top span a','.hero .button','#radio-listening>.actions>.button','#radio-listening summary','#now .deck-transport','#now #coverToggle','#now .current-track-display .now-links a','#playerDetails button','#playerDetails input','#playerDetails .rack-reference>a','.genre-nav a','.genre article.track:first-of-type .track-actions button','.genre article.track:first-of-type .track-actions a'];
     return [...document.querySelectorAll(selectors.join(','))].filter(e=>e.getClientRects().length&&!e.hidden).map(e=>{const r=e.getBoundingClientRect();return {label:(e.getAttribute('aria-label')||e.textContent.trim()||e.id).slice(0,80),w:r.width,h:r.height,left:r.left,right:r.right}}).filter(e=>e.w>0&&e.h>0);
    });
    assert(touch.every(e=>e.h>=43&&e.w>=43),'Primary interactive targets at least 44 CSS pixels: '+JSON.stringify(touch.filter(e=>e.h<43||e.w<43)));
