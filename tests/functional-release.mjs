@@ -744,8 +744,8 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   assert.equal(chart.label,'≈'+Math.round(chart.total/1000)+'K','rounded chart label matches recorded total');
   assert(Math.abs(chart.y-(128-chart.total/chart.max*116))<.02,'chart endpoint is scaled to its actual total');
   for(const selector of ['[data-kbd-milestone]','[data-dizy-dash]']){const rank=await page.locator(selector+' .rank-numeral').evaluate(el=>({text:el.textContent,rankSize:parseFloat(getComputedStyle(el).fontSize),nameSize:parseFloat(getComputedStyle(el.nextElementSibling).fontSize),display:getComputedStyle(el).display}));assert.equal(rank.text,selector.includes('kbd')?'#1':'#5');assert(rank.rankSize>rank.nameSize*1.6&&rank.rankSize>=28&&rank.display==='block','gold achievement number stands above descriptive name');}
-  assert(combined.includes('≈81K')&&combined.includes('Music streams & platform plays'),'reported distribution streams plus distinct platform plays, not broadcast spins');
-  assert(combined.includes('≈27.6K')&&combined.includes('Engagements & interactions'),'native TikTok and distinct selected engagement sources');
+  assert(combined.includes('≈84K')&&combined.includes('Music streams & platform plays'),'reported distribution streams plus distinct platform plays, not broadcast spins');
+  assert(combined.includes('≈28.6K')&&combined.includes('Engagements & interactions'),'native TikTok and distinct selected engagement sources');
   assert((await page.locator('[data-kbd-milestone]').textContent()).includes('#1 KBD Radio Creator Ranking'));
   assert((await page.locator('[data-dizy-dash]').textContent()).includes('#5 Dizy Trap Weekly Chart'));
   assert((await page.locator('.chart-achievement--count').innerText()).includes('16')&&(await page.locator('.chart-achievement--count').innerText()).includes('Dizy genre-chart entries'));
