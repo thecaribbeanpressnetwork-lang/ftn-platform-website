@@ -181,6 +181,9 @@ jobs:
       - name: Verify Amari quick-share EPK and press newsroom
         run: node tests/amari-quick-epk-audit.mjs
 
+      - name: Audit the private request inbox
+        run: node tests/request-inbox-audit.mjs
+
       - name: Run functional scenarios
         env:
           FTN_TEST_BASE: http://127.0.0.1:3000
