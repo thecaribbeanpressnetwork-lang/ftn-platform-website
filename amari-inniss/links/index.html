@@ -155,7 +155,7 @@ h1 span{background:linear-gradient(180deg,#fff0cb 2%,#e4be7a 42%,#b98644 95%);ba
 .player-extras{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .track-links{gap:10px;justify-content:flex-start;font-size:.69rem;min-width:0;flex:1}
 .track-links a{min-height:44px;white-space:pre}
-@media(max-width:480px){.buy-word{display:none}}@media(max-width:370px){.link-arrow{display:none}}
+@media(max-width:480px){.buy-word{display:none}#trackBuy:not([hidden]){flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.25}}@media(max-width:370px){.link-arrow{display:none}}
 .wheel-bottom{padding:0;margin:0;border:0}
 .wheel-btn{padding:5px 8px;white-space:nowrap;font-size:.68rem}
 .track-browse{margin:0}.track-browse summary{padding-block:5px}
@@ -188,7 +188,7 @@ h1 span{background:linear-gradient(180deg,#fff0cb 2%,#e4be7a 42%,#b98644 95%);ba
 </div>
 <div class="now-strip" id="now-strip" hidden><span><span class="now-label" id="now-state">Now playing</span> · <span id="playing-title">One for the Road</span></span><button id="pause-live" type="button" aria-label="Pause the current recording" hidden>Ⅱ Pause</button></div>
 <div class="timebar" id="timebar" hidden><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek current track" disabled><span id="time">0:00 / 3:25</span></div>
-<div class="player-extras"><div class="track-links"><a id="trackBuy" href="https://payhip.com/b/9oqe0" target="_blank" rel="noopener" aria-label="Buy MP3 $0.69 USD">Buy <span class="buy-word">MP3&nbsp;</span>$0.69 USD</a><a id="trackSpotify" href="https://open.spotify.com/track/0fP9756JXfvIObyQyXWOYD" target="_blank" rel="noopener">Spotify<span class="link-arrow" aria-hidden="true">&nbsp;↗</span></a><a id="trackApple" href="https://music.apple.com/us/album/one-for-the-road/6816052091?i=6816052092" target="_blank" rel="noopener">Apple<span class="link-arrow" aria-hidden="true">&nbsp;↗</span></a><a id="trackCover" href="/assets/amari-inniss/locked/01-one-for-the-road-tile.webp" download>Cover<span class="link-arrow" aria-hidden="true">&nbsp;↓</span></a></div>
+<div class="player-extras"><div class="track-links"><a id="trackBuy" href="https://payhip.com/b/9oqe0" target="_blank" rel="noopener" aria-label="Buy MP3 $0.69 USD"><span>Buy <span class="buy-word">MP3&nbsp;</span></span><span>$0.69 USD</span></a><a id="trackSpotify" href="https://open.spotify.com/track/0fP9756JXfvIObyQyXWOYD" target="_blank" rel="noopener">Spotify<span class="link-arrow" aria-hidden="true">&nbsp;↗</span></a><a id="trackApple" href="https://music.apple.com/us/album/one-for-the-road/6816052091?i=6816052092" target="_blank" rel="noopener">Apple<span class="link-arrow" aria-hidden="true">&nbsp;↗</span></a><a id="trackCover" href="/assets/amari-inniss/locked/01-one-for-the-road-tile.webp" download>Cover<span class="link-arrow" aria-hidden="true">&nbsp;↓</span></a></div>
 <div class="wheel-bottom"><p id="wheel-caption" class="sr-only">30 songs · scroll through the genres</p><button id="spin" class="wheel-btn" type="button" aria-label="Surprise me">⟳ Shuffle</button></div></div>
 <audio id="audio" preload="none" src="/assets/amari-inniss/audio/01-one-for-the-road.mp3"></audio>
 <p id="player-status" class="player-status" role="status" aria-live="polite"></p>
