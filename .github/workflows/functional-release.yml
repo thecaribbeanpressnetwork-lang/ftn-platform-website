@@ -181,6 +181,9 @@ jobs:
       - name: Verify Amari quick-share EPK and press newsroom
         run: node tests/amari-quick-epk-audit.mjs
 
+      - name: Audit Amari commissions and waitlist
+        run: node tests/amari-commissions-audit.mjs
+
       - name: Run functional scenarios
         env:
           FTN_TEST_BASE: http://127.0.0.1:3000
