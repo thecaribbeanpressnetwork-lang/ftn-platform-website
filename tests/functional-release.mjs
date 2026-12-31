@@ -233,6 +233,7 @@ await scenario('amari-radio-listening-links',async page=>{
   },{content,links});
   assert.equal(check.sections,1,path+' radio links section is unique');
   assert(check.links.every(x=>x.count===1&&x.safe),path+' links are unique and safe');
+  if(path.includes('dj-pack-2027/')) { assert(!content.includes('<!-- momentum:start -->')&&!content.includes('id="artist-proof-title"'),path+' excludes artist momentum'); continue; }
   assert(content.includes('#1 KBD Radio Creator Ranking')&&content.includes('Verified Dec 28, 2026'),path+' dated KBD creator-ranking milestone');
   assert(content.includes('href="https://www.kbd-radio.com/u/amariinniss2027"'),path+' links to public KBD profile');
   assert(content.includes('#5 Dizy Trap Weekly Chart')&&content.includes('Week of Dec 28, 2026'),path+' dated track-specific Dizy Trap chart milestone');
@@ -270,7 +271,7 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
    const prefix='test-artifacts/editorial-'+edition+'-'+viewport.width+'x'+viewport.height;
    await page.screenshot({path:prefix+'-arrival.png'});
    await page.locator('.hero').screenshot({path:prefix+'-hero.png'});
-   await page.locator('.artist-proof').screenshot({path:prefix+'-momentum.png'});
+    assert.equal(await page.locator('.artist-proof,.momentum,.reach-proof,.achievement-grid').count(),0,'DJ packs omit the artist momentum dashboard');
    await page.locator('.browse-link').click();
    await page.waitForFunction(()=>Math.abs(document.querySelector('#now').getBoundingClientRect().top)<36,null,{timeout:6000});
    await page.screenshot({path:prefix+'-console.png'});
@@ -278,10 +279,10 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
    assert(await page.locator('footer .player-credit').count()===1,'legal attribution preserved in footer');
    assert(await page.locator('.rack-readout #status[role=status]').count()===1,'existing live status still exposed in console');
    assert.equal(await page.locator('.hero .actions .button').count(),4,'all four existing hero actions retained');
-   const layout=await page.evaluate(()=>{const h=document.querySelector('.hero').getBoundingClientRect(),t=document.querySelector('.top').getBoundingClientRect(),m=document.querySelector('.artist-proof').getBoundingClientRect(),g=document.querySelector('.momentum-chart').getBoundingClientRect(),a=document.querySelector('.achievement-grid').getBoundingClientRect();return{heroHeight:h.height,navHeight:t.height,proofHeight:m.height,graphWidth:g.width,graphHeight:g.height,awardsWidth:a.width,awardsHeight:a.height,overflow:document.documentElement.scrollWidth-innerWidth,navFits:[...document.querySelectorAll('.top>a,.top span')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1})}});
-   assert(layout.overflow<=3&&layout.navFits,'complete navigation and editorial page fit viewport: '+JSON.stringify(layout));
+    const layout=await page.evaluate(()=>{const h=document.querySelector('.hero').getBoundingClientRect(),t=document.querySelector('.top').getBoundingClientRect(),p=document.querySelector('#now').getBoundingClientRect(),d=document.querySelector('#playerDetails').getBoundingClientRect();return{heroHeight:h.height,navHeight:t.height,musicFirst:p.top<h.top&&d.bottom<=h.top+3,playerTop:p.top+scrollY,overflow:document.documentElement.scrollWidth-innerWidth,navFits:[...document.querySelectorAll('.top>a,.top span')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1})}});
+   assert(layout.overflow<=3&&layout.navFits&&layout.musicFirst&&layout.playerTop<180,'complete navigation and editorial page fit viewport: '+JSON.stringify(layout));
    const touch=await page.evaluate(()=>{
-    const selectors=['.top>a','.top span a','.hero .button','.artist-proof .kbd-radio-proof>.actions>.button','.artist-proof .kbd-radio-proof summary','#now .deck-transport','#now #coverToggle','#now .current-track-display .now-links a','#playerDetails button','#playerDetails input','#playerDetails .rack-reference>a','.genre-nav a','.genre article.track:first-of-type .track-actions button','.genre article.track:first-of-type .track-actions a'];
+    const selectors=['.top>a','.top span a','.hero .button','#radio-listening>.actions>.button','#radio-listening summary','#now .deck-transport','#now #coverToggle','#now .current-track-display .now-links a','#playerDetails button','#playerDetails input','#playerDetails .rack-reference>a','.genre-nav a','.genre article.track:first-of-type .track-actions button','.genre article.track:first-of-type .track-actions a'];
     return [...document.querySelectorAll(selectors.join(','))].filter(e=>e.getClientRects().length&&!e.hidden).map(e=>{const r=e.getBoundingClientRect();return {label:(e.getAttribute('aria-label')||e.textContent.trim()||e.id).slice(0,80),w:r.width,h:r.height,left:r.left,right:r.right}}).filter(e=>e.w>0&&e.h>0);
    });
    assert(touch.every(e=>e.h>=43&&e.w>=43),'Primary interactive targets at least 44 CSS pixels: '+JSON.stringify(touch.filter(e=>e.h<43||e.w<43)));
@@ -351,7 +352,7 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await page.locator('.genre-player-link[href="#now"]').count(),4,'each music section has an inline return-to-player control');
     await page.waitForFunction(()=>{const i=document.querySelector('.gear-stage img');return i?.naturalWidth>0&&i.getBoundingClientRect().width>200},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-glass-'+viewport.width+'x'+viewport.height+'.png'});
-    await page.locator('.artist-proof').screenshot({path:'test-artifacts/amari-reach-'+viewport.width+'x'+viewport.height+'.png'});
+     assert.equal(await page.locator('.artist-proof,.momentum,.reach-proof,.achievement-grid').count(),0,'music-only DJ pack');
     await page.locator('.browse-link').click();
     await page.waitForFunction(()=>{const p=document.querySelector('#now').getBoundingClientRect();return p.top>=-1&&p.top<36},null,{timeout:5000});
     await page.screenshot({path:'test-artifacts/amari-pack-player-'+viewport.width+'x'+viewport.height+'.png'});
@@ -434,23 +435,23 @@ for (const viewport of [{width:390,height:844},{width:393,height:700},{width:844
     assert.equal(await fireDownloads.count(),2,'Fire has exactly one approved MP3 and one rehearsal PDF');
     assert.deepEqual(fireHrefs,['/assets/amari-inniss/steelpan-scores-2027/fire-under-the-skin-steelpan-score.pdf','/assets/amari-inniss/studio/fire-under-the-skin-site.mp3?v=20261226.2'],'Fire retains its exact authorized score and versioned promo MP3');
     for(const href of fireHrefs){const response=await page.request.head(BASE+href);assert(response.ok(),'authorized Fire download target resolves: '+href);}
-    assert.equal(await page.locator('.momentum .momentum-arrow[aria-hidden=true],.reach-proof .momentum-arrow[aria-hidden=true]').count(),8,'eight matching decorative green arrows in original momentum and reach blocks');
-    assert.equal(await page.locator('.artist-proof .momentum-grid').count(),1,'artist momentum and reach share one dashboard');
-    const chart=await page.locator('.momentum-chart').evaluate(el=>({total:Number(el.dataset.viewsTotal),max:Number(el.dataset.chartMax),marker:Number(el.querySelector('.momentum-latest').dataset.value),label:el.querySelector('.momentum-latest text').textContent,headline:el.parentElement.querySelector('.momentum-grid strong').textContent.trim(),y:Number(el.querySelector('.momentum-latest').getAttribute('transform').match(/translate\(\d+(?:\.\d+)? (\d+(?:\.\d+)?)\)/)[1])}));
-    assert(chart.total>0&&chart.max>=chart.total&&chart.total===chart.marker,'chart uses the combined reported total');
-    assert.equal(chart.label,chart.headline,'chart endpoint and social views headline match');
-    assert.equal(chart.label,'≈'+Math.round(chart.total/1000)+'K','rounded chart label matches recorded total');
-    assert(Math.abs(chart.y-(128-chart.total/chart.max*116))<.02,'chart endpoint is scaled to its actual total');
-    for(const selector of ['[data-kbd-milestone]','[data-dizy-dash]']){const rank=await page.locator(selector+' .rank-numeral').evaluate(el=>({text:el.textContent,rankSize:parseFloat(getComputedStyle(el).fontSize),nameSize:parseFloat(getComputedStyle(el.nextElementSibling).fontSize),display:getComputedStyle(el).display}));assert.equal(rank.text,selector.includes('kbd')?'#1':'#5');assert(rank.rankSize>rank.nameSize*1.6&&rank.rankSize>=28&&rank.display==='block','gold achievement number stands above descriptive name');}
-    assert.equal(await page.locator('.artist-proof .reach-proof-grid').count(),1);
-    assert.equal(await page.locator('.reach-proof .reach-stat').count(),4,'four verified credibility figures without invented playlist totals');
-    assert((await page.locator('.reach-proof').innerText()).includes('49')&&(await page.locator('.reach-proof').innerText()).includes('Countries reached')&&(await page.locator('.reach-proof').innerText()).includes('Social follows & radio plays')&&(await page.locator('.reach-proof').innerText()).includes('5+ radio stations')&&(await page.locator('.reach-proof').innerText()).includes('45+')&&(await page.locator('.reach-proof').innerText()).includes('Cities identified')&&(await page.locator('.reach-proof').innerText()).includes('30')&&(await page.locator('.reach-proof').innerText()).includes('Songs featured or spotlighted')&&(await page.locator('.reach-proof').innerText()).includes('Magazine features'),'documented combined reach, radio and founder-confirmed magazine features');
-    const press=page.locator('.reach-stat').filter({hasText:'Magazine features'});assert.equal(await press.locator('strong').innerText(),'2');assert.equal(await press.locator('small').count(),0);
-    assert.equal(await page.locator('.momentum-flame').count(),0,'flames removed');
-    assert.equal(await page.locator('.momentum-pulse-js').count(),1,'random independent pulses initialized');
-    const values=await page.locator('.momentum-grid strong').allTextContents();
-    await page.waitForTimeout(500);
-    assert.deepEqual(await page.locator('.momentum-grid strong').allTextContents(),values,'decorative motion cannot change statistics');
+     assert.equal(await page.locator('.artist-proof,.momentum,.reach-proof,.achievement-grid,[data-kbd-milestone],[data-dizy-dash]').count(),0,'artist momentum and reach removed from this pack');
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
     // Playwright uses a generated one-second fixture in place of the real track, never a real music stream.
     await page.route('**/assets/amari-inniss/studio/1157-ballad-full.mp3',route=>route.fulfill({status:200,contentType:'audio/wav',body:wavBuffer(1)}));
     await page.locator('#nye article[data-track="1157-ballad"] [data-play]').click();
@@ -489,11 +490,11 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
     const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
     const body=style('body'),primary=style('.hero .button.primary'),deck=style('#now .deck-transport');
     const stops=[...primary.backgroundImage.matchAll(/rgb\(([^)]+)\)/g)].map(m=>rgb(m[1]));
-    return {body:body.backgroundColor,bodyImage:body.backgroundImage,bodyContrast:contrast(rgb(body.color),rgb(body.backgroundColor)),primaryImage:primary.backgroundImage,primaryContrast:Math.min(...stops.map(c=>contrast(c,rgb(primary.color)))),deckImage:deck.backgroundImage,heroImage:style('.hero').backgroundImage,proofImage:style('.artist-proof').backgroundImage,playerImage:style('#now').backgroundImage,glass:style('#now').backdropFilter,overflow:document.documentElement.scrollWidth-innerWidth};
+    return {body:body.backgroundColor,bodyImage:body.backgroundImage,bodyContrast:contrast(rgb(body.color),rgb(body.backgroundColor)),primaryImage:primary.backgroundImage,primaryContrast:Math.min(...stops.map(c=>contrast(c,rgb(primary.color)))),deckImage:deck.backgroundImage,heroImage:style('.hero').backgroundImage,playerImage:style('#now').backgroundImage,glass:style('#now').backdropFilter,overflow:document.documentElement.scrollWidth-innerWidth};
    });
    assert.equal(colors.body,'rgb(9, 9, 9)');assert.equal(colors.bodyImage,'none','no broad page-wide two-tone diffusion');
    assert(colors.bodyContrast>=4.5&&colors.primaryContrast>=4.5,'WCAG normal text contrast across gold CTA gradient: '+JSON.stringify(colors));
-   assert(colors.heroImage.includes('gradient')&&colors.proofImage.includes('gradient')&&colors.playerImage.includes('gradient')&&colors.glass.includes('blur'),'local gold highlights and black lacquer player retained');
+   assert(colors.heroImage.includes('gradient')&&colors.playerImage.includes('gradient')&&colors.glass.includes('blur'),'local gold highlights and black lacquer player retained');
    assert(colors.overflow<=3,'no horizontal overflow at target viewport');
    const orientation=await page.locator('#now .deck-surface--oblique').first().evaluate(el=>{const b=el.getBoundingClientRect(),d=el.closest('.twin-deck'),mini=document.querySelector('#compactPlayer');return {matrix:getComputedStyle(el).transform,width:b.width,height:b.height,title:getComputedStyle(d.querySelector('.deck-track-name')).transform,control:getComputedStyle(d.querySelector('.deck-transport')).transform,arm:getComputedStyle(el.querySelector('.deck-fixed-arm')).transform,full:getComputedStyle(document.querySelector('#now')).position,compact:getComputedStyle(mini).position}});
    assert(orientation.title==='none'&&orientation.control==='none'&&orientation.arm==='none','horizontal hardware does not rotate external artist labels or independently move fixed stylus');
@@ -508,14 +509,14 @@ for(const edition of ['dj-pack-2027','us-dj-pack-2027']){
  }
 }
 
-// Desktop layout keeps momentum compact and player prominent without autoplay.
+// Desktop layout starts with the music console, without autoplay or artist momentum.
 await scenario('amari-dj-pack-glass-desktop',async page=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\\.mp3(?:\\?|$)|\\.wav(?:\\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   await page.goto(BASE+'/amari-inniss/dj-pack-2027/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('.hero img')?.naturalWidth>0&&!!document.querySelector('#signature .bsp-canvas'),null,{timeout:5000});
-  const g=await page.evaluate(()=>{const m=document.querySelector('.momentum-grid').getBoundingClientRect(),c=document.querySelector('.momentum-chart').getBoundingClientRect(),a=document.querySelector('.achievement-grid').getBoundingClientRect(),r=document.querySelector('.reach-proof-grid').getBoundingClientRect(),p=document.querySelector('#now').getBoundingClientRect();return {statsBottom:m.bottom,chartTop:c.top,chartRight:c.right,chartBottom:c.bottom,awardsLeft:a.left,awardsTop:a.top,awardsBottom:a.bottom,reachTop:r.top,pTop:p.top,paused:document.querySelector('#djAudio').paused}});
-  assert(g.statsBottom<=g.chartTop&&g.chartTop-g.statsBottom<24&&g.chartRight<g.awardsLeft&&Math.abs(g.chartTop-g.awardsTop)<2&&Math.abs(g.chartBottom-g.awardsBottom)<2&&g.reachTop>=g.chartBottom&&g.pTop<1200&&g.paused,'compact desktop momentum dashboard: full headline strip, aligned graph and rank awards, reach strip, no music autoplay: '+JSON.stringify(g));
+   const g=await page.evaluate(()=>{const p=document.querySelector('#now').getBoundingClientRect(),h=document.querySelector('.hero').getBoundingClientRect(),d=document.querySelector('#playerDetails').getBoundingClientRect();return {pTop:p.top,heroTop:h.top,detailsBottom:d.bottom,paused:document.querySelector('#djAudio').paused,momentum:document.querySelectorAll('.artist-proof,.momentum,.reach-proof,.achievement-grid').length}});
+   assert(g.pTop>=0&&g.pTop<180&&g.heroTop>=g.detailsBottom-3&&g.paused&&g.momentum===0,'music console first, no artist momentum, no autoplay: '+JSON.stringify(g));
   await page.waitForFunction(()=>document.querySelector('.gear-stage img')?.naturalWidth>0,null,{timeout:5000});
   await page.screenshot({path:'test-artifacts/amari-pack-glass-1280x900.png'});
   await page.locator('.browse-link').click();
@@ -735,21 +736,21 @@ await scenario('amari-u-s-country-dj-pack',async page=>{
   await page.locator('#coverViewerImage').click();
   await page.waitForFunction(()=>!document.querySelector('#coverViewer').open);
   assert.equal(await page.locator('#trackSearch,#clearSearch,#exportPlaylist,#exportCsv,.dj-library-tools').count(),0,'US pack also removes the search section');
-  assert.equal(await page.locator('.artist-proof .momentum-grid,.artist-proof .reach-proof-grid').count(),2);
+  assert.equal(await page.locator('.artist-proof,.momentum,.reach-proof,.achievement-grid,[data-kbd-milestone],[data-dizy-dash]').count(),0,'U.S. pack also removes artist momentum');
   assert.equal(await page.locator('#radio-listening [data-kbd-counter]').count(),0,'no separate platform counter block');
-  const combined=await page.locator('.momentum-grid').innerText();
-  assert(combined.includes('≈169K')&&combined.includes('Social & video views'));
-  const chart=await page.locator('.momentum-chart').evaluate(el=>({total:Number(el.dataset.viewsTotal),max:Number(el.dataset.chartMax),marker:Number(el.querySelector('.momentum-latest').dataset.value),label:el.querySelector('.momentum-latest text').textContent,headline:el.parentElement.querySelector('.momentum-grid strong').textContent.trim(),y:Number(el.querySelector('.momentum-latest').getAttribute('transform').match(/translate\(\d+(?:\.\d+)? (\d+(?:\.\d+)?)\)/)[1])}));
-  assert(chart.total>0&&chart.max>=chart.total&&chart.total===chart.marker,'chart uses the combined reported total');
-  assert.equal(chart.label,chart.headline,'chart endpoint and social views headline match');
-  assert.equal(chart.label,'≈'+Math.round(chart.total/1000)+'K','rounded chart label matches recorded total');
-  assert(Math.abs(chart.y-(128-chart.total/chart.max*116))<.02,'chart endpoint is scaled to its actual total');
-  for(const selector of ['[data-kbd-milestone]','[data-dizy-dash]']){const rank=await page.locator(selector+' .rank-numeral').evaluate(el=>({text:el.textContent,rankSize:parseFloat(getComputedStyle(el).fontSize),nameSize:parseFloat(getComputedStyle(el.nextElementSibling).fontSize),display:getComputedStyle(el).display}));assert.equal(rank.text,selector.includes('kbd')?'#1':'#5');assert(rank.rankSize>rank.nameSize*1.6&&rank.rankSize>=28&&rank.display==='block','gold achievement number stands above descriptive name');}
-  assert(combined.includes('≈84K')&&combined.includes('Music streams & platform plays'),'reported distribution streams plus distinct platform plays, not broadcast spins');
-  assert(combined.includes('≈28.6K')&&combined.includes('Engagements & interactions'),'native TikTok and distinct selected engagement sources');
-  assert((await page.locator('[data-kbd-milestone]').textContent()).includes('#1 KBD Radio Creator Ranking'));
-  assert((await page.locator('[data-dizy-dash]').textContent()).includes('#5 Dizy Trap Weekly Chart'));
-  assert((await page.locator('.chart-achievement--count').innerText()).includes('16')&&(await page.locator('.chart-achievement--count').innerText()).includes('Dizy genre-chart entries'));
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
   assert.equal(await page.locator('#radio-listening a[href="https://www.thunderstrikerecords.com/radio"]').count(),1);
   assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/listen-live"]').count(),1);
   assert.equal(await page.locator('#radio-listening a[href="https://www.kbd-radio.com/u/amariinniss2027?tab=music"]').count(),1);
