@@ -43,32 +43,38 @@
       }
       x.addEventListener('input',setSplit);
       y.addEventListener('input',setSplit);
-      let activePointer = null;
       const clamp = n => Math.min(80,Math.max(20,Math.round(n)));
-      const update = event => {
-        const bounds = grid.getBoundingClientRect();
-        x.value = String(clamp((event.clientX-bounds.left)/bounds.width*100));
-        y.value = String(clamp((event.clientY-bounds.top)/bounds.height*100));
-        setSplit();
-      };
-      handle.addEventListener('pointerdown',event => {
-        if (activePointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
-        activePointer = event.pointerId;
-        event.preventDefault();
-        handle.setPointerCapture(event.pointerId);
-        update(event);
-      });
-      handle.addEventListener('pointermove',event => {
-        if (event.pointerId === activePointer) update(event);
-      });
-      const stop = event => {
-        if (event.pointerId !== activePointer) return;
-        activePointer = null;
-        if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
-      };
-      handle.addEventListener('pointerup',stop);
-      handle.addEventListener('pointercancel',stop);
-      handle.addEventListener('lostpointercapture',() => {activePointer=null;});
+      let activePointer = null;
+      function installDrag(target, axes) {
+        if (!target) return;
+        function update(event) {
+          const bounds = grid.getBoundingClientRect();
+          if (axes.includes('x')) x.value = String(clamp((event.clientX-bounds.left)/bounds.width*100));
+          if (axes.includes('y')) y.value = String(clamp((event.clientY-bounds.top)/bounds.height*100));
+          setSplit();
+        }
+        target.addEventListener('pointerdown',event => {
+          if (activePointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+          activePointer = event.pointerId;
+          event.preventDefault();
+          target.setPointerCapture(event.pointerId);
+          update(event);
+        });
+        target.addEventListener('pointermove',event => {
+          if (event.pointerId === activePointer) update(event);
+        });
+        const stop = event => {
+          if (event.pointerId !== activePointer) return;
+          activePointer = null;
+          if (target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId);
+        };
+        target.addEventListener('pointerup',stop);
+        target.addEventListener('pointercancel',stop);
+        target.addEventListener('lostpointercapture',() => {activePointer=null;});
+      }
+      installDrag(handle,'xy');
+      installDrag(document.getElementById('doorSplitVertical'),'x');
+      installDrag(document.getElementById('doorSplitHorizontal'),'y');
     }
     const share = document.getElementById('shareSteam');
     const status = document.getElementById('shareSteamStatus');
