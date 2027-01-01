@@ -1856,7 +1856,7 @@ await scenario('steam2-desktop-sticky-nav-and-deep-links',async page=>{
 },{width:1280,height:900});
 
 
-await scenario('steam2-authorized-poster-and-unknown-format',async page=>{
+await scenario('steam2-authorized-poster-no-format-ui',async page=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
@@ -1864,7 +1864,7 @@ await scenario('steam2-authorized-poster-and-unknown-format',async page=>{
   await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
   await page.locator('#query').fill('South Oman');
   const card=page.locator('#eventList .event').filter({hasText:'South Oman Must Look Good'});
-  assert.equal(await card.count(),1);
+  assert.equal(await card.count(),1);assert.equal(await page.locator('[data-format]').count(),0,'no public performance format controls');assert.equal(await card.locator('.event-meta span').count(),1,'known format badges removed too');
   const img=card.locator('.event-poster-image');
   await img.scrollIntoViewIfNeeded();
   await img.waitFor({state:'visible'});
@@ -1887,14 +1887,9 @@ await scenario('steam2-authorized-poster-and-unknown-format',async page=>{
   assert.equal(await xodus.locator('.event-poster-image').count(),0,'restricted flyer is never embedded');
   assert((await xodus.locator('.poster-link').getAttribute('href')).startsWith('https://xoduscarnival.com/events/flyers/'));
   await xodus.locator('.eventbutton').click();
-  assert((await page.locator('#detailContent').innerText()).includes('Performance format not yet confirmed'));
+  assert(!(await page.locator('#detailContent').innerText()).includes('Performance format not yet confirmed'));
   await page.locator('#close').click();
-  await page.locator('[data-format=live]').click();
-  assert.equal(await page.locator('#eventList .event').count(),0,'unknown format excluded from Live');
-  await page.locator('[data-format=dj]').click();
-  assert.equal(await page.locator('#eventList .event').count(),0,'unknown format excluded from DJ');
-  await page.locator('[data-format=""]').click();
-  assert(await page.locator('#eventList .event').count()>0,'All retains unknown format');
+  assert(await page.locator('#eventList .event').count()>0,'known and unknown format listings remain discoverable without filters');
 },{width:390,height:844});
 
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {

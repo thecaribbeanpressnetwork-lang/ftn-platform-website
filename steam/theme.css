@@ -636,3 +636,11 @@
 .detail-poster .event-poster-image{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;border-radius:10px}
 .detail-poster figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 @media(max-width:650px){.event .datebox .event-poster-image{max-height:48px}.event .poster-link{min-height:44px;scroll-margin-bottom:calc(82px + env(safe-area-inset-bottom,0px))}}
+
+/* Organizer performance formats are not consistently published. Keep discovery controls simple. */
+.quick-controls{display:flex;gap:7px}
+.quick-controls .location-quick{order:-1;max-width:none;flex:1 1 120px;border-color:var(--gold)}
+@media(max-width:650px){
+ .quick-controls .location-quick,.quick-controls .outline{max-width:none;min-height:44px;flex:1 1 0}
+ .quick-controls .location-quick{padding:6px 7px}
+}
