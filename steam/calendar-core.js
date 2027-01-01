@@ -1,6 +1,5 @@
 'use strict';
 (function(root){
-  const socaGenres=new Set(['Soca','Carnival','Steelpan','Calypso']);
   const genreList=e=>Array.isArray(e.genres)&&e.genres.length?e.genres:[e.genre];
   const localDate=(now,zone='America/Port_of_Spain')=>{
     try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);const val=k=>p.find(x=>x.type===k).value;return val('year')+'-'+val('month')+'-'+val('day')}catch{return now.toISOString().slice(0,10)}
@@ -9,7 +8,12 @@
   function isPast(e,now=new Date()){const t=endInstant(e);return t!==null?now.getTime()>=t:String(e.end||e.date)<localDate(now,e.timezone)}
   const cancelled=e=>e.eventStatus==='cancelled'||e.status==='Cancelled';
   const active=(e,now=new Date())=>!cancelled(e)&&!isPast(e,now);
-  const inMarket=(e,market)=>market==='tt'?(e.region==='tt'||genreList(e).some(g=>socaGenres.has(g))):e.region==='world';
+  function eventMarket(e){
+    const country=String(e.country||'').trim();
+    if(!country||/^(?:unknown|tba|n\/?a|not listed)$/i.test(country))return null;
+    return /^trinidad\s*(?:&|and)\s*tobago$/i.test(country)?'tt':'world';
+  }
+  const inMarket=(e,market)=>eventMarket(e)===market;
   const text=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   function filter(e,f,now=new Date()){
     if(!active(e,now)||!inMarket(e,f.region))return false;
@@ -22,10 +26,10 @@
   function listingCounts(events,now=new Date()){
     const seen=new Set();let local=0,international=0;
     for(const e of events){
-      const country=String(e.country||'').trim();
-      if(!e.id||!country||!active(e,now)||seen.has(e.id))continue;
+      const market=eventMarket(e);
+      if(!e.id||!market||!active(e,now)||seen.has(e.id))continue;
       seen.add(e.id);
-      if(/^trinidad\s*(?:&|and)\s*tobago$/i.test(country))local++;
+      if(market==='tt')local++;
       else international++;
     }
     return {local,international};
