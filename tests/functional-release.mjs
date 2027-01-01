@@ -1804,6 +1804,13 @@ await scenario('steam2-app-navigation-date-map-more',async page=>{
   assert.equal(await page.locator('#dateFrom').inputValue(),'');
   await page.locator('#genre').selectOption('Soca');
   assert((await page.locator('#eventList .event').first().getAttribute('class')).includes('genre-soca'),'genre-coded card, no fake poster');
+  const firstTicket=page.locator('#eventList .event-ticket').first();
+  await firstTicket.scrollIntoViewIfNeeded();
+  assert(await firstTicket.evaluate(el=>{const r=el.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return el.contains(hit)}),'bottom dock does not cover ticket action');
+  await page.locator('#eventList .eventbutton').first().click();
+  const detailSave=page.locator('#detailSave');await detailSave.scrollIntoViewIfNeeded();
+  assert(await detailSave.evaluate(el=>{const r=el.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return el.contains(hit)}),'modal action is not covered by dock');
+  await page.locator('#close').click();
   await page.locator('#navMap').click();
   assert.equal(await page.locator('#navMap').getAttribute('aria-current'),'page');
   assert(await page.locator('#tripPanel').isVisible(),'dedicated map view');
@@ -1828,6 +1835,25 @@ await scenario('steam2-app-navigation-date-map-more',async page=>{
   await page.locator('#moreFilters summary').click();
   await page.screenshot({path:'test-artifacts/steam2-mobile-explore.png'});
 },{width:390,height:844});
+
+
+await scenario('steam2-desktop-sticky-nav-and-deep-links',async page=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+ await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+ assert.equal(await page.locator('header.top').evaluate(el=>getComputedStyle(el).position),'sticky');
+ await page.locator('#navMap').click();
+ assert(await page.locator('#steamNav').evaluate(el=>el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().bottom<innerHeight),'desktop nav remains in view');
+ await page.locator('#navMore').click();
+ await page.locator('.more-actions a[href="#promos"]').click();
+ await page.waitForFunction(()=>location.hash==='#promos');
+ assert(await page.locator('#promoHeading').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('header.top').getBoundingClientRect().bottom-1),'sticky nav does not obscure direct promo heading');
+ await page.goto(BASE+'/steam/#connect',{waitUntil:'domcontentloaded'});
+ assert(await page.locator('#morePanel').isVisible(),'direct support link opens More');
+ assert(await page.locator('#connect').isVisible());
+ await page.locator('#navExplore').click();
+ assert(await page.locator('#calendar').isVisible(),'direct deep link can return to Explore');
+},{width:1280,height:900});
 
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
