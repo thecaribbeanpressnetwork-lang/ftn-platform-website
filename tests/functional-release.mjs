@@ -1855,6 +1855,48 @@ await scenario('steam2-desktop-sticky-nav-and-deep-links',async page=>{
  assert(await page.locator('#calendar').isVisible(),'direct deep link can return to Explore');
 },{width:1280,height:900});
 
+
+await scenario('steam2-authorized-poster-and-unknown-format',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+  await page.locator('#query').fill('South Oman');
+  const card=page.locator('#eventList .event').filter({hasText:'South Oman Must Look Good'});
+  assert.equal(await card.count(),1);
+  const img=card.locator('.event-poster-image');
+  await img.scrollIntoViewIfNeeded();
+  await img.waitFor({state:'visible'});
+  await page.waitForFunction(()=>{const i=document.querySelector('#eventList .event-poster-image');return i&&i.complete&&i.naturalWidth>0});
+  assert((await img.getAttribute('alt')).includes('South Oman'));
+  await card.locator('.eventbutton').click();
+  assert(await page.locator('#detailContent .detail-poster').isVisible());
+  assert((await page.locator('#detailContent .poster-link').getAttribute('href')).endsWith('south-oman-poster.png'));
+  await page.locator('#close').click();
+  await page.route('**/steam/south-oman-poster.png',route=>route.abort('blockedbyclient'));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+  await page.locator('#query').fill('South Oman');
+  await page.waitForFunction(()=>!document.querySelector('#eventList .event-poster-image'));
+  assert(await page.locator('#eventList .datebox').first().isVisible(),'missing image retains date tile');
+  await page.locator('[data-region=world]').click();await page.locator('#query').fill('Xodus WET Music Festival');
+  const xodus=page.locator('#eventList .event').first();
+  assert(await xodus.isVisible());
+  assert(!(await xodus.innerText()).includes('Format TBA'),'unknown format removed from card');
+  assert.equal(await xodus.locator('.event-poster-image').count(),0,'restricted flyer is never embedded');
+  assert((await xodus.locator('.poster-link').getAttribute('href')).startsWith('https://xoduscarnival.com/events/flyers/'));
+  await xodus.locator('.eventbutton').click();
+  assert((await page.locator('#detailContent').innerText()).includes('Performance format not yet confirmed'));
+  await page.locator('#close').click();
+  await page.locator('[data-format=live]').click();
+  assert.equal(await page.locator('#eventList .event').count(),0,'unknown format excluded from Live');
+  await page.locator('[data-format=dj]').click();
+  assert.equal(await page.locator('#eventList .event').count(),0,'unknown format excluded from DJ');
+  await page.locator('[data-format=""]').click();
+  assert(await page.locator('#eventList .event').count()>0,'All retains unknown format');
+},{width:390,height:844});
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }

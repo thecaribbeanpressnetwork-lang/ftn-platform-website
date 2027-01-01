@@ -627,3 +627,12 @@
  html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
  :is(.event-ticket,.eventbutton,.heart,.map-location-card,.map-tools a,.more-actions > *){scroll-margin-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Verified event poster images, with the date/genre tile retained if an image fails. */
+.event .datebox .event-poster-image{display:block;width:100%;height:auto;max-height:73px;object-fit:contain;border-radius:5px;margin:5px auto 0}
+.event .poster-link{grid-column:2 / -1;justify-self:start;font-size:11px;min-height:34px;padding:6px 9px;text-decoration:none;color:var(--muted)}
+.detail-poster{margin:14px 0;padding:12px;border:1px solid var(--edge);border-radius:14px}
+.detail-poster figure{margin:0 0 10px}
+.detail-poster .event-poster-image{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;border-radius:10px}
+.detail-poster figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+@media(max-width:650px){.event .datebox .event-poster-image{max-height:48px}.event .poster-link{min-height:44px;scroll-margin-bottom:calc(82px + env(safe-area-inset-bottom,0px))}}

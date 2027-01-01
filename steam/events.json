@@ -248,7 +248,14 @@
     "mapKnown": false,
     "formatNote": "Performance format not independently confirmed.",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-01-02T16:00:00.000Z"
+    "endAt": "2027-01-02T16:00:00.000Z",
+    "poster": {
+      "source": "https://xoduscarnival.com/events/",
+      "url": "https://xoduscarnival.com/events/flyers/xodus-wet-january-2027-v2-600.webp",
+      "display": "link",
+      "checkedAt": "2027-01-01",
+      "rights": "Organizer page links to event-specific flyer; commercial reproduction restricted."
+    }
   },
   {
     "id": "fete-radar-2027-1@ftnplatform.org",
@@ -1891,7 +1898,16 @@
       "Soca"
     ],
     "city": "San Fernando",
-    "timezone": "America/Port_of_Spain"
+    "timezone": "America/Port_of_Spain",
+    "poster": {
+      "source": "https://frontlineticketing.com/event/SOUTHOMAN/tickets",
+      "url": "https://ftnplatform.org/steam/south-oman-poster.png",
+      "image": "/steam/south-oman-poster.png",
+      "display": "authorized",
+      "checkedAt": "2027-01-01",
+      "rights": "User-owned promotional artwork; founder approved display.",
+      "alt": "South Oman Must Look Good poster, 3 February 2027, Creative Arts Centre, San Fernando."
+    }
   },
   {
     "id": "fete-radar-2027-citrus@ftnplatform.org",
@@ -3314,7 +3330,14 @@
     "mapKnown": false,
     "formatNote": "Performance format not independently confirmed.",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-03-30T05:00:00.000Z"
+    "endAt": "2027-03-30T05:00:00.000Z",
+    "poster": {
+      "source": "https://xoduscarnival.com/events/",
+      "url": "https://xoduscarnival.com/events/flyers/tailgate-march-2027-600.webp",
+      "display": "link",
+      "checkedAt": "2027-01-01",
+      "rights": "Organizer page links to event-specific flyer; commercial reproduction restricted."
+    }
   },
   {
     "id": "na-concert-radar-20270330-24@ftnplatform.org",
@@ -3403,7 +3426,14 @@
     "mapKnown": false,
     "formatNote": "Performance format not independently confirmed.",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-04-01T07:00:00.000Z"
+    "endAt": "2027-04-01T07:00:00.000Z",
+    "poster": {
+      "source": "https://xoduscarnival.com/events/",
+      "url": "https://xoduscarnival.com/events/flyers/fete-gala-2027-600.webp",
+      "display": "link",
+      "checkedAt": "2027-01-01",
+      "rights": "Organizer page links to event-specific flyer; commercial reproduction restricted."
+    }
   },
   {
     "id": "steam-2027-jam-soca-or-die@ftnplatform.org",
@@ -3492,7 +3522,14 @@
     "mapKnown": false,
     "formatNote": "Performance format not independently confirmed.",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-04-02T16:00:00.000Z"
+    "endAt": "2027-04-02T16:00:00.000Z",
+    "poster": {
+      "source": "https://xoduscarnival.com/events/",
+      "url": "https://xoduscarnival.com/events/flyers/xodus-wet-april-2027-600.webp",
+      "display": "link",
+      "checkedAt": "2027-01-01",
+      "rights": "Organizer page links to event-specific flyer; commercial reproduction restricted."
+    }
   },
   {
     "id": "steam-2027-jam-lost-paradise@ftnplatform.org",
@@ -3522,7 +3559,14 @@
     "mapKnown": false,
     "formatNote": "Performance format not independently confirmed.",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-04-03T04:00:00.000Z"
+    "endAt": "2027-04-03T04:00:00.000Z",
+    "poster": {
+      "source": "https://xoduscarnival.com/events/",
+      "url": "https://xoduscarnival.com/events/flyers/lost-in-paradise-2027-600.webp",
+      "display": "link",
+      "checkedAt": "2027-01-01",
+      "rights": "Organizer page links to event-specific flyer; commercial reproduction restricted."
+    }
   },
   {
     "id": "steam-2027-jam-bacchanal@ftnplatform.org",
@@ -4253,7 +4297,14 @@
     "mapKnown": false,
     "formatNote": "Performance format not independently confirmed.",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-10-18T16:00:00.000Z"
+    "endAt": "2027-10-18T16:00:00.000Z",
+    "poster": {
+      "source": "https://xoduscarnival.com/events/",
+      "url": "https://xoduscarnival.com/events/flyers/xodus-wet-october-2027-600.webp",
+      "display": "link",
+      "checkedAt": "2027-01-01",
+      "rights": "Organizer page links to event-specific flyer; commercial reproduction restricted."
+    }
   },
   {
     "id": "steam-2027-dom-creole@ftnplatform.org",
