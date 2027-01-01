@@ -406,3 +406,14 @@
 .door-split-controls input{min-width:0;width:80px;max-width:100%;height:24px;accent-color:#f5dba3;cursor:pointer}
 .door-split-controls input:focus-visible{outline:2px solid #f5dba3;outline-offset:2px}
 @media(max-height:580px){.door-theme-grid{height:250px}.door-split-controls{margin-top:3px}.door-theme-card{gap:1px}}
+
+/* Direct line drags are independent; the centre junction still moves both. */
+.door-theme-grid{--split-gap:10px;gap:var(--split-gap);grid-template-columns:minmax(0,calc(var(--split-x) - var(--split-gap) / 2)) minmax(0,1fr);grid-template-rows:minmax(0,calc(var(--split-y) - var(--split-gap) / 2)) minmax(0,1fr)}
+.door-split-line{position:absolute;z-index:4;touch-action:none;user-select:none;display:grid;place-items:center}
+.door-split-line:before{content:"";display:block;background:linear-gradient(90deg,transparent,#f5e7d3a6,transparent);border-radius:3px;pointer-events:none}
+.door-split-vertical{left:var(--split-x);top:0;bottom:0;width:18px;transform:translateX(-50%);cursor:ew-resize}
+.door-split-vertical:before{width:2px;height:100%;background:linear-gradient(180deg,transparent,#f5e7d3a6 20%,#f5e7d3a6 80%,transparent)}
+.door-split-horizontal{top:var(--split-y);left:0;right:0;height:18px;transform:translateY(-50%);cursor:ns-resize}
+.door-split-horizontal:before{height:2px;width:100%;background:linear-gradient(90deg,transparent,#f5e7d3a6 20%,#f5e7d3a6 80%,transparent)}
+@media(max-width:650px){.door-theme-grid{--split-gap:7px}}
+@media(max-height:580px){.door-theme-grid{--split-gap:5px}}
