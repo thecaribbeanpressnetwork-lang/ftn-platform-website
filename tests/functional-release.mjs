@@ -1768,6 +1768,32 @@ await scenario('steam-four-way-theme-door-share', async page=>{
   await page.screenshot({path:'test-artifacts/steam-four-way-theme-door.png'});
 },{width:390,height:844});
 
+
+await scenario('steam-public-listings-counts',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+  const data=JSON.parse(await readFile(new URL('../steam/events.json',import.meta.url),'utf8'));
+  const baseEvent=data.find(row=>row.title==='DCAL – Doh Cry Ah Leavin’');
+  const make=(id,country,extra={})=>({...baseEvent,id,title:id,country,date:'2027-01-02',end:'2027-01-03',endAt:'2027-01-03T05:00:00Z',ics:'',...extra});
+  const fixture=[make('local','Trinidad & Tobago',{region:'tt'}),make('foreign','Canada'),make('foreign','Canada'),make('past','Trinidad & Tobago',{endAt:'2027-01-01T18:00:00Z'}),make('cancelled','Canada',{eventStatus:'cancelled'})];
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.route('**/steam/events.json',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)}));
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('[data-steam-local]').textContent==='1');
+  assert.deepEqual(await page.locator('[data-steam-local]').allTextContents(),['1','1']);
+  assert.deepEqual(await page.locator('[data-steam-international]').allTextContents(),['1','1']);
+  assert((await page.locator('[data-steam-count-status]').first().innerText()).includes('proposed notices'));
+  await page.locator('#ignite-skip').click();
+  await page.locator('#genre').selectOption('Soca');await page.locator('#query').fill('foreign');
+  assert.deepEqual(await page.locator('[data-steam-local]').allTextContents(),['1','1'],'public count independent of view filters');
+  await page.unroute('**/steam/events.json');
+  await page.route('**/steam/events.json',route=>route.abort('blockedbyclient'));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('[data-steam-count-status]').textContent.includes('unavailable'));
+  assert.deepEqual(await page.locator('[data-steam-local]').allTextContents(),['—','—'],'failed load never claims zero');
+  assert.deepEqual(await page.locator('[data-steam-international]').allTextContents(),['—','—']);
+},{width:390,height:844});
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }
