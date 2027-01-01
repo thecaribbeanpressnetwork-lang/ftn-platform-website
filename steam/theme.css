@@ -644,3 +644,7 @@
  .quick-controls .location-quick,.quick-controls .outline{max-width:none;min-height:44px;flex:1 1 0}
  .quick-controls .location-quick{padding:6px 7px}
 }
+
+.detail-share-url{width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid var(--edge);border-radius:8px;background:var(--bg);color:var(--text)}
+#detailShareStatus:empty{display:none}
+#detailShareStatus{font-size:12px;color:var(--muted);margin:5px 0}

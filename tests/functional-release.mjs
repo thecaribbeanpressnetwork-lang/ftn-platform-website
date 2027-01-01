@@ -1872,6 +1872,7 @@ await scenario('steam2-authorized-poster-no-format-ui',async page=>{
   assert((await img.getAttribute('alt')).includes('South Oman'));
   await card.locator('.eventbutton').click();
   assert(await page.locator('#detailContent .detail-poster').isVisible());
+  const waze=new URL(await page.locator('#detailContent .waze-link').getAttribute('href'));assert.equal(waze.hostname,'waze.com');assert.equal(waze.pathname,'/ul');assert.equal(waze.searchParams.get('q'),'Creative Arts Centre, 97C Circular Road, San Fernando, Trinidad & Tobago');assert(!waze.searchParams.has('navigate')&&!waze.searchParams.has('utm_source'),'Waze opens address search only without automatic routing or tracking');
   assert((await page.locator('#detailContent .poster-link').getAttribute('href')).endsWith('south-oman-poster.png'));
   await page.locator('#close').click();
   await page.route('**/steam/south-oman-poster.png',route=>route.abort('blockedbyclient'));
@@ -1887,9 +1888,29 @@ await scenario('steam2-authorized-poster-no-format-ui',async page=>{
   assert.equal(await xodus.locator('.event-poster-image').count(),0,'restricted flyer is never embedded');
   assert((await xodus.locator('.poster-link').getAttribute('href')).startsWith('https://xoduscarnival.com/events/flyers/'));
   await xodus.locator('.eventbutton').click();
-  assert(!(await page.locator('#detailContent').innerText()).includes('Performance format not yet confirmed'));
+  assert(!(await page.locator('#detailContent').innerText()).includes('Performance format not yet confirmed'));assert.equal(await page.locator('#detailContent .waze-link').count(),0,'unknown venue not offered Waze');
   await page.locator('#close').click();
   assert(await page.locator('#eventList .event').count()>0,'known and unknown format listings remain discoverable without filters');
+},{width:390,height:844});
+
+
+await scenario('steam2-share-event-deep-link',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}};Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.__sharedEvent=data}})});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+  await page.locator('#query').fill('South Oman');
+  await page.locator('#eventList .eventbutton').first().click();await page.locator('#detailShare').click();
+  const shared=await page.evaluate(()=>window.__sharedEvent);
+  const url=new URL(shared.url);assert.equal(url.origin,'https://ftnplatform.org');assert.equal(url.pathname,'/steam/');assert.deepEqual([...url.searchParams.keys()],['event']);assert.equal(url.searchParams.get('event'),'fete-radar-2027-8@ftnplatform.org');
+  await page.goto(BASE+'/steam/'+url.search,{waitUntil:'domcontentloaded'});
+  await page.locator('#detailContent h2').waitFor({state:'visible'});
+  assert.equal(await page.locator('#detailContent h2').innerText(),'South Oman Must Look Good','shared link opens correct event directly');
+  await page.locator('#close').click();
+  await page.goto(BASE+'/steam/?event=not-listed',{waitUntil:'domcontentloaded'});
+  await page.locator('#detailContent h2').waitFor({state:'visible'});
+  assert.equal(await page.locator('#detailContent h2').innerText(),'This event is no longer available.');
 },{width:390,height:844});
 
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
