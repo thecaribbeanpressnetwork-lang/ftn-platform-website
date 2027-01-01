@@ -1783,6 +1783,52 @@ await scenario('steam-public-listings-counts',async page=>{
   assert.deepEqual(await page.locator('[data-steam-international]').allTextContents(),['—']);
 },{width:390,height:844});
 
+
+await scenario('steam2-app-navigation-date-map-more',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+  assert.equal(await page.locator('#navExplore').getAttribute('aria-current'),'page');
+  assert(!(await page.locator('#morePanel').isVisible()),'more view is not in discovery feed');
+  assert(await page.locator('#calendar').isVisible());
+  assert.equal(await page.locator('#steamNav').evaluate(el=>getComputedStyle(el).position),'fixed','thumb reachable fixed mobile navigation');
+  const navBounds=await page.locator('#steamNav').boundingBox();
+  assert(navBounds.y+navBounds.height>=843&&navBounds.height<100,'mobile nav anchored to lower edge');
+  assert.equal(await page.locator('#dateStrip .date-chip').count(),8);
+  await page.locator('#dateStrip .date-chip').first().click();
+  assert.equal(await page.locator('#dateFrom').inputValue(),'2027-01-01');
+  assert(await page.locator('#activeFilters [data-clear-filter=date]').isVisible(),'active date filter chip visible');
+  await page.locator('#activeFilters [data-clear-filter=date]').click();
+  assert.equal(await page.locator('#dateFrom').inputValue(),'');
+  await page.locator('#genre').selectOption('Soca');
+  assert((await page.locator('#eventList .event').first().getAttribute('class')).includes('genre-soca'),'genre-coded card, no fake poster');
+  await page.locator('#navMap').click();
+  assert.equal(await page.locator('#navMap').getAttribute('aria-current'),'page');
+  assert(await page.locator('#tripPanel').isVisible(),'dedicated map view');
+  assert(!(await page.locator('#eventList').isVisible()),'map view replaces discovery card grid');
+  assert(await page.locator('#mapLocationList [data-map-event]').count()>0,'published venue list is available');
+  await page.locator('#mapLocationList [data-map-event]').first().click();
+  assert(await page.locator('#mapTools a').filter({hasText:'Get directions'}).isVisible(),'Google Maps directions preserved');
+  assert(await page.locator('#mapTools a').filter({hasText:'Nearby hospitals'}).isVisible(),'safety route preserved');
+  await page.locator('#navExplore').click();
+  assert.equal(await page.locator('#genre').inputValue(),'Soca','map/explore preserve filter state');
+  assert(await page.locator('#eventList').isVisible());
+  await page.locator('#navMore').click();
+  assert.equal(await page.locator('#navMore').getAttribute('aria-current'),'page');
+  assert(!(await page.locator('#calendar').isVisible()),'More is a separate app view');
+  assert(await page.locator('#promos').isVisible(),'promos and coupons retained');
+  assert(await page.locator('#rideTop').isVisible(),'rides accessible in More');
+  assert(await page.locator('#connect').isVisible(),'community support accessible in More');
+  await page.locator('#moreBack').click();
+  assert.equal(await page.locator('#navExplore').getAttribute('aria-current'),'page');
+  await page.locator('#locationQuick').click();
+  assert(await page.locator('#moreFilters').evaluate(el=>el.open),'location shortcut opens location controls');
+  await page.locator('#moreFilters summary').click();
+  await page.screenshot({path:'test-artifacts/steam2-mobile-explore.png'});
+},{width:390,height:844});
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }
