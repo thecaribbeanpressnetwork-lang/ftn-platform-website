@@ -1919,10 +1919,10 @@ await scenario('steam-home-screen-web-shortcut',async page=>{
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'/steam/manifest.webmanifest');
-  assert.equal(await page.locator('link[rel=apple-touch-icon]').getAttribute('href'),'/steam/steam-touch-icon.png');
+  assert.equal(await page.locator('link[rel=apple-touch-icon]').getAttribute('href'),'/steam/steam-app-touch-180.png');
   const manifest=await (await page.request.get(BASE+'/steam/manifest.webmanifest')).json();
-  assert.equal(manifest.id,'/steam/');assert.equal(manifest.scope,'/steam/');assert.equal(manifest.start_url,'/steam/');assert.equal(manifest.display,'browser','shortcut opens browser, not an app shell');assert.equal(manifest.short_name,'STEAM');
-  for(const [path,n] of [...manifest.icons.map(i=>[i.src,Number(i.sizes.split('x')[0])]),['/steam/steam-touch-icon.png',180]]){
+  assert.equal(manifest.id,'/steam/');assert.equal(manifest.scope,'/steam/');assert.equal(manifest.start_url,'/steam/');assert.equal(manifest.display,'browser','shortcut opens browser, not an app shell');assert.equal(manifest.short_name,'STEAM');assert.equal(manifest.name,'STEAM');assert(manifest.icons.some(i=>i.purpose==='maskable'));assert.equal(await page.locator('meta[name=application-name]').getAttribute('content'),'STEAM');assert.equal(await page.locator('link[rel=icon][sizes="48x48"]').getAttribute('href'),'/steam/steam-app-favicon-48.png');
+  for(const [path,n] of [...manifest.icons.map(i=>[i.src,Number(i.sizes.split('x')[0])]),['/steam/steam-app-touch-180.png',180],['/steam/steam-app-favicon-48.png',48]]){
    const response=await page.request.get(BASE+path);assert(response.ok());const image=await response.body();assert.equal(image.readUInt32BE(16),n);assert.equal(image.readUInt32BE(20),n);
   }
   await page.locator('#navMore').click();
