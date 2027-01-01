@@ -648,3 +648,16 @@
 .detail-share-url{width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid var(--edge);border-radius:8px;background:var(--bg);color:var(--text)}
 #detailShareStatus:empty{display:none}
 #detailShareStatus{font-size:12px;color:var(--muted);margin:5px 0}
+
+.home-screen-help{margin-top:13px;border:1px solid var(--edge);border-radius:14px;background:var(--glass);overflow:hidden}
+.home-screen-help summary{display:flex;gap:13px;align-items:center;cursor:pointer;min-height:65px;padding:10px 13px;list-style:none;color:var(--text)}
+.home-screen-help summary::-webkit-details-marker{display:none}
+.home-screen-help summary:after{content:'＋';margin-left:auto;color:var(--gold);font-size:20px}
+.home-screen-help[open] summary:after{content:'−'}
+.home-screen-help summary strong,.home-screen-help summary small{display:block}
+.home-screen-help summary small{font-size:12px;color:var(--muted);margin-top:3px}
+.shortcut-icon-wrap{flex:0 0 44px;height:44px}
+.shortcut-icon-wrap img{display:block;width:44px;height:44px;object-fit:contain;border-radius:11px}
+.home-screen-instructions{border-top:1px solid var(--edge);padding:8px 13px 13px;font-size:14px;line-height:1.55;color:var(--muted)}
+.home-screen-instructions p{margin:8px 0 13px}
+.home-screen-instructions .outline{display:inline-flex;min-height:44px;align-items:center}

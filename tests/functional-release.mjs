@@ -1913,6 +1913,26 @@ await scenario('steam2-share-event-deep-link',async page=>{
   assert.equal(await page.locator('#detailContent h2').innerText(),'This event is no longer available.');
 },{width:390,height:844});
 
+
+await scenario('steam-home-screen-web-shortcut',async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'/steam/manifest.webmanifest');
+  assert.equal(await page.locator('link[rel=apple-touch-icon]').getAttribute('href'),'/steam/steam-touch-icon.png');
+  const manifest=await (await page.request.get(BASE+'/steam/manifest.webmanifest')).json();
+  assert.equal(manifest.id,'/steam/');assert.equal(manifest.scope,'/steam/');assert.equal(manifest.start_url,'/steam/');assert.equal(manifest.display,'browser','shortcut opens browser, not an app shell');assert.equal(manifest.short_name,'STEAM');
+  for(const [path,n] of [...manifest.icons.map(i=>[i.src,Number(i.sizes.split('x')[0])]),['/steam/steam-touch-icon.png',180]]){
+   const response=await page.request.get(BASE+path);assert(response.ok());const image=await response.body();assert.equal(image.readUInt32BE(16),n);assert.equal(image.readUInt32BE(20),n);
+  }
+  await page.locator('#navMore').click();
+  const help=page.locator('#homeScreenHelp');assert(await help.isVisible());assert(!(await help.evaluate(el=>el.open)),'help never auto-opens');
+  await help.locator('summary').click();
+  assert((await help.innerText()).includes('Create shortcut'));assert((await help.innerText()).includes('Add to Home Screen'));assert((await help.innerText()).includes('internet connection is still required'));assert((await help.innerText()).includes('Opening from WhatsApp'));
+  assert.equal(await help.locator('a').getAttribute('href'),'/steam/');
+  await page.locator('#navExplore').click();assert(await page.locator('#calendar').isVisible());
+},{width:390,height:844});
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }
