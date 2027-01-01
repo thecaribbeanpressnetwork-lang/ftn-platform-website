@@ -17,6 +17,7 @@ The repository stores **source code and public configuration contracts only**. P
 | `ftn-opportunities` | Current official Caribbean opportunity indexing | off | FTN origin allowlist + publishable key |
 | `ftn-news-sources` | Kaiso institutional-source radar | off | FTN origin allowlist + publishable key |
 | `ftn-transactions` | Consequential FTN transaction escrow and optional founder-review Gmail draft creation | off | production FTN origin + Cloudflare Turnstile + server-side service role |
+| `ftn-request-inbox` | Private, read-only founder list of saved website requests (`/god-mode/requests/`) | off | production FTN origin + `ftn-owner-control` identity, session and enrolled-device check |
 | `ftn-fire-generate` | Private, authenticated FTN Fire instrumental jobs | on | user JWT + dual server-side generation switches + atomic credits + private output storage |
 | `ibis-assistant` | Sitewide persistent ibis widget chat (js/ibis-widget.js), Anthropic-backed | off | FTN origin allowlist + Supabase publishable key + per-IP rate limit; guest-accessible by design so the widget works before sign-in |
 | `ibis-text-cloudflare` | The widget's second TEXT route (Cloudflare Workers AI, `@cf/meta/llama-3.1-8b-instruct`) -- real first-provider-redundancy target, see IBIS-MAP.md Phase 3 | off | FTN origin allowlist + Supabase publishable key + per-IP rate limit; fails closed (503) until `CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN` are set |

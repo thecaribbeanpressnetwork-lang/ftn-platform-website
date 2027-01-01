@@ -8,6 +8,7 @@ const functions = [
   'ftn-opportunities',
   'ftn-news-sources',
   'ftn-transactions',
+  'ftn-request-inbox',
   'ibis-query',
   'ibis-assistant',
   'dj-tube-stems',
@@ -17,6 +18,10 @@ const functions = [
   'ibis-creative-control',
   'ftn-fire-generate',
 ];
+
+const inbox = fs.readFileSync('supabase/functions/ftn-request-inbox/index.ts','utf8');
+assert.match(inbox,/if \(!await founderAllowed\(req, url\)\)[\s\S]*createClient\(url/,'The request inbox must authorize the founder before reading');
+assert.doesNotMatch(inbox,/\.(insert|update|upsert|delete|rpc)\(/,'The request inbox must stay read-only');
 
 const files = functions.map(name => path.join('supabase','functions',name,'index.ts'));
 for (const file of files) assert(fs.existsSync(file),`Missing Git-owned Edge Function source: ${file}`);
