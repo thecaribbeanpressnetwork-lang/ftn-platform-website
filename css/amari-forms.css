@@ -1,0 +1,41 @@
+/* Amari custom-song requests and Inner Circle waitlist. Layers on amari-nocturne tokens. */
+/* The Amari nav is out of flow, so the hero has to clear it. */
+.amari-nocturne .u-page-art{padding-top:6.5rem}
+.af-form .btn+.af-hint,.af-form .btn~p{margin-top:.8rem}
+.af-notice{margin:0 0 1.2rem;padding:1rem 1.1rem;border:1px solid #876644;border-radius:.35rem;background:#1b130d;max-width:60rem}
+.af-dates p{margin:.4rem 0;max-width:60rem;color:#e6d9c8}
+.af-offers{list-style:none;margin:.6rem 0 1.6rem;padding:0;border-top:1px solid var(--line)}
+.af-offer{display:grid;grid-template-columns:7rem minmax(0,1fr) auto;gap:1.2rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.af-offer__price{margin:0;font-family:Georgia,serif;font-size:1.55rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.af-offer h3{margin:0;font-size:1.05rem}.af-offer p{margin:.2rem 0 0;color:#d7cab9}.af-offer .af-offer__price{margin:0;color:var(--gold)}
+.af-offer .af-offer__terms{font-size:.86rem;color:var(--muted)}
+.af-terms,.af-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(1.2rem,4vw,3rem);margin:1.5rem 0}
+.af-split{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.af-terms p,.af-terms li,.af-side p{color:#d7cab9}.af-terms ul{padding-left:1.1rem}.af-terms li{margin:.55rem 0}
+.af-side a,.af-form a,.af-receipt a{color:var(--gold)}
+.af-form,.af-receipt{max-width:46rem}
+#request{scroll-margin-top:1.5rem}
+.af-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem;align-items:end}
+.af-field{margin:0 0 1rem}.af-field>label,.af-set legend{display:block;font-weight:700;margin-bottom:.3rem}
+.af-hint{margin:0 0 .35rem;font-size:.88rem;color:var(--muted)}
+.af-field input:not([type=checkbox]),.af-field select,.af-field textarea{width:100%;min-height:48px;padding:.7rem .8rem;font:inherit;font-size:1rem;color:#f8efe2;background:#17100c;border:1px solid #8a6d4c;border-radius:.35rem;color-scheme:dark}
+.af-field textarea{resize:vertical}
+.af-form :is(input,select,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.af-field [aria-invalid=true]{border-color:#ff9d92}
+.af-error{margin:.3rem 0 0;color:#ffb3aa;font-size:.9rem}.af-error:empty,.af-status:empty,.af-datewarn:empty{display:none}
+.af-datewarn{margin:0 0 1rem;color:#f3d29a}
+.af-check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:.2rem .7rem;align-items:start}
+.af-check input,.af-opt input{width:24px;height:24px;margin:0;accent-color:var(--gold);flex:none}
+.af-field.af-check>label{font-weight:400;margin:0}.af-check .af-error{grid-column:2}
+.af-set{margin:0 0 1rem;padding:0;border:0}.af-opt{display:flex;gap:.7rem;align-items:center;min-height:44px}
+.af-verify{min-height:65px;margin:0 0 1rem}
+.af-form .btn[disabled]{opacity:.65;cursor:not-allowed}
+.af-form .btn{border:1px solid var(--gold);font:inherit;font-weight:900;cursor:pointer}
+.af-status{margin:1rem 0;padding:.8rem 1rem;border-left:3px solid #ff9d92;background:#221310}
+.af-receipt{padding:1.3rem;border:1px solid var(--gold);border-radius:.35rem;background:#1b130d}
+.af-receipt h2{margin:0 0 .5rem;font-family:Georgia,serif;font-weight:400}.af-receipt code{font-size:1.05rem;color:var(--gold);overflow-wrap:anywhere}
+.af-form[hidden],.af-receipt[hidden],.af-dates [hidden]{display:none}
+@media(max-width:740px){
+ .af-offer{grid-template-columns:minmax(0,1fr);gap:.5rem}.af-offer .btn{justify-self:start}
+ .af-row,.af-terms,.af-split{grid-template-columns:minmax(0,1fr)}
+}
