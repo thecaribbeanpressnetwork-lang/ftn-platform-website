@@ -1919,10 +1919,10 @@ await scenario('steam-home-screen-web-shortcut',async page=>{
   await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
   await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'/steam/manifest.webmanifest');
-  assert.equal(await page.locator('link[rel=apple-touch-icon]').getAttribute('href'),'/steam/steam-touch-icon.png');
+  assert.equal(await page.locator('link[rel=apple-touch-icon]').getAttribute('href'),'/steam/steam-app-touch-180.png');
   const manifest=await (await page.request.get(BASE+'/steam/manifest.webmanifest')).json();
-  assert.equal(manifest.id,'/steam/');assert.equal(manifest.scope,'/steam/');assert.equal(manifest.start_url,'/steam/');assert.equal(manifest.display,'browser','shortcut opens browser, not an app shell');assert.equal(manifest.short_name,'STEAM');
-  for(const [path,n] of [...manifest.icons.map(i=>[i.src,Number(i.sizes.split('x')[0])]),['/steam/steam-touch-icon.png',180]]){
+  assert.equal(manifest.id,'/steam/');assert.equal(manifest.scope,'/steam/');assert.equal(manifest.start_url,'/steam/');assert.equal(manifest.display,'browser','shortcut opens browser, not an app shell');assert.equal(manifest.short_name,'STEAM');assert.equal(manifest.name,'STEAM');assert(manifest.icons.some(i=>i.purpose==='maskable'));assert.equal(await page.locator('meta[name=application-name]').getAttribute('content'),'STEAM');assert.equal(await page.locator('link[rel=icon][sizes="48x48"]').getAttribute('href'),'/steam/steam-app-favicon-48.png');
+  for(const [path,n] of [...manifest.icons.map(i=>[i.src,Number(i.sizes.split('x')[0])]),['/steam/steam-app-touch-180.png',180],['/steam/steam-app-favicon-48.png',48]]){
    const response=await page.request.get(BASE+path);assert(response.ok());const image=await response.body();assert.equal(image.readUInt32BE(16),n);assert.equal(image.readUInt32BE(20),n);
   }
   await page.locator('#navMore').click();
@@ -1939,10 +1939,10 @@ await scenario('steam-add-to-home-screen-os-detection',async page=>{
  await page.addInitScript(()=>{Object.defineProperty(navigator,'userAgent',{configurable:true,get:()=>sessionStorage.getItem('testOS')==='android'?'Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) Safari'});Object.defineProperty(navigator,'platform',{configurable:true,get:()=>sessionStorage.getItem('testOS')==='android'?'Linux armv8l':'MacIntel'});Object.defineProperty(navigator,'maxTouchPoints',{configurable:true,get:()=>5})});
  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
- const add=page.locator('#addSteam');assert(await add.isVisible(),'initial header Add STEAM is available');assert(!(await page.locator('#homeScreenDialog').isVisible()),'no unsolicited prompt');
- await add.click();assert(await page.locator('#homeScreenDialog').isVisible());assert(await page.locator('[data-shortcut-platform=ios]').isVisible(),'touch Mac detects iPadOS');assert(!(await page.locator('[data-shortcut-platform=android]').isVisible()));await page.locator('#homeScreenClose').click();
+ const add=page.locator('#addSteam');assert(await add.isVisible(),'initial header Install STEAM App is available');assert.equal((await add.innerText()).replace(/\s+/g,' ').trim(),'↓ Install STEAM App');assert.equal(await add.getAttribute('aria-label'),'Install STEAM App');assert(!(await page.locator('#homeScreenDialog').isVisible()),'no unsolicited prompt');
+ await add.click();assert(await page.locator('#homeScreenDialog').isVisible());assert.equal(await page.locator('#homeScreenDialogTitle').innerText(),'Install STEAM App');assert(await page.locator('[data-shortcut-platform=ios]').isVisible(),'touch Mac detects iPadOS');assert(!(await page.locator('[data-shortcut-platform=android]').isVisible()));await page.locator('#homeScreenClose').click();
  await page.evaluate(()=>sessionStorage.setItem('testOS','android'));await page.reload({waitUntil:'domcontentloaded'});
- await add.click();assert(await page.locator('[data-shortcut-platform=android]').isVisible(),'Android-specific fallback');assert(!(await page.locator('[data-shortcut-platform=ios]').isVisible()));await page.locator('#homeScreenClose').click();
+ await add.click();assert(await page.locator('[data-shortcut-platform=android]').isVisible(),'Android-specific fallback');assert((await page.locator('[data-shortcut-platform=android]').innerText()).includes('DuckDuckGo'));assert(!(await page.locator('[data-shortcut-platform=ios]').isVisible()));await page.locator('#homeScreenClose').click();
  await page.evaluate(()=>{window.__promptCalls=0;const e=new Event('beforeinstallprompt',{cancelable:true});Object.defineProperty(e,'prompt',{value:async()=>{window.__promptCalls++}});Object.defineProperty(e,'userChoice',{value:Promise.resolve({outcome:'dismissed'})});window.dispatchEvent(e)});
  assert.equal(await page.evaluate(()=>window.__promptCalls),0,'native prompt never auto-fires');
  await add.click();assert.equal(await page.evaluate(()=>window.__promptCalls),1,'one explicit tap invokes native prompt if exposed');assert(!(await page.locator('#homeScreenDialog').isVisible()),'dismissal does not force another prompt');
