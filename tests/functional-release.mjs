@@ -1667,6 +1667,36 @@ await scenario('scenario-workspace-deep-link-not-clipped-by-sticky-headers', asy
   assert(geo.headingTop>=geo.tablistBottom-1,`Deep-linked #correlation-engine's own heading (top:${geo.headingTop}) is clipped under the sticky tablist (bottom:${geo.tablistBottom})`);
 });
 
+await scenario('steam-discovery-mobile',async page=>{
+  // Fixed Jan 1 2027 time makes upcoming/expiry and saved-event checks repeatable.
+  await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T19:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}};sessionStorage.setItem('steam-ignited-v2','1')});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+  assert(await page.locator('.brand-logo img').evaluate(el=>el.complete&&el.naturalWidth>0),'approved STEAM wordmark loaded');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile STEAM has no horizontal overflow');
+  assert((await page.locator('meta[property="og:image"]').getAttribute('content')).includes('steam-share-obsidian-2027.jpg'));
+  await page.locator('#genre').selectOption('Soca');await page.locator('#country').selectOption('Canada');await page.locator('#locality').selectOption('Toronto');await page.locator('#query').fill('Doh Cry');
+  assert.equal(await page.locator('#eventList .event').count(),1,'international soca searchable in Trinidad view');
+  assert((await page.locator('#eventList h4').innerText()).includes('DCAL'));
+  await page.locator('#dateFrom').fill('2027-02-01');
+  assert.equal(await page.locator('#eventList .event').count(),0,'date filter excludes preceding event');
+  await page.locator('#dateFrom').fill('2027-01-30');await page.locator('#dateTo').fill('2027-01-31');
+  assert.equal(await page.locator('#eventList .event').count(),1,'date range finds overlapping event');
+  await page.locator('#eventList .heart').click();await page.locator('#saved').click();
+  assert.equal(await page.locator('#eventList h4').count(),1,'saved event survives conflicting filters');
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#savedCount').textContent==='1');
+  await page.locator('#saved').click();assert((await page.locator('#eventList h4').innerText()).includes('DCAL'),'device-local bookmark persisted on refresh');
+  await page.locator('#backToCalendar').click();await page.locator('#clearFilters').click();await page.locator('#query').fill('Chutney Soca Invasion');
+  assert.equal(await page.locator('#eventList .notice-badge').count(),1,'proposed EMA notice clearly marked');
+  await page.locator('#eventList .eventbutton').click();assert((await page.locator('#detailContent').innerText()).includes('not establish permission'));
+  assert.equal(await page.locator('#detailContent a').filter({hasText:'View original public notice'}).count(),1);
+  await page.locator('#close').click();await page.locator('#clearFilters').click();await page.locator('[data-region="world"]').click();await page.locator('#country').selectOption('Dominica');await page.locator('#genre').selectOption('Jazz');
+  assert((await page.locator('#eventList').innerText()).includes('Jazz ’n Creole'),'country and single broad genre filter');
+  await page.locator('#clearFilters').click();await page.locator('#query').fill('HOT 97 Winter Fest');assert.equal(await page.locator('#eventList .event').count(),0,'past event hidden');
+  await page.screenshot({path:'test-artifacts/steam-discovery-mobile.png'});
+},{width:390,height:844});
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }

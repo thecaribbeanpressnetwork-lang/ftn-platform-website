@@ -1,0 +1,326 @@
+{
+  "updated": "2027-01-01",
+  "sources": [
+    {
+      "id": "ema-notices",
+      "name": "EMA public noise notices",
+      "market": "Trinidad & Tobago",
+      "url": "https://www.ema.co.tt/noise-notices/",
+      "mode": "public-notice-adapter",
+      "note": "Public official actual notice tables; proposed activity only. Verify promoter before ticket confirmation."
+    },
+    {
+      "id": "ema-register",
+      "name": "EMA noise register",
+      "market": "Trinidad & Tobago",
+      "url": "https://myemacp.com/alt/noisesummary.php",
+      "mode": "access-unverified",
+      "note": "Do not infer permit or access. Official notices are preferred."
+    },
+    {
+      "id": "island-etickets",
+      "name": "Island eTickets",
+      "market": "Trinidad & Tobago / Caribbean / diaspora",
+      "url": "https://islandetickets.com/calendar",
+      "mode": "public-search",
+      "note": "Use indexed/visible official event pages; calendar HTML is client-rendered, no private endpoints or login bypass."
+    },
+    {
+      "id": "frontline",
+      "name": "Frontline Ticketing",
+      "market": "Trinidad & Tobago",
+      "url": "https://frontlineticketing.com/location/trinidad-events",
+      "mode": "public-search",
+      "note": "Public event pages; robots disallows /api/. No unauthorized internal API."
+    },
+    {
+      "id": "ticketmaster",
+      "name": "Ticketmaster Discovery API",
+      "market": "Worldwide; check country availability",
+      "url": "https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/",
+      "mode": "api-gated",
+      "note": "API key and permission for ad-funded use required. No transaction-page scraping; use official links for verification."
+    },
+    {
+      "id": "ticketgateway",
+      "name": "TicketGateway",
+      "market": "Trinidad & Tobago / diaspora",
+      "url": "https://www.ticketgateway.com/event/feature_events",
+      "mode": "public-search",
+      "note": "Read event-specific public listings; do not assume ticket availability."
+    },
+    {
+      "id": "tiketcaribbean",
+      "name": "TiketCaribbean",
+      "market": "Caribbean",
+      "url": "https://www.tiketcaribbean.com/events",
+      "mode": "public-search",
+      "note": "Official published material, exact event-specific sources only."
+    },
+    {
+      "id": "ticketpal",
+      "name": "TicketPal",
+      "market": "Caribbean",
+      "url": "https://www.ticketpal.com/events-page/",
+      "mode": "public-search",
+      "note": "Official published event listings."
+    },
+    {
+      "id": "tikkets",
+      "name": "Tikkets",
+      "market": "Jamaica / Bahamas / Guyana",
+      "url": "https://www.tikkets.com/",
+      "mode": "public-search",
+      "note": "Verify organizer, year and location."
+    },
+    {
+      "id": "tabanca",
+      "name": "Tabanca",
+      "market": "Caribbean",
+      "url": "https://www.tabanca.store/",
+      "mode": "public-search",
+      "note": "Discover current posted dates only."
+    },
+    {
+      "id": "express",
+      "name": "Trinidad Express classifieds",
+      "market": "Trinidad & Tobago",
+      "url": "https://trinidadexpress.tto.newsmemory.com/ipad/initpage.php?edition=Classifieds&fromInitpage=&isntbuy=0&pSetup=trinidadexpress&prefEdi=Daily+Express",
+      "mode": "manual-or-licensed",
+      "note": "Newspaper access restrictions; do not bypass. EMA digitized notices are primary."
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian classifieds",
+      "market": "Trinidad & Tobago",
+      "url": "https://classifieds.guardian.co.tt/",
+      "mode": "access-unverified",
+      "note": "Review publicly permitted notices; no scraping behind access restrictions."
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook Events",
+      "market": "Worldwide",
+      "url": "https://www.facebook.com/events/",
+      "mode": "manual-or-authorized-api",
+      "note": "Use submitted official event links or authorized API access and public search only. No login/session scraping."
+    },
+    {
+      "id": "visit-tt",
+      "name": "Visit Trinidad official Carnival calendar",
+      "market": "Trinidad & Tobago",
+      "url": "https://visittrinbago.tt/wp-content/uploads/Calendar/carnival-2027-calendar.html",
+      "mode": "public-search",
+      "note": "Public organizer calendar; verify event-specific fields."
+    },
+    {
+      "id": "pan-trinbago",
+      "name": "Pan Trinbago",
+      "market": "Trinidad & Tobago",
+      "url": "https://www.pantrinbago.co.tt/",
+      "mode": "public-search",
+      "note": "Panorama, steelpan and official notices."
+    },
+    {
+      "id": "soca-news",
+      "name": "Soca News global event calendar",
+      "market": "Worldwide",
+      "url": "https://socanews.com/events/calendar/",
+      "mode": "public-search",
+      "note": "Worldwide soca and carnival discovery; confirm current dates."
+    },
+    {
+      "id": "soca-news-carnivals",
+      "name": "Soca News Carnivals",
+      "market": "Worldwide",
+      "url": "https://socanews.com/carnivals/",
+      "mode": "public-search",
+      "note": "Cross-check with official organizers."
+    },
+    {
+      "id": "dominica",
+      "name": "Discover Dominica events",
+      "market": "Dominica",
+      "url": "https://discoverdominica.com/festivals-and-events/",
+      "mode": "public-search",
+      "note": "Official tourism dates and venues."
+    },
+    {
+      "id": "jamaica",
+      "name": "Visit Jamaica calendar",
+      "market": "Jamaica",
+      "url": "https://www.visitjamaica.com/experiences/events/events-calendar/",
+      "mode": "public-search",
+      "note": "Official tourism event pages."
+    },
+    {
+      "id": "xodus",
+      "name": "Xodus Carnival",
+      "market": "Jamaica",
+      "url": "https://xoduscarnival.com/events/",
+      "mode": "public-search",
+      "note": "Organizer event calendar; use exact page and local times."
+    },
+    {
+      "id": "barbados-ncf",
+      "name": "National Cultural Foundation",
+      "market": "Barbados",
+      "url": "https://ncf.bb/crop-over/",
+      "mode": "public-search",
+      "note": "Crop Over official schedule."
+    },
+    {
+      "id": "barbados-tourism",
+      "name": "Visit Barbados events",
+      "market": "Barbados",
+      "url": "https://www.visitbarbados.org/crop-over-festival-2027",
+      "mode": "public-search",
+      "note": "Official dates; check source updates."
+    },
+    {
+      "id": "barbados-events",
+      "name": "Events Barbados",
+      "market": "Barbados",
+      "url": "https://events.barbados.org/events/",
+      "mode": "public-search",
+      "note": "Public listings; verify organizer."
+    },
+    {
+      "id": "saint-lucia",
+      "name": "Saint Lucia tourism festivals",
+      "market": "Saint Lucia",
+      "url": "https://stlucia.org/en/things-to-do/festivals/",
+      "mode": "public-search",
+      "note": "Use matching year; avoid legacy dates."
+    },
+    {
+      "id": "grenada",
+      "name": "Spicemas",
+      "market": "Grenada",
+      "url": "https://spicemasgrenada.com/",
+      "mode": "public-search",
+      "note": "Official Carnival organizer."
+    },
+    {
+      "id": "svg",
+      "name": "Vincy Mas",
+      "market": "Saint Vincent & the Grenadines",
+      "url": "https://vincymas.vc/",
+      "mode": "public-search",
+      "note": "Await current year confirmation."
+    },
+    {
+      "id": "st-kitts",
+      "name": "Visit St Kitts events",
+      "market": "Saint Kitts & Nevis",
+      "url": "https://visitstkitts.kn/things-to-do/events",
+      "mode": "public-search",
+      "note": "Official tourism source."
+    },
+    {
+      "id": "aruba",
+      "name": "Visit Aruba Carnival schedule",
+      "market": "Aruba",
+      "url": "https://www.visitaruba.com/things-to-do/carnival/aruba-carnival-schedule/",
+      "mode": "public-search",
+      "note": "Public source; cross-check organizer."
+    },
+    {
+      "id": "sxm-carnival",
+      "name": "SXM Carnival",
+      "market": "Sint Maarten",
+      "url": "https://www.sxmcarnival.life/",
+      "mode": "public-search",
+      "note": "Official organizer."
+    },
+    {
+      "id": "sxm-events",
+      "name": "Visit St Maarten event calendar",
+      "market": "Sint Maarten / Saint Martin",
+      "url": "https://www.visitstmaarten.com/events-calendar/",
+      "mode": "public-search",
+      "note": "Publisher calendar; verify local event dates."
+    },
+    {
+      "id": "antigua",
+      "name": "Antigua Carnival",
+      "market": "Antigua & Barbuda",
+      "url": "https://antiguacarnival.com/",
+      "mode": "public-search",
+      "note": "Monitor exact current year listings."
+    },
+    {
+      "id": "cliccash",
+      "name": "ClicCash official seller",
+      "market": "Antigua & Barbuda",
+      "url": "https://events.cliccash.com/1n/",
+      "mode": "public-search",
+      "note": "Current direct seller for One Nation Festival."
+    },
+    {
+      "id": "guyana",
+      "name": "Guyana Tourism events",
+      "market": "Guyana",
+      "url": "https://guyanatourism.com/events-calendar/",
+      "mode": "public-search",
+      "note": "Only future dated listings; old pages excluded."
+    },
+    {
+      "id": "bahamas",
+      "name": "The Bahamas tourism events",
+      "market": "Bahamas",
+      "url": "https://www.bahamas.com/events/",
+      "mode": "public-search",
+      "note": "Official public event pages."
+    },
+    {
+      "id": "notting-hill",
+      "name": "Notting Hill Carnival",
+      "market": "United Kingdom",
+      "url": "https://nhcarnival.org/",
+      "mode": "public-search",
+      "note": "Organizer source."
+    },
+    {
+      "id": "bvi",
+      "name": "BVI tourism events",
+      "market": "British Virgin Islands",
+      "url": "https://www.bvitourism.com/EVENTS",
+      "mode": "public-search",
+      "note": "Official event calendar."
+    },
+    {
+      "id": "montserrat",
+      "name": "Montserrat Tourism Authority",
+      "market": "Montserrat",
+      "url": "https://www.visitmontserrat.com/festivals-events/",
+      "mode": "public-search",
+      "note": "Use exact confirmed dates rather than annual estimates."
+    },
+    {
+      "id": "cayman",
+      "name": "Cayman Islands tourism festivals",
+      "market": "Cayman Islands",
+      "url": "https://www.visitcaymanislands.com/en-ca/events/festivals-cultural-events",
+      "mode": "public-search",
+      "note": "Official cultural listings."
+    },
+    {
+      "id": "turks-caicos",
+      "name": "Visit Turks and Caicos events",
+      "market": "Turks & Caicos",
+      "url": "https://www.visittci.com/events",
+      "mode": "public-search",
+      "note": "Public listings; confirm dates and organizers."
+    },
+    {
+      "id": "saint-barth",
+      "name": "Saint Barth tourism",
+      "market": "Saint Barthélemy",
+      "url": "https://www.saintbarth-tourisme.com/",
+      "mode": "public-search",
+      "note": "Official festivals and events, confirm dated listings."
+    }
+  ],
+  "policy": "Public event facts only; no login bypass, unauthorized API use, scraping disallowed pages, or collection of private records. Verify date, title, venue and link; deduplicate cross-listings; distinguish proposed EMA notices and unknown pricing. Do not claim exhaustive coverage."
+}

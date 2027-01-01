@@ -7,7 +7,7 @@
     "location": "Barclays Center, Brooklyn, NY, United States",
     "region": "world",
     "country": "United States",
-    "genre": "Hip-hop",
+    "genre": "Hip-Hop",
     "source": "https://www.barclayscenter.com/events/detail/hot-97-winter-fest-2026",
     "desc": "Announced: Mary J. Blige · French Montana · Beenie Man · Serani · Rupee\nSource-listed time: 7 PM ET\nVerify official event details: https://www.barclayscenter.com/events/detail/hot-97-winter-fest-2026\nIndependent listing; not an Amari performance.",
     "lineup": "Mary J. Blige · French Montana · Beenie Man · Serani · Rupee",
@@ -23,7 +23,14 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Hip-Hop",
+      "R&B",
+      "Reggae"
+    ],
+    "city": "Brooklyn",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20261231-3@ftnplatform.org",
@@ -49,7 +56,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Fort Worth",
+    "timezone": "America/Chicago"
   },
   {
     "id": "na-concert-radar-20261231-2@ftnplatform.org",
@@ -75,7 +87,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Nashville",
+    "timezone": "America/Chicago"
   },
   {
     "id": "na-concert-radar-nye-reggae-fest@ftnplatform.org",
@@ -101,7 +118,12 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://www.ticketmaster.com/nye-reggaefest-brooklyn-new-york-12-31-2026/event/00006565CAB0CD34",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Reggae"
+    ],
+    "city": "Brooklyn",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-rnb-only-brooklyn@ftnplatform.org",
@@ -111,7 +133,7 @@
     "location": "Brooklyn Paramount, Brooklyn, NY, United States",
     "region": "world",
     "country": "United States",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://newyork.rnbonly.com/",
     "desc": "Source-listed time: 8 PM ET\nVerify official event details: https://newyork.rnbonly.com/\nIndependent listing; not an Amari performance.",
     "lineup": "",
@@ -129,7 +151,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://newyork.rnbonly.com/",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Brooklyn",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20270102-4@ftnplatform.org",
@@ -139,7 +166,7 @@
     "location": "Tabernacle, Atlanta, GA, United States",
     "region": "world",
     "country": "United States",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://atlanta.rnbonly.com/",
     "desc": "Announced: DJ-led R&B dance and sing-along experience\nVerify official event details: https://atlanta.rnbonly.com/\nIndependent listing; not an Amari performance.",
     "lineup": "DJ-led R&B dance and sing-along experience",
@@ -157,7 +184,71 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://atlanta.rnbonly.com/",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Atlanta",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-bah-music-heritage@ftnplatform.org",
+    "title": "Annual Bahamian Music and Heritage Festival",
+    "date": "2027-01-02",
+    "end": "2027-01-02",
+    "location": "Government Dock, George Town, Exuma, Bahamas",
+    "city": "George Town",
+    "country": "Bahamas",
+    "genre": "Live music",
+    "genres": [
+      "Live music"
+    ],
+    "timezone": "America/Nassau",
+    "region": "world",
+    "source": "https://www.bahamas.com/events/bahamian-music-and-heritage-festival",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
+  },
+  {
+    "id": "steam-2027-jam-xodus-wet-jan@ftnplatform.org",
+    "title": "Xodus WET Music Festival",
+    "date": "2027-01-02",
+    "end": "2027-01-02",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "4:00 AM – 11:00 AM local",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "paid",
+    "price": 10000,
+    "currency": "JMD",
+    "priceNote": "Advertised starting price",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-01-02T16:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-1@ftnplatform.org",
@@ -186,7 +277,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/ciao27",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Cocorite",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "fete-radar-2027-fiore@ftnplatform.org",
@@ -212,7 +308,45 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/FIORE2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Brentwood",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-04T02:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-soka-in-moka@ftnplatform.org",
+    "title": "Soka in Moka 2027",
+    "date": "2027-01-03",
+    "end": "2027-01-03",
+    "location": "Trinity College, Moka Estate Road, Maraval, Trinidad & Tobago",
+    "city": "Maraval",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "region": "tt",
+    "source": "https://www.ticketgateway.com/event/view/sokainmoka2027",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "5:00 PM – 11:00 PM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://www.ticketgateway.com/event/view/sokainmoka2027",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-01-04T03:00:00.000Z"
   },
   {
     "id": "na-concert-radar-2027-terrace-martin@ftnplatform.org",
@@ -240,7 +374,110 @@
     "mapKnown": true,
     "formatNote": "Announced live performance, based on the linked listing.",
     "ticketUrl": "https://www.bluenotejazz.com/nyc/tm-event/terrace-martin/",
-    "ticketVerifiedAt": "2027-01-01"
+    "ticketVerifiedAt": "2027-01-01",
+    "genres": [
+      "Jazz",
+      "Hip-Hop",
+      "R&B"
+    ],
+    "city": "New York",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-dom-opening@ftnplatform.org",
+    "title": "National Parade & Official Opening of Carnival",
+    "date": "2027-01-09",
+    "end": "2027-01-09",
+    "location": "Roseau Streets, Dominica",
+    "city": "Roseau",
+    "country": "Dominica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Dominica",
+    "region": "world",
+    "source": "https://discoverdominica.com/festivals-and-events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
+  },
+  {
+    "id": "steam-2027-ant-one-nation-1@ftnplatform.org",
+    "title": "One Nation Caribbean Music Festival — Night 1",
+    "date": "2027-01-09",
+    "end": "2027-01-09",
+    "location": "Antigua Recreation Grounds, St John’s, Antigua & Barbuda",
+    "city": "St John’s",
+    "country": "Antigua & Barbuda",
+    "genre": "Soca",
+    "genres": [
+      "Soca",
+      "Reggae",
+      "Dancehall"
+    ],
+    "timezone": "America/Antigua",
+    "region": "world",
+    "source": "https://events.cliccash.com/1n/",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "Kes the Band · Popcaan · Burning Flames",
+    "time": "8:00 PM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [
+      "live"
+    ],
+    "priceStatus": "paid",
+    "price": 102,
+    "currency": "XCD",
+    "priceNote": "General admission, advertised inclusive fee",
+    "mapKnown": true,
+    "formatNote": "Announced live performance.",
+    "ticketUrl": "https://events.cliccash.com/1n/",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01"
+  },
+  {
+    "id": "ema-notice-1XALptr5OsgbbdWHRpGD1-F0lIYz2vmEv@ftnplatform.org",
+    "title": "Sunset Soiree Cooler Lime",
+    "date": "2027-01-09",
+    "end": "2027-01-10",
+    "location": "Normandie Hotel, St Ann’s, Port of Spain, Trinidad & Tobago",
+    "city": "Port of Spain",
+    "country": "Trinidad & Tobago",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-10T04:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/1XALptr5OsgbbdWHRpGD1-F0lIYz2vmEv/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "5:00 PM – midnight AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "fete-radar-2027-2@ftnplatform.org",
@@ -268,7 +505,46 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/micaltejamas2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-11T05:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-ant-one-nation-2@ftnplatform.org",
+    "title": "One Nation Caribbean Music Festival — Night 2",
+    "date": "2027-01-10",
+    "end": "2027-01-10",
+    "location": "Antigua Recreation Grounds, St John’s, Antigua & Barbuda",
+    "city": "St John’s",
+    "country": "Antigua & Barbuda",
+    "genre": "Gospel",
+    "genres": [
+      "Gospel"
+    ],
+    "timezone": "America/Antigua",
+    "region": "world",
+    "source": "https://events.cliccash.com/1n/",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "6:00 PM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [
+      "live"
+    ],
+    "priceStatus": "paid",
+    "price": 102,
+    "currency": "XCD",
+    "priceNote": "General admission, advertised inclusive fee",
+    "mapKnown": true,
+    "formatNote": "Announced live performance.",
+    "ticketUrl": "https://events.cliccash.com/1n/",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "na-concert-radar-late-development-live@ftnplatform.org",
@@ -278,7 +554,7 @@
     "location": "Sony Hall, New York, NY, United States",
     "region": "world",
     "country": "United States",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://sonyhall.com/shows/?eid=TWL9901776",
     "desc": "Announced: Strafe · Jeff Redd · Fonda Rae · Michael Walker · John Fever of Surface · DJ Goldfinger · live R&B band\nSource-listed time: 8 PM ET\nVerify official event details: https://sonyhall.com/shows/?eid=TWL9901776\nIndependent listing; not an Amari performance.",
     "lineup": "Strafe · Jeff Redd · Fonda Rae · Michael Walker · John Fever of Surface · DJ Goldfinger · live R&B band",
@@ -295,7 +571,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "R&B"
+    ],
+    "city": "New York",
+    "timezone": "America/New_York"
   },
   {
     "id": "fete-radar-2027-freedom@ftnplatform.org",
@@ -321,7 +602,13 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/FreedomCarnival27",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-16T07:00:00.000Z"
   },
   {
     "id": "na-concert-radar-20270115-5@ftnplatform.org",
@@ -347,7 +634,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Nashville",
+    "timezone": "America/Chicago"
   },
   {
     "id": "na-concert-radar-rich-amiri@ftnplatform.org",
@@ -357,7 +649,7 @@
     "location": "The Starlite Room, Edmonton, AB, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Hip-hop",
+    "genre": "Hip-Hop",
     "source": "https://www.starliteroom.ca/tm-event/samus-winter-fest-feat-rich-amiri/",
     "desc": "Announced: Rich Amiri · Chxrry · Arden Jones · Reysha Rami · Alicia Love · Tomi Lumiere\nSource-listed time: 7 PM MT\nVerify official event details: https://www.starliteroom.ca/tm-event/samus-winter-fest-feat-rich-amiri/\nIndependent listing; not an Amari performance.",
     "lineup": "Rich Amiri · Chxrry · Arden Jones · Reysha Rami · Alicia Love · Tomi Lumiere",
@@ -373,7 +665,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Hip-Hop"
+    ],
+    "city": "Edmonton",
+    "timezone": "America/Edmonton"
   },
   {
     "id": "na-concert-radar-tanika-charles@ftnplatform.org",
@@ -383,7 +680,7 @@
     "location": "The Pearl, Vancouver, BC, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://thepearlvancouver.com/tm-event/tanika-charles-with-special-guests/",
     "desc": "Announced: Tanika Charles · AHSIA · DJ Keith McCafferty\nSource-listed time: Doors 6 PM, show 7 PM PT\nVerify official event details: https://thepearlvancouver.com/tm-event/tanika-charles-with-special-guests/\nIndependent listing; not an Amari performance.",
     "lineup": "Tanika Charles · AHSIA · DJ Keith McCafferty",
@@ -400,7 +697,105 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Vancouver",
+    "timezone": "America/Los_Angeles"
+  },
+  {
+    "id": "steam-2027-ladies-first@ftnplatform.org",
+    "title": "Ladies First Carnival 2027: The Fairytale",
+    "date": "2027-01-15",
+    "end": "2027-01-16",
+    "location": "5 Islands Courtyard, Chaguaramas, Trinidad & Tobago",
+    "city": "Chaguaramas",
+    "country": "Trinidad & Tobago",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "region": "tt",
+    "source": "https://islandetickets.com/event/lfc",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "9:00 PM – 4:00 AM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://islandetickets.com/event/lfc",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-01-16T08:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-xperience-amazonia@ftnplatform.org",
+    "title": "XPERIENCE AMAZONIA",
+    "date": "2027-01-16",
+    "end": "2027-01-16",
+    "location": "Skinner Park, San Fernando, Trinidad & Tobago",
+    "city": "San Fernando",
+    "country": "Trinidad & Tobago",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "region": "tt",
+    "source": "https://www.ticketgateway.com/event/view/xperienceamazonia",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "3:00 AM – 10:00 AM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://www.ticketgateway.com/event/view/xperienceamazonia",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-01-16T14:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-jam-liki-tiki-jan@ftnplatform.org",
+    "title": "Xodus Liki Tiki",
+    "date": "2027-01-16",
+    "end": "2027-01-16",
+    "location": "Di Lot, Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "fete-radar-2027-sol-of-soca@ftnplatform.org",
@@ -428,7 +823,13 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/SolOfSoca2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-18T03:59:00.000Z"
   },
   {
     "id": "fete-radar-2027-3@ftnplatform.org",
@@ -454,7 +855,12 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/HOTSUNSOCA27",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Cocorite",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "na-concert-radar-20270120-6@ftnplatform.org",
@@ -464,7 +870,7 @@
     "location": "Place Bell, Laval, QC, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Live music",
+    "genre": "Hip-Hop",
     "source": "https://evenko.ca/en/events/place-bell/bigflo-oli?code=e008645",
     "desc": "Announced: Bigflo & Oli\nSource-listed time: 7:30 PM ET\nVerify official event details: https://evenko.ca/en/events/place-bell/bigflo-oli?code=e008645\nIndependent listing; not an Amari performance.",
     "lineup": "Bigflo & Oli",
@@ -480,7 +886,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Hip-Hop"
+    ],
+    "city": "Laval",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-dru-hill-pickering@ftnplatform.org",
@@ -490,7 +901,7 @@
     "location": "The Arena at Pickering Casino Resort, Pickering, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://www.livenation.com/event/1A8ZkftGkegdhmP/the-history-of-r-b-starring-dru-hill",
     "desc": "Announced: Dru Hill\nSource-listed time: 8 PM ET\nVerify official event details: https://www.livenation.com/event/1A8ZkftGkegdhmP/the-history-of-r-b-starring-dru-hill\nIndependent listing; not an Amari performance.",
     "lineup": "Dru Hill",
@@ -508,7 +919,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.livenation.com/event/1A8ZkftGkegdhmP/the-history-of-r-b-starring-dru-hill",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Pickering",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-dynamicduo@ftnplatform.org",
@@ -518,7 +934,7 @@
     "location": "Palladium Times Square, New York, NY, United States",
     "region": "world",
     "country": "United States",
-    "genre": "Hip-hop",
+    "genre": "Hip-Hop",
     "source": "https://www.livenation.com/event/k7vGF_phBq_RM/dynamicduo-2027-us-tour-duo-decades",
     "desc": "Announced: Dynamicduo\nSource-listed time: 7:30 PM ET\nVerify official event details: https://www.livenation.com/event/k7vGF_phBq_RM/dynamicduo-2027-us-tour-duo-decades\nIndependent listing; not an Amari performance.",
     "lineup": "Dynamicduo",
@@ -536,7 +952,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.livenation.com/event/k7vGF_phBq_RM/dynamicduo-2027-us-tour-duo-decades",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Hip-Hop"
+    ],
+    "city": "New York",
+    "timezone": "America/New_York"
   },
   {
     "id": "fete-radar-2027-fete-yard@ftnplatform.org",
@@ -562,7 +983,13 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/FETEYARD2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-23T07:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-4@ftnplatform.org",
@@ -590,7 +1017,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/FeteLovers2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Chaguaramas",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "na-concert-radar-julian-marley@ftnplatform.org",
@@ -616,7 +1048,76 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Reggae"
+    ],
+    "city": "Miami Beach",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "ema-notice-1d-RGDsDL4imdX-IwfB0bM0-PKoBPKJI0@ftnplatform.org",
+    "title": "Chutney Soca Invasion",
+    "date": "2027-01-23",
+    "end": "2027-01-24",
+    "location": "St John’s Trace Recreational Grounds, St Johns Trace, Avocat, Trinidad & Tobago",
+    "city": "Avocat",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-24T04:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/1d-RGDsDL4imdX-IwfB0bM0-PKoBPKJI0/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "7:00 PM – midnight AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
+  },
+  {
+    "id": "ema-notice-18QF03a8InquE1RU7vBxFnXyGshZkLoAL@ftnplatform.org",
+    "title": "Fete Gala",
+    "date": "2027-01-23",
+    "end": "2027-01-24",
+    "location": "Queen’s Park Cricket Club, Tragarete Road, Port of Spain, Trinidad & Tobago",
+    "city": "Port of Spain",
+    "country": "Trinidad & Tobago",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-24T06:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/18QF03a8InquE1RU7vBxFnXyGshZkLoAL/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "6:00 PM – 2:00 AM AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "fete-radar-2027-panorama-semi-finals@ftnplatform.org",
@@ -642,7 +1143,44 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Steelpan"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain"
+  },
+  {
+    "id": "ema-notice-14jO5vrtNSKQIX_7LtP0hG7bp1s0zasjr@ftnplatform.org",
+    "title": "Kids Carnival Kingdom",
+    "date": "2027-01-24",
+    "end": "2027-01-24",
+    "location": "Skinner Park, San Fernando, Trinidad & Tobago",
+    "city": "San Fernando",
+    "country": "Trinidad & Tobago",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-25T00:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/14jO5vrtNSKQIX_7LtP0hG7bp1s0zasjr/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "11:00 AM – 8:00 PM AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "na-concert-radar-womack-sisters@ftnplatform.org",
@@ -652,7 +1190,7 @@
     "location": "The Danforth Music Hall, Toronto, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://www.livenation.com/event/16vZZ_9r6G7M3H1/the-womack-sisters",
     "desc": "Announced: The Womack Sisters\nSource-listed time: Doors 7 PM, show 8 PM ET\nVerify official event details: https://www.livenation.com/event/16vZZ_9r6G7M3H1/the-womack-sisters\nIndependent listing; not an Amari performance.",
     "lineup": "The Womack Sisters",
@@ -670,7 +1208,48 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.livenation.com/event/16vZZ_9r6G7M3H1/the-womack-sisters",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Toronto",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-stripped-influences@ftnplatform.org",
+    "title": "STRIPPED – INFLUENCES",
+    "date": "2027-01-26",
+    "end": "2027-01-26",
+    "location": "Queen’s Hall, Port of Spain, Trinidad & Tobago",
+    "city": "Port of Spain",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca",
+      "R&B",
+      "Reggae"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "region": "tt",
+    "source": "https://islandetickets.com/event/Strippedtj",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "Teddyson John",
+    "time": "7:00 PM – 11:00 PM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [
+      "live"
+    ],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Announced live performance.",
+    "ticketUrl": "https://islandetickets.com/event/Strippedtj",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-01-27T03:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-5@ftnplatform.org",
@@ -696,7 +1275,12 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/Army-Fete-2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "fete-radar-2027-embrace@ftnplatform.org",
@@ -722,7 +1306,13 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/EMBRACECARNIVAL",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-01-30T05:00:00.000Z"
   },
   {
     "id": "na-concert-radar-20270129-7@ftnplatform.org",
@@ -748,7 +1338,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Enoch",
+    "timezone": "America/Edmonton"
   },
   {
     "id": "na-concert-radar-20270130-8@ftnplatform.org",
@@ -776,7 +1371,109 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.eventbrite.com/e/bumpin-uglies-st-pete-tickets-2002232917555",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Reggae",
+      "Hip-Hop"
+    ],
+    "city": "St. Petersburg",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-reunion-grandeverse@ftnplatform.org",
+    "title": "REUNION – GRANDEVERSE",
+    "date": "2027-01-30",
+    "end": "2027-01-31",
+    "location": "Sangre Grande, Trinidad & Tobago",
+    "city": "Sangre Grande",
+    "country": "Trinidad & Tobago",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "region": "tt",
+    "source": "https://www.ticketgateway.com/event/view/reuniongrandeverse",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "9:00 PM – 3:00 AM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://www.ticketgateway.com/event/view/reuniongrandeverse",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-01-31T07:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-soca-by-sea@ftnplatform.org",
+    "title": "Soca by the Sea 2027",
+    "date": "2027-01-30",
+    "end": "2027-01-31",
+    "location": "Clifton Hill Beach Facility, Point Fortin, Trinidad & Tobago",
+    "city": "Point Fortin",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "region": "tt",
+    "source": "https://www.ticketgateway.com/event/view/soca-by-the-sea-2027",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "10:00 PM – 4:00 AM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://www.ticketgateway.com/event/view/soca-by-the-sea-2027",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-01-31T08:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-dcal@ftnplatform.org",
+    "title": "DCAL – Doh Cry Ah Leavin’",
+    "date": "2027-01-30",
+    "end": "2027-01-31",
+    "location": "REBEL, 11 Polson Street, Toronto, Canada",
+    "city": "Toronto",
+    "country": "Canada",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Toronto",
+    "region": "world",
+    "source": "https://www.ticketgateway.com/event/view/dcal",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "10:00 PM – 3:00 AM ET",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://www.ticketgateway.com/event/view/dcal",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-01-31T08:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-6@ftnplatform.org",
@@ -802,7 +1499,12 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/Lavish2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "fete-radar-2027-panorama-medium-finals@ftnplatform.org",
@@ -828,7 +1530,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Steelpan"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "fete-radar-2027-vybe@ftnplatform.org",
@@ -854,7 +1561,109 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/VybeButterfly",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-01T00:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-eday@ftnplatform.org",
+    "title": "EDAY by Erphaan Alves Live",
+    "date": "2027-01-31",
+    "end": "2027-02-01",
+    "location": "Port of Spain, Trinidad & Tobago",
+    "city": "Port of Spain",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "region": "tt",
+    "source": "https://islandetickets.com/event/EDAY2027",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "Erphaan Alves",
+    "time": "6:00 PM – 2:00 AM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [
+      "live"
+    ],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": false,
+    "formatNote": "Announced live performance.",
+    "ticketUrl": "https://islandetickets.com/event/EDAY2027",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-02-01T06:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-dom-wine-down@ftnplatform.org",
+    "title": "Wine Down – Spirits of Mas",
+    "date": "2027-01-31",
+    "end": "2027-01-31",
+    "location": "Botanical Gardens, Roseau, Dominica",
+    "city": "Roseau",
+    "country": "Dominica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Dominica",
+    "region": "world",
+    "source": "https://discoverdominica.com/festivals-and-events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "2:00 PM – 10:00 PM AST",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-02-01T02:00:00.000Z"
+  },
+  {
+    "id": "ema-notice-1y_jSk7zP_z_JsFV_ScWkBFmJFE6MqXpg@ftnplatform.org",
+    "title": "Carnival Jam",
+    "date": "2027-02-01",
+    "end": "2027-02-02",
+    "location": "Queen’s Park Oval, Trinidad & Tobago",
+    "city": "",
+    "country": "Trinidad & Tobago",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-02T07:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/1y_jSk7zP_z_JsFV_ScWkBFmJFE6MqXpg/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "9:00 PM – 3:00 AM AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "fete-radar-2027-14@ftnplatform.org",
@@ -882,7 +1691,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.eventbrite.com/e/iz-we-2027-roots-rock-soca-we-coming-home-tickets-2000643943892",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "fete-radar-2027-k-paya@ftnplatform.org",
@@ -910,7 +1724,13 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/Kpayacooler",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-03T00:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-7@ftnplatform.org",
@@ -936,7 +1756,45 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/SHHH-TRINIDAD27",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain"
+  },
+  {
+    "id": "ema-notice-1AHN_rptHcO1M3QEYxBrCTAQ97Cx826Sv@ftnplatform.org",
+    "title": "Junior Calypso Monarch and Junior Soca Titans",
+    "date": "2027-02-02",
+    "end": "2027-02-02",
+    "location": "Parade Grounds, Bacolet, Tobago, Trinidad & Tobago",
+    "city": "Bacolet",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca",
+      "Calypso"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-02T20:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/1AHN_rptHcO1M3QEYxBrCTAQ97Cx826Sv/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "10:00 AM – 4:00 PM AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "fete-radar-2027-jusso@ftnplatform.org",
@@ -962,7 +1820,13 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/dj-jel-jusso-fete-2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-04T06:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-fun-district@ftnplatform.org",
@@ -988,7 +1852,13 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/FunDistrict",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-04T07:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-8@ftnplatform.org",
@@ -1016,7 +1886,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://frontlineticketing.com/event/SOUTHOMAN/tickets",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "San Fernando",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "fete-radar-2027-citrus@ftnplatform.org",
@@ -1042,7 +1917,13 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/citrus-tt-27",
-    "ticketVerifiedAt": "2027-01-01"
+    "ticketVerifiedAt": "2027-01-01",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Santa Cruz",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-04T00:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-duck-work-ddi@ftnplatform.org",
@@ -1068,7 +1949,13 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/DUCK-WORK-DDI-2027",
-    "ticketVerifiedAt": "2027-01-01"
+    "ticketVerifiedAt": "2027-01-01",
+    "genres": [
+      "Soca"
+    ],
+    "city": "",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-03T23:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-soca-loveboat@ftnplatform.org",
@@ -1096,7 +1983,13 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/socaloveboat2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-05T03:15:00.000Z"
   },
   {
     "id": "fete-radar-2027-15@ftnplatform.org",
@@ -1122,7 +2015,13 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/Socastartr",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-04T17:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-16@ftnplatform.org",
@@ -1148,7 +2047,13 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/BRC-2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-06T08:00:00.000Z"
   },
   {
     "id": "na-concert-radar-2027-bob-marley-tribute@ftnplatform.org",
@@ -1176,7 +2081,71 @@
     "mapKnown": true,
     "formatNote": "Announced live performance, based on the linked listing.",
     "ticketUrl": "https://www.ticketmaster.com/event/00006564B920A89F",
-    "ticketVerifiedAt": "2027-01-01"
+    "ticketVerifiedAt": "2027-01-01",
+    "genres": [
+      "Reggae"
+    ],
+    "city": "New York",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-dom-sunrise@ftnplatform.org",
+    "title": "SunRise",
+    "date": "2027-02-05",
+    "end": "2027-02-06",
+    "location": "Carnival City, Roseau, Dominica",
+    "city": "Roseau",
+    "country": "Dominica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Dominica",
+    "region": "world",
+    "source": "https://discoverdominica.com/festivals-and-events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "11:00 PM – 9:00 AM AST",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-02-06T13:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-dom-drift@ftnplatform.org",
+    "title": "Drift – Shipwrecked",
+    "date": "2027-02-05",
+    "end": "2027-02-05",
+    "location": "Le Village Rock-A-Way Beach, Canefield, Dominica",
+    "city": "Canefield",
+    "country": "Dominica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Dominica",
+    "region": "world",
+    "source": "https://discoverdominica.com/festivals-and-events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "3:00 PM AST",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "na-concert-radar-20270206-9@ftnplatform.org",
@@ -1202,7 +2171,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Reggae"
+    ],
+    "city": "Toronto",
+    "timezone": "America/New_York"
   },
   {
     "id": "steam-aruba@ftnplatform.org",
@@ -1225,7 +2199,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "San Nicolas & Oranjestad",
+    "timezone": "America/Aruba"
   },
   {
     "id": "na-concert-radar-20270206-10@ftnplatform.org",
@@ -1235,7 +2214,7 @@
     "location": "Phoenix Concert Theatre, Toronto, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Hip-hop",
+    "genre": "Hip-Hop",
     "source": "https://thephoenixconcerttheatre.com/events/event/gza-and-the-phunky-nomads/",
     "desc": "Announced: GZA & The Phunky Nomads\nSource-listed time: Doors 8 PM ET\nVerify official event details: https://thephoenixconcerttheatre.com/events/event/gza-and-the-phunky-nomads/\nIndependent listing; not an Amari performance.",
     "lineup": "GZA & The Phunky Nomads",
@@ -1253,7 +2232,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://thephoenixconcerttheatre.com/events/event/gza-and-the-phunky-nomads/",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Hip-Hop"
+    ],
+    "city": "Toronto",
+    "timezone": "America/New_York"
   },
   {
     "id": "fete-radar-2027-9@ftnplatform.org",
@@ -1279,7 +2263,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Steelpan"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "fete-radar-2027-17@ftnplatform.org",
@@ -1305,7 +2294,12 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://www.eventbrite.com/e/soca-brainwash-music-festival-a-pirates-tale-tickets-1988933894820",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "fete-radar-2027-we-jammin@ftnplatform.org",
@@ -1333,7 +2327,13 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/PRIVE-WEJAMMIN",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Chaguaramas",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-06T23:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-fete-by-d-sea@ftnplatform.org",
@@ -1361,7 +2361,13 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/FETE-BY-D-SEA-2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Westmoorings",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-07T03:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-stink-dutty-road@ftnplatform.org",
@@ -1387,7 +2393,139 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/sdroad2027",
-    "ticketVerifiedAt": "2027-01-01"
+    "ticketVerifiedAt": "2027-01-01",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-06T14:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-soca-reggaelution@ftnplatform.org",
+    "title": "SOCA REGGAELUTION Trinidad Carnival 2027",
+    "date": "2027-02-06",
+    "end": "2027-02-07",
+    "location": "The Vue, 195 Galaxy Boulevard, Toronto, Canada",
+    "city": "Toronto",
+    "country": "Canada",
+    "genre": "Soca",
+    "genres": [
+      "Soca",
+      "Reggae"
+    ],
+    "timezone": "America/Toronto",
+    "region": "world",
+    "source": "https://www.ticketgateway.com/event/view/soca-reggaelution-trinidad-carnival-2027",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "10:00 PM – 3:00 AM ET",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://www.ticketgateway.com/event/view/soca-reggaelution-trinidad-carnival-2027",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-02-07T08:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-dom-viva@ftnplatform.org",
+    "title": "Viva La Carnival",
+    "date": "2027-02-06",
+    "end": "2027-02-06",
+    "location": "Canefield Airport, Canefield, Dominica",
+    "city": "Canefield",
+    "country": "Dominica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Dominica",
+    "region": "world",
+    "source": "https://discoverdominica.com/festivals-and-events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "4:00 PM AST",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
+  },
+  {
+    "id": "ema-notice-1g0KjtnfhlC8UDKkj4-PNcfyDPsbYX7Bh@ftnplatform.org",
+    "title": "Soca Spice",
+    "date": "2027-02-06",
+    "end": "2027-02-07",
+    "location": "Hilton Trinidad Poolside, Trinidad & Tobago",
+    "city": "",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-07T05:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/1g0KjtnfhlC8UDKkj4-PNcfyDPsbYX7Bh/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "6:00 PM – 1:00 AM AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
+  },
+  {
+    "id": "ema-notice-1Pr8bg05oKom2hVrlUgfK8ASjNaxy777q@ftnplatform.org",
+    "title": "Winward Afro Queen Show and Calypso Competition",
+    "date": "2027-02-06",
+    "end": "2027-02-07",
+    "location": "Cyd Grey Sporting Complex, Roxborough, Tobago, Trinidad & Tobago",
+    "city": "Roxborough",
+    "country": "Trinidad & Tobago",
+    "genre": "Calypso",
+    "genres": [
+      "Calypso"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-07T06:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/1Pr8bg05oKom2hVrlUgfK8ASjNaxy777q/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "8:00 PM – 2:00 AM AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "fete-radar-2027-frantic-trinis@ftnplatform.org",
@@ -1416,7 +2554,13 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://islandetickets.com/event/Frantic",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Chaguaramas",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-08T02:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-18@ftnplatform.org",
@@ -1442,7 +2586,13 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/Powda",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-07T13:00:00.000Z"
   },
   {
     "id": "fete-radar-2027-soleil@ftnplatform.org",
@@ -1468,7 +2618,77 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/Soleil-2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-08T03:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-soca-sanctuary@ftnplatform.org",
+    "title": "SOCA SANCTUARY",
+    "date": "2027-02-07",
+    "end": "2027-02-07",
+    "location": "Centre of Excellence, Macoya, Trinidad & Tobago",
+    "city": "Macoya",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "region": "tt",
+    "source": "https://www.ticketgateway.com/event/view/socasanctuary",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "4:00 PM – 10:00 PM AST",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://www.ticketgateway.com/event/view/socasanctuary",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-02-08T02:00:00.000Z"
+  },
+  {
+    "id": "ema-notice-135w54dP2DU6hxUsoAOGvWNS0KXoPpwyR@ftnplatform.org",
+    "title": "Soca Omelette",
+    "date": "2027-02-07",
+    "end": "2027-02-07",
+    "location": "Mahaica Sporting Complex, George Road, Point Fortin, Trinidad & Tobago",
+    "city": "Point Fortin",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-07T22:00:00Z",
+    "region": "tt",
+    "source": "https://www.ema.co.tt/noise-notices/",
+    "noticeUrl": "https://drive.google.com/file/d/135w54dP2DU6hxUsoAOGvWNS0KXoPpwyR/view",
+    "desc": "Proposed event published in an EMA noise variation notice. This is not proof of an approved permit, ticket availability or confirmed event. Verify with organizer.",
+    "lineup": "",
+    "time": "10:00 AM – 6:00 PM AST",
+    "status": "EMA public notice — proposed",
+    "feed": "ema-notice",
+    "noticeOnly": true,
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "No ticket seller or price verified.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "fete-radar-2027-10@ftnplatform.org",
@@ -1492,7 +2712,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "na-concert-radar-20270212-11@ftnplatform.org",
@@ -1502,7 +2727,7 @@
     "location": "Fox Theatre, Detroit, MI, United States",
     "region": "world",
     "country": "United States",
-    "genre": "Live music",
+    "genre": "R&B",
     "source": "https://www.313presents.com/events/detail/motor-city-blues-festival",
     "desc": "Announced: King George · Tucka · Sir Charles Jones · Pokey Bear · Cecily Wilborn · Melvia “Chick” Rodgers\nSource-listed time: 8 PM ET\nVerify official event details: https://www.313presents.com/events/detail/motor-city-blues-festival\nIndependent listing; not an Amari performance.",
     "lineup": "King George · Tucka · Sir Charles Jones · Pokey Bear · Cecily Wilborn · Melvia “Chick” Rodgers",
@@ -1520,7 +2745,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.313presents.com/events/detail/motor-city-blues-festival",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Detroit",
+    "timezone": "America/New_York"
   },
   {
     "id": "fete-radar-2027-11@ftnplatform.org",
@@ -1546,7 +2776,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Steelpan"
+    ],
+    "city": "Tobago",
+    "timezone": "America/Port_of_Spain"
   },
   {
     "id": "na-concert-radar-20270213-12@ftnplatform.org",
@@ -1572,7 +2807,13 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Reggae",
+      "R&B"
+    ],
+    "city": "Brooklyn",
+    "timezone": "America/New_York"
   },
   {
     "id": "fete-radar-2027-las-jam@ftnplatform.org",
@@ -1598,7 +2839,13 @@
     "mapKnown": false,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://islandetickets.com/event/LasJam2027",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Port of Spain",
+    "timezone": "America/Port_of_Spain",
+    "endAt": "2027-02-14T03:00:00.000Z"
   },
   {
     "id": "na-concert-radar-20270219-15@ftnplatform.org",
@@ -1624,7 +2871,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Nashville",
+    "timezone": "America/Chicago"
   },
   {
     "id": "na-concert-radar-20270219-14@ftnplatform.org",
@@ -1650,7 +2902,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Austin",
+    "timezone": "America/Chicago"
   },
   {
     "id": "na-concert-radar-20270219-13@ftnplatform.org",
@@ -1660,7 +2917,7 @@
     "location": "State Farm Arena, Atlanta, GA, United States",
     "region": "world",
     "country": "United States",
-    "genre": "Hip-hop",
+    "genre": "Hip-Hop",
     "source": "https://www.statefarmarena.com/events/detail/lituation-tour-with-boosie-webbie-tour-tickets-atlanta-georgia-2027-02-19",
     "desc": "Announced: Boosie · Webbie · Juvenile · Ying Yang Twins · Waka Flocka Flame · Young Dro · Yung Joc · Lil Scrappy · Travis Porter · Hurricane Chris\nSource-listed time: 7:30 PM ET\nVerify official event details: https://www.statefarmarena.com/events/detail/lituation-tour-with-boosie-webbie-tour-tickets-atlanta-georgia-2027-02-19\nIndependent listing; not an Amari performance.",
     "lineup": "Boosie · Webbie · Juvenile · Ying Yang Twins · Waka Flocka Flame · Young Dro · Yung Joc · Lil Scrappy · Travis Porter · Hurricane Chris",
@@ -1676,7 +2933,41 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Hip-Hop"
+    ],
+    "city": "Atlanta",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-jam-liki-tiki-feb@ftnplatform.org",
+    "title": "Xodus Liki Tiki",
+    "date": "2027-02-20",
+    "end": "2027-02-20",
+    "location": "Di Lot, Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "na-concert-radar-2027-flo-therapy@ftnplatform.org",
@@ -1686,7 +2977,7 @@
     "location": "REBEL, Toronto, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://www.livenation.com/event/1A8Zk4eGkdre7AX/flo-therapy-at-the-club-tour",
     "desc": "Announced: FLO\nSource-listed time: 7:00 PM ET\nAll ages; 19+ mezzanine. Check official seller for ticket price and availability.\nVerify official event details: https://www.livenation.com/event/1A8Zk4eGkdre7AX/flo-therapy-at-the-club-tour\nIndependent listing; not an Amari performance.",
     "lineup": "FLO",
@@ -1704,7 +2995,12 @@
     "mapKnown": true,
     "formatNote": "Announced live performance, based on the linked listing.",
     "ticketUrl": "https://www.ticketmaster.ca/flo-therapy-at-the-club-tour-toronto-ontario-02-21-2027/event/10006542DE08417E",
-    "ticketVerifiedAt": "2027-01-01"
+    "ticketVerifiedAt": "2027-01-01",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Toronto",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20270305-16@ftnplatform.org",
@@ -1730,7 +3026,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Dallas",
+    "timezone": "America/Chicago"
   },
   {
     "id": "na-concert-radar-20270306-17@ftnplatform.org",
@@ -1740,7 +3041,7 @@
     "location": "History Ottawa, Ottawa, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://www.ticketmaster.ca/event/3100653801C6C1EB",
     "desc": "Announced: MACE · RAWRAH · KAM & Friends; hosted by Kid Kut and Prosper\nSource-listed time: 7 PM–midnight ET\nVerify official event details: https://www.ticketmaster.ca/event/3100653801C6C1EB\nIndependent listing; not an Amari performance.",
     "lineup": "MACE · RAWRAH · KAM & Friends; hosted by Kid Kut and Prosper",
@@ -1756,7 +3057,13 @@
     "mapKnown": true,
     "formatNote": "Performance format not reliably listed.",
     "ticketUrl": "https://www.ticketmaster.ca/event/3100653801C6C1EB",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Ottawa",
+    "timezone": "America/New_York",
+    "endAt": "2027-03-07T05:00:00.000Z"
   },
   {
     "id": "na-concert-radar-20270311-18@ftnplatform.org",
@@ -1782,7 +3089,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Reggae"
+    ],
+    "city": "St. Petersburg",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20270312-19@ftnplatform.org",
@@ -1792,7 +3104,7 @@
     "location": "The Fillmore Miami Beach, Miami Beach, FL, United States",
     "region": "world",
     "country": "United States",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://www.livenation.com/event/vvG1VZ_9rPs02Y/tamar-braxton",
     "desc": "Announced: Tamar Braxton\nSource-listed time: 8 PM ET\nVerify official event details: https://www.livenation.com/event/vvG1VZ_9rPs02Y/tamar-braxton\nIndependent listing; not an Amari performance.",
     "lineup": "Tamar Braxton",
@@ -1810,7 +3122,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.livenation.com/event/vvG1VZ_9rPs02Y/tamar-braxton",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Miami Beach",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20270312-20@ftnplatform.org",
@@ -1836,7 +3153,13 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country",
+      "R&B"
+    ],
+    "city": "Edmonton",
+    "timezone": "America/Edmonton"
   },
   {
     "id": "na-concert-radar-20270318-21@ftnplatform.org",
@@ -1864,7 +3187,41 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.livenation.com/event/1AoZkpeGkddcFSm/ella-langley-the-dandelion-tour",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Country"
+    ],
+    "city": "Vancouver",
+    "timezone": "America/Los_Angeles"
+  },
+  {
+    "id": "steam-2027-jam-liki-tiki-mar@ftnplatform.org",
+    "title": "Xodus Liki Tiki",
+    "date": "2027-03-20",
+    "end": "2027-03-20",
+    "location": "Di Lot, Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "na-concert-radar-20270324-22@ftnplatform.org",
@@ -1874,7 +3231,7 @@
     "location": "Scotiabank Arena, Toronto, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://www.scotiabankarena.com/events/detail/jhene-aiko-1",
     "desc": "Announced: Jhené Aiko\nVerify official event details: https://www.scotiabankarena.com/events/detail/jhene-aiko-1\nIndependent listing; not an Amari performance.",
     "lineup": "Jhené Aiko",
@@ -1890,7 +3247,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Toronto",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20270326-23@ftnplatform.org",
@@ -1900,7 +3262,7 @@
     "location": "Barclays Center, Brooklyn, NY, United States",
     "region": "world",
     "country": "United States",
-    "genre": "R&B / Soul",
+    "genre": "R&B",
     "source": "https://www.barclayscenter.com/events/detail/jhene-aiko-2027",
     "desc": "Announced: Jhené Aiko · H.E.R. · Swae Lee · Karri\nSource-listed time: 7:30 PM ET\nVerify official event details: https://www.barclayscenter.com/events/detail/jhene-aiko-2027\nIndependent listing; not an Amari performance.",
     "lineup": "Jhené Aiko · H.E.R. · Swae Lee · Karri",
@@ -1916,7 +3278,43 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "R&B",
+      "Hip-Hop"
+    ],
+    "city": "Brooklyn",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-jam-tailgate@ftnplatform.org",
+    "title": "Xodus Tailgate",
+    "date": "2027-03-29",
+    "end": "2027-03-29",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "6:00 PM – midnight local",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "paid",
+    "price": 7000,
+    "currency": "JMD",
+    "priceNote": "Advertised starting price",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-03-30T05:00:00.000Z"
   },
   {
     "id": "na-concert-radar-20270330-24@ftnplatform.org",
@@ -1926,7 +3324,7 @@
     "location": "MTELUS, Montréal, QC, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Live music",
+    "genre": "R&B",
     "source": "https://www.greenland.ca/event/view/ayrastarr2027",
     "desc": "Announced: Ayra Starr\nSource-listed time: 8 PM ET\nVerify official event details: https://www.greenland.ca/event/view/ayrastarr2027\nIndependent listing; not an Amari performance.",
     "lineup": "Ayra Starr",
@@ -1942,7 +3340,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Montréal",
+    "timezone": "America/New_York"
   },
   {
     "id": "steam-jamaica@ftnplatform.org",
@@ -1965,7 +3368,71 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "Kingston",
+    "timezone": "America/Jamaica"
+  },
+  {
+    "id": "steam-2027-jam-fete-gala@ftnplatform.org",
+    "title": "Fete Gala",
+    "date": "2027-03-31",
+    "end": "2027-04-01",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "8:00 PM – 2:00 AM local",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "paid",
+    "price": 12000,
+    "currency": "JMD",
+    "priceNote": "Advertised starting price",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-04-01T07:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-jam-soca-or-die@ftnplatform.org",
+    "title": "Soca or Die",
+    "date": "2027-04-01",
+    "end": "2027-04-01",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "steam-machel-njpac@ftnplatform.org",
@@ -1990,7 +3457,130 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Soca"
+    ],
+    "city": "Newark",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-jam-wet-apr@ftnplatform.org",
+    "title": "Xodus Wet Music Festival",
+    "date": "2027-04-02",
+    "end": "2027-04-02",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "4:00 AM – 11:00 AM local",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "paid",
+    "price": 8000,
+    "currency": "JMD",
+    "priceNote": "Advertised starting price",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-04-02T16:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-jam-lost-paradise@ftnplatform.org",
+    "title": "Lost In Paradise",
+    "date": "2027-04-02",
+    "end": "2027-04-02",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "4:00 PM – 11:00 PM local",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "paid",
+    "price": 70,
+    "currency": "USD",
+    "priceNote": "Advertised starting price",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-04-03T04:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-jam-bacchanal@ftnplatform.org",
+    "title": "Bacchanal J’ouvert",
+    "date": "2027-04-02",
+    "end": "2027-04-03",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
+  },
+  {
+    "id": "steam-2027-jam-reign@ftnplatform.org",
+    "title": "Xodus REIGN Road March",
+    "date": "2027-04-04",
+    "end": "2027-04-04",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "8:00 AM onward local",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "na-concert-radar-20270408-25@ftnplatform.org",
@@ -2016,7 +3606,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Gonzales",
+    "timezone": "America/Chicago"
   },
   {
     "id": "na-concert-radar-20270409-26@ftnplatform.org",
@@ -2026,7 +3621,7 @@
     "location": "Scotiabank Saddledome, Calgary, AB, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Live music",
+    "genre": "Country",
     "source": "https://scotiabanksaddledome.com/events/riley-green-thats-just-me-tour-2027-04-09-700-pm/",
     "desc": "Announced: Riley Green · Muscadine Bloodline · Jake Worthington · Hannah McFarland\nSource-listed time: 7 PM MT\nVerify official event details: https://scotiabanksaddledome.com/events/riley-green-thats-just-me-tour-2027-04-09-700-pm/\nIndependent listing; not an Amari performance.",
     "lineup": "Riley Green · Muscadine Bloodline · Jake Worthington · Hannah McFarland",
@@ -2042,7 +3637,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Calgary",
+    "timezone": "America/Edmonton"
   },
   {
     "id": "na-concert-radar-20270417-27@ftnplatform.org",
@@ -2052,7 +3652,7 @@
     "location": "Hard Rock Live, Hollywood, FL, United States",
     "region": "world",
     "country": "United States",
-    "genre": "Live music",
+    "genre": "R&B",
     "source": "https://www.livenation.com/event/vvG1VZ_K9lSiLT/fantasia-anthony-hamilton-october-london-the-love-of-soul-tour",
     "desc": "Announced: Fantasia · Anthony Hamilton · October London\nSource-listed time: 8 PM ET\nVerify official event details: https://www.livenation.com/event/vvG1VZ_K9lSiLT/fantasia-anthony-hamilton-october-london-the-love-of-soul-tour\nIndependent listing; not an Amari performance.",
     "lineup": "Fantasia · Anthony Hamilton · October London",
@@ -2070,7 +3670,41 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.livenation.com/event/vvG1VZ_K9lSiLT/fantasia-anthony-hamilton-october-london-the-love-of-soul-tour",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Hollywood",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-jam-liki-tiki-apr@ftnplatform.org",
+    "title": "Xodus Liki Tiki",
+    "date": "2027-04-17",
+    "end": "2027-04-17",
+    "location": "Di Lot, Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "na-concert-radar-20270418-28@ftnplatform.org",
@@ -2080,7 +3714,7 @@
     "location": "History Ottawa, Ottawa, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Live music",
+    "genre": "Hip-Hop",
     "source": "https://www.livenation.com/event/1Ad7Z_4GkBna6St/bigxthaplug-better-over-time-tour",
     "desc": "Announced: BigXthaPlug\nSource-listed time: 7 PM ET\nVerify official event details: https://www.livenation.com/event/1Ad7Z_4GkBna6St/bigxthaplug-better-over-time-tour\nIndependent listing; not an Amari performance.",
     "lineup": "BigXthaPlug",
@@ -2098,7 +3732,13 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.livenation.com/event/1Ad7Z_4GkBna6St/bigxthaplug-better-over-time-tour",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Hip-Hop",
+      "Country"
+    ],
+    "city": "Ottawa",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20270423-29@ftnplatform.org",
@@ -2108,7 +3748,7 @@
     "location": "Empire Polo Club, Indio, CA, United States",
     "region": "world",
     "country": "United States",
-    "genre": "Live music",
+    "genre": "Country",
     "source": "https://www.stagecoachfestival.com/passes/",
     "desc": "Announced: Riley Green · Zach Top · Garth Brooks · Florida Georgia Line\nVerify official event details: https://www.stagecoachfestival.com/passes/\nIndependent listing; not an Amari performance.",
     "lineup": "Riley Green · Zach Top · Garth Brooks · Florida Georgia Line",
@@ -2126,7 +3766,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.stagecoachfestival.com/passes/",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Country"
+    ],
+    "city": "Indio",
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "na-concert-radar-20270429-30@ftnplatform.org",
@@ -2136,7 +3781,7 @@
     "location": "The Opera House, Toronto, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Live music",
+    "genre": "Reggae",
     "source": "https://www.thewailers.com/tour/",
     "desc": "Announced: The Wailers\nSource-listed time: Doors 7 PM, show 8 PM ET\nVerify official event details: https://www.thewailers.com/tour/\nIndependent listing; not an Amari performance.",
     "lineup": "The Wailers",
@@ -2152,7 +3797,41 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Reggae"
+    ],
+    "city": "Toronto",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-dom-jazz@ftnplatform.org",
+    "title": "Jazz ’n Creole",
+    "date": "2027-05-02",
+    "end": "2027-05-02",
+    "location": "Fort Shirley, Cabrits National Park, Portsmouth, Dominica",
+    "city": "Portsmouth",
+    "country": "Dominica",
+    "genre": "Jazz",
+    "genres": [
+      "Jazz"
+    ],
+    "timezone": "America/Dominica",
+    "region": "world",
+    "source": "https://discoverdominica.com/festivals-and-events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "na-concert-radar-20270610-31@ftnplatform.org",
@@ -2162,7 +3841,7 @@
     "location": "Downtown Nashville, Nashville, TN, United States",
     "region": "world",
     "country": "United States",
-    "genre": "Live music",
+    "genre": "Country",
     "source": "https://cmafest.com/tickets/",
     "desc": "Verify official event details: https://cmafest.com/tickets/\nIndependent listing; not an Amari performance.",
     "lineup": "",
@@ -2180,7 +3859,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://cmafest.com/tickets/",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Country"
+    ],
+    "city": "Nashville",
+    "timezone": "America/Chicago"
   },
   {
     "id": "steam-toronto-launch@ftnplatform.org",
@@ -2205,7 +3889,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "Toronto",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20270619-32@ftnplatform.org",
@@ -2215,7 +3904,7 @@
     "location": "Fox Theatre, Detroit, MI, United States",
     "region": "world",
     "country": "United States",
-    "genre": "Live music",
+    "genre": "R&B",
     "source": "https://www.313presents.com/events/detail/earth-wind-and-fire",
     "desc": "Announced: Earth, Wind & Fire\nSource-listed time: 8 PM ET\nVerify official event details: https://www.313presents.com/events/detail/earth-wind-and-fire\nIndependent listing; not an Amari performance.",
     "lineup": "Earth, Wind & Fire",
@@ -2231,7 +3920,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "R&B"
+    ],
+    "city": "Detroit",
+    "timezone": "America/New_York"
   },
   {
     "id": "fete-radar-2027-12@ftnplatform.org",
@@ -2255,7 +3949,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "",
+    "timezone": "America/Barbados"
   },
   {
     "id": "na-concert-radar-20270708-33@ftnplatform.org",
@@ -2265,7 +3964,7 @@
     "location": "Old-Port, Montréal, QC, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Live music",
+    "genre": "Reggae",
     "source": "https://totc.ca/",
     "desc": "Verify official event details: https://totc.ca/\nIndependent listing; not an Amari performance.",
     "lineup": "",
@@ -2279,7 +3978,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Reggae"
+    ],
+    "city": "Montréal",
+    "timezone": "America/New_York"
   },
   {
     "id": "na-concert-radar-20270713-34@ftnplatform.org",
@@ -2289,7 +3993,7 @@
     "location": "Scotiabank Saddledome, Calgary, AB, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Live music",
+    "genre": "Country",
     "source": "https://www.calgarystampede.com/megan-moroney",
     "desc": "Announced: Megan Moroney\nVerify official event details: https://www.calgarystampede.com/megan-moroney\nIndependent listing; not an Amari performance.",
     "lineup": "Megan Moroney",
@@ -2307,7 +4011,12 @@
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://www.calgarystampede.com/megan-moroney",
-    "ticketVerifiedAt": "2026-12-31"
+    "ticketVerifiedAt": "2026-12-31",
+    "genres": [
+      "Country"
+    ],
+    "city": "Calgary",
+    "timezone": "America/Edmonton"
   },
   {
     "id": "steam-stlucia@ftnplatform.org",
@@ -2330,7 +4039,43 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "Castries",
+    "timezone": "America/St_Lucia"
+  },
+  {
+    "id": "steam-2027-sos-fest@ftnplatform.org",
+    "title": "Summer of Soca Festival 2027 | SOS FEST",
+    "date": "2027-07-30",
+    "end": "2027-08-01",
+    "location": "Markham Fairgrounds, 10801 McCowan Road, Markham, Canada",
+    "city": "Markham",
+    "country": "Canada",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "timezone": "America/Toronto",
+    "region": "world",
+    "source": "https://www.ticketgateway.com/event/view/sosfest2027",
+    "desc": "Public seller listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "Starts July 30, 6:00 PM ET; closes midnight August 2",
+    "status": "Official ticket listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "ticketUrl": "https://www.ticketgateway.com/event/view/sosfest2027",
+    "ticketVerifiedAt": "2027-01-01",
+    "sourceChecked": "2027-01-01"
   },
   {
     "id": "steam-toronto-grand@ftnplatform.org",
@@ -2353,7 +4098,13 @@
     "currency": "CAD",
     "priceNote": "Free general public viewing; premium viewing separate",
     "mapKnown": true,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "Toronto",
+    "timezone": "America/New_York",
+    "endAt": "2027-08-01T00:00:00.000Z"
   },
   {
     "id": "na-concert-radar-20270807-35@ftnplatform.org",
@@ -2363,7 +4114,7 @@
     "location": "Canadian Tire Centre, Ottawa, ON, Canada",
     "region": "world",
     "country": "Canada",
-    "genre": "Live music",
+    "genre": "Country",
     "source": "https://www.canadiantirecentre.com/events/detail/treaty-oak-revival",
     "desc": "Announced: Treaty Oak Revival\nSource-listed time: 7 PM ET\nVerify official event details: https://www.canadiantirecentre.com/events/detail/treaty-oak-revival\nIndependent listing; not an Amari performance.",
     "lineup": "Treaty Oak Revival",
@@ -2379,7 +4130,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": true,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Country"
+    ],
+    "city": "Ottawa",
+    "timezone": "America/New_York"
   },
   {
     "id": "fete-radar-2027-13@ftnplatform.org",
@@ -2403,7 +4159,12 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "",
+    "timezone": "America/Grenada"
   },
   {
     "id": "steam-notting-hill@ftnplatform.org",
@@ -2429,7 +4190,12 @@
     "currency": "GBP",
     "priceNote": "Free public street Carnival; ticketed activities separate",
     "mapKnown": false,
-    "formatNote": "Announced performance format, based on the linked listing."
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "London",
+    "timezone": "Europe/London"
   },
   {
     "id": "steam-miami@ftnplatform.org",
@@ -2452,6 +4218,70 @@
     "currency": null,
     "priceNote": "Check organizer for current admission pricing.",
     "mapKnown": false,
-    "formatNote": "Performance format not reliably listed."
+    "formatNote": "Performance format not reliably listed.",
+    "genres": [
+      "Carnival"
+    ],
+    "city": "Miami-Broward",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "steam-2027-jam-wet-oct@ftnplatform.org",
+    "title": "Xodus Wet Music Festival",
+    "date": "2027-10-18",
+    "end": "2027-10-18",
+    "location": "Kingston, Jamaica",
+    "city": "Kingston",
+    "country": "Jamaica",
+    "genre": "Carnival",
+    "genres": [
+      "Carnival"
+    ],
+    "timezone": "America/Jamaica",
+    "region": "world",
+    "source": "https://xoduscarnival.com/events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "4:00 AM – 11:00 AM local",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "paid",
+    "price": 8000,
+    "currency": "JMD",
+    "priceNote": "Advertised starting price",
+    "mapKnown": false,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01",
+    "endAt": "2027-10-18T16:00:00.000Z"
+  },
+  {
+    "id": "steam-2027-dom-creole@ftnplatform.org",
+    "title": "World Creole Music Festival",
+    "date": "2027-10-29",
+    "end": "2027-10-31",
+    "location": "Windsor Park Sports Stadium, Roseau, Dominica",
+    "city": "Roseau",
+    "country": "Dominica",
+    "genre": "Live music",
+    "genres": [
+      "Live music"
+    ],
+    "timezone": "America/Dominica",
+    "region": "world",
+    "source": "https://discoverdominica.com/festivals-and-events/",
+    "desc": "Public organizer/tourism listing; independent event, not an Amari performance. Check dates and availability.",
+    "lineup": "",
+    "time": "",
+    "status": "Official organizer listing",
+    "feed": "discovery",
+    "formats": [],
+    "priceStatus": "unknown",
+    "price": null,
+    "currency": null,
+    "priceNote": "Check organizer for current admission pricing and availability.",
+    "mapKnown": true,
+    "formatNote": "Performance format not independently confirmed.",
+    "sourceChecked": "2027-01-01"
   }
 ]
