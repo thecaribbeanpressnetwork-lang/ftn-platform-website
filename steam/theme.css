@@ -661,3 +661,15 @@
 .home-screen-instructions{border-top:1px solid var(--edge);padding:8px 13px 13px;font-size:14px;line-height:1.55;color:var(--muted)}
 .home-screen-instructions p{margin:8px 0 13px}
 .home-screen-instructions .outline{display:inline-flex;min-height:44px;align-items:center}
+
+.shortcut-launch{min-height:42px;padding:7px 10px;white-space:nowrap}
+.shortcut-launch[hidden]{display:none!important}
+.shortcut-dialog-mark{display:block;width:72px;height:72px;border-radius:17px;margin:0 auto 10px}
+#homeScreenDialog [data-shortcut-platform][hidden]{display:none!important}
+#homeScreenDialog ol{padding-left:25px;color:var(--text);line-height:1.65}
+#homeScreenDialog .shortcut-home{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:650px){
+ .top-primary-actions{flex-wrap:wrap}
+ .top-primary-actions .shortcut-launch{font-size:11px;min-height:38px;padding:6px 8px}
+}
+@media(max-width:365px){.top-primary-actions .shortcut-launch{font-size:10px;padding:5px 6px}}

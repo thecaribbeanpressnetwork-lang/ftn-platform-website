@@ -1933,6 +1933,22 @@ await scenario('steam-home-screen-web-shortcut',async page=>{
   await page.locator('#navExplore').click();assert(await page.locator('#calendar').isVisible());
 },{width:390,height:844});
 
+
+await scenario('steam-add-to-home-screen-os-detection',async page=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(()=>{Object.defineProperty(navigator,'userAgent',{configurable:true,get:()=>sessionStorage.getItem('testOS')==='android'?'Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) Safari'});Object.defineProperty(navigator,'platform',{configurable:true,get:()=>sessionStorage.getItem('testOS')==='android'?'Linux armv8l':'MacIntel'});Object.defineProperty(navigator,'maxTouchPoints',{configurable:true,get:()=>5})});
+ await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+ await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+ const add=page.locator('#addSteam');assert(await add.isVisible(),'initial header Add STEAM is available');assert(!(await page.locator('#homeScreenDialog').isVisible()),'no unsolicited prompt');
+ await add.click();assert(await page.locator('#homeScreenDialog').isVisible());assert(await page.locator('[data-shortcut-platform=ios]').isVisible(),'touch Mac detects iPadOS');assert(!(await page.locator('[data-shortcut-platform=android]').isVisible()));await page.locator('#homeScreenClose').click();
+ await page.evaluate(()=>sessionStorage.setItem('testOS','android'));await page.reload({waitUntil:'domcontentloaded'});
+ await add.click();assert(await page.locator('[data-shortcut-platform=android]').isVisible(),'Android-specific fallback');assert(!(await page.locator('[data-shortcut-platform=ios]').isVisible()));await page.locator('#homeScreenClose').click();
+ await page.evaluate(()=>{window.__promptCalls=0;const e=new Event('beforeinstallprompt',{cancelable:true});Object.defineProperty(e,'prompt',{value:async()=>{window.__promptCalls++}});Object.defineProperty(e,'userChoice',{value:Promise.resolve({outcome:'dismissed'})});window.dispatchEvent(e)});
+ assert.equal(await page.evaluate(()=>window.__promptCalls),0,'native prompt never auto-fires');
+ await add.click();assert.equal(await page.evaluate(()=>window.__promptCalls),1,'one explicit tap invokes native prompt if exposed');assert(!(await page.locator('#homeScreenDialog').isVisible()),'dismissal does not force another prompt');
+ await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));assert(!(await add.isVisible()),'already installed state suppresses prompt button');
+},{width:390,height:844});
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }
