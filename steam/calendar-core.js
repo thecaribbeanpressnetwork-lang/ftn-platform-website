@@ -19,6 +19,17 @@
     return !f.query||text([e.title,e.location,e.city,e.lineup,...genreList(e),e.country].join(' ')).includes(text(f.query));
   }
   function mergeSaved(events,ids,snapshots){const byId=new Map(events.map(e=>[e.id,e]));return [...ids].map(id=>byId.get(id)||snapshots[id]||{id,title:'Saved event no longer listed',date:'1970-01-01',end:'1970-01-01',location:'Event details unavailable',country:'',genre:'Other',status:'No longer listed',unavailable:true,priceStatus:'unknown'}).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title))}
-  const api={genreList,localDate,isPast,active,inMarket,filter,mergeSaved};
+  function listingCounts(events,now=new Date()){
+    const seen=new Set();let local=0,international=0;
+    for(const e of events){
+      const country=String(e.country||'').trim();
+      if(!e.id||!country||!active(e,now)||seen.has(e.id))continue;
+      seen.add(e.id);
+      if(/^trinidad\s*(?:&|and)\s*tobago$/i.test(country))local++;
+      else international++;
+    }
+    return {local,international};
+  }
+  const api={genreList,localDate,isPast,active,inMarket,filter,mergeSaved,listingCounts};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.STEAMCalendar=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
