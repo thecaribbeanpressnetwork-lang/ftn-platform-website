@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { sendRequestAlert } from "./alert.ts";
 
 const ALLOWED = new Set(["https://ftnplatform.org", "https://www.ftnplatform.org"]);
 const ALLOWED_TURNSTILE_HOSTS = new Set(["ftnplatform.org", "www.ftnplatform.org"]);
@@ -266,6 +267,14 @@ Deno.serve(async (req: Request) => {
     console.error(insertError);
     return json(origin, { ok: false, error: "Transaction could not be recorded" }, 500);
   }
+
+  // The request is already saved, so an alert problem must never delay or fail the response.
+  const alert = sendRequestAlert(record).then((result) => {
+    if (result === "not-configured") console.warn(`No request alert is configured; ${transactionId} needs a manual check`);
+  });
+  const runtime = (globalThis as any).EdgeRuntime;
+  if (typeof runtime?.waitUntil === "function") runtime.waitUntil(alert);
+  else await alert;
 
   let draftPrepared = false;
   let draftConfigured = false;

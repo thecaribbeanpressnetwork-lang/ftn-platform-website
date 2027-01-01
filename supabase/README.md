@@ -48,6 +48,9 @@ FTN/provider values used when configured:
 - `GMAIL_CLIENT_ID` — future/optional founder-review draft integration.
 - `GMAIL_CLIENT_SECRET` — future/optional founder-review draft integration.
 - `GMAIL_REFRESH_TOKEN` — future/optional founder-review draft integration; authorize only the FTN mailbox intended to own draft escrow.
+- `FTN_TRANSACTION_ALERT_RESEND_API_KEY` — optional; turns on the internal new-request alert. Use a sending-only Resend key. Without it, requests are saved but nobody is told.
+- `FTN_TRANSACTION_ALERT_TO` — optional FTN mailbox for alerts; defaults in code to `facethenationtt@gmail.com`.
+- `FTN_TRANSACTION_ALERT_FROM` — optional verified sender. The default `onboarding@resend.dev` only delivers to the Resend account owner's own address, so the two must match until an FTN domain is verified.
 - `FTN_REVIEW_CC` — optional non-secret review-copy address; defaults in code to `facethenationtt@gmail.com`.
 - `FTN_FIRE_INFERENCE_URL` / `FTN_FIRE_INFERENCE_TOKEN` — FTN-owned private Fire gateway only; never expose a Hugging Face token to a browser.
 - `FTN_FIRE_OUTPUT_ALLOWED_HOSTS` — exact comma-separated hosts the gateway may return as completion output URLs.
@@ -64,5 +67,7 @@ A consequential FTN form must not silently perform an external registration, sub
 The transaction path is:
 
 `validated metadata → human verification → durable FTN transaction ID → founder-review record → optional founder-review Gmail draft → explicit human decision`
+
+The internal request alert is separate from this path. It goes only to FTN's own mailbox and carries the reference, request type, package and date, never the person's name, email or message.
 
 The creator/rightsholder remains responsible for ownership, permissions, registrations, contracts and final external submission decisions.
