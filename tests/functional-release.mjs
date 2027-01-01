@@ -1697,6 +1697,68 @@ await scenario('steam-discovery-mobile',async page=>{
   await page.screenshot({path:'test-artifacts/steam-discovery-mobile.png'});
 },{width:390,height:844});
 
+
+await scenario('steam-four-way-theme-door-share', async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{configurable:true,value:async payload=>{window.steamShared=payload;}});
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.steamCopied=value;}}});
+  });
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  const door=page.locator('#ignition');
+  await door.waitFor({state:'visible'});
+  assert.equal(await door.locator('[data-choose-theme]').count(),4,'exactly four theme quadrants');
+  assert.deepEqual(await door.locator('[data-choose-theme] span').allTextContents(),['Obsidian Flame','Blue Glass','Champagne Gold','Emerald Tide']);
+  const bounds=await door.locator('#doorThemeGrid').boundingBox();
+  const cross=await door.locator('#doorSplitHandle').boundingBox();
+  assert(bounds&&cross,'divider rendered');
+  await page.mouse.move(cross.x+cross.width/2,cross.y+cross.height/2);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x+bounds.width*.7,bounds.y+bounds.height*.3,{steps:8});
+  await page.mouse.up();
+  assert.equal(await door.locator('#doorSplitX').inputValue(),'70','drag changed horizontal split');
+  assert.equal(await door.locator('#doorSplitY').inputValue(),'30','drag changed vertical split');
+  assert(await door.isVisible(),'divider drag did not enter');
+  await door.locator('#doorSplitX').focus();await page.keyboard.press('ArrowLeft');
+  assert.equal(await door.locator('#doorSplitX').inputValue(),'69','keyboard control changes split');
+  const touchCross=await door.locator('#doorSplitHandle').boundingBox();
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:touchCross.x+touchCross.width/2,y:touchCross.y+touchCross.height/2}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:bounds.x+bounds.width*.35,y:bounds.y+bounds.height*.62}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await cdp.detach();
+  assert.equal(await door.locator('#doorSplitX').inputValue(),'35','touch divider rebalances columns');
+  assert.equal(await door.locator('#doorSplitY').inputValue(),'62','touch divider rebalances rows');
+  assert(await door.isVisible(),'touch divider does not enter');
+  await door.locator('#shareSteam').click();
+  assert.equal(await page.evaluate(()=>window.steamShared.url),'https://ftnplatform.org/steam/','native share payload uses canonical URL only');
+  await page.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:undefined}));
+  await door.locator('#shareSteam').click();
+  assert.equal(await page.evaluate(()=>window.steamCopied),'https://ftnplatform.org/steam/','clipboard fallback canonical URL');
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('Denied')}}}));
+  await door.locator('#shareSteam').click();
+  assert(await door.locator('#shareSteamLink').isVisible(),'copyable link fallback on clipboard denial');
+  assert.equal(await door.locator('#shareSteamLink').inputValue(),'https://ftnplatform.org/steam/');
+  await door.locator('[data-choose-theme=emerald]').click();
+  await door.waitFor({state:'hidden'});
+  assert.equal(await page.locator('#steamTheme').inputValue(),'emerald','entrance selection syncs into the app');
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.steamTheme),'emerald');
+  await page.locator('#steamTheme').selectOption('gold');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('steam-color-theme-v1')),'gold');
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#steamTheme').inputValue(),'gold','theme choice persists on reload');
+  await page.locator('#brand-replay').click();await door.waitFor({state:'visible'});
+  assert.equal(await door.locator('[data-choose-theme=gold]').getAttribute('aria-pressed'),'true','replayed door reflects current theme');
+  await door.locator('[data-choose-theme=blue]').click();await door.waitFor({state:'hidden'});
+  assert.equal(await page.locator('#steamTheme').inputValue(),'blue','original Blue Glass intact');
+  await page.locator('#steamTheme').selectOption('obsidian');
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.steamTheme),'obsidian','original Obsidian Flame intact');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile view contains no horizontal overflow');
+  await page.locator('#brand-replay').click();await door.waitFor({state:'visible'});
+  await page.screenshot({path:'test-artifacts/steam-four-way-theme-door.png'});
+},{width:390,height:844});
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }
