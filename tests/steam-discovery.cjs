@@ -22,4 +22,15 @@ assert(!C.active({...e,eventStatus:'cancelled'},now));
 assert.deepEqual(C.mergeSaved([],new Set(['exact']),{exact:{...e,title:'Saved show'}}).map(x=>x.title),['Saved show']);
 assert(C.mergeSaved([],new Set(['lost']),{})[0].unavailable);
 assert(data.filter(e=>e.noticeOnly).every(e=>e.status.includes('proposed')&&!e.ticketUrl));
+const countsFixture=[
+ {...e,id:'local',country:'Trinidad & Tobago'},
+ {...e,id:'abroad',country:'Canada',region:'world'},
+ {...e,id:'abroad',country:'Canada',region:'world'},
+ {...e,id:'past',country:'Trinidad and Tobago',endAt:'2027-01-01T18:00:00Z'},
+ {...e,id:'cancelled',country:'Jamaica',eventStatus:'cancelled'},
+ {...e,id:'unknown',country:''},
+];
+assert.deepEqual(C.listingCounts(countsFixture,now),{local:1,international:1});
+const activeRows=data.filter(row=>C.active(row,now));
+assert.deepEqual(C.listingCounts(data,now),{local:activeRows.filter(row=>row.country==='Trinidad & Tobago').length,international:activeRows.filter(row=>row.country!=='Trinidad & Tobago'&&row.country).length});
 console.log('STEAM discovery: all data, market, genre, city, date, expiry, and persistence assertions passed');
