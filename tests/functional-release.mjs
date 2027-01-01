@@ -1676,6 +1676,12 @@ await scenario('steam-discovery-mobile',async page=>{
   assert(await page.locator('.brand-logo img').evaluate(el=>el.complete&&el.naturalWidth>0),'approved STEAM wordmark loaded');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile STEAM has no horizontal overflow');
   assert((await page.locator('meta[property="og:image"]').getAttribute('content')).includes('steam-share-obsidian-2027.jpg'));
+  assert(await page.locator('#moreFilters').evaluate(el=>!el.open),'advanced filters collapsed by default on phone');
+  assert(await page.locator('#calendarDays').evaluate(el=>!el.open),'calendar expandable on phone');
+  assert(await page.locator('#query').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'search above first mobile fold');
+  assert(await page.locator('.hero').evaluate(el=>el.getBoundingClientRect().height<=250),'hero is compact');
+  assert(await page.locator('#eventList').evaluate(el=>el.getBoundingClientRect().top<=innerHeight+160),'list begins within first mobile scroll');
+  await page.locator('#moreFilters summary').click();
   await page.locator('#genre').selectOption('Soca');await page.locator('#country').selectOption('Canada');await page.locator('#locality').selectOption('Toronto');await page.locator('#query').fill('Doh Cry');
   assert.equal(await page.locator('#eventList .event').count(),1,'international soca searchable in Trinidad view');
   assert((await page.locator('#eventList h4').innerText()).includes('DCAL'));
@@ -1685,11 +1691,14 @@ await scenario('steam-discovery-mobile',async page=>{
   assert.equal(await page.locator('#eventList .event').count(),1,'date range finds overlapping event');
   await page.locator('#eventList .heart').click();await page.locator('#saved').click();
   assert.equal(await page.locator('#eventList h4').count(),1,'saved event survives conflicting filters');
+  assert(!(await page.locator('.discovery-controls').isVisible()),'saved mode hides discovery and advanced filters');
+  assert.equal(await page.locator('#radarHeading').innerText(),'My events');
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#savedCount').textContent==='1');
   await page.locator('#saved').click();assert((await page.locator('#eventList h4').innerText()).includes('DCAL'),'device-local bookmark persisted on refresh');
-  await page.locator('#backToCalendar').click();await page.locator('#clearFilters').click();await page.locator('#query').fill('Chutney Soca Invasion');
+  await page.locator('#backToCalendar').click();await page.locator('#moreFilters summary').click();await page.locator('#clearFilters').click();await page.locator('#query').fill('Chutney Soca Invasion');
   assert.equal(await page.locator('#eventList .notice-badge').count(),1,'proposed EMA notice clearly marked');
   await page.locator('#eventList .eventbutton').click();assert((await page.locator('#detailContent').innerText()).includes('not establish permission'));
+  assert(await page.locator('#detailContent .detail-primary-actions #detailSave').isVisible(),'save available before map safety links');
   assert.equal(await page.locator('#detailContent a').filter({hasText:'View original public notice'}).count(),1);
   await page.locator('#close').click();await page.locator('#clearFilters').click();await page.locator('[data-region="world"]').click();await page.locator('#country').selectOption('Dominica');await page.locator('#genre').selectOption('Jazz');
   assert((await page.locator('#eventList').innerText()).includes('Jazz ’n Creole'),'country and single broad genre filter');
