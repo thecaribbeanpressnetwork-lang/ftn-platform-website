@@ -1731,6 +1731,15 @@ await scenario('steam-four-way-theme-door-share', async page=>{
   assert.equal(await door.locator('#doorSplitX').inputValue(),'35','touch divider rebalances columns');
   assert.equal(await door.locator('#doorSplitY').inputValue(),'62','touch divider rebalances rows');
   assert(await door.isVisible(),'touch divider does not enter');
+  const vertical=await door.locator('#doorSplitVertical').boundingBox();
+  await page.mouse.move(vertical.x+vertical.width/2,vertical.y+35);await page.mouse.down();await page.mouse.move(bounds.x+bounds.width*.45,vertical.y+35,{steps:5});await page.mouse.up();
+  assert.equal(await door.locator('#doorSplitX').inputValue(),'45','vertical line moves columns');
+  assert.equal(await door.locator('#doorSplitY').inputValue(),'62','vertical line preserves row ratio');
+  const horizontal=await door.locator('#doorSplitHorizontal').boundingBox();
+  await page.mouse.move(horizontal.x+35,horizontal.y+horizontal.height/2);await page.mouse.down();await page.mouse.move(horizontal.x+35,bounds.y+bounds.height*.55,{steps:5});await page.mouse.up();
+  assert.equal(await door.locator('#doorSplitY').inputValue(),'55','horizontal line moves rows');
+  assert.equal(await door.locator('#doorSplitX').inputValue(),'45','horizontal line preserves column ratio');
+  assert(await door.isVisible(),'lines do not enter');
   await door.locator('#shareSteam').click();
   assert.equal(await page.evaluate(()=>window.steamShared.url),'https://ftnplatform.org/steam/','native share payload uses canonical URL only');
   await page.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:undefined}));
