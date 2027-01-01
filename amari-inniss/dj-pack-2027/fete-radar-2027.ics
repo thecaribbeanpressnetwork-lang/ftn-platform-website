@@ -393,4 +393,37 @@ LOCATION:Grenada
 DESCRIPTION:Source-listed date. Check organizer for confirmed timing and availability.
 URL:https://spicemasgrenada.com/
 END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-citrus@ftnplatform.org
+DTSTAMP:20270101T180000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Citrus Trinidad Carnival 2027
+LOCATION:Green Meadows\, Santa Barbara Boulevard\, Santa Cruz\, Trinidad & Tobago
+X-FTN-START-TIME:2:00 PM – 8:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Early bird tier sold out\; check current ticket tiers. The advertised prior-year lineup is not confirmed for 2027. Date-only calendar entry. Independent listing\; not an Amari performance.
+URL:https://islandetickets.com/event/citrus-tt-27
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-duck-work-ddi@ftnplatform.org
+DTSTAMP:20270101T180000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:DUCK WORK DDI 2027
+LOCATION:Trinidad (embarkation point not listed)
+X-FTN-START-TIME:2:00 PM – 7:00 PM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Cruise\; verify boarding location and arrangements with the organizer. Date-only calendar entry. Independent listing\; not an Amari performance.
+URL:https://islandetickets.com/event/DUCK-WORK-DDI-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fete-radar-2027-stink-dutty-road@ftnplatform.org
+DTSTAMP:20270101T180000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Stink & Dutty ROAD 2027
+LOCATION:Port of Spain\, Trinidad & Tobago
+X-FTN-START-TIME:3:00 AM – 10:00 AM AST (source-listed)
+DESCRIPTION:Source-listed date and time. Package collection details to follow\; verify meeting point and ticket availability. Date-only calendar entry. Independent listing\; not an Amari performance.
+URL:https://islandetickets.com/event/sdroad2027
+END:VEVENT
 END:VCALENDAR

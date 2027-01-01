@@ -567,4 +567,47 @@ DESCRIPTION:Announced: Treaty Oak Revival\nSource-listed time: 7 PM ET\nVer
  il/treaty-oak-revival\nIndependent listing\; not an Amari performance.
 URL:https://www.canadiantirecentre.com/events/detail/treaty-oak-revival
 END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-2027-terrace-martin@ftnplatform.org
+DTSTAMP:20270101T180000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270111
+SUMMARY:Terrace Martin
+LOCATION:Blue Note Jazz Club\, New York\, NY\, United States
+DESCRIPTION:Announced: Terrace Martin\nSource-listed time: 8:00 PM and 10:3
+ 0 PM ET each night\nFour shows\; choose a date and showtime on the officia
+ l venue page. $20 food/beverage minimum is not the ticket price.\nVerify o
+ fficial event details: https://www.bluenotejazz.com/nyc/tm-event/terrace-m
+ artin/\nIndependent listing\; not an Amari performance.
+URL:https://www.bluenotejazz.com/nyc/tm-event/terrace-martin/
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-2027-bob-marley-tribute@ftnplatform.org
+DTSTAMP:20270101T180000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Bob Marley Birthday Tribute
+LOCATION:Sony Hall\, New York\, NY\, United States
+DESCRIPTION:Announced: The High Times CCB All-Stars\nSource-listed time: 7:
+ 30 PM ET (doors 6:00 PM)\nAdvance standing admission $38 USD\; VIP $58 USD
+ . Other fees and current availability may vary.\nVerify official event det
+ ails: https://sonyhall.com/shows/?eid=TWL1989790\nIndependent listing\; no
+ t an Amari performance.
+URL:https://sonyhall.com/shows/?eid=TWL1989790
+END:VEVENT
+BEGIN:VEVENT
+UID:na-concert-radar-2027-flo-therapy@ftnplatform.org
+DTSTAMP:20270101T180000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:FLO — Therapy At The Club Tour
+LOCATION:REBEL\, Toronto\, ON\, Canada
+DESCRIPTION:Announced: FLO\nSource-listed time: 7:00 PM ET\nAll ages\; 19+ 
+ mezzanine. Check official seller for ticket price and availability.\nVerif
+ y official event details: https://www.livenation.com/event/1A8Zk4eGkdre7AX
+ /flo-therapy-at-the-club-tour\nIndependent listing\; not an Amari performa
+ nce.
+URL:https://www.livenation.com/event/1A8Zk4eGkdre7AX/flo-therapy-at-the-clu
+ b-tour
+END:VEVENT
 END:VCALENDAR
