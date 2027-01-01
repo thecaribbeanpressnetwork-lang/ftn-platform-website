@@ -617,3 +617,13 @@
 }
 @media(max-width:365px){.top .brand-logo{width:79px}.top-primary-actions .share-steam-button{font-size:10px;padding:5px 6px}.top .theme-picker select#steamTheme{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.steam-nav-item,.date-chip{transition:none}}
+
+/* Keep navigation available on desktop; let native scrolling account for the phone dock. */
+@media(min-width:651px){
+ .top{position:sticky;top:0;z-index:70;background:var(--bg);box-shadow:0 5px 20px #0003}
+ html{scroll-padding-top:140px}
+}
+@media(max-width:650px){
+ html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+ :is(.event-ticket,.eventbutton,.heart,.map-location-card,.map-tools a,.more-actions > *){scroll-margin-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
