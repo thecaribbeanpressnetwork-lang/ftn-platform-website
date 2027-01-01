@@ -417,3 +417,14 @@
 .door-split-horizontal:before{height:2px;width:100%;background:linear-gradient(90deg,transparent,#f5e7d3a6 20%,#f5e7d3a6 80%,transparent)}
 @media(max-width:650px){.door-theme-grid{--split-gap:7px}}
 @media(max-height:580px){.door-theme-grid{--split-gap:5px}}
+
+/* Two disjoint counts derived from active source-linked listings; not visitor or ticket telemetry. */
+.steam-public-counts{border:1px solid var(--edge);background:var(--glass);border-radius:12px;padding:8px 12px;margin:0 0 10px;display:grid;gap:3px;color:var(--text)}
+.public-counts-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 20px}
+.public-counts-row span{display:flex;align-items:baseline;gap:5px;font-size:clamp(10px,1.7vw,13px);font-weight:650;white-space:nowrap}
+.public-counts-row strong{color:var(--gold);font-size:clamp(19px,3vw,25px);font-variant-numeric:tabular-nums;line-height:1.1;font-weight:850}
+.steam-public-counts small{font-size:10px;color:var(--muted);text-align:center;line-height:1.3}
+.ignition .steam-public-counts{width:100%;padding:5px 8px;background:#171619d9;border-color:#d9c4a24a;color:#fff5e3;margin:0 0 8px}
+.ignition .steam-public-counts strong{color:#f0d49d}
+.ignition .steam-public-counts small{color:#e2d8c5}
+@media(max-width:650px){.public-counts-row{gap:4px 13px}.public-counts-row span{font-size:11px}.public-counts-row strong{font-size:20px}}
