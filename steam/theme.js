@@ -8,8 +8,8 @@
     confetti:'#25102d',neon:'#1b103a',sunset:'#281225',tropical:'#0a2934'
   });
   const canonicalUrl='https://ftnplatform.org/steam/';
-  const normalize=value=>Object.hasOwn(colors,value)?value:'obsidian';
-  let current='obsidian';
+  const normalize=value=>Object.hasOwn(colors,value)?value:'confetti';
+  let current='confetti';
   try {current=normalize(localStorage.getItem(key));} catch {}
   const apply=()=>{
     root.dataset.steamTheme=current;

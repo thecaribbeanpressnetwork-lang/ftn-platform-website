@@ -19,3 +19,46 @@
 [data-steam-theme="blue"] .notice-badge{color:#a4dfff;border-color:#6eabe0;background:#153858}
 @media(max-width:650px){.top .brand-logo{width:108px}.brand-logo small{font-size:6px;letter-spacing:.6px}.hero-art{right:-8%;top:12%;width:65%;opacity:.43}.hero-emblem{width:100%}.hero-emblem img{max-height:none;aspect-ratio:3/1}.hero-emblem span{font-size:7px}.date-filterbar{gap:6px}.date-filterbar .filter{flex:1 1 42%;min-width:0}.date-filterbar button{font-size:12px}.ignite-emblem{width:min(86vw,500px,100dvh)}}
 @media(prefers-reduced-motion:reduce){.hero-emblem{animation:none!important}}
+
+/* Centre the approved STEAM wordmark without sacrificing first-fold discovery. */
+.top .brand{justify-content:center;justify-self:center;min-width:0}
+.top .brand-logo{width:220px;max-width:100%;gap:2px}
+.top .brand-logo img{width:100%;max-height:66px;object-fit:contain;height:auto}
+.top .brand-logo small{font-size:8px;letter-spacing:1.3px}
+@media(min-width:1080px){
+ .top-main{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+ .top-main .brand{grid-column:2;grid-row:1}
+ .top-primary-actions{grid-column:3;grid-row:1;justify-self:end;flex-wrap:wrap;justify-content:flex-end}
+ html{scroll-padding-top:160px}
+ .month-jump-bar{top:160px}
+}
+@media(min-width:651px) and (max-width:1079px){
+ .top-main{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;justify-items:center}
+ .top-primary-actions{justify-content:center;flex-wrap:wrap}
+ .top .brand-logo{width:190px}.top .brand-logo img{max-height:57px}
+ html{scroll-padding-top:190px}
+ .month-jump-bar{top:190px}
+}
+@media(max-width:650px){
+ .top-main{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px}
+ .top .brand-logo{width:180px;max-width:65vw}.top .brand-logo img{max-height:54px}
+ .top .brand-logo small{font-size:7px;letter-spacing:1px}
+ .top-primary-actions{width:100%;justify-content:center;flex-wrap:wrap;gap:5px}
+ .top .theme-picker.theme-toggle{flex:0 1 140px;max-width:140px}
+}
+@media(max-width:365px){.top .brand-logo{width:168px}.top .brand-logo img{max-height:50px}.top .theme-picker.theme-toggle{flex-basis:122px}}
+
+/* Quick controls land on the actionable result, not on the filter header. */
+#agendaTitle,#tripPanelHeading{scroll-margin-top:12px}
+#agendaTitle:focus-visible,#tripPanelHeading:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:3px}
+@media(max-width:650px){
+ #tripPanel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-items:start}
+ #tripPanel>div:first-child{display:contents}
+ #tripPanel>div:first-child>.eyebrow{order:0;margin:0}
+ #tripPanelHeading{order:1;margin:0}
+ #tripPanel>div:first-child>p:not(.eyebrow){order:2;margin:0}
+ #tripPanel .trip-select{order:3}
+ #mapTools{order:4;min-width:0}
+ #mapLocationList{order:5;max-height:235px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

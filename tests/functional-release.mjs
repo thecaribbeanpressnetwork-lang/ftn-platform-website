@@ -1726,6 +1726,11 @@ await scenario('steam-direct-entry-eight-themes-share',async page=>{
   assert.equal(await page.locator('#doorSplitHandle').count(),0,'no entrance drag controls');
   assert.equal(await page.locator('script[src*="ignition.js"]').count(),0,'no automatic ignition script');
   assert(await page.locator('#steamTheme').isVisible(),'in-app theme chooser visible immediately');
+  assert.equal(await page.locator('#steamTheme').inputValue(),'confetti','new device defaults to Carnival Confetti');
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.steamTheme),'confetti');
+  const mark=await page.locator('.top .brand-logo').evaluate(el=>({width:el.getBoundingClientRect().width,center:el.getBoundingClientRect().left+el.getBoundingClientRect().width/2,viewport:innerWidth}));
+  assert(mark.width>=160,'approved STEAM wordmark has a prominent width');
+  assert(Math.abs(mark.center-mark.viewport/2)<12,'approved STEAM wordmark is centered');
   assert(await page.locator('#shareSteam').isVisible(),'share is in the app');
   const options=await page.locator('#steamTheme option').evaluateAll(nodes=>nodes.map(n=>({value:n.value,text:n.textContent})));
   assert.deepEqual(options.map(x=>x.text),['Obsidian Flame','Blue Glass','Champagne Gold','Emerald Tide','Carnival Confetti','Mas Neon','Soca Sunset','Tropical Mas']);
@@ -1870,17 +1875,22 @@ await scenario('steam2-authorized-poster-no-format-ui',async page=>{
   await img.waitFor({state:'visible'});
   await page.waitForFunction(()=>{const i=document.querySelector('#eventList .event-poster-image');return i&&i.complete&&i.naturalWidth>0});
   assert((await img.getAttribute('alt')).includes('South Oman'));
+  assert.equal(await img.evaluate(el=>el.naturalWidth),1280,'approved square flyer loaded unchanged');
   await card.locator('.eventbutton').click();
   assert(await page.locator('#detailContent .detail-poster').isVisible());
   const waze=new URL(await page.locator('#detailContent .waze-link').getAttribute('href'));assert.equal(waze.hostname,'waze.com');assert.equal(waze.pathname,'/ul');assert.equal(waze.searchParams.get('q'),'Creative Arts Centre, 97C Circular Road, San Fernando, Trinidad & Tobago');assert(!waze.searchParams.has('navigate')&&!waze.searchParams.has('utm_source'),'Waze opens address search only without automatic routing or tracking');
-  assert((await page.locator('#detailContent .poster-link').getAttribute('href')).endsWith('south-oman-poster.png'));
+  assert((await page.locator('#detailContent .poster-link').getAttribute('href')).endsWith('south-oman-official-flyer-2027.jpg'));
   await page.locator('#close').click();
-  await page.route('**/steam/south-oman-poster.png',route=>route.abort('blockedbyclient'));
+  await page.route('**/steam/south-oman-official-flyer-2027.jpg',route=>route.abort('blockedbyclient'));
   await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
   await page.locator('#query').fill('South Oman');
   await page.waitForFunction(()=>!document.querySelector('#eventList .event-poster-image'));
   assert(await page.locator('#eventList .datebox').first().isVisible(),'missing image retains date tile');
+  await page.locator('#query').fill('CIAO');
+  const ciao=page.locator('#eventList .event').filter({hasText:'CIAO: Hello Carnival Cooler Cruise'});
+  assert.equal(await ciao.locator('.event-poster-image').count(),0,'Island eTickets terms prohibit embedding');
+  assert((await ciao.locator('.poster-link').getAttribute('href')).includes('/events/ciao-hello-carnival-'));
   await page.locator('[data-region=world]').click();await page.locator('#query').fill('Xodus WET Music Festival');
   const xodus=page.locator('#eventList .event').first();
   assert(await xodus.isVisible());
@@ -1992,6 +2002,28 @@ await scenario('steam-continuous-month-feed-desktop',async page=>{
  await page.locator('[data-region=world]').click();assert(await page.locator('#eventList').evaluate(e=>e.scrollTop<20),'region change resets timeline to first matching month');assert.equal(await page.locator('#monthJumpList [aria-current=date]').innerText(),'Jan 2027');await page.locator('[data-region=tt]').click();assert.equal(await page.locator('#eventList .event').count(),count);await page.locator('#monthJumpList [data-month="2027-02"]').click();await page.locator('#monthJumpList [data-month="2027-01"]').click();assert.equal(await page.locator('#eventList .event').count(),count);assert(await page.locator('#eventList').evaluate(e=>e.scrollTop<20));
  await page.locator('#next').click();assert.equal(await page.locator('#eventList .event').count(),count,'calendar month browse never hides timeline months');
 },{width:1280,height:900});
+
+
+for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
+ await scenario('steam-quick-actions-visible-'+viewport.width,async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+  const visibleTarget=id=>page.waitForFunction(id=>{const el=document.getElementById(id),r=el?.getBoundingClientRect();if(!r||r.top<0||r.bottom>innerHeight)return false;const t=document.elementFromPoint(r.left+Math.min(r.width/2,50),r.top+r.height/2);return !!t&&(t===el||el.contains(t))},id);
+  const all=page.getByRole('button',{name:'All upcoming',exact:true}),map=page.getByRole('button',{name:'Map & safety',exact:true});
+  assert.equal(await all.getAttribute('aria-controls'),'eventList');assert.equal(await map.getAttribute('aria-controls'),'tripPanel');
+  await page.locator('#genre').selectOption('Soca');const count=await page.locator('#eventList .event').count();assert(count>3);
+  await page.locator('#dateStrip [data-from="2027-01-03"]').click();assert((await page.locator('#eventList .event').count())<count);
+  await all.click();await visibleTarget('agendaTitle');assert.equal(await all.getAttribute('aria-pressed'),'true');assert.equal(await page.locator('#eventList .event').count(),count);assert.equal(await page.locator('#genre').inputValue(),'Soca','non-date filters preserved');assert.equal(await page.evaluate(()=>document.activeElement.id),'agendaTitle');
+  await all.click();await visibleTarget('agendaTitle');assert.equal(await page.locator('#eventList .event').count(),count,'already active still lands on results');
+  await map.click();await visibleTarget('tripPanelHeading');await visibleTarget('mapEvent');assert.equal(await map.getAttribute('aria-pressed'),'true');assert.equal(await page.locator('#navMap').getAttribute('aria-current'),'page');assert(await page.locator('#mapTools a').count()>3);assert.equal(await page.evaluate(()=>document.activeElement.id),'tripPanelHeading');
+  if(viewport.width===390){const p=await page.evaluate(()=>({links:document.querySelector('#mapTools').getBoundingClientRect().top,list:document.querySelector('#mapLocationList').getBoundingClientRect().top}));assert(p.links<p.list,'selected venue safety controls ahead of long list on mobile')}
+  await map.click();await visibleTarget('tripPanelHeading');assert.equal(await map.getAttribute('aria-pressed'),'true','repeated Map & safety click remains actionable');
+  await all.click();await visibleTarget('agendaTitle');assert.equal(await page.locator('#navExplore').getAttribute('aria-current'),'page');assert.equal(await page.locator('#eventList .event').count(),count);
+ },viewport);
+}
 
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
