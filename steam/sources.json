@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "sources": [
     {
       "id": "ema-notices",
@@ -328,6 +328,30 @@
       "url": "https://www.sunsplashfestival.nl/",
       "mode": "public-search",
       "note": "Official date-specific announced lineup and venue. Keep named performers only; verify lineup and ticket updates."
+    },
+    {
+      "id": "go2fete-grenada",
+      "name": "Go2Fete",
+      "market": "Grenada / Caribbean",
+      "url": "https://go2fete.com/",
+      "mode": "public-search",
+      "note": "Event-specific public ticket pages for verified dates, venue, named performers and advertised price/currency. Use ordinary public search and organizer-confirmed links only. Flyer links only unless display permission is documented."
+    },
+    {
+      "id": "soca-forever",
+      "name": "Soca Forever — Toronto organizer",
+      "market": "Toronto / Canada",
+      "url": "https://socaforever.com/",
+      "mode": "public-search",
+      "note": "Official promoter schedule, published selector lineups and linked event-specific ticket and flyer pages. Retain venue unannounced until promoter provides address."
+    },
+    {
+      "id": "eventbrite-organizer",
+      "name": "Eventbrite organizer-listed events",
+      "market": "Worldwide",
+      "url": "https://www.eventbrite.com/",
+      "mode": "public-search",
+      "note": "Use search-indexed event-specific public organizer listings; do not scrape restricted pages or private/checkout data. Use clean ticket URLs; no inferred artist names, dates or fees."
     }
   ],
   "policy": "Public event facts only; no login bypass, unauthorized API use, scraping disallowed pages, or collection of private records. Verify date, title, venue and link; deduplicate cross-listings; distinguish proposed EMA notices and unknown pricing. Do not claim exhaustive coverage."
