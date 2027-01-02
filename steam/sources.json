@@ -23,7 +23,7 @@
       "market": "Trinidad & Tobago / Caribbean / diaspora",
       "url": "https://islandetickets.com/calendar",
       "mode": "public-search",
-      "note": "Use indexed/visible official event pages; calendar HTML is client-rendered, no private endpoints or login bypass. For posters, verify the event-specific public flyer linked on the official ticket page, matching event title/date/venue. Source terms restrict copying and public display: save the source and clickable flyer URL only, never mirror or embed. Only founder/organizer-authorized artwork may be displayed."
+      "note": "Use indexed/visible official event pages; calendar HTML is client-rendered, no private endpoints or login bypass. For posters, verify the event-specific public flyer linked on the official ticket page, matching event title/date/venue. Source terms restrict copying and public display: save the source and clickable flyer URL only, never mirror or embed. Only founder/organizer-authorized artwork may be displayed. Record exact published performer names in artists[] and the public lineup URL in artistSource. Do not infer appearances, treat hosts/generic descriptions or previous-year lineups as current performers."
     },
     {
       "id": "frontline",
@@ -39,7 +39,7 @@
       "market": "Worldwide; check country availability",
       "url": "https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/",
       "mode": "api-gated",
-      "note": "API key and permission for ad-funded use required. No transaction-page scraping; use official links for verification."
+      "note": "API key and permission for ad-funded use required. No transaction-page scraping; use official links for verification. Record exact published performer names in artists[] and the public lineup URL in artistSource. Do not infer appearances, treat hosts/generic descriptions or previous-year lineups as current performers."
     },
     {
       "id": "ticketgateway",
@@ -47,7 +47,7 @@
       "market": "Trinidad & Tobago / diaspora",
       "url": "https://www.ticketgateway.com/event/feature_events",
       "mode": "public-search",
-      "note": "Read event-specific public listings; do not assume ticket availability."
+      "note": "Read event-specific public listings; do not assume ticket availability. Record exact published performer names in artists[] and the public lineup URL in artistSource. Do not infer appearances, treat hosts/generic descriptions or previous-year lineups as current performers."
     },
     {
       "id": "tiketcaribbean",
@@ -63,7 +63,7 @@
       "market": "Caribbean",
       "url": "https://www.ticketpal.com/events-page/",
       "mode": "public-search",
-      "note": "Official published event listings."
+      "note": "Official published event listings. Record exact published performer names in artists[] and the public lineup URL in artistSource. Do not infer appearances, treat hosts/generic descriptions or previous-year lineups as current performers."
     },
     {
       "id": "tikkets",
@@ -320,6 +320,14 @@
       "url": "https://www.saintbarth-tourisme.com/",
       "mode": "public-search",
       "note": "Official festivals and events, confirm dated listings."
+    },
+    {
+      "id": "sun-splash-official",
+      "name": "Sun Splash Festival — official lineup",
+      "market": "Netherlands / international",
+      "url": "https://www.sunsplashfestival.nl/",
+      "mode": "public-search",
+      "note": "Official date-specific announced lineup and venue. Keep named performers only; verify lineup and ticket updates."
     }
   ],
   "policy": "Public event facts only; no login bypass, unauthorized API use, scraping disallowed pages, or collection of private records. Verify date, title, venue and link; deduplicate cross-listings; distinguish proposed EMA notices and unknown pricing. Do not claim exhaustive coverage."

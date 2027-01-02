@@ -2025,6 +2025,43 @@ for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
  },viewport);
 }
 
+
+await scenario('steam-artist-first-discovery-mobile',async page=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+ await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+ await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+ const titles=()=>page.locator('#eventList .event h4').allTextContents();
+ await page.locator('#query').fill('General Grant');assert.deepEqual(await titles(),['South Oman Must Look Good']);
+ await page.locator('#eventList .eventbutton').click();const grant=page.getByRole('button',{name:'Find other appearances by General Grant'});assert(await grant.isVisible());await grant.click();
+ assert.deepEqual(await titles(),['South Oman Must Look Good']);assert(await page.locator('[data-clear-filter=artist]').isVisible());assert.equal(await page.locator('#query').inputValue(),'');
+ await page.locator('[data-clear-filter=artist]').click();
+ await page.locator('#query').fill('Curtis Grant');assert.deepEqual(await titles(),['South Oman Must Look Good'],'publicly verified alias also searchable');
+ await page.locator('#query').fill('Yung Bredda');assert.deepEqual(await titles(),['The Greatest Friday — Yung Bredda Live','South Oman Must Look Good']);
+ await page.locator('#query').fill('');await page.locator('#artistFinder summary').click();await page.locator('#artistQuery').fill('Yung Bredda');
+ const choice=page.locator('[data-artist="Yung Bredda"]');assert(await choice.isVisible());assert((await choice.innerText()).includes('2 T&T · 1 World'));await choice.click();
+ assert.deepEqual(await titles(),['The Greatest Friday — Yung Bredda Live','South Oman Must Look Good']);
+ await page.locator('[data-region=world]').click();assert.deepEqual(await titles(),['Sun Splash Festival 2027'],'World strictly excludes T&T while retaining artist choice');
+ await page.locator('[data-region=tt]').click();assert.equal((await titles()).length,2);
+ await page.locator('#moreFilters summary').click();await page.locator('#timeBand').selectOption('night');assert.deepEqual(await titles(),['The Greatest Friday — Yung Bredda Live'],'time filter uses published start or gates');
+ await page.locator('#timeBand').selectOption('');await page.locator('#locality').selectOption('San Fernando');assert.deepEqual(await titles(),['South Oman Must Look Good']);
+ await page.locator('#dateFrom').fill('2027-02-03');await page.locator('#dateTo').fill('2027-02-03');assert.deepEqual(await titles(),['South Oman Must Look Good']);
+ await page.locator('#budget').selectOption('250');assert.deepEqual(await titles(),['South Oman Must Look Good']);
+ await page.locator('#clearFilters').click();assert.equal(await page.locator('[data-clear-filter=artist]').count(),0);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+},{width:390,height:844});
+
+await scenario('steam-artist-discovery-desktop',async page=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+ await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+ await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+ await page.locator('#artistFinder summary').click();await page.locator('#artistQuery').fill('Curtis Grant');assert.equal(await page.locator('[data-artist="General Grant"]').count(),1);await page.locator('[data-artist="General Grant"]').click();
+ assert.deepEqual(await page.locator('#eventList .event h4').allTextContents(),['South Oman Must Look Good']);
+ await page.locator('[data-region=world]').click();assert.equal(await page.locator('#eventList .event').count(),0,'no invented overseas appearance');
+ await page.locator('#artistFinder summary').click();await page.locator('#artistQuery').fill('Yung Bredda');await page.locator('[data-artist="Yung Bredda"]').click();assert.deepEqual(await page.locator('#eventList .event h4').allTextContents(),['Sun Splash Festival 2027']);
+ const event=page.locator('#eventList .event').first();assert((await event.innerText()).includes('EUR 69'));await event.locator('.eventbutton').click();assert((await page.locator('#detailContent').innerText()).includes('The Hague, Netherlands'));assert((await page.locator('#detailContent').innerText()).includes('Doors 12:00 CEST'));
+},{width:1280,height:900});
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }

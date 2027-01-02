@@ -30,7 +30,15 @@
       "Reggae"
     ],
     "city": "Brooklyn",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Mary J. Blige",
+      "French Montana",
+      "Beenie Man",
+      "Serani",
+      "Rupee"
+    ],
+    "artistSource": "https://www.barclayscenter.com/events/detail/hot-97-winter-fest-2026"
   },
   {
     "id": "na-concert-radar-20261231-3@ftnplatform.org",
@@ -61,7 +69,11 @@
       "Country"
     ],
     "city": "Fort Worth",
-    "timezone": "America/Chicago"
+    "timezone": "America/Chicago",
+    "artists": [
+      "Flatland Cavalry"
+    ],
+    "artistSource": "https://ariatarena.com/event/2026-12-31-flatland-cavalry/"
   },
   {
     "id": "na-concert-radar-20261231-2@ftnplatform.org",
@@ -92,7 +104,14 @@
       "Country"
     ],
     "city": "Nashville",
-    "timezone": "America/Chicago"
+    "timezone": "America/Chicago",
+    "artists": [
+      "Little Big Town",
+      "The Red Clay Strays",
+      "HARDY",
+      "Russell Dickerson"
+    ],
+    "artistSource": "https://www.visitmusiccity.com/newyearseve"
   },
   {
     "id": "na-concert-radar-nye-reggae-fest@ftnplatform.org",
@@ -297,7 +316,15 @@
       "checkedAt": "2027-01-02",
       "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
       "alt": "CIAO: Hello Carnival Cooler Cruise official event flyer."
-    }
+    },
+    "artists": [
+      "Hey Choppi",
+      "Selecta Tifa",
+      "Reecie Tee",
+      "Ken Simmons & Jon Boi",
+      "Kevon X & Smokey"
+    ],
+    "artistSource": "https://islandetickets.com/event/ciao27"
   },
   {
     "id": "fete-radar-2027-fiore@ftnplatform.org",
@@ -404,7 +431,11 @@
       "R&B"
     ],
     "city": "New York",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Terrace Martin"
+    ],
+    "artistSource": "https://www.bluenotejazz.com/nyc/tm-event/terrace-martin/"
   },
   {
     "id": "steam-2027-dom-opening@ftnplatform.org",
@@ -468,7 +499,13 @@
     "formatNote": "Announced live performance.",
     "ticketUrl": "https://events.cliccash.com/1n/",
     "ticketVerifiedAt": "2027-01-01",
-    "sourceChecked": "2027-01-01"
+    "sourceChecked": "2027-01-01",
+    "artists": [
+      "Kes the Band",
+      "Popcaan",
+      "Burning Flames"
+    ],
+    "artistSource": "https://events.cliccash.com/1n/"
   },
   {
     "id": "ema-notice-1XALptr5OsgbbdWHRpGD1-F0lIYz2vmEv@ftnplatform.org",
@@ -574,7 +611,11 @@
       "checkedAt": "2027-01-02",
       "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
       "alt": "Mical Teja: MAS The Festival official event flyer."
-    }
+    },
+    "artists": [
+      "Mical Teja"
+    ],
+    "artistSource": "https://islandetickets.com/event/micaltejamas2027"
   },
   {
     "id": "steam-2027-ant-one-nation-2@ftnplatform.org",
@@ -639,7 +680,16 @@
       "R&B"
     ],
     "city": "New York",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Strafe",
+      "Jeff Redd",
+      "Fonda Rae",
+      "Michael Walker",
+      "John Fever of Surface",
+      "DJ Goldfinger"
+    ],
+    "artistSource": "https://sonyhall.com/shows/?eid=TWL9901776"
   },
   {
     "id": "fete-radar-2027-freedom@ftnplatform.org",
@@ -710,7 +760,15 @@
       "Country"
     ],
     "city": "Nashville",
-    "timezone": "America/Chicago"
+    "timezone": "America/Chicago",
+    "artists": [
+      "Carrie Underwood",
+      "Linda Perry",
+      "Richie Owens",
+      "Carly Pearce",
+      "Sara Evans"
+    ],
+    "artistSource": "https://www.opry.com/show/2027-01-15-grand-ole-opry-at-7-pm"
   },
   {
     "id": "na-concert-radar-rich-amiri@ftnplatform.org",
@@ -741,7 +799,16 @@
       "Hip-Hop"
     ],
     "city": "Edmonton",
-    "timezone": "America/Edmonton"
+    "timezone": "America/Edmonton",
+    "artists": [
+      "Rich Amiri",
+      "Chxrry",
+      "Arden Jones",
+      "Reysha Rami",
+      "Alicia Love",
+      "Tomi Lumiere"
+    ],
+    "artistSource": "https://www.starliteroom.ca/tm-event/samus-winter-fest-feat-rich-amiri/"
   },
   {
     "id": "na-concert-radar-tanika-charles@ftnplatform.org",
@@ -773,7 +840,13 @@
       "R&B"
     ],
     "city": "Vancouver",
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "artists": [
+      "Tanika Charles",
+      "AHSIA",
+      "DJ Keith McCafferty"
+    ],
+    "artistSource": "https://thepearlvancouver.com/tm-event/tanika-charles-with-special-guests/"
   },
   {
     "id": "steam-2027-ladies-first@ftnplatform.org",
@@ -916,7 +989,11 @@
       "checkedAt": "2027-01-02",
       "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
       "alt": "GBM Nutron: Sol of Soca official event flyer."
-    }
+    },
+    "artists": [
+      "GBM Nutron"
+    ],
+    "artistSource": "https://islandetickets.com/event/SolOfSoca2027"
   },
   {
     "id": "fete-radar-2027-3@ftnplatform.org",
@@ -986,7 +1063,11 @@
       "Hip-Hop"
     ],
     "city": "Laval",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Bigflo & Oli"
+    ],
+    "artistSource": "https://evenko.ca/en/events/place-bell/bigflo-oli?code=e008645"
   },
   {
     "id": "na-concert-radar-dru-hill-pickering@ftnplatform.org",
@@ -1019,7 +1100,11 @@
       "R&B"
     ],
     "city": "Pickering",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Dru Hill"
+    ],
+    "artistSource": "https://www.livenation.com/event/1A8ZkftGkegdhmP/the-history-of-r-b-starring-dru-hill"
   },
   {
     "id": "na-concert-radar-dynamicduo@ftnplatform.org",
@@ -1052,7 +1137,11 @@
       "Hip-Hop"
     ],
     "city": "New York",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Dynamicduo"
+    ],
+    "artistSource": "https://www.livenation.com/event/k7vGF_phBq_RM/dynamicduo-2027-us-tour-duo-decades"
   },
   {
     "id": "fete-radar-2027-fete-yard@ftnplatform.org",
@@ -1164,7 +1253,11 @@
       "Reggae"
     ],
     "city": "Miami Beach",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Julian Marley & The Uprising"
+    ],
+    "artistSource": "https://miamibeachbandshell.com/event/julian-marley-the-uprising/"
   },
   {
     "id": "ema-notice-1d-RGDsDL4imdX-IwfB0bM0-PKoBPKJI0@ftnplatform.org",
@@ -1261,7 +1354,11 @@
     "ticketUrl": "https://www.ticketgateway.com/event/view/winter-wonderland-2027",
     "source": "https://www.ticketgateway.com/event/view/winter-wonderland-2027",
     "time": "10:30 PM – 3:00 AM ET (seller event index)",
-    "endAt": "2027-01-24T08:00:00.000Z"
+    "endAt": "2027-01-24T08:00:00.000Z",
+    "artists": [
+      "Stone Love"
+    ],
+    "artistSource": "https://www.ticketgateway.com/event/view/winter-wonderland-2027"
   },
   {
     "id": "fete-radar-2027-panorama-semi-finals@ftnplatform.org",
@@ -1357,7 +1454,11 @@
       "R&B"
     ],
     "city": "Toronto",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "The Womack Sisters"
+    ],
+    "artistSource": "https://www.livenation.com/event/16vZZ_9r6G7M3H1/the-womack-sisters"
   },
   {
     "id": "steam-2027-stripped-influences@ftnplatform.org",
@@ -1401,7 +1502,11 @@
       "checkedAt": "2027-01-02",
       "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
       "alt": "STRIPPED – INFLUENCES official event flyer."
-    }
+    },
+    "artists": [
+      "Teddyson John"
+    ],
+    "artistSource": "https://islandetickets.com/event/Strippedtj"
   },
   {
     "id": "fete-radar-2027-5@ftnplatform.org",
@@ -1511,7 +1616,11 @@
       "Country"
     ],
     "city": "Enoch",
-    "timezone": "America/Edmonton"
+    "timezone": "America/Edmonton",
+    "artists": [
+      "The Band Perry"
+    ],
+    "artistSource": "https://www.rivercreeresort.com/event/the-band-perry/"
   },
   {
     "id": "na-concert-radar-20270130-8@ftnplatform.org",
@@ -1545,7 +1654,13 @@
       "Hip-Hop"
     ],
     "city": "St. Petersburg",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Bumpin Uglies",
+      "Shwayze",
+      "Kat Hall"
+    ],
+    "artistSource": "https://www.eventbrite.com/e/bumpin-uglies-st-pete-tickets-2002232917555"
   },
   {
     "id": "steam-2027-reunion-grandeverse@ftnplatform.org",
@@ -1832,7 +1947,11 @@
       "checkedAt": "2027-01-02",
       "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
       "alt": "EDAY by Erphaan Alves Live official event flyer."
-    }
+    },
+    "artists": [
+      "Erphaan Alves"
+    ],
+    "artistSource": "https://islandetickets.com/event/EDAY2027"
   },
   {
     "id": "steam-2027-dom-wine-down@ftnplatform.org",
@@ -2031,7 +2150,11 @@
       "Soca"
     ],
     "city": "Port of Spain",
-    "timezone": "America/Port_of_Spain"
+    "timezone": "America/Port_of_Spain",
+    "artists": [
+      "Kes The Band"
+    ],
+    "artistSource": "https://www.eventbrite.com/e/iz-we-2027-roots-rock-soca-we-coming-home-tickets-2000643943892"
   },
   {
     "id": "fete-radar-2027-k-paya@ftnplatform.org",
@@ -2073,7 +2196,15 @@
       "checkedAt": "2027-01-02",
       "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
       "alt": "K-Paya Cooler Cruise official event flyer."
-    }
+    },
+    "artists": [
+      "Sinistar & Tony X",
+      "Kevin Crown",
+      "Brandan Duke",
+      "Riggo Suave",
+      "Jr Cruiza & JB"
+    ],
+    "artistSource": "https://islandetickets.com/event/Kpayacooler"
   },
   {
     "id": "fete-radar-2027-7@ftnplatform.org",
@@ -2299,7 +2430,21 @@
       "checkedAt": "2027-01-02",
       "rights": "Founder supplied and approved event promotional artwork for STEAM.",
       "alt": "South Oman Must Look Good official yellow flyer, 3 February 2027, gates 6 PM, Creative Arts Centre, San Fernando."
-    }
+    },
+    "artists": [
+      "Scrunter",
+      "DEV",
+      "Yung Bredda",
+      "General Grant"
+    ],
+    "artistSource": "https://frontlineticketing.com/event/SOUTHOMAN/tickets",
+    "artistAliases": [
+      {
+        "artist": "General Grant",
+        "alias": "Curtis Grant",
+        "source": "https://www.ttt.live/general-grant-is-back-and-revving-up-for-carnival-2027/"
+      }
+    ]
   },
   {
     "id": "fete-radar-2027-citrus@ftnplatform.org",
@@ -2413,7 +2558,13 @@
       "checkedAt": "2027-01-02",
       "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
       "alt": "Soca Loveboat: Wonderland of the Sea official event flyer."
-    }
+    },
+    "artists": [
+      "DJ Kidane",
+      "DJ TNT",
+      "Sonic Boom"
+    ],
+    "artistSource": "https://islandetickets.com/event/socaloveboat2027"
   },
   {
     "id": "fete-radar-2027-15@ftnplatform.org",
@@ -2518,7 +2669,11 @@
       "Reggae"
     ],
     "city": "New York",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "The High Times CCB All-Stars"
+    ],
+    "artistSource": "https://sonyhall.com/shows/?eid=TWL1989790"
   },
   {
     "id": "steam-2027-dom-sunrise@ftnplatform.org",
@@ -2608,7 +2763,11 @@
       "Reggae"
     ],
     "city": "Toronto",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Reggaddiction"
+    ],
+    "artistSource": "https://www.leespalace.com/event/king-of-reggae-lees"
   },
   {
     "id": "steam-aruba@ftnplatform.org",
@@ -2669,7 +2828,11 @@
       "Hip-Hop"
     ],
     "city": "Toronto",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "GZA & The Phunky Nomads"
+    ],
+    "artistSource": "https://thephoenixconcerttheatre.com/events/event/gza-and-the-phunky-nomads/"
   },
   {
     "id": "fete-radar-2027-9@ftnplatform.org",
@@ -3023,7 +3186,13 @@
       "checkedAt": "2027-01-02",
       "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
       "alt": "Frantic Trinis All Inclusive official event flyer."
-    }
+    },
+    "artists": [
+      "Chris Garcia",
+      "2nd To Non",
+      "Laurence"
+    ],
+    "artistSource": "https://islandetickets.com/event/Frantic"
   },
   {
     "id": "fete-radar-2027-18@ftnplatform.org",
@@ -3261,7 +3430,16 @@
       "R&B"
     ],
     "city": "Detroit",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "King George",
+      "Tucka",
+      "Sir Charles Jones",
+      "Pokey Bear",
+      "Cecily Wilborn",
+      "Melvia “Chick” Rodgers"
+    ],
+    "artistSource": "https://www.313presents.com/events/detail/motor-city-blues-festival"
   },
   {
     "id": "fete-radar-2027-11@ftnplatform.org",
@@ -3324,7 +3502,17 @@
       "R&B"
     ],
     "city": "Brooklyn",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Keith Sweat",
+      "Spragga Benz",
+      "Lady Lava",
+      "Mr. Vegas",
+      "Christopher Martin",
+      "Wayne Wonder",
+      "Case"
+    ],
+    "artistSource": "https://www.barclayscenter.com/events/detail/reggae-fest-lovers-rock-2027"
   },
   {
     "id": "fete-radar-2027-las-jam@ftnplatform.org",
@@ -3387,7 +3575,11 @@
       "Country"
     ],
     "city": "Nashville",
-    "timezone": "America/Chicago"
+    "timezone": "America/Chicago",
+    "artists": [
+      "Billy Strings"
+    ],
+    "artistSource": "https://www.bridgestonearena.com/events/detail/billy-strings-5"
   },
   {
     "id": "na-concert-radar-20270219-14@ftnplatform.org",
@@ -3418,7 +3610,11 @@
       "Country"
     ],
     "city": "Austin",
-    "timezone": "America/Chicago"
+    "timezone": "America/Chicago",
+    "artists": [
+      "Cody Johnson"
+    ],
+    "artistSource": "https://moodycenteratx.com/event/cody-johnson-2027-2/"
   },
   {
     "id": "na-concert-radar-20270219-13@ftnplatform.org",
@@ -3449,7 +3645,20 @@
       "Hip-Hop"
     ],
     "city": "Atlanta",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Boosie",
+      "Webbie",
+      "Juvenile",
+      "Ying Yang Twins",
+      "Waka Flocka Flame",
+      "Young Dro",
+      "Yung Joc",
+      "Lil Scrappy",
+      "Travis Porter",
+      "Hurricane Chris"
+    ],
+    "artistSource": "https://www.statefarmarena.com/events/detail/lituation-tour-with-boosie-webbie-tour-tickets-atlanta-georgia-2027-02-19"
   },
   {
     "id": "steam-2027-jam-liki-tiki-feb@ftnplatform.org",
@@ -3511,7 +3720,11 @@
       "R&B"
     ],
     "city": "Toronto",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "FLO"
+    ],
+    "artistSource": "https://www.livenation.com/event/1A8Zk4eGkdre7AX/flo-therapy-at-the-club-tour"
   },
   {
     "id": "na-concert-radar-20270305-16@ftnplatform.org",
@@ -3542,7 +3755,11 @@
       "Country"
     ],
     "city": "Dallas",
-    "timezone": "America/Chicago"
+    "timezone": "America/Chicago",
+    "artists": [
+      "Ella Langley"
+    ],
+    "artistSource": "https://www.americanairlinescenter.com/events/detail/ella-langley"
   },
   {
     "id": "na-concert-radar-20270306-17@ftnplatform.org",
@@ -3574,7 +3791,13 @@
     ],
     "city": "Ottawa",
     "timezone": "America/New_York",
-    "endAt": "2027-03-07T05:00:00.000Z"
+    "endAt": "2027-03-07T05:00:00.000Z",
+    "artists": [
+      "MACE",
+      "RAWRAH",
+      "KAM & Friends"
+    ],
+    "artistSource": "https://www.ticketmaster.ca/event/3100653801C6C1EB"
   },
   {
     "id": "na-concert-radar-20270311-18@ftnplatform.org",
@@ -3605,7 +3828,14 @@
       "Reggae"
     ],
     "city": "St. Petersburg",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Slightly Stoopid",
+      "The Elovaters",
+      "Stick Figure",
+      "Dirty Heads"
+    ],
+    "artistSource": "https://reggaeriseup.com/florida/"
   },
   {
     "id": "na-concert-radar-20270312-19@ftnplatform.org",
@@ -3638,7 +3868,11 @@
       "R&B"
     ],
     "city": "Miami Beach",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Tamar Braxton"
+    ],
+    "artistSource": "https://www.livenation.com/event/vvG1VZ_9rPs02Y/tamar-braxton"
   },
   {
     "id": "na-concert-radar-20270312-20@ftnplatform.org",
@@ -3670,7 +3904,11 @@
       "R&B"
     ],
     "city": "Edmonton",
-    "timezone": "America/Edmonton"
+    "timezone": "America/Edmonton",
+    "artists": [
+      "The Red Clay Strays"
+    ],
+    "artistSource": "https://www.rogersplace.com/the-red-clay-strays-march-12-2027/"
   },
   {
     "id": "na-concert-radar-20270318-21@ftnplatform.org",
@@ -3703,7 +3941,11 @@
       "Country"
     ],
     "city": "Vancouver",
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "artists": [
+      "Ella Langley"
+    ],
+    "artistSource": "https://www.livenation.com/event/1AoZkpeGkddcFSm/ella-langley-the-dandelion-tour"
   },
   {
     "id": "steam-2027-jam-liki-tiki-mar@ftnplatform.org",
@@ -3763,7 +4005,11 @@
       "R&B"
     ],
     "city": "Toronto",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Jhené Aiko"
+    ],
+    "artistSource": "https://www.scotiabankarena.com/events/detail/jhene-aiko-1"
   },
   {
     "id": "na-concert-radar-20270326-23@ftnplatform.org",
@@ -3795,7 +4041,14 @@
       "Hip-Hop"
     ],
     "city": "Brooklyn",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Jhené Aiko",
+      "H.E.R.",
+      "Swae Lee",
+      "Karri"
+    ],
+    "artistSource": "https://www.barclayscenter.com/events/detail/jhene-aiko-2027"
   },
   {
     "id": "steam-2027-jam-tailgate@ftnplatform.org",
@@ -3863,7 +4116,11 @@
       "R&B"
     ],
     "city": "Montréal",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Ayra Starr"
+    ],
+    "artistSource": "https://www.greenland.ca/event/view/ayrastarr2027"
   },
   {
     "id": "steam-jamaica@ftnplatform.org",
@@ -3987,7 +4244,11 @@
       "Soca"
     ],
     "city": "Newark",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Machel Montano"
+    ],
+    "artistSource": "https://www.njpac.org/event/machel-montano/"
   },
   {
     "id": "steam-2027-jam-wet-apr@ftnplatform.org",
@@ -4181,7 +4442,14 @@
       "Country"
     ],
     "city": "Calgary",
-    "timezone": "America/Edmonton"
+    "timezone": "America/Edmonton",
+    "artists": [
+      "Riley Green",
+      "Muscadine Bloodline",
+      "Jake Worthington",
+      "Hannah McFarland"
+    ],
+    "artistSource": "https://scotiabanksaddledome.com/events/riley-green-thats-just-me-tour-2027-04-09-700-pm/"
   },
   {
     "id": "na-concert-radar-20270417-27@ftnplatform.org",
@@ -4214,7 +4482,13 @@
       "R&B"
     ],
     "city": "Hollywood",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Fantasia",
+      "Anthony Hamilton",
+      "October London"
+    ],
+    "artistSource": "https://www.livenation.com/event/vvG1VZ_K9lSiLT/fantasia-anthony-hamilton-october-london-the-love-of-soul-tour"
   },
   {
     "id": "steam-2027-jam-liki-tiki-apr@ftnplatform.org",
@@ -4277,7 +4551,11 @@
       "Country"
     ],
     "city": "Ottawa",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "BigXthaPlug"
+    ],
+    "artistSource": "https://www.livenation.com/event/1Ad7Z_4GkBna6St/bigxthaplug-better-over-time-tour"
   },
   {
     "id": "na-concert-radar-20270423-29@ftnplatform.org",
@@ -4310,7 +4588,14 @@
       "Country"
     ],
     "city": "Indio",
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "artists": [
+      "Riley Green",
+      "Zach Top",
+      "Garth Brooks",
+      "Florida Georgia Line"
+    ],
+    "artistSource": "https://www.stagecoachfestival.com/passes/"
   },
   {
     "id": "na-concert-radar-20270429-30@ftnplatform.org",
@@ -4341,7 +4626,11 @@
       "Reggae"
     ],
     "city": "Toronto",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "The Wailers"
+    ],
+    "artistSource": "https://www.thewailers.com/tour/"
   },
   {
     "id": "steam-2027-dom-jazz@ftnplatform.org",
@@ -4464,7 +4753,11 @@
       "R&B"
     ],
     "city": "Detroit",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Earth, Wind & Fire"
+    ],
+    "artistSource": "https://www.313presents.com/events/detail/earth-wind-and-fire"
   },
   {
     "id": "fete-radar-2027-12@ftnplatform.org",
@@ -4555,7 +4848,11 @@
       "Country"
     ],
     "city": "Calgary",
-    "timezone": "America/Edmonton"
+    "timezone": "America/Edmonton",
+    "artists": [
+      "Megan Moroney"
+    ],
+    "artistSource": "https://www.calgarystampede.com/megan-moroney"
   },
   {
     "id": "steam-stlucia@ftnplatform.org",
@@ -4674,7 +4971,11 @@
       "Country"
     ],
     "city": "Ottawa",
-    "timezone": "America/New_York"
+    "timezone": "America/New_York",
+    "artists": [
+      "Treaty Oak Revival"
+    ],
+    "artistSource": "https://www.canadiantirecentre.com/events/detail/treaty-oak-revival"
   },
   {
     "id": "fete-radar-2027-13@ftnplatform.org",
@@ -4829,5 +5130,92 @@
     "mapKnown": true,
     "formatNote": "Performance format not independently confirmed.",
     "sourceChecked": "2027-01-01"
+  },
+  {
+    "status": "Official source",
+    "feed": "artist discovery",
+    "formats": [
+      "live"
+    ],
+    "mapKnown": true,
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "id": "steam-greatest-friday-yung-bredda-2027@ftnplatform.org",
+    "title": "The Greatest Friday — Yung Bredda Live",
+    "date": "2027-01-29",
+    "end": "2027-01-30",
+    "location": "The Factory, Heartland Plaza, Endeavour, Chaguanas, Trinidad & Tobago",
+    "region": "tt",
+    "country": "Trinidad & Tobago",
+    "genre": "Soca",
+    "genres": [
+      "Soca"
+    ],
+    "source": "https://islandetickets.com/event/THEGREATESTFRIDAY2027",
+    "ticketUrl": "https://islandetickets.com/event/THEGREATESTFRIDAY2027",
+    "ticketVerifiedAt": "2027-01-02",
+    "lineup": "Yung Bredda",
+    "artists": [
+      "Yung Bredda"
+    ],
+    "artistSource": "https://islandetickets.com/event/THEGREATESTFRIDAY2027",
+    "time": "11:00 PM – 2:30 AM AST (source-listed)",
+    "desc": "Official ticket listing names Yung Bredda as the headline act. Venue is The Factory in Heartland Plaza. Verify availability and current admission with the seller.",
+    "priceStatus": "paid",
+    "price": 140,
+    "currency": "TTD",
+    "priceNote": "Official seller lists Tier I TT$140 and Tier II TT$160; conditional invited-ladies entry before 10:30 PM is not a general free ticket. Check seller for availability and fees.",
+    "city": "Chaguanas",
+    "timezone": "America/Port_of_Spain",
+    "poster": {
+      "source": "https://islandetickets.com/event/THEGREATESTFRIDAY2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/the-greatest-friday-yung-bredda-live-281478-zi06KNGlx7.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "The Greatest Friday — Yung Bredda Live official event flyer."
+    }
+  },
+  {
+    "status": "Official source",
+    "feed": "artist discovery",
+    "formats": [
+      "live"
+    ],
+    "mapKnown": true,
+    "formatNote": "Announced performance format, based on the linked listing.",
+    "id": "steam-sun-splash-the-hague-2027@ftnplatform.org",
+    "title": "Sun Splash Festival 2027",
+    "date": "2027-07-03",
+    "end": "2027-07-03",
+    "location": "Zuiderpark, The Hague, Netherlands",
+    "region": "world",
+    "country": "Netherlands",
+    "genre": "Reggae",
+    "genres": [
+      "Reggae",
+      "Dancehall",
+      "Soca"
+    ],
+    "source": "https://www.sunsplashfestival.nl/",
+    "lineup": "Buju Banton · Elephant Man · I Wayne · Dyani · 1T1 · Yung Bredda · Pressure Buspipe · Kater Karma",
+    "artists": [
+      "Buju Banton",
+      "Elephant Man",
+      "I Wayne",
+      "Dyani",
+      "1T1",
+      "Yung Bredda",
+      "Pressure Buspipe",
+      "Kater Karma"
+    ],
+    "artistSource": "https://www.sunsplashfestival.nl/",
+    "time": "Doors 12:00 CEST (source-listed)",
+    "desc": "Official festival website announces Yung Bredda on the Caribbean stage, alongside the published reggae and dancehall lineup. More artists may be announced. Verify admission and schedule with the organizer.",
+    "priceStatus": "paid",
+    "price": 69,
+    "currency": "EUR",
+    "priceNote": "Official site lists phase 1 adult day admission €69 including service fee; youth, group and VIP ticket categories differ. Check the festival's site for current availability.",
+    "city": "The Hague",
+    "timezone": "Europe/Amsterdam"
   }
 ]
