@@ -49,6 +49,6 @@
     }
     return {local,international};
   }
-  const api={genreList,localDate,isPast,active,inMarket,filter,mergeSaved,listingCounts};
+  const api={genreList,localDate,isPast,active,inMarket,filter,mergeSaved,listingCounts,artistKey,artistNames,artistAliases,artistMatches,eventTimeBand};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.STEAMCalendar=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
