@@ -1691,7 +1691,7 @@ await scenario('steam-discovery-mobile',async page=>{
   assert.equal(await page.locator('#country option[value="Trinidad & Tobago"]').count(),0,'World excludes the local country');
   await page.locator('#genre').selectOption('Soca');await page.locator('#country').selectOption('Canada');await page.locator('#locality').selectOption('Toronto');await page.locator('#query').fill('Doh Cry');
   assert.equal(await page.locator('#eventList .event').count(),1,'international soca searchable in World');
-  assert((await page.locator('#eventList h4').innerText()).includes('DCAL'));
+  assert((await page.locator('#eventList .event h4').innerText()).includes('DCAL'));
   await page.locator('#dateFrom').fill('2027-02-01');
   assert.equal(await page.locator('#eventList .event').count(),0,'date filter excludes preceding event');
   await page.locator('#dateFrom').fill('2027-01-30');await page.locator('#dateTo').fill('2027-01-31');
@@ -1948,6 +1948,50 @@ await scenario('steam-add-to-home-screen-os-detection',async page=>{
  await add.click();assert.equal(await page.evaluate(()=>window.__promptCalls),1,'one explicit tap invokes native prompt if exposed');assert(!(await page.locator('#homeScreenDialog').isVisible()),'dismissal does not force another prompt');
  await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));assert(!(await add.isVisible()),'already installed state suppresses prompt button');
 },{width:390,height:844});
+
+
+await scenario('steam-continuous-month-feed-mobile',async page=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+ await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+ await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+ const keys=async()=>await page.locator('#eventList [data-event-month]').evaluateAll(es=>es.map(e=>e.dataset.eventMonth));
+ const titles=async()=>await page.locator('#eventList .eventbutton').evaluateAll(es=>es.map(e=>e.dataset.id));
+ const initial=await keys(),initialIds=await titles();
+ assert.equal(initial[0],'2027-01');assert.equal(initial[1],'2027-02');assert.deepEqual(initial,[...new Set(initial)].sort(),'no duplicate month sections; chronological');
+ assert.equal(initialIds.length,Number(await page.locator('[data-steam-local]').innerText()),'all upcoming local events shown at entry');
+ assert.deepEqual(await page.locator('#monthJumpList button').evaluateAll(es=>es.map(e=>e.dataset.month)),initial);
+ const feb=page.locator('#monthJumpList [data-month="2027-02"]');
+ await feb.click();
+ assert.deepEqual(await titles(),initialIds,'jump never filters events');assert.deepEqual(await keys(),initial);
+ assert.equal(await page.locator('#event-month-2027-02').evaluate(e=>document.activeElement===e),true,'month heading receives focus');
+ assert(await page.locator('#event-month-2027-02').evaluate(e=>{const r=e.getBoundingClientRect(),b=document.getElementById('monthJumpBar').getBoundingClientRect();return r.top>=b.bottom-3&&r.top<innerHeight-70}),'February heading scrolls into view below sticky month bar');
+ assert(await page.locator('#monthJumpBar').evaluate(e=>{const r=e.getBoundingClientRect();return getComputedStyle(e).position==='sticky'&&r.top>=-2&&r.bottom<innerHeight}),'month jump strip remains available during scroll');
+ await page.locator('#monthJumpList [data-month="2027-01"]').click();assert.deepEqual(await titles(),initialIds);
+ await page.locator('#query').fill('South Oman');assert.deepEqual(await keys(),['2027-02']);assert.equal((await titles()).length,1);
+ await page.locator('#clearQuickFilters').click();assert.deepEqual(await keys(),initial);
+ await page.locator('[data-region="world"]').click();const world=await keys();assert(world.length>2,'World includes matching later months');
+ assert.deepEqual(world,[...new Set(world)].sort());const globalIds=await titles();assert.equal(globalIds.length,Number(await page.locator('[data-steam-international]').innerText()));
+ await page.locator('#monthJumpList [data-month="'+world[1]+'"]').click();assert.deepEqual(await titles(),globalIds,'World month jump preserves full feed');
+ await page.locator('#genre').selectOption('Soca');const soca=await titles();assert(soca.length>0&&soca.length<globalIds.length,'genre filters the grouped feed');
+ assert.deepEqual(await keys(),[...new Set(await keys())].sort());
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no document overflow with horizontal jump bar');
+ await page.locator('#navMyEvents, #saved').first().click();assert(!(await page.locator('#monthJumpBar').isVisible()),'saved view unaffected');
+},{width:390,height:844});
+
+
+await scenario('steam-continuous-month-feed-desktop',async page=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+ await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+ await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+ const count=await page.locator('#eventList .event').count();
+ await page.locator('#monthJumpList [data-month="2027-02"]').click();assert.equal(await page.locator('#eventList .event').count(),count);
+ assert(await page.locator('#eventList').evaluate(e=>e.scrollTop>0),'desktop scrolls within timeline to February');
+ await page.locator('#monthJumpList [data-month="2027-01"]').click();assert.equal(await page.locator('#eventList .event').count(),count);assert(await page.locator('#eventList').evaluate(e=>e.scrollTop<20));
+ await page.locator('#next').click();assert.equal(await page.locator('#eventList .event').count(),count,'calendar month browse never hides timeline months');
+},{width:1280,height:900});
 
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
