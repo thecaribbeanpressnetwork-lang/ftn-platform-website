@@ -1728,6 +1728,9 @@ await scenario('steam-direct-entry-eight-themes-share',async page=>{
   assert(await page.locator('#steamTheme').isVisible(),'in-app theme chooser visible immediately');
   assert.equal(await page.locator('#steamTheme').inputValue(),'confetti','new device defaults to Carnival Confetti');
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.steamTheme),'confetti');
+  const mark=await page.locator('.top .brand-logo').evaluate(el=>({width:el.getBoundingClientRect().width,center:el.getBoundingClientRect().left+el.getBoundingClientRect().width/2,viewport:innerWidth}));
+  assert(mark.width>=160,'approved STEAM wordmark has a prominent width');
+  assert(Math.abs(mark.center-mark.viewport/2)<12,'approved STEAM wordmark is centered');
   assert(await page.locator('#shareSteam').isVisible(),'share is in the app');
   const options=await page.locator('#steamTheme option').evaluateAll(nodes=>nodes.map(n=>({value:n.value,text:n.textContent})));
   assert.deepEqual(options.map(x=>x.text),['Obsidian Flame','Blue Glass','Champagne Gold','Emerald Tide','Carnival Confetti','Mas Neon','Soca Sunset','Tropical Mas']);
