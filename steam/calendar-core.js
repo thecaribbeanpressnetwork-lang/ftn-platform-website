@@ -15,12 +15,27 @@
   }
   const inMarket=(e,market)=>eventMarket(e)===market;
   const text=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const artistKey=s=>text(s).replace(/[^a-z0-9]+/g,' ').trim();
+  const artistNames=e=>Array.isArray(e.artists)&&e.artistSource?e.artists.filter(n=>typeof n==='string'&&n.trim()):[];
+  const artistAliases=e=>Array.isArray(e.artistAliases)?e.artistAliases.filter(a=>a&&a.source&&a.alias&&artistNames(e).some(n=>artistKey(n)===artistKey(a.artist))):[];
+  const artistMatches=(e,name)=>!name||artistNames(e).some(n=>artistKey(n)===artistKey(name))||artistAliases(e).some(a=>artistKey(a.alias)===artistKey(name));
+  function eventTimeBand(e){
+    const value=String(e.time||'');let hour=null;
+    const m=value.match(/\b(\d{1,2}):(\d{2})\s*(AM|PM)\b/i);
+    if(m)hour=(Number(m[1])%12)+(m[3].toUpperCase()==='PM'?12:0);
+    else {const h=value.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/);if(h)hour=Number(h[1]);else if(/\bnoon\b/i.test(value))hour=12;else if(/\bmidnight\b/i.test(value))hour=0;}
+    if(hour===null)return 'unknown';
+    return hour>=5&&hour<12?'morning':hour>=12&&hour<17?'afternoon':hour>=17&&hour<21?'evening':'night';
+  }
   function filter(e,f,now=new Date()){
     if(!active(e,now)||!inMarket(e,f.region))return false;
     if(f.genre&&!genreList(e).includes(f.genre)||f.country&&e.country!==f.country||f.city&&e.city!==f.city||f.format&&!(e.formats||[]).includes(f.format)||f.price&&e.priceStatus!==f.price)return false;
     if(f.budget&&!(e.priceStatus==='free'||(e.currency==='TTD'&&e.priceStatus==='paid'&&Number(e.price)<=Number(f.budget))))return false;
     if(f.from&&e.end<f.from||f.to&&e.date>f.to)return false;
-    return !f.query||text([e.title,e.location,e.city,e.lineup,...genreList(e),e.country].join(' ')).includes(text(f.query));
+    if(!artistMatches(e,f.artist)||f.timeBand&&eventTimeBand(e)!==f.timeBand)return false;
+    const aliasNames=artistAliases(e).map(a=>a.alias);
+    const price=e.priceStatus==='paid'?(e.currency==='TTD'?'TT$':e.currency+' ')+e.price:'';
+    return !f.query||text([e.title,e.location,e.city,e.lineup,...artistNames(e),...aliasNames,...genreList(e),e.country,e.date,e.time,price].join(' ')).includes(text(f.query));
   }
   function mergeSaved(events,ids,snapshots){const byId=new Map(events.map(e=>[e.id,e]));return [...ids].map(id=>byId.get(id)||snapshots[id]||{id,title:'Saved event no longer listed',date:'1970-01-01',end:'1970-01-01',location:'Event details unavailable',country:'',genre:'Other',status:'No longer listed',unavailable:true,priceStatus:'unknown'}).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title))}
   function listingCounts(events,now=new Date()){
@@ -34,6 +49,6 @@
     }
     return {local,international};
   }
-  const api={genreList,localDate,isPast,active,inMarket,filter,mergeSaved,listingCounts};
+  const api={genreList,localDate,isPast,active,inMarket,filter,mergeSaved,listingCounts,artistKey,artistNames,artistAliases,artistMatches,eventTimeBand};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.STEAMCalendar=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
