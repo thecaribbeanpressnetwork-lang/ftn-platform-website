@@ -289,7 +289,15 @@
       "Soca"
     ],
     "city": "Cocorite",
-    "timezone": "America/Port_of_Spain"
+    "timezone": "America/Port_of_Spain",
+    "poster": {
+      "source": "https://islandetickets.com/event/ciao27",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/ciao-hello-carnival-bikini-breakfast-cooler-cruise-280687-aUGef2imMb.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "CIAO: Hello Carnival Cooler Cruise official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-fiore@ftnplatform.org",
@@ -321,7 +329,15 @@
     ],
     "city": "Brentwood",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-01-04T02:00:00.000Z"
+    "endAt": "2027-01-04T02:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/FIORE2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/fior-garden-of-desire-280677-hcqSZqbq2G.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "FIORÈ — Garden of Desire official event flyer."
+    }
   },
   {
     "id": "steam-2027-soka-in-moka@ftnplatform.org",
@@ -550,7 +566,15 @@
     ],
     "city": "Port of Spain",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-01-11T05:00:00.000Z"
+    "endAt": "2027-01-11T05:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/micaltejamas2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/mas-280943-lSMd2Upt3S.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Mical Teja: MAS The Festival official event flyer."
+    }
   },
   {
     "id": "steam-2027-ant-one-nation-2@ftnplatform.org",
@@ -647,7 +671,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-01-16T07:00:00.000Z"
+    "endAt": "2027-01-16T07:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/FreedomCarnival27",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/freedom-carnival-is-we-fete-281273-q6GyTDZY4O.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "FREEdom Carnival: Is We Fete official event flyer."
+    }
   },
   {
     "id": "na-concert-radar-20270115-5@ftnplatform.org",
@@ -773,7 +805,15 @@
     "ticketUrl": "https://islandetickets.com/event/lfc",
     "ticketVerifiedAt": "2027-01-01",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-01-16T08:00:00.000Z"
+    "endAt": "2027-01-16T08:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/lfc",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/ladies-first-carnival-2027-the-fairytale-281242-ACklSADIew.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Ladies First Carnival 2027: The Fairytale official event flyer."
+    }
   },
   {
     "id": "steam-2027-xperience-amazonia@ftnplatform.org",
@@ -868,7 +908,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-01-18T03:59:00.000Z"
+    "endAt": "2027-01-18T03:59:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/SolOfSoca2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/gbm-nutron-sol-of-soca-281239-2VjEMVWUpH.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "GBM Nutron: Sol of Soca official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-3@ftnplatform.org",
@@ -899,7 +947,15 @@
       "Soca"
     ],
     "city": "Cocorite",
-    "timezone": "America/Port_of_Spain"
+    "timezone": "America/Port_of_Spain",
+    "poster": {
+      "source": "https://islandetickets.com/event/HOTSUNSOCA27",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/hot-sun-soca-281135-1evZorCPVq.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Hot Sun & Soca official event flyer."
+    }
   },
   {
     "id": "na-concert-radar-20270120-6@ftnplatform.org",
@@ -1028,7 +1084,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-01-23T07:00:00.000Z"
+    "endAt": "2027-01-23T07:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/FETEYARD2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/feteyard-2027-280872-xnqijYHoOj.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Fete Yard 2027 official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-4@ftnplatform.org",
@@ -1061,7 +1125,15 @@
       "Soca"
     ],
     "city": "Chaguaramas",
-    "timezone": "America/Port_of_Spain"
+    "timezone": "America/Port_of_Spain",
+    "poster": {
+      "source": "https://islandetickets.com/event/FeteLovers2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/fete-lovers-street-festival-281110-90By3p3iZp.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Fete Lovers Street official event flyer."
+    }
   },
   {
     "id": "na-concert-radar-julian-marley@ftnplatform.org",
@@ -1321,7 +1393,15 @@
     "ticketUrl": "https://islandetickets.com/event/Strippedtj",
     "ticketVerifiedAt": "2027-01-01",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-01-27T03:00:00.000Z"
+    "endAt": "2027-01-27T03:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/Strippedtj",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/stripped-influences-281390-lHleDzk4mM.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "STRIPPED – INFLUENCES official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-5@ftnplatform.org",
@@ -1352,7 +1432,15 @@
       "Soca"
     ],
     "city": "Tobago",
-    "timezone": "America/Port_of_Spain"
+    "timezone": "America/Port_of_Spain",
+    "poster": {
+      "source": "https://islandetickets.com/event/Army-Fete-2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/army-fete-281547-l6sONJYCEp.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Army Fete official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-embrace@ftnplatform.org",
@@ -1384,7 +1472,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-01-30T05:00:00.000Z"
+    "endAt": "2027-01-30T05:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/EMBRACECARNIVAL",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/embrace-carnival-281126-S6DqE5yn68.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "EMBRACE Carnival official event flyer."
+    }
   },
   {
     "id": "na-concert-radar-20270129-7@ftnplatform.org",
@@ -1615,7 +1711,15 @@
       "Soca"
     ],
     "city": "Tobago",
-    "timezone": "America/Port_of_Spain"
+    "timezone": "America/Port_of_Spain",
+    "poster": {
+      "source": "https://islandetickets.com/event/Lavish2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/lavish-all-inclusive-281044-wgfpobNPrP.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Lavish All Inclusive official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-panorama-medium-finals@ftnplatform.org",
@@ -1678,7 +1782,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-01T00:00:00.000Z"
+    "endAt": "2027-02-01T00:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/VybeButterfly",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/vybe-the-butterfly-effect-280997-pVd2HrEanN.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "VYBE: The Butterfly Effect official event flyer."
+    }
   },
   {
     "id": "steam-2027-eday@ftnplatform.org",
@@ -1712,7 +1824,15 @@
     "ticketUrl": "https://islandetickets.com/event/EDAY2027",
     "ticketVerifiedAt": "2027-01-01",
     "sourceChecked": "2027-01-01",
-    "endAt": "2027-02-01T06:00:00.000Z"
+    "endAt": "2027-02-01T06:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/EDAY2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/eday-280495-IohQFjjvB7.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "EDAY by Erphaan Alves Live official event flyer."
+    }
   },
   {
     "id": "steam-2027-dom-wine-down@ftnplatform.org",
@@ -1806,7 +1926,15 @@
     "ticketUrl": "https://islandetickets.com/event/RiseNasty",
     "source": "https://islandetickets.com/event/RiseNasty",
     "time": "2:00 AM – 8:00 AM AST",
-    "endAt": "2027-01-31T12:00:00.000Z"
+    "endAt": "2027-01-31T12:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/RiseNasty",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/rise-nasty-jouvert-280708-9v5t7B3Xrn.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "RISE — Nasty J’ouvert official event flyer."
+    }
   },
   {
     "id": "steam-2027-got-soca@ftnplatform.org",
@@ -1937,7 +2065,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-03T00:00:00.000Z"
+    "endAt": "2027-02-03T00:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/Kpayacooler",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/k-paya-cooler-cruise-281073-kqbl4mAzjl.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "K-Paya Cooler Cruise official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-7@ftnplatform.org",
@@ -1968,7 +2104,15 @@
       "Soca"
     ],
     "city": "Tobago",
-    "timezone": "America/Port_of_Spain"
+    "timezone": "America/Port_of_Spain",
+    "poster": {
+      "source": "https://islandetickets.com/event/SHHH-TRINIDAD27",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/shhh-trinidad-280606-0qw6Dk2puk.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "SHHH Trinidad official event flyer."
+    }
   },
   {
     "id": "ema-notice-1AHN_rptHcO1M3QEYxBrCTAQ97Cx826Sv@ftnplatform.org",
@@ -2065,7 +2209,15 @@
     ],
     "city": "Port of Spain",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-04T06:00:00.000Z"
+    "endAt": "2027-02-04T06:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/dj-jel-jusso-fete-2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/dj-jel-jus-so-fete-2027-the-night-market-280672-BPshNWWnR6.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "DJ JEL: Jus’so Fete — The Night Market official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-fun-district@ftnplatform.org",
@@ -2097,7 +2249,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-04T07:00:00.000Z"
+    "endAt": "2027-02-04T07:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/FunDistrict",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/fete-nation-the-fun-district-281340-CFZWO6aTFZ.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Fete Nation: The Fun District official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-8@ftnplatform.org",
@@ -2109,19 +2269,19 @@
     "country": "Trinidad & Tobago",
     "genre": "Soca",
     "source": "https://frontlineticketing.com/event/SOUTHOMAN/tickets",
-    "desc": "Starts Feb 3 at 9:00 PM and ends Feb 4 at 4:00 AM Trinidad time. Organizer-confirmed schedule. Check the official ticket link for availability. Promoter-announced performers: Scrunter · DEV · Yung Bredda · General Grant.",
+    "desc": "Official flyer: gates open Feb 3 at 6:00 PM. Previously announced event schedule: Feb 3, 9:00 PM to Feb 4, 4:00 AM Trinidad time. Check the official ticket link for availability. Promoter-announced performers: Scrunter · DEV · Yung Bredda · General Grant.",
     "lineup": "Scrunter · DEV · Yung Bredda · General Grant",
-    "time": "9:00 PM AST – 4:00 AM AST (organizer-confirmed)",
+    "time": "Gates 6:00 PM AST; event 9:00 PM – 4:00 AM AST (previously announced)",
     "status": "Organizer-confirmed",
     "feed": "fete",
-    "ics": "BEGIN:VEVENT\nUID:fete-radar-2027-8@ftnplatform.org\nDTSTAMP:20261227T000000Z\nDTSTART:20270204T010000Z\nDTEND:20270204T080000Z\nSUMMARY:South Oman Must Look Good\nX-FTN-LINEUP-LABEL:Promoter-announced performers\nX-FTN-LINEUP:Scrunter · DEV · Yung Bredda · General Grant\nLOCATION:Creative Arts Centre\\, 97C Circular Road\\, San Fernando\\, Trinidad & Tobago\nX-FTN-START-TIME:9:00 PM AST – 4:00 AM AST (organizer-confirmed)\nDESCRIPTION:Starts Feb 3 at 9:00 PM and ends Feb 4 at 4:00 AM Trinidad time. Organizer-confirmed schedule. Check the official ticket link for availability. Promoter-announced performers: Scrunter · DEV · Yung Bredda · General Grant.\nURL:https://frontlineticketing.com/event/SOUTHOMAN/tickets\nEND:VEVENT",
+    "ics": "BEGIN:VEVENT\nUID:fete-radar-2027-8@ftnplatform.org\nDTSTAMP:20261227T000000Z\nDTSTART:20270204T010000Z\nDTEND:20270204T080000Z\nSUMMARY:South Oman Must Look Good\nX-FTN-LINEUP-LABEL:Promoter-announced performers\nX-FTN-LINEUP:Scrunter · DEV · Yung Bredda · General Grant\nLOCATION:Creative Arts Centre\\, 97C Circular Road\\, San Fernando\\, Trinidad & Tobago\nX-FTN-START-TIME:Gates 6:00 PM AST; event 9:00 PM – 4:00 AM AST (previously announced)\nDESCRIPTION:Official flyer: gates open Feb 3 at 6:00 PM. Previously announced event schedule: Feb 3, 9:00 PM to Feb 4, 4:00 AM Trinidad time. Check the official ticket link for availability. Promoter-announced performers: Scrunter · DEV · Yung Bredda · General Grant.\nURL:https://frontlineticketing.com/event/SOUTHOMAN/tickets\nEND:VEVENT",
     "formats": [
       "live"
     ],
     "priceStatus": "paid",
-    "price": 150,
+    "price": 200,
     "currency": "TTD",
-    "priceNote": "Frontline Ticketing listed early bird female TT$150 + TT$10.49 fee; male TT$200 + TT$13.49 fee, checked Dec 31. Gender restrictions and current availability are shown by the seller.",
+    "priceNote": "Official flyer lists female TT$200 and male TT$250; previous Dec 31 seller prices were early-bird. Confirm current ticket price, category, fees and availability with seller.",
     "mapKnown": true,
     "formatNote": "Announced performance format, based on the linked listing.",
     "ticketUrl": "https://frontlineticketing.com/event/SOUTHOMAN/tickets",
@@ -2133,12 +2293,12 @@
     "timezone": "America/Port_of_Spain",
     "poster": {
       "source": "https://frontlineticketing.com/event/SOUTHOMAN/tickets",
-      "url": "https://ftnplatform.org/steam/south-oman-poster.png",
-      "image": "/steam/south-oman-poster.png",
+      "url": "https://ftnplatform.org/steam/south-oman-official-flyer-2027.jpg",
+      "image": "/steam/south-oman-official-flyer-2027.jpg",
       "display": "authorized",
-      "checkedAt": "2027-01-01",
-      "rights": "User-owned promotional artwork; founder approved display.",
-      "alt": "South Oman Must Look Good poster, 3 February 2027, Creative Arts Centre, San Fernando."
+      "checkedAt": "2027-01-02",
+      "rights": "Founder supplied and approved event promotional artwork for STEAM.",
+      "alt": "South Oman Must Look Good official yellow flyer, 3 February 2027, gates 6 PM, Creative Arts Centre, San Fernando."
     }
   },
   {
@@ -2171,7 +2331,15 @@
     ],
     "city": "Santa Cruz",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-04T00:00:00.000Z"
+    "endAt": "2027-02-04T00:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/citrus-tt-27",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/citrus-trinidad-carnival-2027-premium-all-inclusive-tropical-experience-280119-fb30ONQdXu.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Citrus Trinidad Carnival 2027 official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-duck-work-ddi@ftnplatform.org",
@@ -2237,7 +2405,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-05T03:15:00.000Z"
+    "endAt": "2027-02-05T03:15:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/socaloveboat2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/soca-loveboat-2027-wonderland-of-the-sea-281174-OZHSETvMBT.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Soca Loveboat: Wonderland of the Sea official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-15@ftnplatform.org",
@@ -2269,7 +2445,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-04T17:00:00.000Z"
+    "endAt": "2027-02-04T17:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/Socastartr",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/soca-startr-281585-y4TUB6exUI.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Soca Startr: The Dawn’s Treasure official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-16@ftnplatform.org",
@@ -2581,7 +2765,15 @@
     ],
     "city": "Chaguaramas",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-06T23:00:00.000Z"
+    "endAt": "2027-02-06T23:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/PRIVE-WEJAMMIN",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/priv-entertainment-7th-annual-carnival-boat-cruise-we-jamin-281233-BCAt7SQ3TU.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "WE JAMMIN’ — Privé Carnival Boat Cruise official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-fete-by-d-sea@ftnplatform.org",
@@ -2615,7 +2807,15 @@
     ],
     "city": "Westmoorings",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-07T03:00:00.000Z"
+    "endAt": "2027-02-07T03:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/FETE-BY-D-SEA-2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/westmoorings-fete-by-d-sea-2027-280730-DNcGuRs1CW.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Westmoorings Fete by D Sea official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-stink-dutty-road@ftnplatform.org",
@@ -2815,7 +3015,15 @@
     ],
     "city": "Chaguaramas",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-08T02:00:00.000Z"
+    "endAt": "2027-02-08T02:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/Frantic",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/frantic-trinis-all-inclusive-281549-PqBAjiFB6b.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "Frantic Trinis All Inclusive official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-18@ftnplatform.org",
@@ -2847,7 +3055,15 @@
     ],
     "city": "Port of Spain",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-07T13:00:00.000Z"
+    "endAt": "2027-02-07T13:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/Powda",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/powda-281490-4buZ9VDfrb.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "POWDA official event flyer."
+    }
   },
   {
     "id": "fete-radar-2027-soleil@ftnplatform.org",
@@ -2879,7 +3095,15 @@
     ],
     "city": "Tobago",
     "timezone": "America/Port_of_Spain",
-    "endAt": "2027-02-08T03:00:00.000Z"
+    "endAt": "2027-02-08T03:00:00.000Z",
+    "poster": {
+      "source": "https://islandetickets.com/event/Soleil-2027",
+      "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/soleil-all-inclusive-2027-281106-YuWtv8JRGG.jpg",
+      "display": "link",
+      "checkedAt": "2027-01-02",
+      "rights": "Event-specific official ticket seller flyer; Island eTickets terms restrict public display and reproduction. Link only.",
+      "alt": "SOLEIL All Inclusive 2027 official event flyer."
+    }
   },
   {
     "id": "steam-2027-soca-sanctuary@ftnplatform.org",

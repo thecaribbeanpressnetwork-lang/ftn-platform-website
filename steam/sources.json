@@ -23,7 +23,7 @@
       "market": "Trinidad & Tobago / Caribbean / diaspora",
       "url": "https://islandetickets.com/calendar",
       "mode": "public-search",
-      "note": "Use indexed/visible official event pages; calendar HTML is client-rendered, no private endpoints or login bypass."
+      "note": "Use indexed/visible official event pages; calendar HTML is client-rendered, no private endpoints or login bypass. For posters, verify the event-specific public flyer linked on the official ticket page, matching event title/date/venue. Source terms restrict copying and public display: save the source and clickable flyer URL only, never mirror or embed. Only founder/organizer-authorized artwork may be displayed."
     },
     {
       "id": "frontline",
