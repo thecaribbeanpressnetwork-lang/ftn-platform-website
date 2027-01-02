@@ -47,3 +47,18 @@
  .top .theme-picker.theme-toggle{flex:0 1 140px;max-width:140px}
 }
 @media(max-width:365px){.top .brand-logo{width:168px}.top .brand-logo img{max-height:50px}.top .theme-picker.theme-toggle{flex-basis:122px}}
+
+/* Quick controls land on the actionable result, not on the filter header. */
+#agendaTitle,#tripPanelHeading{scroll-margin-top:12px}
+#agendaTitle:focus-visible,#tripPanelHeading:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:3px}
+@media(max-width:650px){
+ #tripPanel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-items:start}
+ #tripPanel>div:first-child{display:contents}
+ #tripPanel>div:first-child>.eyebrow{order:0;margin:0}
+ #tripPanelHeading{order:1;margin:0}
+ #tripPanel>div:first-child>p:not(.eyebrow){order:2;margin:0}
+ #tripPanel .trip-select{order:3}
+ #mapTools{order:4;min-width:0}
+ #mapLocationList{order:5;max-height:235px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

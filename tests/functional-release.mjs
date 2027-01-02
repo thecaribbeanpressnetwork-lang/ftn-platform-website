@@ -2003,6 +2003,28 @@ await scenario('steam-continuous-month-feed-desktop',async page=>{
  await page.locator('#next').click();assert.equal(await page.locator('#eventList .event').count(),count,'calendar month browse never hides timeline months');
 },{width:1280,height:900});
 
+
+for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
+ await scenario('steam-quick-actions-visible-'+viewport.width,async page=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>{const RealDate=Date;const fixed=RealDate.parse('2027-01-01T20:00:00Z');window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[fixed]))}static now(){return fixed}}});
+  await page.route('**/*',route=>{const u=route.request().url();return !u.startsWith(BASE)||/\.mp3(?:\?|$)|\.wav(?:\?|$)/i.test(u)?route.abort('blockedbyclient'):route.continue()});
+  await page.goto(BASE+'/steam/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#ttNum').textContent.includes('upcoming'));
+  const visibleTarget=id=>page.waitForFunction(id=>{const el=document.getElementById(id),r=el?.getBoundingClientRect();if(!r||r.top<0||r.bottom>innerHeight)return false;const t=document.elementFromPoint(r.left+Math.min(r.width/2,50),r.top+r.height/2);return !!t&&(t===el||el.contains(t))},id);
+  const all=page.getByRole('button',{name:'All upcoming',exact:true}),map=page.getByRole('button',{name:'Map & safety',exact:true});
+  assert.equal(await all.getAttribute('aria-controls'),'eventList');assert.equal(await map.getAttribute('aria-controls'),'tripPanel');
+  await page.locator('#genre').selectOption('Soca');const count=await page.locator('#eventList .event').count();assert(count>3);
+  await page.locator('#dateStrip [data-from="2027-01-03"]').click();assert((await page.locator('#eventList .event').count())<count);
+  await all.click();await visibleTarget('agendaTitle');assert.equal(await all.getAttribute('aria-pressed'),'true');assert.equal(await page.locator('#eventList .event').count(),count);assert.equal(await page.locator('#genre').inputValue(),'Soca','non-date filters preserved');assert.equal(await page.evaluate(()=>document.activeElement.id),'agendaTitle');
+  await all.click();await visibleTarget('agendaTitle');assert.equal(await page.locator('#eventList .event').count(),count,'already active still lands on results');
+  await map.click();await visibleTarget('tripPanelHeading');await visibleTarget('mapEvent');assert.equal(await map.getAttribute('aria-pressed'),'true');assert.equal(await page.locator('#navMap').getAttribute('aria-current'),'page');assert(await page.locator('#mapTools a').count()>3);assert.equal(await page.evaluate(()=>document.activeElement.id),'tripPanelHeading');
+  if(viewport.width===390){const p=await page.evaluate(()=>({links:document.querySelector('#mapTools').getBoundingClientRect().top,list:document.querySelector('#mapLocationList').getBoundingClientRect().top}));assert(p.links<p.list,'selected venue safety controls ahead of long list on mobile')}
+  await map.click();await visibleTarget('tripPanelHeading');assert.equal(await map.getAttribute('aria-pressed'),'true','repeated Map & safety click remains actionable');
+  await all.click();await visibleTarget('agendaTitle');assert.equal(await page.locator('#navExplore').getAttribute('aria-current'),'page');assert.equal(await page.locator('#eventList .event').count(),count);
+ },viewport);
+}
+
 for (const path of ['/about/','/applications/','/contact/','/news/','/insights/','/resources/','/top-picks/','/trust/','/glossary/','/investor-room/','/display/','/clock/','/learn/']) {
   await scenario('route-'+path.replaceAll('/','-'), async page=>{await open(page,path);assert(await page.locator('main').count()===1);});
 }
