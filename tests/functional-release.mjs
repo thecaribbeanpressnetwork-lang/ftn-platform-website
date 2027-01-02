@@ -1989,7 +1989,7 @@ await scenario('steam-continuous-month-feed-desktop',async page=>{
  const count=await page.locator('#eventList .event').count();
  await page.locator('#monthJumpList [data-month="2027-02"]').click();assert.equal(await page.locator('#eventList .event').count(),count);
  assert(await page.locator('#eventList').evaluate(e=>e.scrollTop>0),'desktop scrolls within timeline to February');
- await page.locator('#monthJumpList [data-month="2027-01"]').click();assert.equal(await page.locator('#eventList .event').count(),count);assert(await page.locator('#eventList').evaluate(e=>e.scrollTop<20));
+ await page.locator('[data-region=world]').click();assert(await page.locator('#eventList').evaluate(e=>e.scrollTop<20),'region change resets timeline to first matching month');assert.equal(await page.locator('#monthJumpList [aria-current=date]').innerText(),'Jan 2027');await page.locator('[data-region=tt]').click();assert.equal(await page.locator('#eventList .event').count(),count);await page.locator('#monthJumpList [data-month="2027-02"]').click();await page.locator('#monthJumpList [data-month="2027-01"]').click();assert.equal(await page.locator('#eventList .event').count(),count);assert(await page.locator('#eventList').evaluate(e=>e.scrollTop<20));
  await page.locator('#next').click();assert.equal(await page.locator('#eventList .event').count(),count,'calendar month browse never hides timeline months');
 },{width:1280,height:900});
 

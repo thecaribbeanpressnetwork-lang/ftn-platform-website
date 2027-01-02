@@ -32,7 +32,7 @@ function ticketHandoff(e){const o=outbound(e);if(!o)return '<p class="map-note">
 const matches=(e,d)=>e.date<=d&&e.end>=d;
 const dateRange=e=>fmt(e.date)+(e.end!==e.date?' – '+fmt(e.end):'');
 const marketEvents=()=>events.filter(e=>C.active(e)&&C.inMarket(e,region));
-const base=()=>events.filter(e=>C.filter(e,{region,genre,country,city:locality,query,price,budget,from,to}));
+const base=()=>{const seen=new Set();return events.filter(e=>C.filter(e,{region,genre,country,city:locality,query,price,budget,from,to})&&!seen.has(e.id)&&!!seen.add(e.id))};
 function options(){const list=marketEvents();function populate(id,values,all,current){const v=[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b));$(id).innerHTML='<option value="">'+all+'</option>'+v.map(v=>'<option value="'+clean(v)+'">'+clean(v)+'</option>').join('');$(id).value=v.includes(current)?current:'';return $(id).value}
 country=populate('country',list.map(e=>e.country),'All countries',country);
 const scoped=country?list.filter(e=>e.country===country):list;
@@ -116,15 +116,15 @@ function updateMapOptions(list){
 function eventCard(e){return '<article class="event genre-'+genreStyle(e)+'"><div class="datebox"><span>'+(e.unavailable?'TBA':fmt(e.date,{month:'short'}).toUpperCase())+'</span><strong>'+(e.unavailable?'—':e.date.slice(-2))+'</strong>'+posterImage(e)+'</div><button class="eventbutton" data-id="'+clean(e.id)+'"><span class="tag">'+clean(C.genreList(e).join(' · '))+'</span>'+(e.noticeOnly?'<span class="notice-badge">Proposed · EMA notice</span>':onlySaved&&!C.active(e)?'<span class="notice-badge">'+clean(e.unavailable?'No longer listed':C.isPast(e)?'Past event':'Cancelled')+'</span>':'')+'<h4>'+clean(e.title)+'</h4><p>'+clean(e.location)+'</p>'+(onlySaved?'<p class="saved-date">'+clean(e.unavailable?'Date unavailable':dateRange(e)+' · '+e.country)+'</p>':'')+'<div class="event-meta">'+ '<span>'+clean(priceLabel(e))+'</span></div>'+(e.time?'<p>'+clean(e.time)+'</p>':'')+'</button><button class="heart" data-save="'+clean(e.id)+'" aria-label="'+(saved.has(e.id)?'Remove saved event':'Save event')+'" aria-pressed="'+saved.has(e.id)+'">'+(saved.has(e.id)?'♥':'♡')+'</button>'+eventTicket(e,true)+flyerLink(e)+'</article>'}
 const monthKey=e=>{const now=C.localDate(new Date(),e.timezone);return (e.date<now&&C.active(e)?now:e.date).slice(0,7)};
 function monthGroups(items){const groups=new Map();for(const e of items){const key=monthKey(e);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)}return [...groups].sort(([a],[b])=>a.localeCompare(b))}
-let activeAgendaMonth='',monthScrollQueued=false;
+let activeAgendaMonth='',monthScrollQueued=false,lastFeedKey='';
 function setAgendaMonth(key){activeAgendaMonth=key;document.querySelectorAll('#monthJumpList button').forEach(b=>{if(b.dataset.month===key)b.setAttribute('aria-current','date');else b.removeAttribute('aria-current')})}
 function renderEventFeed(visible){
- const list=$('eventList'),bar=$('monthJumpBar'),jumps=$('monthJumpList'),groups=onlySaved?[]:monthGroups(visible);
+ const list=$('eventList'),bar=$('monthJumpBar'),jumps=$('monthJumpList'),groups=onlySaved?[]:monthGroups(visible);const feedKey=activeView+'|'+region+'|'+visible.map(e=>e.id).join('|'),changed=feedKey!==lastFeedKey;lastFeedKey=feedKey;if(changed)activeAgendaMonth='';
  bar.hidden=!groups.length||activeView!=='explore';
  if(groups.length){jumps.innerHTML=groups.map(([key])=>'<button type="button" class="month-jump" data-month="'+key+'" aria-controls="event-month-'+key+'">'+clean(fmt(key+'-01',{month:'short',year:'numeric'}))+'</button>').join('');if(!groups.some(([k])=>k===activeAgendaMonth))activeAgendaMonth=groups[0][0];setAgendaMonth(activeAgendaMonth)}
  else{jumps.innerHTML='';activeAgendaMonth=''}
  list.innerHTML=visible.length?(onlySaved?visible.map(eventCard).join(''):groups.map(([key,items])=>'<section class="event-month" data-event-month="'+key+'" aria-labelledby="event-month-'+key+'"><h4 class="event-month-heading" id="event-month-'+key+'" tabindex="-1"><span>'+clean(fmt(key+'-01',{month:'long',year:'numeric'}))+'</span><small>'+items.length+' '+(items.length===1?'event':'events')+'</small></h4><div class="month-event-grid">'+items.map(eventCard).join('')+'</div></section>').join('')):(onlySaved?'<p class="empty">No saved events are available. Tap the heart on an event to start your list.</p>':'<div class="empty empty-recovery"><strong>No matching events.</strong><p>Try another date, location or genre.</p><button type="button" class="outline" data-clear-empty>Clear filters</button></div>');
- bindPosterFallbacks(list);
+ bindPosterFallbacks(list);if(changed){list.scrollTop=0;jumps.scrollLeft=0}
 }
 function jumpToMonth(key){
  const heading=$('event-month-'+key),list=$('eventList');if(!heading)return;
