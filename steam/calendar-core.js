@@ -34,24 +34,7 @@
     if(f.from&&e.end<f.from||f.to&&e.date>f.to)return false;
     if(!artistMatches(e,f.artist)||f.timeBand&&eventTimeBand(e)!==f.timeBand)return false;
     const aliasNames=artistAliases(e).map(a=>a.alias);
-    const price=e.priceStatus==='paid'?(e.currency==='TTD'?'TT
-  }
-  function mergeSaved(events,ids,snapshots){const byId=new Map(events.map(e=>[e.id,e]));return [...ids].map(id=>byId.get(id)||snapshots[id]||{id,title:'Saved event no longer listed',date:'1970-01-01',end:'1970-01-01',location:'Event details unavailable',country:'',genre:'Other',status:'No longer listed',unavailable:true,priceStatus:'unknown'}).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title))}
-  function listingCounts(events,now=new Date()){
-    const seen=new Set();let local=0,international=0;
-    for(const e of events){
-      const market=eventMarket(e);
-      if(!e.id||!market||!active(e,now)||seen.has(e.id))continue;
-      seen.add(e.id);
-      if(market==='tt')local++;
-      else international++;
-    }
-    return {local,international};
-  }
-  const api={genreList,localDate,isPast,active,inMarket,filter,mergeSaved,listingCounts,artistKey,artistNames,artistAliases,artistMatches,eventTimeBand};
-  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.STEAMCalendar=api;
-})(typeof globalThis!=='undefined'?globalThis:this);
-:e.currency+' ')+e.price:'';
+    const price=e.priceStatus==='paid'?(e.currency==='TTD'?'TT$':e.currency+' ')+e.price:'';
     return !f.query||text([e.title,e.location,e.city,e.lineup,...artistNames(e),...aliasNames,...genreList(e),e.country,e.date,e.time,price].join(' ')).includes(text(f.query));
   }
   function mergeSaved(events,ids,snapshots){const byId=new Map(events.map(e=>[e.id,e]));return [...ids].map(id=>byId.get(id)||snapshots[id]||{id,title:'Saved event no longer listed',date:'1970-01-01',end:'1970-01-01',location:'Event details unavailable',country:'',genre:'Other',status:'No longer listed',unavailable:true,priceStatus:'unknown'}).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title))}
